@@ -43,8 +43,11 @@ run.log
 results.json
 *.xlsx
 
-# Hackathon submission artifacts (Devpost link in repo, not the file)
-docs/submission/
+# Hackathon submission artifacts: keep small source notes/captures, not renders.
+docs/submission/*
+!docs/submission/.gitkeep
+!docs/submission/*.md
+!docs/submission/*.json
 !research/data/download.py
 # Archived eval evidence for judges (force-add under research/data/eval/)
 !research/data/eval/**/results.json

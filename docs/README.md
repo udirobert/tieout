@@ -90,6 +90,7 @@ carries the "construction, not model evidence" banner:
 | [**close_keeper/app.py**](../close_keeper/app.py) | The close desk — the customer-facing surface: load, queue, decide, memory, history |
 | [**HACKATHONS.md**](HACKATHONS.md) | close-keeper's next entries: which events admit an existing project, and what each needs |
 | [**UGREEN-NAS.md**](UGREEN-NAS.md) | The additive UGREEN AI NAS probe: Close Vault evidence intake upstream of the close desk, with source hashes and correction-memory candidates |
+| [**submission/**](submission/) | Open Agent 2026 entry materials (deck, sponsor text, video beats, live capture) and `zetaris-demo-challenge.md` — the tonight-deadline video plan |
 
 ### Deeper docs, each carrying its own measured caveats
 

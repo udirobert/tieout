@@ -1,0 +1,113 @@
+{
+  "captured_utc": "2026-11-02T20:33:27.787706+00:00",
+  "note": "LIVE capture via ZETARIS_REST_URL tunnel during Zetaris Demo Challenge build \u2014 real instance, real latency",
+  "query_seconds": 0.94,
+  "row_count": 15,
+  "rows": [
+    [
+      "NI ABF II MIZARCO S.A R.L.",
+      "EUR",
+      "2026-03-24",
+      "-108724.2",
+      "-93998.77"
+    ],
+    [
+      "NI ABF II MIZARCO S.A R.L.",
+      "EUR",
+      "2026-03-25",
+      "-3465688.12",
+      "-3000830.49"
+    ],
+    [
+      "NI ABF II MIZARCO S.A R.L.",
+      "EUR",
+      "2026-03-25",
+      "-664295.53",
+      "-575192.63"
+    ],
+    [
+      "NORDVIK INFRASTRUCTURE ADVANCED",
+      "EUR",
+      "2026-03-25",
+      null,
+      null
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-46272.93",
+      "-40202.79"
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-1.62",
+      "-1.41"
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-1.62",
+      "-1.41"
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-4232000.0",
+      "-3676840.95"
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-2013809.89",
+      "-1749635.79"
+    ],
+    [
+      "NI ABF I SCSP",
+      "EUR",
+      "2026-03-31",
+      "-301908.7",
+      "-262303.94"
+    ],
+    [
+      "NIP LIT",
+      "DKK",
+      "2026-03-31",
+      "-46608.0",
+      "-5419.99"
+    ],
+    [
+      "NIP PLATFORM SOLUTIONS APS",
+      "EUR",
+      "2026-03-31",
+      "-1041.13",
+      "-904.55"
+    ],
+    [
+      "NORDVIK INFRASTRUCTURE ADVANCED",
+      "EUR",
+      "2026-03-31",
+      null,
+      null
+    ],
+    [
+      "TRENTBECK AUDIT LUXEMBOURG",
+      "EUR",
+      "2026-03-31",
+      "-5085.23",
+      "-4418.14"
+    ],
+    [
+      "ULLA B. HILLEBRANDT CONSULTING",
+      "DKK",
+      "2026-03-31",
+      "-24750.0",
+      "-2878.15"
+    ]
+  ]
+}
