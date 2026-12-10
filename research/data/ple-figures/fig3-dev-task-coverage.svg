@@ -1,0 +1,186 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='740' viewBox='0 0 1100 740'>
+<defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#475569'/></marker><marker id='arrow-r' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#b45309'/></marker></defs>
+<rect width='1100' height='740' fill='#ffffff'/>
+<text x='550.0' y='28.0' font-size='16' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>PLE dev set — 29 tasks, contract coverage and latest measured status</text>
+<text x='30.0' y='64.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>rubric:mcp+workspace [12]</text>
+<text x='60.0' y='84.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>engineers-estimate-check</text>
+<rect x='380.0' y='72.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='83.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='83.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='73.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='83.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='100.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>footing-settlement-verification</text>
+<rect x='380.0' y='88.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='99.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='99.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='89.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='99.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='116.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>solar-supplemental-review</text>
+<rect x='380.0' y='104.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='115.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='115.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='105.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='115.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='132.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>solar-witness-test-package</text>
+<rect x='380.0' y='120.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='131.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='131.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='121.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='131.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='148.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>fire-solve-convergence</text>
+<rect x='380.0' y='136.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='147.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='147.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='137.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='147.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='164.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>les-mesh-resolution</text>
+<rect x='380.0' y='152.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='163.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='163.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='153.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='163.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='180.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>fill-compaction-acceptance</text>
+<rect x='380.0' y='168.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='179.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='179.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='169.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='179.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='196.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>shoring-design-verification</text>
+<rect x='380.0' y='184.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#0e7490' stroke-width='1.2' />
+<text x='417.0' y='195.0' font-size='8.5' fill='#0e7490' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>HOLDOUT-5</text>
+<text x='465.0' y='195.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='185.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='195.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='212.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>emergency-spillway-check</text>
+<rect x='380.0' y='200.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='211.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='211.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='201.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='211.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='228.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>pre-application-capacity-response</text>
+<rect x='380.0' y='216.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='227.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='227.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='217.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='227.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='244.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>permission-to-operate-memo</text>
+<rect x='380.0' y='232.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#0e7490' stroke-width='1.2' />
+<text x='417.0' y='243.0' font-size='8.5' fill='#0e7490' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>HOLDOUT-5</text>
+<text x='465.0' y='243.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='233.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='243.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='260.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>backfeed-energization-reply</text>
+<rect x='380.0' y='248.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='259.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='259.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='249.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='259.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='30.0' y='284.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>checks:submission.zip [12]</text>
+<text x='60.0' y='304.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>eor-review-corrections</text>
+<rect x='380.0' y='292.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='303.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='303.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Structural</text>
+<rect x='640.0' y='293.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='303.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='320.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>foundation-strategy</text>
+<rect x='380.0' y='308.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='319.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='319.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='309.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='319.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='336.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>frame-extension-method</text>
+<rect x='380.0' y='324.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='335.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='335.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='325.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='335.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='352.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>mv-conveyance-study</text>
+<rect x='380.0' y='340.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='351.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='351.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='341.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='351.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='368.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-hall-device-takeoff</text>
+<rect x='380.0' y='356.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='367.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='367.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='357.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='367.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='384.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>division-26-specifications</text>
+<rect x='380.0' y='372.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='383.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='383.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='373.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='383.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='400.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>heat-rejection-life-cycle-cost</text>
+<rect x='380.0' y='388.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='399.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='399.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='389.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='399.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='416.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>cooling-water-flush-plan</text>
+<rect x='380.0' y='404.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='415.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='415.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='405.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='415.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='432.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>wind-diaphragm-shear</text>
+<rect x='380.0' y='420.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='431.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='431.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Structural</text>
+<rect x='640.0' y='421.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='950.0' y='431.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.000</text>
+<text x='60.0' y='448.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>seismic-diaphragm-shear</text>
+<rect x='380.0' y='436.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#0e7490' stroke-width='1.2' />
+<text x='417.0' y='447.0' font-size='8.5' fill='#0e7490' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>HOLDOUT-5</text>
+<text x='465.0' y='447.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Structural</text>
+<rect x='640.0' y='437.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='447.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='464.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>roof-deck-design</text>
+<rect x='380.0' y='452.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#0e7490' stroke-width='1.2' />
+<text x='417.0' y='463.0' font-size='8.5' fill='#0e7490' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>HOLDOUT-5</text>
+<text x='465.0' y='463.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Structural</text>
+<rect x='640.0' y='453.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='463.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='480.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>lv-cable-sizing</text>
+<rect x='380.0' y='468.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#0e7490' stroke-width='1.2' />
+<text x='417.0' y='479.0' font-size='8.5' fill='#0e7490' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>HOLDOUT-5</text>
+<text x='465.0' y='479.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
+<rect x='640.0' y='469.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='479.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='30.0' y='504.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>checks:solution.py [2]</text>
+<text x='60.0' y='524.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-hall-mep-routing</text>
+<rect x='380.0' y='512.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='523.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='523.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='513.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='523.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='60.0' y='540.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-hall-mep-routing-offset</text>
+<rect x='380.0' y='528.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='539.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='539.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='529.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='539.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='30.0' y='564.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>rubric:workspace_only [2]</text>
+<text x='60.0' y='584.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>fire-test-validation-memo</text>
+<rect x='380.0' y='572.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='583.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='465.0' y='583.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
+<rect x='640.0' y='573.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<rect x='640.0' y='573.0' width='5.8' height='12.0' rx='3' fill='#d97706' stroke='none' stroke-width='1.2' />
+<text x='950.0' y='583.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.019</text>
+<text x='60.0' y='600.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>landscape-sheet-revision</text>
+<rect x='380.0' y='588.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='599.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='599.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='589.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='599.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='30.0' y='624.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>checks:model.ifc [1]</text>
+<text x='60.0' y='644.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-center-site-model</text>
+<rect x='380.0' y='632.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
+<text x='417.0' y='643.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<text x='465.0' y='643.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
+<rect x='640.0' y='633.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
+<text x='790.0' y='643.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<text x='550.0' y='720.0' font-size='12' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Measured: 2/29 | Canary-6 measured: 2/6 | Holdout-5 untouched: 5/5</text>
+</svg>

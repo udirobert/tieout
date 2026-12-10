@@ -16,6 +16,7 @@ import sys
 import tempfile
 import types
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -80,6 +81,68 @@ spec.loader.exec_module(serve)
 probe_spec = importlib.util.spec_from_file_location("ple_probe", PROBE_PATH)
 probe = importlib.util.module_from_spec(probe_spec)
 probe_spec.loader.exec_module(probe)
+
+FIG_PATH = "/Users/udingethe/Dev/tieout/research/ple_figures.py"
+fig_spec = importlib.util.spec_from_file_location("ple_figures", FIG_PATH)
+figures = importlib.util.module_from_spec(fig_spec)
+fig_spec.loader.exec_module(figures)
+
+
+class TestPleFigures(unittest.TestCase):
+
+  DATA = Path("/Users/udingethe/Dev/tieout/research/data")
+
+  def test_valid_svg_generation(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      figures.main([
+          "--ledger", str(self.DATA / "ple-ledger.json"),
+          "--catalog", str(self.DATA / "ple-dev-catalog.json"),
+          "--out-dir", tmp,
+      ])
+      for name in (
+          "fig1-harness-v2-architecture.svg",
+          "fig2-score-vs-cost-pareto.svg",
+          "fig3-dev-task-coverage.svg",
+      ):
+        p = Path(tmp) / name
+        self.assertTrue(p.stat().st_size > 1000)
+        ET.fromstring(p.read_text())
+      self.assertTrue((Path(tmp) / "summary.md").exists())
+
+  def test_measured_tasks_join_real_ledger(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      figures.main([
+          "--ledger", str(self.DATA / "ple-ledger.json"),
+          "--catalog", str(self.DATA / "ple-dev-catalog.json"),
+          "--out-dir", tmp,
+      ])
+      fig3 = (Path(tmp) / "fig3-dev-task-coverage.svg").read_text()
+      self.assertIn(
+          "Measured: 2/29 | Canary-6 measured: 2/6 |"
+          " Holdout-5 untouched: 5/5",
+          fig3,
+      )
+      summary = (Path(tmp) / "summary.md").read_text()
+      self.assertIn("fire-test-validation-memo", summary)
+      self.assertIn("wind-diaphragm-shear", summary)
+      for tid in ("fire-test-validation-memo", "wind-diaphragm-shear"):
+        line = next(l for l in summary.splitlines() if l.startswith(f"| {tid}"))
+        self.assertNotIn("| — |", line)
+        self.assertIn("| ok |", line)
+
+  def test_empty_ledger_resilience(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      empty = Path(tmp) / "empty.json"
+      empty.write_text("[]")
+      figures.main([
+          "--ledger", str(empty),
+          "--catalog", str(self.DATA / "ple-dev-catalog.json"),
+          "--out-dir", tmp,
+      ])
+      fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()
+      ET.fromstring(fig2)
+      fig3 = (Path(tmp) / "fig3-dev-task-coverage.svg").read_text()
+      self.assertIn("Measured: 0/29", fig3)
 
 
 class FakeSession:

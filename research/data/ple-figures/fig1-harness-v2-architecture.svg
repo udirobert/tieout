@@ -1,0 +1,65 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1100' height='520' viewBox='0 0 1100 520'>
+<defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#475569'/></marker><marker id='arrow-r' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#b45309'/></marker></defs>
+<rect width='1100' height='520' fill='#ffffff'/>
+<text x='550.0' y='30.0' font-size='17' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Harness Architecture v2 — plan · work · verify</text>
+<rect x='20.0' y='70.0' width='190.0' height='90.0' rx='8' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='115.0' y='90.0' font-size='13' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Task Input</text>
+<text x='115.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>instruction</text>
+<text x='115.0' y='122.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>project files</text>
+<text x='115.0' y='136.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>MCP servers</text>
+<rect x='255.0' y='70.0' width='220.0' height='90.0' rx='8' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='365.0' y='90.0' font-size='13' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Planner (read-only)</text>
+<text x='365.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>MCP write guard</text>
+<text x='365.0' y='122.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>archetype · deliverables</text>
+<text x='365.0' y='136.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>criteria · objective</text>
+<rect x='20.0' y='220.0' width='190.0' height='90.0' rx='8' fill='#fef3c7' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='115.0' y='240.0' font-size='13' fill='#92400e' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>/tmp/ple_work/</text>
+<text x='115.0' y='258.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>evidence.json</text>
+<text x='115.0' y='272.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>calc_report.json</text>
+<text x='115.0' y='286.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>rendered *.png</text>
+<text x='115.0' y='300.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>outside output/</text>
+<rect x='255.0' y='220.0' width='220.0' height='110.0' rx='8' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='365.0' y='240.0' font-size='13' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Worker</text>
+<text x='365.0' y='258.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>4 disciplined phases</text>
+<text x='365.0' y='272.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>edit_file · bounded read_file</text>
+<text x='365.0' y='286.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>gated view_image</text>
+<text x='365.0' y='300.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>proactive compaction</text>
+<text x='365.0' y='314.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>COMPACT_AT_TOKENS · prune&lt;=2</text>
+<rect x='540.0' y='220.0' width='250.0' height='80.0' rx='8' fill='#ecfdf5' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='665.0' y='240.0' font-size='13' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Gate A — Tier-1 Lint ($0)</text>
+<text x='665.0' y='258.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>missing_files + /output alias</text>
+<text x='665.0' y='272.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>ZIP/XML/XLSX/DXF/PY checks</text>
+<text x='665.0' y='286.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>scratch-tree detection</text>
+<rect x='540.0' y='70.0' width='250.0' height='100.0' rx='8' fill='#ecfdf5' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='665.0' y='90.0' font-size='13' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Gate B — Adversarial Verifier</text>
+<text x='665.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>read-only + MCP guard</text>
+<text x='665.0' y='122.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>3-5 doc coverage sampling</text>
+<text x='665.0' y='136.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>physics/cost recomputation</text>
+<text x='665.0' y='150.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>designation grep</text>
+<text x='665.0' y='164.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>anti-stall exit</text>
+<rect x='850.0' y='80.0' width='220.0' height='80.0' rx='8' fill='#f0fdf4' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='960.0' y='100.0' font-size='13' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Clean Deliverables</text>
+<text x='960.0' y='118.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>exported from output/</text>
+<text x='960.0' y='132.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>final message recorded</text>
+<line x1='210.0' y1='115.0' x2='255.0' y2='115.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<line x1='475.0' y1='115.0' x2='540.0' y2='115.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<line x1='365.0' y1='160.0' x2='365.0' y2='220.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<line x1='475.0' y1='265.0' x2='540.0' y2='265.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<line x1='665.0' y1='220.0' x2='665.0' y2='170.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<line x1='790.0' y1='120.0' x2='850.0' y2='120.0' stroke='#64748b' stroke-width='1.4' marker-end='url(#arrow)'/>
+<text x='820.0' y='112.0' font-size='10' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>PASS</text>
+<line x1='210.0' y1='252.0' x2='255.0' y2='252.0' stroke='#b45309' stroke-width='1.4' stroke-dasharray='4,3' marker-end='url(#arrow-r)'/>
+<line x1='255.0' y1='298.0' x2='210.0' y2='298.0' stroke='#b45309' stroke-width='1.4' stroke-dasharray='4,3' marker-end='url(#arrow-r)'/>
+<text x='232.0' y='243.0' font-size='8.5' fill='#92400e' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>r/w</text>
+<path d='M 60 220 L 60 55 L 545 55 L 545 66' fill='none' stroke='#64748b' stroke-width='1.3' stroke-dasharray='4,3' marker-end='url(#arrow)'/>
+<text x='300.0' y='48.0' font-size='9.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>evidence audit (read-only)</text>
+<line x1='620.0' y1='300.0' x2='475.0' y2='310.0' stroke='#b45309' stroke-width='1.4' stroke-dasharray='5,4' marker-end='url(#arrow-r)'/>
+<text x='545.0' y='322.0' font-size='10' fill='#b45309' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>lint gap → repair</text>
+<path d='M 540 150 L 500 150 L 500 355 L 365 355 L 365 333' fill='none' stroke='#b45309' stroke-width='1.4' stroke-dasharray='5,4' marker-end='url(#arrow-r)'/>
+<text x='432.0' y='372.0' font-size='10' fill='#b45309' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>verifier gap → bounded repair (MAX_FIX_ROUNDS=4)</text>
+<text x='960.0' y='195.0' font-size='9.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>PASS + objective → optimize (MAX_OPT_ROUNDS=2)</text>
+<rect x='20.0' y='400.0' width='1060.0' height='90.0' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
+<text x='40.0' y='425.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Read-only phases (planner, verifier) cannot invoke mutating MCP tools — the harness refuses names matching the mutating regex.</text>
+<text x='40.0' y='445.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Compaction: measured prompt_tokens &gt;= COMPACT_AT_TOKENS triggers image pruning (keep 1) then shorten() once &gt;=8 tool results; repair prompts compact at 60% threshold.</text>
+<text x='40.0' y='465.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Anti-stall: 2 consecutive empty verdicts or an identical repeated gap signature stops the verification loop.</text>
+</svg>
