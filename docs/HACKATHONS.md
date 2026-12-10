@@ -1018,7 +1018,10 @@ files, and a stubbed import/integration test of `deliverable_paths`,
 `path_candidates`, `missing_files`, and `artifact_format_gaps`. The lint
 correctly flagged a Markdown-bearing `.docx` and text-bearing `.pdf`, without
 flagging valid minimal `.docx`/PDF controls. The commit is local-only for now;
-it has **not** been pushed or deployed.
+it has **not** been pushed. A clean read-only snapshot was deployed for the
+next probe at `nuncio-vultr:/home/linuxuser/ple-harness-truthfulness-9a9887a`
+with matching local/remote `serve.py` SHA-256
+`d51c0cd8a711cbf38fd68adc1df2d13dde2522b9bf65036f368dbd9e5095d467`.
 
 Added `research/ple_probe_report.py` as the first experiment-ledger extractor.
 It reads a run directory containing `results.json`, `grade.json`,
