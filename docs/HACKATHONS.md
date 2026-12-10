@@ -973,11 +973,16 @@ rubric points**. This is not dev-set evidence and not directly comparable with
 the earlier Gemini/Flash iteration results; it is a cheap-model probe of the
 current harness mechanics.
 
-Cost is still not provider-reconciled. At Baseten list prices
-($0.10 input / $0.50 output per 1M), the probe's upper conservative list-cost
-bound is **$0.307484** if cache reads are billed as ordinary input, and
-**$0.051941** if cached input is free. Treat these as bounds/estimates until
-Baseten billing is checked. The run remained far below the approved $25 cap.
+Cost has now been reconciled through Baseten's read-only Management API.
+For 2026-12-10, Baseten reported **$0.3148960** for `openai/gpt-oss-120b`;
+the day's usage was 2,736,215 input / 82,549 output tokens. That exactly
+matches list pricing when **all input tokens, including cached input, are
+charged at $0.10/1M** and output is charged at $0.50/1M. Applying the same
+provider-confirmed accounting to the probe's exported token totals gives an
+exact estimated probe cost of **$0.307484**; the remaining roughly $0.0074 was
+the earlier smoke/kit-check traffic. Cached input therefore did not reduce
+effective Baseten cost in this measurement. The run remained far below the
+approved $25 cap.
 
 Useful failure evidence extracted from the probe:
 
