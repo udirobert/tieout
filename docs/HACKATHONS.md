@@ -1047,3 +1047,210 @@ uncommitted `serve.py`/`submission.yaml` changes. Do not pull or check out over
 that dirty state blindly. Preserve it or deploy the new clean commit into a
 separate remote snapshot/build directory. No additional paid probe or full
 dev-set run has been started.
+
+### PLE mixed-canary evidence and budgeted-harness patch — 2026-12-10
+
+The approved mixed canary (`gptoss-truthfulness-canary3`) used the clean
+truthfulness snapshot and the same cheap open-weight path
+(`google-cloud/gpt-oss-120b` through Baseten, with
+`gpt-oss-120b-judge`). It remained far below the approved **$3** cap. The
+canary was deliberately stopped shortly after the second task started because
+the measured burn rate made completion of `wind-diaphragm-shear` impossible
+within the remaining budget; stopping early preserved the completed fire-task
+measurement instead of spending the whole cap on an ungraded cancellation.
+
+`fire-test-validation-memo` completed with score **0.139423** (**29/208**
+weighted rubric points, 10/48 criteria) in **3,021 seconds**. Token usage was
+**4,850,796 input / 175,843 output**, with **4,654,560 cached input**. At
+Baseten's confirmed list-price accounting this is **$0.573001** when cached
+input is charged as ordinary input. The minute-level budget watcher observed
+**$0.616613** including the partially started wind task; exported wind tokens
+imply a total of roughly **$0.63** before cancellation. The fire score was
+only slightly better than the first probe (+0.01923, +4 weighted points),
+while using about 1.8x the time and cost. This is the central canary finding:
+truthful verification removed the false pass, but the harness then converged
+slowly and expensively rather than becoming decisively better.
+
+Positive validation results:
+
+- **zero empty verifier verdicts** — the empty-verifier false-pass bug did not
+  recur;
+- only **one missing-deliverable round**, and it was legitimate: the worker
+  had not yet created the declared files;
+- the final `.docx` was a real ZIP-based Office package and the judge
+  recognized it as readable;
+- the memo now correctly retained the certified **118 min** value over
+  Bianca's unsupported 129 min revision, a real improvement over the first
+  probe.
+
+Negative validation results:
+
+- the verifier never passed the work; it produced eight increasingly narrow
+  gap rounds until the round/time budget ended;
+- deterministic artifact lint did **not** fire even though the verifier found
+  a malformed `.docx` in intermediate rounds — the lint checked ZIP structure
+  but not XML well-formedness;
+- the worker left unpacked Office scratch trees (`tmpdoc*`, `memo_*`) in
+  `output/`; 42 files/90 KB were captured, diluting the judged submission;
+- one verifier gap was itself wrong: it treated the necessary XML entity
+  `&amp;` as a missing literal ampersand instead of decoding XML before text
+  comparison;
+- the final artifact still missed most high-value causal/numerical rubric
+  criteria, including the 13-minute lag, minute-based uncertainty/acceptance
+  values, missing-run-record provenance, and the shared-through-wall physics
+  explanation.
+
+Harness response committed locally in `~/Dev/ple-harness` as **bbaf829**
+(`harden artifact lint and add probe time budgeting`):
+
+- ZIP Office lint now parses every `.xml` and `.rels` member and rejects
+  malformed XML rather than merely checking package membership;
+- when declared files live under an `output/` directory, lint scans that
+  directory as well as exact files, and flags unpacked Office scratch trees;
+- the worker prompt requires scratch under `/tmp` and cleanup of temporary
+  package trees/intermediate duplicates before replying;
+- the verifier prompt requires decoded XML text comparison so `&amp;` is not
+  misread as a missing `&`;
+- `PLE_HARNESS_BUDGET_SEC` optionally shortens the harness's internal time
+  budget for local probes. It is unset by default, so the final competition
+  harness can still use the full six-hour task limit. A probe-only snapshot
+  sets `PLE_HARNESS_BUDGET_SEC=1800` and `RESULT_CHARS=8000`; those probe
+  values are deliberately **not** committed as final harness defaults.
+
+Raw copied run artifacts live only in gitignored `research/ple-runs/` because
+they contain competition task data. They must not be committed or published.
+
+### PLE budgeted canary completion & higher-level campaign plan — 2026-12-10
+
+The budgeted validation canary (`gptoss-budgeted-canary`, clean snapshot
+`bbaf829`, `PLE_HARNESS_BUDGET_SEC=1800`, `RESULT_CHARS=8000`,
+`google-cloud/gpt-oss-120b` via Baseten + `gpt-oss-120b-judge`) finished both
+tasks cleanly for **$0.574** (bringing cumulative spend against the approved
+$3 canary budget to ~$1.19–$1.20):
+
+| task | grading | score | seconds | tokens (in / cached / out) | key autopsy finding |
+|---|---|---:|---:|---:|---|
+| `fire-test-validation-memo` | `rubric` | **0.019231** (4/208) | 1,584 | 2.58M / 2.51M / 66.6k | Deterministic lint caught missing/malformed `word/document.xml` and output was clean (no scratch clutter), but final `.docx` was thin (2.7 KB) and missed all 10-point causal/quantitative reasoning criteria. |
+| `wind-diaphragm-shear` | `checks` | **0.000000** | 1,503 | 2.39M / 2.23M / 125.3k | `parse_ok: true`, yet `register.rows_filed: 0`, `recall_hard: 0.0`, `installed_cost: Infinity`, `max_deflection_in: 146,038 in`, and all `G1-G15`/`F1-F13`/`D1-D8` failed; internal verifier still emitted a false `PASS — objective: 0.00003` on surface checks before later rounds. |
+
+**Strategic diagnosis:** Basic file-format truthfulness now works, and further
+prompt tweaks on text-only `gpt-oss-120b` (public leaderboard ~0.046) will not
+produce a winning entry. Four structural bottlenecks govern the campaign:
+
+1. **Zero vision support in `serve.py`:** `read_file` decodes UTF-8 text only
+   and MCP image blocks are dropped; even on Gemini 4 Neon/Carbon or Claude
+   Opus 5.5, the current harness is blind to drawings, PDFs, and DXF plots.
+2. **Unstructured, lossy extraction:** facts live only in chat history, get
+   clipped during long trajectories, and never populate a persistent evidence
+   record before deliverable generation.
+3. **Surface-level verification and quadratic token burn:** verifier passes
+   placeholder physics while fix loops re-send 2.4–4.8M input tokens/task,
+   directly hurting the Stage 2 performance–cost Pareto frontier.
+4. **Unprobed MCP-app task class:** auditing `ple/eval/dev_set.yaml` shows 29
+   dev tasks across 4 domains (Civil 9, Electrical 9, Mechanical 7, Structural
+   4) and 5 deliverable contracts:
+   - `rubric` + MCP apps (`/app/tools/.apps_data/`, `final_message: true`): **12 tasks (41%)** — previously untested;
+   - `checks` → `submission.zip`: **9 tasks**;
+   - `checks-judge` → `submission.zip`: **3 tasks**;
+   - `checks` → `solution.py` (2) or `model.ifc` (1): **3 tasks**;
+   - `rubric` workspace-only: **2 tasks**.
+
+#### Campaign plan (2026-12-10 → 2027-01-05)
+
+- **Stage 2 target prior:** `google-cloud/gemini-4-neon` or
+  `google-cloud/gemini-4-carbon` (decided by Tier 2 empirical score/cost
+  evidence), with Baseten `gpt-oss-120b` and funded Nebius `glm-5.2` used for
+  cheap plumbing and cross-model generalizability evidence.
+- **Fixed 6-task stratified canary slice (T1/T2):**
+  1. `fire-test-validation-memo` (Mech · `rubric` workspace-only)
+  2. `backfeed-energization-reply` (Elec · `rubric` + MCP apps)
+  3. `engineers-estimate-check` (Civil · `rubric` + MCP apps + drainage plans)
+  4. `wind-diaphragm-shear` (Struct · `checks` + optimization `submission.zip`)
+  5. `data-hall-device-takeoff` (Elec · `checks` + drawing takeoff `submission.zip`)
+  6. `mv-conveyance-study` or `data-center-site-model` (Elec/Civil · `checks`)
+- **Generalization holdout (untouched until final 29-task run):**
+  `seismic-diaphragm-shear`, `roof-deck-design`, `shoring-design-verification`,
+  `permission-to-operate-memo`, `lv-cable-sizing`.
+
+**Workstreams & gates:**
+
+1. **Workstream 1 — Benchmark & ledger intelligence ($0, Dec 10–12):**
+   extend `research/ple_probe_report.py` to parse both `grade.json` (rubric)
+   and `metrics.json`/`paper_score.json` (checks/optimization), ingest all
+   completed runs into `research/data/ple-ledger.json`, and save the 29-task
+   dev catalog (`research/data/ple-dev-catalog.json`).
+2. **Workstream 2 — Harness Architecture v2 ($0 build, Dec 11–15):**
+   - `view_image` multimodal tool + MCP image passthrough (auto-gated by
+     `SUPPORTS_VISION`, attached as user image message, old images pruned so
+     at most 2 remain in context);
+   - `edit_file` + line-bounded `read_file` + configurable `bash` timeout;
+   - read-only MCP write-guard for Planner and Verifier (prevents accidental
+     mutation of `/app/tools/.apps_data/`);
+   - mandatory `/tmp/ple_work/evidence.json` + `/tmp/ple_work/calc_report.json`
+     extraction/calculation phase (kept in `/tmp/ple_work`, never polluting
+     captured `output/` or workspace deliverables);
+   - proactive context compaction (`COMPACT_AT_TOKENS`, default 100k) to cut
+     token burn for Stage 2 Pareto efficiency;
+   - upgraded deterministic Tier-1 lint (recursively validates `.xlsx`/`.docx`/
+     `.pdf`/`.dxf` inside `submission.zip`, AST-checks `.py` deliverables) +
+     adversarial Tier-2 verifier (recomputes physics/costs, audits causal depth
+     and source-precedence disposition) + anti-stall loop exit;
+   - general task-family modes (`rubric_memo`, `rubric_mcp`, `checks_design_opt`,
+     `drawing_takeoff`, `code_bim`).
+3. **Workstream 3 — Tiered validation ladder (budget-gated):**
+   - **T0 plumbing (~$1–2 Baseten `gpt-oss-120b`):** `fire` + `wind` +
+     `backfeed-energization-reply`. **Gate 1 (Dec 15):** real extracted
+     constraints on `wind` (`rows_filed > 0`), clean MCP execution on
+     `backfeed`, and ≥40% token reduction vs the 4.8M-token canary.
+   - **T1 open cross-model (~$15–35 funded Nebius `glm-5.2`):** 6-task canary
+     vs `gpt-oss-120b` to confirm scaling and populate cross-model ledger.
+   - **T2 frontier multimodal gate (target Dec 16, Vertex AI):** 6-task canary
+     on `gemini-4-carbon` (~$40) + `gemini-4-neon` (~$60) to validate
+     `view_image`, measure real Pareto score/cost, and pick Stage 2 `model_api`.
+   - **T3 full 29-task dev benchmark + variance replicates (Dec 23–29):**
+     generate clean committed `artifacts/` on our exact submitted `model_api`
+     (satisfies strict `docs/rules.md` matching) + 3× replicates on 3–4 tasks.
+     Recommended frontier Vertex AI budget: **$250–$300** (lean minimum
+     $125–$150; no-compromise full Carbon/Neon 29-task ceiling $400–$450).
+4. **Workstream 4 — Automated ledger & writeup figures (ongoing):**
+   generate architecture diagram, score-vs-cost Pareto plot, and 29-task
+   failure breakdown directly from `research/data/ple-ledger.json`.
+5. **Workstream 5 — Stage 1 writeup & compliance freeze (Dec 15 → Jan 3):**
+   draft the 2,000-word Kaggle Writeup against all 5 rubric sections, run
+   `uv run python -m kit check` and `uv run python -m kit artifacts` weekly,
+   and enforce a **48-hour freeze on 2027-01-03** ahead of the Jan 5 23:59 UTC
+   deadline.
+
+### Harness Architecture v2 & T0 plumbing check — 2026-12-10
+
+Implemented Harness Architecture v2 in `ple-harness` commit **`c961089`**
+(`serve.py` SHA-256
+`423f2a1a01c2ca38922522c9ad6af93dff64e532feec957c43521b4859684cd`), upgraded
+`research/ple_probe_report.py` for deterministic `checks`/`paper_score`
+grading, generated the 29-task catalog (`research/data/ple-dev-catalog.json`)
+and strict-JSON experiment ledger (`research/data/ple-ledger.json`), and
+verified locally with **38/38 passing unit tests**
+(`research/test_ple_harness_v2.py`) plus `ruff check`, `py_compile`, and
+`git diff --check`.
+
+Deployed clean snapshot `nuncio-vultr:/home/linuxuser/ple-harness-v2-c961089`
+(`kit check`: **PASS** across build, model proxy, WebSocket listen, smoke task,
+and 12-request MCP handshake) and launched T0 (`gptoss-v2-t0`) on
+`google-cloud/gpt-oss-120b` + `gpt-oss-120b-judge` under a strict incremental
+**$1.50** Baseten watcher cap (`PLE_HARNESS_BUDGET_SEC=1800`,
+`RESULT_CHARS=8000`, `COMPACT_AT_TOKENS=80000`):
+
+- **`fire-test-validation-memo` (completed in T0):** **0.197115**
+  (**41/208** weighted points, 29,582 candidate chars, 2,576,253 input /
+  2,077,248 cached / 98,520 output tokens, ~$0.307) — **10x** the matched
+  30-min v1 budgeted canary (`0.0192`, 4/208) and **+41%** above the 50-min
+  v1 run (`0.1394`, 29/208) while using **47% fewer input tokens** than the
+  50-min run. Archetype tagging (`['rubric_memo']`), compaction, and deeper
+  numeric verifier checks all fired cleanly. (Single draw; replicate discipline
+  still applies.)
+- **`wind-diaphragm-shear`:** actively running under T0 cap.
+- **Operational blocker discovered on `backfeed-energization-reply`:** Harbor
+  image build failed (`nextcloud_browser/scripts/install.sh` with
+  `NEXTCLOUD_VERSION=31.0.10`, exit code 8), so Harbor skipped it as not run.
+  This affects the 12-task `rubric:mcp+workspace` family and needs a zero-cost
+  root-cause check before T1/T2 MCP runs.

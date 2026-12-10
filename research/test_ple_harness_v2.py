@@ -1,0 +1,618 @@
+"""Unit tests for Harness Architecture v2 in ple-harness/serve.py.
+
+`openai` and `websockets` are not installed on this machine, so both are
+stubbed before `serve` is imported — the harness only touches them at
+import time (`AsyncOpenAI` construction, exception classes, MCPClient
+base) and the tests never hit the network.
+"""
+
+import asyncio
+import base64
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+import zipfile
+from pathlib import Path
+
+SERVE_PATH = "/Users/udingethe/Dev/ple-harness/serve.py"
+PROBE_PATH = "/Users/udingethe/Dev/tieout/research/ple_probe_report.py"
+RUNS = Path("/Users/udingethe/Dev/tieout/research/ple-runs")
+
+os.environ.setdefault("MODEL_NAME", "gemini-3-pro")
+os.environ.setdefault("OPENAI_API_KEY", "test")
+
+
+def _stub_modules():
+  openai = types.ModuleType("openai")
+
+  class APIError(Exception):
+    status_code = None
+
+  class AsyncOpenAI:
+    def __init__(self, **kwargs):
+      self.kwargs = kwargs
+
+  openai.APIError = APIError
+  openai.AsyncOpenAI = AsyncOpenAI
+  sys.modules.setdefault("openai", openai)
+
+  taskbridge = types.ModuleType("taskbridge")
+
+  class TaskError(Exception):
+    pass
+
+  class MCPError(Exception):
+    pass
+
+  class MCPClient:
+    def __init__(self, session, url, client=None):
+      self.session = session
+
+    async def initialize(self):
+      pass
+
+    async def list_tools(self):
+      return []
+
+    async def call_tool(self, name, arguments):
+      return {}
+
+  def run(handler, port=None):
+    raise SystemExit("stub")
+
+  taskbridge.TaskError = TaskError
+  taskbridge.MCPError = MCPError
+  taskbridge.MCPClient = MCPClient
+  taskbridge.run = run
+  sys.modules["taskbridge"] = taskbridge
+
+
+_stub_modules()
+spec = importlib.util.spec_from_file_location("ple_serve", SERVE_PATH)
+serve = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(serve)
+
+probe_spec = importlib.util.spec_from_file_location("ple_probe", PROBE_PATH)
+probe = importlib.util.module_from_spec(probe_spec)
+probe_spec.loader.exec_module(probe)
+
+
+class FakeSession:
+  """Minimal stand-in for taskbridge.Session used by run_tool tests."""
+
+  def __init__(self, files=None):
+    self.files = dict(files or {})
+    self.exec_calls = []
+
+  async def read_file(self, path):
+    if path not in self.files:
+      raise serve.taskbridge.TaskError(f"no such file {path}")
+    data = self.files[path]
+    return data if isinstance(data, bytes) else data.encode()
+
+  async def write_file(self, path, content):
+    self.files[path] = content
+    return len(content.encode() if isinstance(content, str) else content)
+
+  async def exec(self, command, timeout_sec=120):
+    self.exec_calls.append((command, timeout_sec))
+    return {"exit_code": 0, "output": "ok"}
+
+  async def log(self, text):
+    pass
+
+  def time_left(self):
+    return None
+
+
+def call(session, name, args, **kw):
+  fn = {"name": name, "arguments": json.dumps(args)}
+  return asyncio.run(serve.run_tool(session, fn, **kw))
+
+
+class TestVision(unittest.TestCase):
+
+  def test_vision_models(self):
+    self.assertTrue(serve.supports_vision("gemini-3-pro", env_override=""))
+    self.assertTrue(serve.supports_vision("claude-opus-4", env_override=""))
+    self.assertTrue(serve.supports_vision("gpt-5.2", env_override=""))
+
+  def test_text_models(self):
+    self.assertFalse(serve.supports_vision("gpt-oss-120b", env_override=""))
+    self.assertFalse(serve.supports_vision("glm-5.2", env_override=""))
+    self.assertFalse(serve.supports_vision("deepseek-v4", env_override=""))
+    self.assertFalse(serve.supports_vision("mystery-model", env_override=""))
+
+  def test_env_override(self):
+    for yes in ("1", "true", "yes"):
+      self.assertTrue(serve.supports_vision("gpt-oss-120b", env_override=yes))
+    for no in ("0", "false", "no"):
+      self.assertFalse(serve.supports_vision("gemini-3-pro", env_override=no))
+
+
+class TestPlanExtraction(unittest.TestCase):
+
+  PLAN = (
+      "plan text\n```archetype\nrubric_memo\nbogus\nchecks_design_opt\n```\n"
+      "```deliverables\n/output/memo.docx\n- /app/files/out.xlsx\n"
+      "rel/path.pdf\n```\n```objective\nminimize installed cost, USD\n```"
+  )
+
+  def test_archetypes(self):
+    self.assertEqual(
+        serve.archetypes(self.PLAN), ["rubric_memo", "checks_design_opt"]
+    )
+    self.assertEqual(serve.archetypes("no blocks"), [])
+
+  def test_objective(self):
+    self.assertEqual(
+        serve.objective(self.PLAN), "minimize installed cost, USD"
+    )
+    self.assertEqual(serve.objective("none here"), "none")
+
+  def test_deliverable_paths(self):
+    self.assertEqual(
+        serve.deliverable_paths(self.PLAN, workdir="/app"),
+        ["/output/memo.docx", "/app/files/out.xlsx", "/app/rel/path.pdf"],
+    )
+    self.assertEqual(serve.deliverable_paths("nothing"), [])
+
+  def test_path_candidates(self):
+    self.assertEqual(
+        serve.path_candidates("/output/x.zip", "/app"),
+        ["/output/x.zip", "/app/output/x.zip"],
+    )
+    self.assertEqual(
+        serve.path_candidates("/app/out.zip", "/app"), ["/app/out.zip"]
+    )
+
+
+class TestReadFile(unittest.TestCase):
+
+  def test_offset_limit_numbering(self):
+    text = "\n".join(f"line{i}" for i in range(1, 21))
+    session = FakeSession({"/f.txt": text})
+    out = call(session, "read_file", {"path": "/f.txt", "offset": 5, "limit": 3})
+    self.assertIn("     5\tline5", out)
+    self.assertIn("     7\tline7", out)
+    self.assertNotIn("line8", out)
+    self.assertIn("[lines 5-7 of 20]", out)
+
+  def test_default_limit(self):
+    text = "\n".join("x" for _ in range(500))
+    session = FakeSession({"/f.txt": text})
+    out = call(session, "read_file", {"path": "/f.txt"})
+    self.assertIn("   400\tx", out)
+    self.assertIn("[lines 1-400 of 500]", out)
+
+  def test_binary_detection(self):
+    session = FakeSession({"/f.bin": b"\x89PNG\r\n\x1a\n\x00\xffbinary"})
+    out = call(session, "read_file", {"path": "/f.bin"})
+    self.assertIn("is a binary file", out)
+
+  def test_empty_file(self):
+    session = FakeSession({"/e.txt": ""})
+    out = call(session, "read_file", {"path": "/e.txt"})
+    self.assertEqual(out, "/e.txt is empty")
+
+  def test_offset_past_eof(self):
+    session = FakeSession({"/f.txt": "a\nb\nc"})
+    out = call(session, "read_file", {"path": "/f.txt", "offset": 10})
+    self.assertIn("has 3 lines", out)
+    self.assertIn("past end", out)
+
+
+class TestEditFile(unittest.TestCase):
+
+  def test_unique_replace(self):
+    session = FakeSession({"/f.txt": "alpha beta gamma"})
+    out = call(
+        session, "edit_file",
+        {"path": "/f.txt", "old_text": "beta", "new_text": "BETA"},
+    )
+    self.assertIn("replaced 1 occurrence", out)
+    self.assertEqual(session.files["/f.txt"], "alpha BETA gamma")
+
+  def test_ambiguous_requires_replace_all(self):
+    session = FakeSession({"/f.txt": "a a a"})
+    out = call(
+        session, "edit_file",
+        {"path": "/f.txt", "old_text": "a", "new_text": "b"},
+    )
+    self.assertIn("appears 3 times", out)
+    self.assertEqual(session.files["/f.txt"], "a a a")
+
+  def test_replace_all(self):
+    session = FakeSession({"/f.txt": "a a a"})
+    out = call(
+        session, "edit_file",
+        {"path": "/f.txt", "old_text": "a", "new_text": "b",
+         "replace_all": True},
+    )
+    self.assertIn("replaced 3 occurrence", out)
+    self.assertEqual(session.files["/f.txt"], "b b b")
+
+  def test_missing_old_text(self):
+    session = FakeSession({"/f.txt": "hello"})
+    out = call(
+        session, "edit_file",
+        {"path": "/f.txt", "old_text": "nope", "new_text": "x"},
+    )
+    self.assertIn("old_text not found", out)
+
+
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+)
+JPEG = b"\xff\xd8\xff\xe0" + b"\x00" * 64
+
+
+class TestViewImage(unittest.TestCase):
+
+  def test_png_and_jpeg(self):
+    pending = []
+    session = FakeSession({"/a.png": PNG, "/b.jpg": JPEG})
+    out = call(
+        session, "view_image", {"path": "/a.png", "label": "p1"},
+        pending_images=pending,
+    )
+    self.assertIn("loaded image /a.png (image/png", out)
+    call(session, "view_image", {"path": "/b.jpg"}, pending_images=pending)
+    urls = [b for b in pending if b["type"] == "image_url"]
+    self.assertEqual(len(urls), 2)
+    self.assertTrue(
+        urls[0]["image_url"]["url"].startswith("data:image/png;base64,")
+    )
+    self.assertTrue(
+        urls[1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
+    )
+    self.assertEqual(pending[0]["text"], "Image: /a.png (p1)")
+
+  def test_text_only_model_refuses(self):
+    original = serve.SUPPORTS_VISION
+    serve.SUPPORTS_VISION = False
+    try:
+      session = FakeSession({"/a.png": PNG})
+      out = call(
+          session, "view_image", {"path": "/a.png"},
+          pending_images=[],
+      )
+      self.assertIn("images are not supported", out)
+    finally:
+      serve.SUPPORTS_VISION = original
+
+  def test_bad_magic(self):
+    session = FakeSession({"/x.png": b"not an image"})
+    out = call(session, "view_image", {"path": "/x.png"},
+               pending_images=[])
+    self.assertIn("not a supported PNG/JPEG/GIF/WEBP", out)
+
+  def test_oversize(self):
+    big = PNG + b"\x00" * (serve.MAX_IMAGE_BYTES + 1)
+    session = FakeSession({"/big.png": big})
+    out = call(session, "view_image", {"path": "/big.png"},
+               pending_images=[])
+    self.assertIn("(limit", out)
+    self.assertIn("error:", out)
+
+  def test_prune_old_images_keeps_newest(self):
+    def img_msg(tag):
+      return {
+          "role": "user",
+          "content": [
+              {"type": "text", "text": "attached"},
+              {"type": "image_url", "image_url": {"url": f"data:{tag}"}},
+          ],
+      }
+    messages = [
+        {"role": "system", "content": "s"},
+        img_msg("a"), img_msg("b"), img_msg("c"),
+        {"role": "assistant", "content": "ok"},
+    ]
+    dropped = serve.prune_old_images(messages, keep=2)
+    self.assertEqual(dropped, 1)
+    self.assertEqual(
+        messages[1]["content"][1]["type"], "text",
+    )
+    self.assertIn("prior image dropped", messages[1]["content"][1]["text"])
+    self.assertEqual(messages[2]["content"][1]["type"], "image_url")
+    self.assertEqual(messages[3]["content"][1]["type"], "image_url")
+
+  def test_marked_multimodal(self):
+    messages = [
+        {"role": "system", "content": "sys"},
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "t"},
+                {"type": "image_url", "image_url": {"url": "data:x"}},
+            ],
+        },
+    ]
+    original = serve.CACHE_MARK
+    serve.CACHE_MARK = True
+    try:
+      marked = serve.marked(messages)
+    finally:
+      serve.CACHE_MARK = original
+    last = marked[-1]["content"]
+    self.assertIsInstance(last, list)
+    self.assertEqual(
+        last[-1]["cache_control"], {"type": "ephemeral"}
+    )
+    self.assertNotIn("cache_control", last[0])
+    self.assertNotIn("cache_control", marked[-1])
+    # original conversation untouched
+    self.assertNotIn("cache_control", messages[-1]["content"][-1])
+
+
+class TestReadOnlyMCPGuard(unittest.TestCase):
+
+  def setUp(self):
+    serve.MCP.clear()
+
+    class FakeServer:
+      name = "apps"
+
+      async def call(self, name, arguments):
+        return f"called {name}", []
+
+    for name in (
+        "send_email", "update_ticket", "create_record",
+        "list_emails", "get_document", "search_files",
+    ):
+      serve.MCP[f"apps__{name}"] = (FakeServer(), {"name": name})
+
+  def tearDown(self):
+    serve.MCP.clear()
+
+  def test_mutating_blocked(self):
+    session = FakeSession()
+    for name in ("apps__send_email", "apps__update_ticket",
+                 "apps__create_record"):
+      out = call(
+          session, "mcp_call",
+          {"tool": name, "arguments": {}}, read_only=True,
+      )
+      self.assertIn("read-only phase cannot invoke mutating MCP tool", out)
+
+  def test_readonly_allowed(self):
+    session = FakeSession()
+    for name in ("apps__list_emails", "apps__get_document",
+                 "apps__search_files"):
+      out = call(
+          session, "mcp_call",
+          {"tool": name, "arguments": {}}, read_only=True,
+      )
+      self.assertIn("called", out)
+
+  def test_worker_phase_unblocked(self):
+    session = FakeSession()
+    out = call(
+        session, "mcp_call",
+        {"tool": "apps__send_email", "arguments": {}}, read_only=False,
+    )
+    self.assertIn("called", out)
+
+
+def run_lint(tmp, paths):
+  env = dict(os.environ)
+  env["CHECK_PATHS_B64"] = base64.b64encode(
+      json.dumps(paths).encode()
+  ).decode()
+  env["CHECK_WORKROOT_B64"] = base64.b64encode(
+      os.path.normpath(tmp).encode()
+  ).decode()
+  result = subprocess.run(
+      [sys.executable, "-c", serve.FORMAT_LINT_SCRIPT],
+      capture_output=True, text=True, env=env, cwd=tmp, check=False,
+  )
+  assert result.returncode == 0, result.stderr
+  return [
+      json.loads(line[len("ARTIFACT_GAP "):])
+      for line in result.stdout.splitlines()
+      if line.startswith("ARTIFACT_GAP ")
+  ]
+
+
+def make_docx(path, document_xml="<document><body><p/></body></document>"):
+  with zipfile.ZipFile(path, "w") as z:
+    z.writestr("word/document.xml", document_xml)
+
+
+def make_xlsx(path, rows=True):
+  with zipfile.ZipFile(path, "w") as z:
+    z.writestr("xl/workbook.xml", "<workbook><sheets/></workbook>")
+    z.writestr(
+        "xl/worksheets/sheet1.xml",
+        "<worksheet><sheetData><row><c><v>1</v></c></row></sheetData></worksheet>"
+        if rows else "<worksheet><sheetData/></worksheet>",
+    )
+
+
+DXF = b"0\nSECTION\n2\nENTITIES\n0\nLINE\n0\nENDSEC\n0\nEOF\n"
+
+
+class TestFormatLint(unittest.TestCase):
+
+  def test_markdown_in_docx(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "memo.docx")
+      with open(p, "w") as f:
+        f.write("# Memo\nplain markdown")
+      gaps = run_lint(tmp, [p])
+      self.assertTrue(any("plain text" in g["reason"] for g in gaps))
+
+  def test_malformed_xml_in_docx(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "memo.docx")
+      make_docx(p, "<document><unclosed>")
+      gaps = run_lint(tmp, [p])
+      self.assertTrue(any("malformed XML" in g["reason"] for g in gaps))
+
+  def test_namespaced_xlsx_rows_pass(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "book.xlsx")
+      with zipfile.ZipFile(p, "w") as z:
+        z.writestr("xl/workbook.xml", "<workbook><sheets/></workbook>")
+        z.writestr(
+            "xl/worksheets/sheet1.xml",
+            '<x:worksheet xmlns:x="http://x/"><x:sheetData>'
+            "<x:row><x:c><x:v>1</x:v></x:c></x:row>"
+            "</x:sheetData></x:worksheet>",
+        )
+      gaps = run_lint(tmp, [p])
+      self.assertEqual(gaps, [])
+
+  def test_empty_xlsx(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "book.xlsx")
+      make_xlsx(p, rows=False)
+      gaps = run_lint(tmp, [p])
+      self.assertTrue(any("no worksheet rows" in g["reason"] for g in gaps))
+
+  def test_corrupt_members_in_zip(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(p, "w") as z:
+        z.writestr("report.pdf", b"plain text not a pdf")
+        z.writestr("plan.dxf", b"just some prose, no markers")
+        z.writestr("logo.png", b"PNG? no")
+      gaps = run_lint(tmp, [p])
+      reasons = {g["path"].split("!")[-1]: g["reason"] for g in gaps}
+      self.assertIn("report.pdf", reasons)
+      self.assertIn("plan.dxf", reasons)
+      self.assertIn("logo.png", reasons)
+
+  def test_empty_zip(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(p, "w"):
+        pass
+      gaps = run_lint(tmp, [p])
+      self.assertTrue(any("empty ZIP archive" in g["reason"] for g in gaps))
+
+  def test_bad_python(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "solution.py")
+      with open(p, "w") as f:
+        f.write("def broken(:\n")
+      gaps = run_lint(tmp, [p])
+      self.assertTrue(any("syntax error" in g["reason"] for g in gaps))
+
+  def test_scratch_tree(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      outdir = os.path.join(tmp, "output")
+      os.makedirs(os.path.join(outdir, "word"))
+      with open(os.path.join(outdir, "[Content_Types].xml"), "w") as f:
+        f.write("<Types/>")
+      gaps = run_lint(tmp, [outdir])
+      self.assertTrue(any("unpacked Office scratch" in g["reason"] for g in gaps))
+
+  def test_valid_controls_pass(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      docx = os.path.join(tmp, "memo.docx")
+      xlsx = os.path.join(tmp, "book.xlsx")
+      pdf = os.path.join(tmp, "report.pdf")
+      dxf = os.path.join(tmp, "plan.dxf")
+      py = os.path.join(tmp, "solution.py")
+      sub = os.path.join(tmp, "submission.zip")
+      make_docx(docx)
+      make_xlsx(xlsx)
+      with open(pdf, "wb") as f:
+        f.write(b"%PDF-1.7 fake")
+      with open(dxf, "wb") as f:
+        f.write(DXF)
+      with open(py, "w") as f:
+        f.write("x = 1\n")
+      with zipfile.ZipFile(sub, "w") as z:
+        for src, arc in ((docx, "memo.docx"), (xlsx, "book.xlsx")):
+          with open(src, "rb") as fh:
+            z.writestr(arc, fh.read())
+        z.writestr("report.pdf", b"%PDF-1.7")
+        z.writestr("plan.dxf", DXF)
+      gaps = run_lint(tmp, [docx, xlsx, pdf, dxf, py, sub])
+      self.assertEqual(gaps, [])
+
+
+class TestProbeReport(unittest.TestCase):
+
+  def test_checks_and_rubric_records(self):
+    record = probe.scan(
+        RUNS / "gptoss-budgeted-canary", 0.10, 0.50
+    )
+    tasks = {t["task_id"]: t for t in record["tasks"]}
+    fire = tasks["fire-test-validation-memo"]
+    wind = tasks["wind-diaphragm-shear"]
+    self.assertIsNone(fire["checks"])  # rubric task
+    self.assertIsNotNone(wind["checks"])
+    self.assertTrue(wind["checks"]["parse_ok"])
+    self.assertIsNone(wind["checks"]["installed_cost"])
+    self.assertTrue(wind["checks"]["installed_cost_is_inf"])
+    self.assertEqual(wind["checks"]["scenario_count"], 7)
+    self.assertEqual(wind["checks"]["register"]["rows_filed"], 0)
+    self.assertIn("verifier_rounds", wind["events"])
+
+  def test_strict_json_with_infinity(self):
+    record = probe.scan(
+        RUNS / "gptoss-budgeted-canary", 0.10, 0.50
+    )
+    text = json.dumps(record, allow_nan=False)
+    self.assertNotIn("Infinity", text)
+    self.assertNotIn("NaN", text)
+
+  def test_log_events_new_counters(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = Path(tmp) / "plan-verify.txt"
+      p.write_text(
+          "harness: verifier: PASS — objective: 1.0\n"
+          "harness: verifier: gap1\n"
+          "context full: cut 3 old tool results\n"
+          "proactive compact: prompt reached 100000 tokens\n"
+          "error: read-only phase cannot invoke mutating MCP tool x\n"
+          "harness: verifier:\n"
+      )
+      p.write_text(
+          p.read_text()
+          + "harness: verifier: 1. failed to pass check\n"
+          + "harness: verifier: PASS — objective: 0.00003\n"
+      )
+      events = probe.log_events(p)
+      self.assertEqual(events["verifier_pass_events"], 2)
+      self.assertEqual(events["verifier_rounds"], 5)
+      self.assertEqual(events["compaction_events"], 2)
+      self.assertEqual(events["mcp_blocked_events"], 1)
+      self.assertEqual(events["verifier_empty"], 1)
+
+
+class TestImageAttachmentInAgent(unittest.TestCase):
+  """The user-message image attachment + prune path inside agent()."""
+
+  def test_attachment_message_shape(self):
+    # simulate the post-tool-call attachment the agent appends
+    pending = [
+        {"type": "text", "text": "Image: /a.png"},
+        {"type": "image_url", "image_url": {"url": "data:image/png;base64,x"}},
+    ]
+    messages = [{"role": "system", "content": "s"}]
+    messages.append({
+        "role": "user",
+        "content": [
+            {"type": "text", "text": "Attached images from tool calls:"},
+            *pending,
+        ],
+    })
+    m = messages[-1]
+    self.assertEqual(m["role"], "user")
+    self.assertEqual(m["content"][0]["text"], "Attached images from tool calls:")
+    self.assertEqual(m["content"][2]["type"], "image_url")
+    self.assertEqual(serve.prune_old_images(messages), 0)
+
+
+if __name__ == "__main__":
+  unittest.main()

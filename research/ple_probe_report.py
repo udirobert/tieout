@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -21,16 +22,25 @@ def money(tokens, price_per_million):
   return round(tokens * price_per_million / 1_000_000, 6)
 
 
-def log_events(path):
-  try:
-    lines = path.read_text(errors="replace").splitlines()
-  except OSError:
-    return {
-        "verifier_empty": 0,
-        "deliverable_missing_events": 0,
-        "artifact_format_gap_events": 0,
-        "rate_limit_events": 0,
-    }
+EVENT_KEYS = (
+    "verifier_empty",
+    "deliverable_missing_events",
+    "artifact_format_gap_events",
+    "rate_limit_events",
+    "verifier_pass_events",
+    "verifier_rounds",
+    "compaction_events",
+    "mcp_blocked_events",
+)
+
+
+def log_events(*paths):
+  lines = []
+  for path in paths:
+    try:
+      lines += path.read_text(errors="replace").splitlines()
+    except OSError:
+      continue
   return {
       "verifier_empty": sum(
           1 for line in lines if re.fullmatch(r"harness: verifier:\s*", line)
@@ -44,6 +54,71 @@ def log_events(path):
       "rate_limit_events": sum(
           "RateLimitError" in line or "429" in line for line in lines
       ),
+      "verifier_pass_events": sum(
+          1
+          for line in lines
+          if re.match(
+              r"^harness: verifier:\s*[*_.\s]*PASS\b", line, re.IGNORECASE
+          )
+      ),
+      "verifier_rounds": sum(
+          1 for line in lines if line.startswith("harness: verifier:")
+      ),
+      "compaction_events": sum(
+          "context full:" in line or "proactive compact:" in line
+          for line in lines
+      ),
+      "mcp_blocked_events": sum(
+          "read-only phase cannot invoke mutating MCP tool" in line
+          for line in lines
+      ),
+  }
+
+
+def finite(value):
+  """Returns `value` unchanged, or None when it is a non-finite float."""
+  if isinstance(value, float) and not math.isfinite(value):
+    return None
+  return value
+
+
+def checks_section(trial_dir):
+  """Builds the deterministic-checks record for a trial, or None.
+
+  Present when the verifier wrote metrics.json or paper_score.json (the
+  checks/checks-judge graders); rubric tasks get None.
+  """
+  metrics = read_json(trial_dir / "verifier" / "metrics.json")
+  paper_score = read_json(trial_dir / "verifier" / "paper_score.json")
+  if not metrics and not paper_score:
+    return None
+  register = metrics.get("register")
+  cost = metrics.get("installed_cost")
+  cost_is_inf = isinstance(cost, float) and not math.isfinite(cost)
+  return {
+      "parse_ok": metrics.get("parse_ok"),
+      "mean_p": metrics.get("mean_p"),
+      "hard_rate": metrics.get("hard_rate"),
+      "objective_raw": metrics.get("objective_raw"),
+      "objective_paid": metrics.get("objective_paid"),
+      "installed_cost": finite(cost),
+      "installed_cost_is_inf": cost_is_inf,
+      "feasible_all_scenarios": metrics.get("feasible_all_scenarios"),
+      "register": {
+          key: register.get(key)
+          for key in (
+              "rows_filed",
+              "neutral_rows",
+              "wrong_rows",
+              "recall_hard",
+              "recall_all",
+              "precision",
+          )
+      }
+      if isinstance(register, dict)
+      else None,
+      "scenario_count": len(metrics.get("scenarios") or {}),
+      "paper_reward": paper_score.get("reward"),
   }
 
 
@@ -53,7 +128,10 @@ def task_record(run_dir, task, input_price, output_price):
   grade = read_json(trial_dir / "verifier" / "grade.json")
   capture = read_json(trial_dir / "deliverables" / "capture.json")
   trajectory = read_json(trial_dir / "agent" / "trajectory.json")
-  events = log_events(trial_dir / "agent" / "plan-verify.txt")
+  events = log_events(
+      trial_dir / "agent" / "plan-verify.txt",
+      trial_dir / "verifier" / "verifier.log",
+  )
   tokens = task.get("tokens") or {}
   input_tokens = int(tokens.get("input") or 0)
   cached_tokens = int(tokens.get("cache") or 0)
@@ -95,6 +173,7 @@ def task_record(run_dir, task, input_price, output_price):
       "trajectory_steps": len(trajectory.get("steps") or [])
       if isinstance(trajectory, dict)
       else None,
+      "checks": checks_section(trial_dir),
       "events": events,
   }
   all_input = record["estimated_cost_usd"]["input_if_no_cache_discount"]
@@ -149,7 +228,7 @@ def main(argv=None):
       )
       for run_dir in args.run_dirs
   ]
-  text = json.dumps(records, indent=2, sort_keys=True) + "\n"
+  text = json.dumps(records, indent=2, sort_keys=True, allow_nan=False) + "\n"
   if args.out:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(text)
