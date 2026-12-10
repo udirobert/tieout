@@ -780,14 +780,16 @@ UGREEN confirms a valid second or corrected judging path.
 
 ## PLE provider-key setup — 2026-12-10
 
-Baseten and Nebius were checked as funded upstreams for exact open-weight
-`gpt-oss-120b` local development. Keys are local-only in the gitignored
+Baseten and Nebius were checked as funded upstreams for exact sponsored
+open-weight local development (`gpt-oss-120b`, plus `glm-5.2` where the
+serving variant is faithful). Keys are local-only in the gitignored
 `tieout/.env`; no key is in the repo.
 
 - **Baseten:** key created in the `tynf` org and verified end-to-end through
   a local LiteLLM PLE proxy. `gpt-oss-120b` returned the expected smoke-test
   response. Local proxy files: `~/Dev/ple/kit/model_proxy/config.baseten.yaml`
-  and `start_baseten.sh`.
+  and `start_baseten.sh`; Baseten is now reserved for `gpt-oss` because its
+  vision-capable GLM serving is a derived variant.
 - **Nebius:** an initial key under the wrong Google login returned
   `402 credit_balance_exhausted`. The correct funded Token Factory login was
   then opened under `ungethe@gmail.com`; the workspace showed a $210.31
@@ -795,8 +797,100 @@ Baseten and Nebius were checked as funded upstreams for exact open-weight
   `NEBIUS_API_KEY` and was verified both directly and end-to-end through a
   local LiteLLM PLE proxy. `gpt-oss-120b` returned the expected smoke-test
   response. Local proxy files: `~/Dev/ple/kit/model_proxy/config.nebius.yaml`
-  and `start_nebius.sh`.
+  and `start_nebius.sh`. The primary remote proxy is the combined variant
+  (`config.combined.yaml`, `start_combined.sh`): Baseten for `gpt-oss`, Nebius
+  for GLM.
 
 Neither provider supplies the proprietary Gemini Flash model. They are valid
-only for the sponsored open-weight `gpt-oss-120b` path; a true Flash baseline
-still needs SandBase/GCP or another upstream that genuinely serves Gemini.
+only for exact sponsored open-weight paths; a true Flash baseline still needs
+SandBase/GCP or another upstream that genuinely serves Gemini.
+
+### Provider coverage and model-selection probe — 2026-12-10
+
+**Coverage verdict:** Baseten/Nebius do **not** offer everything needed for a
+frontrunner model-selection sweep. Their catalogs cover exactly two sponsored
+open-weight names, `gpt-oss-120b` and `glm-5.2`; they do not carry the
+proprietary Gemini or Claude models, exact `gemma-4-26b`, or exact
+`llama-4-maverick`. They are therefore valid for cheap mechanics, regression
+checks, and open-model probes, but not for the decisive Gemini/Claude dev-set
+baselines.
+
+| sponsored model | funded local upstream | listed price/input/output per 1M | modality/context note |
+|---|---|---:|---|
+| `gpt-oss-120b` | Baseten preferred; Nebius fallback | Baseten $0.10/$0.50; Nebius $0.15/$0.60 | text-only, ~128-131K context |
+| `glm-5.2` | Nebius preferred for evidence | $1.40/$4.40 | 1M context, tool calling; base model is text-only |
+
+**GLM vision caveat:** Baseten's GLM endpoint did answer a small image probe,
+and Baseten documents image input for GLM-5.2. However the upstream GLM-5.2
+model card/chat template is text-only, and Baseten publishes a separate
+`GLM-5.2-Vision` derived runtime that bolts a vision encoder/projector onto
+the frozen text backbone. Treat Baseten GLM vision as a derived serving
+variant, **not valid evidence** for `google-cloud/glm-5.2`. For evidentiary
+GLM runs use Nebius' text-only `zai-org/GLM-5.2`; even then, provider
+quantization/serving differences mean local evidence is approximate, not a
+proof of the official endpoint's behavior.
+
+**Operational state:** `nuncio-vultr` now runs the enabled systemd service
+`litellm-proxy.service` on port 4000 using `config.combined.yaml`:
+`gpt-oss-120b` -> Baseten (cheaper exact open weights) and `glm-5.2` ->
+Nebius (cleaner exact text model). `~/restart-proxy.sh` defaults to
+`combined`; baseten/nebius/sandbase variants remain available. All four proxy
+aliases (`gpt-oss-120b`, `gpt-oss-120b-judge`, `glm-5.2`, `glm-5.2-judge`)
+returned the smoke response after the systemd restart. `.ple-env` now carries
+both provider keys, chmod 600; no keys are in either repo.
+
+**Harness smoke validation** (small-cost probes only, not dev-set evidence):
+the current remote harness diff was copied into throwaway repos and checked
+without touching the canonical working tree.
+
+- `google-cloud/gpt-oss-120b`: `kit check` passed submission/files/build/
+  model/listen/smoke/MCP. Smoke+MCP used 12,370 input / 1,370 output tokens.
+- `google-cloud/glm-5.2`: `kit check` passed the same stages through the
+  initial Baseten GLM route. Smoke+MCP used 53,398 input / 2,599 output
+  tokens. Because of the GLM vision-runtime caveat above, treat this as a
+  harness-mechanics check, not evidentiary GLM model behavior. The combined
+  proxy's Nebius GLM aliases were separately smoke-tested.
+- artifacts are still absent, as expected; no dev-set task has been run in
+  this round.
+
+**Leaderboard/cost evidence scraped from the public PLE leaderboard:**
+the important comparison is not list price alone but measured score and cost
+per hidden task across reference harnesses.
+
+| model | best public pair | cheapest public pair | implication |
+|---|---:|---:|---|
+| Gemini 4 Neon | 0.525 at $18.13/task | 0.484 at $8.78 | best score, expensive |
+| Claude Opus 5.5 | 0.486 at $14.87 | 0.465 at $12.87 | strongest non-Google option |
+| Gemini 4 Carbon | 0.468 at $7.16 | same | excellent score/cost if eligible |
+| Gemini 4 Hydrogen | 0.437 at $7.74 | 0.388 at $4.01 | strong cheap-Gemini candidate if eligible |
+| Gemini 4 Argon | 0.411 at $8.51 | 0.366 at $7.00 | strong but not cheap |
+| Gemini 3.8 Flash | 0.282 at $3.21 | 0.259 at $2.45 | best low-cost serious baseline |
+| GLM 5.2 | 0.250 at $12.57 | 0.240 at $10.83 | dominated by Flash on native-harness evidence |
+| Gemini 3.1 Pro | 0.148 at $2.09 | same | weak for its cost |
+| gpt-oss 120B | 0.046 at $0.14 | 0.042 at $0.11 | excellent mechanics probe; far below prize threshold |
+| Gemma 4 26B | 0.045 at $0.61 | 0.007 at $0.20 | weak |
+| Llama 4 Maverick | 0.007 at $0.18 | ~0 at ~$0.004 | not viable |
+
+Caveats: these are reference harnesses, not our harness; a better harness can
+move scores materially, and a leaner harness can reduce cost. They are still
+the right prior. In particular, GLM is not a cheap substitute merely because
+we can fund it: native evidence says it is lower-scoring and roughly 4x the
+cost of Flash per task. `gpt-oss` is extremely cheap but needs roughly a 3x
+harness/model lift just to reach the reported 0.138 prize-eligibility floor.
+
+**Eligibility/rule discrepancies now visible:** the live competition guide
+lists eight models (Argon but not Carbon/Neon/Hydrogen), while the current
+kit's `models.py` accepts eleven including Carbon/Neon/Hydrogen. Resolve this
+against the Kaggle/official rules before final model selection. Kaggle shows
+226 teams and this account is not entered (`userHasEntered` false); the tiny
+`NOTE.md` cannot even be downloaded until the rules are accepted. Do not
+assume the entry is registered.
+
+**Practical consequence:** use Baseten/Nebius for cheap harness mechanics and
+limited open-model probes. Do not treat them as enough for the real phase-2
+model decision. A credible prize path still needs funded SandBase/GCP (or an
+officially equivalent upstream) for at least Gemini Flash/Argon and possibly
+Claude Opus. Before any paid dev task, set an explicit dollar cap; a full
+29-task run can cost tens to hundreds of dollars depending on model/harness,
+and `nuncio` currently has only ~35 GB free, tight for the ~17 GB world
+images plus run artifacts.
