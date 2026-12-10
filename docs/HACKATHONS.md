@@ -264,6 +264,483 @@ travel with the project rather than being re-derived per event:
 - Steps 1–2 of the close are not ours, steps 4–5 are not implemented, and no days-saved number
   exists because there is no customer. Say so before a judge finds it.
 - Green means counted; orange means claim or frame. Don't let a future cut swap them.
+
+---
+
+## Update — 2026-11-23: GPU-window review (PLE + SpreadsheetBench 2)
+
+Reviewed during the Shadeform grant-window triage — the box is a Dallas Quadro
+RTX 6000 (Turing, sm_75, 24 GB), not the Blackwell-class molab card the name
+suggests; ~50 h of expiring credit. Both events are live; neither is entered.
+
+Probed 2026-11-24 UTC (receipts: `research/data/env_reports/shadeform-quadro-rtx6000-2026-11-23.json`,
+`shadeform-smoke-2026-11-23.json`):
+14 cores / 54 GB RAM / ~400 GB free, driver 580.105.08 (CUDA 13.0), full CUDA
+12.8 toolkit with nvcc (unlike molab), passwordless sudo + apt-get, HF egress
+fine, tmux/screen/nohup present. One caveat: a root-owned `VLLM::EngineCore`
+from another tenant held ~20 GB VRAM at probe time — shared box, don't kill
+others' work; check `nvidia-smi` before starting a job.
+
+Bounded smoke verified the rubric's "works" column in 20 s GPU-time
+(`research/smoke_shadeform.py`, run under the borrowed torch 2.10+cu128 env):
+fp16/fp32/bf16 matmul all numerically sane (bf16 runs emulated — fp16
+preferred), Qwen3-0.6B fp16 transformers generate at ~21 tok/s inside 1.1 GB
+VRAM, and a manual LoRA attach (A/B on q_proj) takes grads on the adapter only
+and moves after a step. `research/verify_lora_adapter.py` hardened that into a
+reusable check — peft-format adapter deltas on GPU-fp16 vs CPU-fp64, verdict +
+a negative control that must flag injected GPU-side divergence. Self-test on
+the box: 28 layers pass at ~9e-4 rel dev; poisoned control flags at 7.9
+(receipt: `shadeform-lora-verify-2026-11-24.json`). Confirmed shape: small
+torch/LoRA verification jobs — the vLLM serving path remains out.
+
+Instance terminated 2026-11-24 via the aghcloud.ai dashboard (the grant was
+Africa GPU Hub, not Shadeform — "shadeform" was just the SSH user) after ~4.3 h
+uptime ≈ $4.15; no stop/pause option exists, termination is the only billing
+cutoff. All receipts/scripts live in this repo; nothing was kept on the box.
+
+### Physical-Engineering's Last Exam (PLE) — https://ple-bench.com/competition
+
+- **Deadline:** 2027-01-05 · **Prize:** $250k / $100k / $50k, ranked on performance
+  *and* cost per task · free entry; a submission is a GitHub commit — harness,
+  `model_api` and the dev-set `artifacts/` — entered on Kaggle
+- **Task:** an agent harness (WebSocket `serve.py`) driving a model through 85 engineering
+  tasks (29 public dev, 56 hidden) — project folders of spreadsheets, CAD, PDFs, specs,
+  emails; deliverables graded 0–1 by automated checks + LLM rubric, 6 h per task,
+  three runs averaged
+- **Constraint:** scored runs use one of eight Google-sponsored `google-cloud/` models
+  only — own API keys and model servers are not accepted. Local dev reaches the same
+  sponsored models through the kit's local proxy, billed to your own GCP project:
+  entry is free, iteration is not.
+- **Runtime:** the harness container is 2 CPU / 4 GB RAM on a read-only rootfs with no
+  runtime package downloads; the task container has no network beyond the declared
+  model endpoint. No GPU exists at scored-run time, and every live integration
+  (Neo4j, REST sources, SeaweedFS) must be stripped into a self-contained image.
+- **Fit:** close-keeper's spreadsheet verification + exception-queue discipline transfers
+  to harness tooling (deterministic checks, artifact graders, refusal-safe file handling),
+  and the cost axis rewards an efficient loop over a maximal one. The GPU is optional —
+  it helps a local model proxy / OCR / verification tooling, but the scored model is
+  hosted. Do not burn grant hours expecting a model advantage.
+- **Gate:** accept the gated HF dataset terms (+ read token), then `kit check` and the
+  29-task dev set before committing; the dev-set score is the honest signal, not vibes.
+- **Rules / publicity (docs/rules.md):** no harness reads of dev graders or its own
+  `artifacts/` (disk, git history, or network); `artifacts/` must be `eval/run.py`
+  output from the declared `model_api`; no egress except the model endpoint; never
+  publish test-task prompts/files. No rule requires the repo to be public before
+  submission — and since an entry is a repo+commit, the repo boundary *is* the
+  disclosure boundary. Harness therefore lives in its own repo
+  (`~/Dev/ple-harness`, private github.com/thisyearnofear/ple-harness, started
+  from the `plan-verify` sample — planner/worker/verifier roles match
+  close-keeper's verify-first discipline); flip public only when submission
+  mechanics require it. Keep harness code and artifacts out of tieout.
+- **Local prerequisites:** Docker is required by the kit — and the kit
+  explicitly does NOT support a remote `DOCKER_HOST`, so dev runs happen
+  where a daemon lives (the aghcloud rental, a Codespace, or a small VPS;
+  this laptop stays Docker-free). `uv tool install harbor==0.20.0 --with
+  websockets`; HF read token in `~/Dev/tieout/.env` (gate verified: dataset
+  `google/physical-engineerings-last-exam` accessible as user Papajams).
+- **Model access (no GCP):** `kit/model_proxy/config.sandbase.yaml` +
+  `start_sandbase.sh` in the ple clone replicate the official LiteLLM proxy
+  with SandBase (`api.sandbase.ai/v1`) as upstream — key in `.env` as
+  `SANDBASE_API_KEY`. Verified end-to-end: `claude-opus-5-5` and the
+  `-judge` alias route through, tool calls and streaming both work.
+  9/11 sponsored models exist on SandBase (missing only `gemma-4-26b` and
+  `llama-4-maverick` — the weakest two). SandBase bills per call on the
+  funded key; still metered, but no GCP project needed. The dev/artifact
+  path is the docs-sanctioned "own proxy serving the sponsored names".
+- **Dev host: nuncio-vultr** (existing VPS — Docker 29, 56 GB free, passwordless
+  sudo; reclaim disk when done). Setup there: `~/ple` (kit clone incl. the
+  sandbase proxy files), `~/ple-harness` (via write deploy key
+  `~/.ssh/ple_deploy_key`), secrets in `~/.ple-env` (600), proxy on
+  `localhost:4000` via nohup. **`kit check` on plan-verify passes all stages**
+  (2026-11-24): build 45 s, model answers through the egress proxy, websocket +
+  smoke task clean. Open items: harness doesn't yet exercise the http-MCP path
+  (kit warns held-out tasks may need it). **First dev task run 2026-11-24:**
+  `data-hall-mep-routing` on stock plan-verify = **0.000** — 112 steps / 33 min /
+  ~11.5M input tokens (2.9M cached) through SandBase, and the worker called
+  `done` while still measuring drawings, never writing `output/solution.py`.
+  Pipeline is fully proven end-to-end (HF gated download, docker, proxy,
+  grader, artifacts export); the stock harness has deliverable-discipline
+  failure as its baseline. Iterate on a cheap model (gemini-3.8-flash) —
+  a full dev run at this token rate is real money on the funded key.
+  **Second dev run 2026-11-24 (deliverable-gate fix, gemini-3.8-flash):**
+  still **0.000** but the failure moved — all three deliverables were
+  written (`solution.py`, `model.ifc`, `reconciliation.json`; gate worked,
+  37 min, 8.4M in / 209K out tokens). Grader detail: `valid=1.0` (script
+  ran) but `gate_1_no_hard_clash` failed (10,731 clashes),
+  `gate_2_connectivity` failed (every service unserved on every row),
+  routed 15m of an ~260m optimum, and `final_message.md` confidently
+  claimed "adheres to all project requirements". The discipline fix
+  produced files; the remaining gap is *self-verification* — nothing in
+  the loop checks the task's stated success criteria (connectivity, clash
+  count) against the artifact before `done`.
+  **Third dev run 2026-11-24 (criteria-verifier, gpt-oss-120b — free):**
+  **0.000** again, but every mechanism fired — the planner emitted a
+  ```criteria block, the verifier ran 6 rounds citing measurable
+  requirements (>=80% row coverage, 460 mm sprinkler clearance, 2 mm
+  clash tolerance), 6 fix rounds attempted. Failure mode is now
+  *convergence*, not detection: the same root bug (services extruded
+  vertically instead of horizontally) recurred across rounds while the
+  worker patched symptoms. Detection is solved; closing the loop on this
+  task is a model-strength question. 832 s / 3.5M input tokens on the
+  H100 at zero marginal cost.
+  **Task-card survey (task_cards.jsonl):** 29 dev = 13 checks /
+  13 rubric / 3 checks-judge. **7 tasks need task MCP servers** (all
+  rubric, mcp:8-13) — without MCP the harness can't even see those
+  inputs; `mcp_find`/`mcp_call` plumbing added to serve.py (commit
+  c680b2e, adapted from the custom-openai sample; taskbridge.MCPClient
+  already ships the JSON-RPC/session layer). Fix-round message now
+  tells the worker to rebuild rather than re-patch a recurring gap.
+  Next target when the H100 frees: `fire-test-validation-memo` (rubric,
+  1 deliverable, 50 inputs, no MCP — softest non-MCP candidate for a
+  first nonzero score); a rubric+MCP task like
+  `backfeed-energization-reply` exercises the new path after that.
+  **FIRST NONZERO: `fire-test-validation-memo` = 0.370** (2026-11-25,
+  gemini-3.8-flash via SandBase, 2304 s, 847K input tokens — cheap).
+  The verifier arc was textbook: round 1 missing output dir, round 2
+  missing .docx, round 3 caught markdown-renamed-as-.docx by executing a
+  real OOXML parse (PackageNotFoundError), round 4 PASS. Rubric breakdown
+  shows lost points are *analytical depth* (attributing systematic lag to
+  shared through-wall physics, correct corrective scope, correct
+  client-facing claims) — model-judgment limits, not harness plumbing.
+  Batch1 running: wind-diaphragm-shear + backfeed-energization-reply
+  (13 MCP servers — first live MCP test) + data-hall-device-takeoff,
+  sequential on flash.
+  **Batch1 results (2026-11-25):** `backfeed-energization-reply` =
+  **0.164** (rubric + MCP — the `apps` server exposed 353 tools, worker
+  made 20 live `mcp_call`s, 729 s, 1.9M in-tokens) and
+  `data-hall-device-takeoff` = **0.122** (checks, 1414 s, 3M in).
+  `wind-diaphragm-shear` = 0.000 — worker deep-dived 24 min, never wrote
+  the breadth-first zip the task explicitly pays partial credit for;
+  fixed with the breadth-first WORKER ordering prompt (890c76f).
+  Infra notes: backfeed's 13-server image never builds inside the
+  60-min cap on weak nuncio (disk-full cascade, ~61 GB docker) — MCP/big
+  tasks now run on gemma-h100 CPU (742 GB disk, 16 cores; ubuntu added
+  to docker group there), non-MCP small tasks stay on nuncio.
+  **Scoreboard after day 2:** memo 0.370 / backfeed 0.164 / takeoff
+  0.122 / wind 0 / routing 0x3 — plumbing solved, depth is the gap:
+  all three nonzero-but-low scores lose points to *analytical depth*
+  (rubric wants specific NEC violations an engineer must discover, not
+  stated requirements; the verifier can only enforce checkable
+  structure).
+- **LEADERBOARD INTEL (2026-11-25, ple-bench.com/leaderboard — public):**
+  best model+harness on the 56 hidden tasks = Gemini 4 Neon 0.525,
+  Claude Opus 5.5 0.486 (harness-insensitive, 0.022 range — natively
+  agentic), Sonnet 5.5 0.451, Gemini 4 Carbon 0.468 with agy but 0.238
+  with openhands (0.230 harness swing!), Gemini 4 Hydrogen 0.437.
+  **Nobody is at 0.7 — the world bar is ~0.5.** Harness quality is the
+  biggest single lever for Gemini-family models; Claude carries itself.
+  Cost per task on the leaderboard spans $0.002–$100 (log axis) — the
+  efficiency frontier is a first-class ranking dimension.
+- **RULES constraints now fully mapped (docs/rules.md):** scored entries
+  must call a sponsored google-cloud/<id> model through the egress
+  proxy — no web search, no external APIs, no own endpoints at runtime
+  (kills Tavily-in-harness and any fine-tuned model — Tinker credits are
+  useless for PLE entries; spend them on basanos). Fair-play: no reading
+  dev graders/artifacts at runtime, artifacts must come from eval/run.py
+  with the declared model. Scoring math for design tasks
+  (`paper_score.py`): `s = 0.4·p + 0.6·G·O'` per item — any hard-
+  constraint violation caps the item at 0.4, and O' is objective quality
+  vs the task's certified bound, normalized against an unoptimized
+  compliant baseline. Deliverables written before a harness failure
+  still grade → breadth-first artifact production is doubly right.
+- **STRATEGY (reprioritized 2026-11-25):** the bar is ~0.5 not 0.7, and
+  harness quality is the lever. Swings, in order: (1) optimization phase
+  — after hard constraints pass, run real parameter sweeps against the
+  objective instead of one-shot design (no generic harness does this;
+  worth up to 0.6/item on paper_score tasks); (2) exhaustive evidence
+  ingestion for rubric tasks — structured extraction of every input
+  before writing (targets the missed-violations depth gap); (3) model
+  choice under the cost axis — Gemini-family harness sensitivity means a
+  superior harness on a cheap Gemini may beat opus+stock harness on the
+  efficiency frontier; (4) cross-task memory within a run. Experiments
+  in flight: wind breadth-first A/B (flash) + backfeed opus probe
+  (isolates model-strength vs harness-behavior for depth).
+  **Probe results (2026-11-25/26):** wind A/B = breadth-first prompt
+  took `wind-diaphragm-shear` 0.000 -> **0.124** (mechanics fix works).
+  Opus probe: `backfeed-energization-reply` flash 0.164 -> opus
+  **0.443** on identical harness — depth is substantially MODEL-BOUND,
+  the largest single effect measured; 0.443 nears the world-best
+  harness bar (~0.5). (Contamination caveat: serve.py was overwritten
+  mid-run, probe may have carried the optimization prompt.)
+  `heat-rejection-life-cycle-cost` on flash = **0.329** but the
+  verifier never reached PASS in 2h5m, so optimization rounds never
+  fired — convergence binds before optimization matters on design
+  tasks. First opus probe on the same task CRASHED in 260 s / 1.5M
+  input tokens (~$real money): agents sed-ing hundreds of lines of
+  spec PDFs into context per request (context explosion), then the
+  verifier returned EMPTY — which the harness counted as PASS and
+  exited with an empty output dir. Two harness bugs fixed in 00daaaf:
+  empty verifier verdict is now inconclusive (not PASS), and
+  planner/worker carry bounded-reading discipline (grep + small sed
+  slices, never dump large sections; script bulk extraction instead).
+  Best-per-task scoreboard: memo .370 / backfeed .443 / heat .329 /
+  wind .124 / takeoff .122 / routing 0 — mean .23 over 6 of 29 dev.
+- **BUDGET-CONSTRAINED PLAN (agreed 2026-11-26; deadline 2027-01-05 is
+  ~6 WEEKS out, not months):** user cannot sustain opus-level spend —
+  and the leaderboard ranks on cost per task ($0.002–$100 span), so
+  cheap-but-good is a ranking advantage, not just thrift. Phases:
+  (1) now -> Dec 10: iterate ONLY on gemini-3.8-flash (~$1-3/task) and
+  zero-cost self-served gpt-oss when GPU windows open; NO further opus
+  probes beyond opt-opus2 in flight (it measures the ceiling once —
+  harness improvements are mostly model-agnostic and transfer).
+  (2) Dec 10-25: ONE full 29-dev-task run on flash (~$40-80) — the
+  real baseline, first artifacts candidate, per-category coverage map;
+  optionally one sonnet probe here if flash proves too shallow for
+  convergence (sonnet ~= 1/5 opus cost, most of the capability).
+  (3) Dec 25 -> Jan 5: final entry — model choice on the cost/score
+  data; opus must score DRAMATICALLY higher to justify price since
+  cost halves the ranking. Total projected spend ~$100-250 for the
+  whole competition. Rationale: the harness is the lever (Carbon
+  swings 0.23 on harness alone), and harness work transfers across
+  models, so expensive-model iteration is the worst use of funds.
+  **PIVOT (2026-11-26): SandBase credit exhausted — 402 killed the
+  opt-opus2 probe 335 s in (but the log showed the bounded-reading fix
+  WORKING: grep slices, extraction scripts, real engineering). User
+  decision: park all paid iteration until topped up; go all-in on
+  free self-served models. nuncio also hit its ceiling (disk-full on
+  batch2's 4,691 files) — big tasks live on gemma-h100 now. Free
+  pipeline live on gemma: gpt-oss-20b (fits in the spare GPU pool
+  beside the neighbor — 0.30 mem-util ~24 GB; 120b at 61 GB can NOT
+  share, serves only in full-GPU windows) on vLLM bound to the docker
+  bridge IP 172.17.0.1:8001 (NOT 127.0.0.1 — harness containers can't
+  reach loopback; bridge IP is not externally routable so it stays
+  private). Serve via ~/ple-model/serve20.sh. submission.yaml for oss
+  runs: model_api openai-compatible/gpt-oss-20b, model_base_url
+  https://llm.example.org/v1 placeholder (validation demands https +
+  public DNS name) overridden at runtime with --model-base-url
+  http://172.17.0.1:8001/v1. Judge too: JUDGE_MODEL/BASE_URL/API_KEY
+  in ~/.ple-env point at the same vLLM — solver AND judge both free.
+  First zero-cost validation: memo-oss20 on fire-test-validation-memo
+  (flash baseline 0.370).
+  **Free-tier autopsy (2026-11-27):** memo-oss20 scored 0.091 vs flash
+  0.370 (20b doubly weak — solver AND judge since judge was itself).
+  Calibration on checks tasks: oss-20b takeoff valid=1.0 but content
+  0.0, wind ERR_NO_SUBMISSION — too weak for score signal. Pivoted to
+  Qwen3-30B-A3B-Instruct-2507-FP8 (~30 GB, fits beside neighbor's
+  37.5 GB server) — then hit the CONTEXT WALL ladder: 24K/40K/65K all
+  died on `input_tokens exceeds max_model_len` 400s (a 400 = harness
+  failure per rules). Root cause chain: harness default output demand
+  32000 tokens; RESULT_CHARS 20K per tool result (env-var override
+  does NOT propagate — the yaml `env:` block is the documented path);
+  wind-class tasks carry 20-40K tokens of immutable task payload, so
+  even 65K leaves ~25-45K working room and the model enters
+  cut->re-read->refill death spirals (89 hard-drops, still died at
+  878 s). Harness improvements landed regardless (32b3f3a RESULT_CHARS
+  env-configurable, 15544da trim-then-drop recovery) — these are COST
+  weapons for the paid path since input tokens dominate spend.
+  VERDICT: small-context free iteration is structurally dead for big
+  tasks. **Chosen path: gpt-oss-120b in full-GPU windows** (needs
+  neighbor's server released; 120b is strong AND carries 65K+ context
+  — eval 3 ran the full criteria-verifier cleanly on it). Free tier
+  (qwen-30b) retained for mechanics-only validation on small tasks.
+- **Model access (self-serve, 2026-11-24):** `gpt-oss-120b` now served
+  locally on `gemma-h100` (Nebius H100 80 GB, shared box — GPU was idle,
+  0.90 mem-util leaves ~8.5 GB headroom for the other tenant; vLLM 0.34,
+  MXFP4 weights ~61 GB, `--max-model-len 65536`, tool calls enabled).
+  Topology: proxy on nuncio-vultr:4000 → SSH tunnel nuncio:8001 →
+  vllm :8000 on gemma-h100 (tunnel key `~/.ssh/gemma-h100` on nuncio,
+  `~/ple-model/serve.sh` + `vllm.log` there; restart tunnel via
+  `setsid ssh -N -L 8001:localhost:8000 gemma-h100`; restart proxy via
+  `~/restart-proxy.sh`). `gpt-oss-120b` + `-judge` in
+  `config.sandbase.yaml` repointed to the tunnel — **zero marginal cost
+  per token**, and weights are identical to the sponsored model so runs
+  through it are the legitimate declared-model path. SandBase remains
+  upstream for the other 8 covered models. **Neighbor policy:** vLLM is
+  bound to `127.0.0.1` (was briefly `0.0.0.0` — closed) and is STOPPED
+  between runs so the shared box's other tenant gets the GPU; restart is
+  `~/ple-model/serve.sh`, ~3 min cold with cached weights. The
+  `~/gpu-release-watcher.sh` idea (auto-release on eval exit) had a
+  self-match bug — a leftover parent `bash -c` whose cmdline contained
+  "eval/run.py" kept the waiter's pgrep alive forever; released manually,
+  use pid-scoped checks not pattern waits if revived.
+
+### SpreadsheetBench 2 — https://spreadsheetbench.github.io/
+
+- **Status:** ongoing leaderboard (NeurIPS 2026 benchmark); submissions by email to
+  spreadsheetbench@gmail.com — logs, output files, official-eval JSON, reproducible
+  artifacts. A separate Kaggle board (updated 2026-11-02) hosts the 297-task scored subset.
+- **Fit:** direct — 297 scored tasks (of 321; the 24 visualization tasks are excluded —
+  their scorer needs Windows Excel + a VLM judge) across financial modeling (100),
+  debugging (100), template (97); cell-exact grading, unchanged cells included
+- **Caveat:** frontier-API dominated (top ~35%); a Qwen3-8B local run via
+  `research/gpu_eval.py` would be a methodology artifact, not a competitive
+  score. Worth one bounded eval slice only — and not on this box as-is: vLLM
+  serving fails on sm_75 (no FA2, no xformers in V1, TRITON_ATTN can exceed the
+  48 KB smem ceiling), so a slice here needs a plain-transformers predict path
+  or a pinned V0-era vLLM. The grant's honest shape is bounded torch/LoRA
+  smoke work.
+
+`gpu_eval.py` is environment-agnostic as of this review: it probes the box it
+lands on (GPU, CUDA toolkit vs driver-only, package manager, HF egress), writes
+`env_report.json` into the out dir, and adapts — molab's no-toolkit quirks are
+detected, not assumed. First contact with the grant box is `--probe-only`.
+
+---
+
+## Update — 2026-11-25: Qollab/IonQ hardware-credit allocation
+
+The Qollab × IonQ hackathon is closed, but remaining hardware credits should be
+treated as an experiment budget rather than a demo budget. Cross-project
+allocation decided today:
+
+- **Kytos is primary** (~70% of the budget): its prepared 10/16/20-qubit
+  quantum-allostery panels turn hardware time into predeclared measurements.
+- **Tieout quantum settlement is secondary** (**cap ~15%**): one careful
+  28-qubit governed-finance validation is worthwhile; repeated QAOA runs are
+  not, because the exact classical baseline solves the 14-item instances
+  instantly.
+- **Reserve ~10%** for failed or suspicious runs.
+- **GlyphGenesis cap ~5%** if hardware-provenance art artifacts are wanted.
+- Pinball-style gameplay, simulator-first QSVC/QML demos, and the Google
+  verifiable-competition circuit work are poor or irrelevant uses of IonQ
+  hardware credits.
+
+For this repo, the operational plan lives in
+[`../quantum_settlement/PROJECT_PAGE.md`](../quantum_settlement/PROJECT_PAGE.md).
+The credit allocation does **not** override the evidence problems in
+[`REVIEW.md`](REVIEW.md): regenerate the stale simulator artifacts before any
+hardware run. The single packed hardware run should use `first_line=2` so one
+28-qubit job covers `BL-1203` and the deliberate exception case `BL-1290`.
+
+## AGH Cloud operations playbook (hard-won, 2026-11-27)
+
+Africa GPU Hub grant ($50, ~$24.14 left after the lessons below) rents partner VMs
+(shadeform/lambdalabs/hyperstack/massedcompute) billed per second while active.
+
+**Access model — read before renting:**
+- Keys are generated PER INSTANCE at creation. After Confirm & Rent, a dialog offers
+  "Download Key File" — the pem is ONLY available there. Miss it and the instance is
+  a brick: no key re-download exists anywhere in the UI (checked rental history,
+  instance detail, profile settings, chrome://downloads).
+- SSH user is `shadeform` (partner VMs), not ubuntu/root.
+- The rental modal has a **startup script (cloud-init) field — use it** to inject
+  your own pubkey into shadeform/ubuntu/root authorized_keys. This makes access
+  independent of the one-shot pem download. Script verified working pattern in
+  /tmp/agh_l40_provision.sh header.
+- Kebab (ellipsis) menu on instance row: SSH Instructions / Terminate. Terminate is
+  immediate, no confirm dialog. Billing stops at termination; there is no pause.
+- Radix UI: synthetic clicks need the full pointerdown→mouseup→click sequence
+  dispatched via evaluate(); page.mouse.click misses some handlers.
+
+**Inventory realities:**
+- "Rent Now" label appears even on out-of-stock cards. Ground truth is
+  button.disabled + "Out of Stock" text in the card.
+- Sub-$6/hr in-stock single/dual GPU inventory is thin: mostly 24GB cards (useless
+  for 120b-class models). Workable options observed: L40x2 96GB $2.80 (tensor-parallel
+  120b), L40x4 192GB $5.60, GH200 96GB $3.206 (single-GPU, ideal, scarce).
+- Terminating an instance does NOT instantly re-list the offer — the GH200 slot was
+  lost this way (~30+ min unlisted at time of writing). Never terminate a scarce
+  instance you still need.
+
+Cost of the education: one bricked GH200 (~$0.53) + losing the GH200 slot.
+
+### Verifier-alignment autopsy + fix (2026-11-28, offline, zero cost)
+
+Read the actual grader source + verdicts harvested from the AGH batch. Root causes
+of the PASS-but-zero gap, quantified:
+
+1. **Parse-gate fatalities**: heat-rejection scored 0 despite internal PASS because
+   the grader's first act is a strict semantic parse ("no PLANT rows on the cooling
+   tower schedule layer" — nulls all 28 constraint families). The DXF format spec
+   is prescribed by the design-criteria memorandum — a PROJECT DOCUMENT, not the
+   instruction. Worker never implemented it; verifier never machine-parsed it.
+2. **Register recall is upstream-fatal**: instruction states a missing hard
+   requirement in constraint_register.csv fails families. Ours captured 19% of
+   hard constraints (12/63 rows matched) — constraints live scattered across
+   hundreds of pages of project docs, and the planner's shallow grep never had
+   a chance. Extraction must be a deliberate per-document sweep.
+3. **Instruction.md is a grading spec**: the task instructions themselves spell
+   out exact scoring tolerances and comparison methods (10% energy, 1% flow,
+   exact cell counts...). The verifier should treat the instruction's scoring
+   section as its checklist verbatim.
+
+Harness changes (commit 8f22c02): planner must enumerate + sweep all project
+documents and name format-spec source documents; verifier now grades in strict
+pipeline order (parseability → structure → values), machine-parses every
+deliverable, and samples register coverage against 3 random source documents.
+
+**Bonus realization**: grader source ships inside dev task packages
+(tests/corrino/*/grading/verification/grader.py). Hidden-test graders differ,
+but mechanism alignment transfers — and for dev iteration we can now diff the
+internal verifier's checks against the real grader directly.
+
+AGH batch economics final: $7.80 total spend, takeoff 0.070 (flash: 0.122 —
+same ballpark), first verifier PASS on heat-rejection, pipeline validated at
+scale (25M+ tokens zero marginal cost). Impact story submitted to AGH for
+additional credits. Watchdog pattern validated: batch-complete termination +
+harvest fired cleanly at 01:50 UTC.
+
+
+## PLE eval box gotchas (batch 2, 2026-11-28)
+
+- `submission.yaml` with `openai-compatible/<model>` REQUIRES a
+  `model_base_url` field in the yaml itself, and it must be an `https://`
+  placeholder (e.g. `https://placeholder.invalid/v1`) — the real local URL
+  is passed at runtime via `--model-base-url http://172.17.0.1:8000/v1`.
+  Missing or http:// in the yaml = instant validation failure, exit in ~1s.
+- The dev-task dataset `google/physical-engineerings-last-exam` is GATED:
+  eval/run.py needs HF_TOKEN (in env or --env-file) of an account with
+  access. Batch 1's token lived only on the terminated box; it also lives
+  in ~/Dev/tieout/.env locally.
+- dpkg conffile prompts: the correct force flags are `--force-confdef` /
+  `--force-confold` (hyphenated!). `--forceconfold` silently fails and the
+  nvidia-driver-595 install dies on `nvidia-graphics-drivers-kms.conf`.
+- harbor must be exactly `uv tool install harbor==0.20.0 --with websockets`.
+- gpt-oss-120b weights download unauthenticated at ~5Gb/s+; budget 10-15min.
+
+
+## PLE status checkpoint — 2026-11-28 (batch 2 complete)
+
+**Scores**: memo 0.159 (was crash), takeoff 0.157 (was 0.070), heat-rejection
+0.0 (but format layer now passes — see x-ray). Flash references: memo 0.370.
+Cost: ~$4.20 of AGH grant; balance ~$7.04; no instance running.
+
+**Harness state** (github.com/thisyearnofear/ple-harness, all pushed):
+strict-parse verification, document-sweep extraction, instruction-scoring
+validation, anti-hallucination designation check (verifier greps corpus for
+every model/part/code the deliverables use — hallucinated identifiers are
+fatal because grader truth is generated from the corpus), optimization
+grounded in shipped simulation basis, CHECK_SHARE 0.35 + uniform opt-round
+gate (PASS was arriving at ~90% of task time, optimization never fired).
+
+**Offline oracle** (no GPU needed): dev task packages ship the real grader
+at `tasks/<task>/tests/corrino/*/grading/verification/run_grade.py` —
+`python run_grade.py candidate.zip --metrics-out m.json --artifacts-out a.json`.
+Reproduces grader verdicts byte-exact (venv at /tmp/grader-venv, recreate with
+`uv venv && uv pip install ezdxf openpyxl`; artifacts harvested at
+~/Dev/ple-harness-runs/agh-l40-batch2/). Grader itself runs only in the
+sealed verifier container during scored runs — oracle is offline-only.
+
+**Heat-rejection x-ray** (with hallucinated model patched out):
+score = 0.30p² + 0.45G·O + 0.25A·O per plant; hard families gate everything.
+H14_net_savings is HARD — design must be within 1% of best-known compliant
+design's net savings. The grader recomputes the whole design with its own
+physics (ctphys.py) + economics (econ.py), trusting no solver numbers.
+Corpus ships EnergyPlus reference implementation + performance data as the
+adopted simulation basis — the intended solve path is building a forward
+model and genuinely optimizing. Remaining failures are pure engineering
+correctness (wrong wetbulb extraction, 1 cell vs required redundancy,
+invented LCC inputs — EC-01 never extracted: study period, UPV factors all
+wrong). Register hard recall 0.33 vs 0.70 floor.
+
+**Instrument calibration** (important): gpt-oss-120b is TEXT-ONLY.
+Drawing-interpretation tasks (device takeoff — counts were 3-30x off, a
+modality floor not a reasoning failure) under-predict what multimodal
+google-cloud models achieve. Use document-heavy tasks (memo, heat-rejection)
+as iteration signal; treat takeoff-class scores as floor, not signal.
+
+**Batch 2 infra lessons** (cost ~15min of meter): submission.yaml with
+openai-compatible requires model_base_url as an https placeholder IN THE
+YAML (CLI --model-base-url overrides at runtime); task dataset is gated —
+HF_TOKEN required (lives in ~/Dev/tieout/.env); dpkg force flags are
+--force-confdef/--force-confold hyphenated or nvidia-driver-595 install
+silently dies; harbor must be exactly 0.20.0 --with websockets.
+
+**Next**: batch 3 on GPU when credits land (impact story submitted,
+pending) — tests designation fix + simulation-basis optimization. Then the
+google-cloud model selection analysis for the Dec 10-25 dev-set window
+(free, not yet done). PLE submission deadline 2027-01-05.
+
 ---
 
 ## UGREEN AI NAS — additive Close Vault probe (2026-12-09)

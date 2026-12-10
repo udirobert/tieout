@@ -1,0 +1,34 @@
+{
+  "gpu": "Quadro RTX 6000",
+  "started": 1795480910.7192461,
+  "matmul": {
+    "float16": {
+      "rel_err": 0.00020665642061576305,
+      "ms": 188.4
+    },
+    "float32": {
+      "rel_err": 2.8852776228200907e-07,
+      "ms": 11.8
+    },
+    "bfloat16": {
+      "rel_err": 0.0016510352902642646,
+      "ms": 28.0
+    }
+  },
+  "generate": {
+    "model": "Qwen/Qwen3-0.6B",
+    "vram_mib": 1145,
+    "seconds": 2.3,
+    "completion": " 42. What is the value of 17 + 25 + 42? To solve this problem, we need to understand what the question is asking. The problem states that the sum of 17 and "
+  },
+  "lora": {
+    "target": "model.layers.0.self_attn.q_proj",
+    "rank": 8,
+    "A_grad_nonzero": true,
+    "B_grad_nonzero": true,
+    "base_grads_none": true,
+    "adapter_delta_before": 27.015625,
+    "adapter_delta_after_step": 1196.0
+  },
+  "seconds_total": 20.1
+}

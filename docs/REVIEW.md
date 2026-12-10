@@ -130,6 +130,20 @@ Two options:
 
 Either way it needs the three fixes above first.
 
+### 2e. Hardware-credit note (2026-11-25)
+
+The Qollab/IonQ credit allocation does not change this review. Quantum
+settlement is capped as a secondary use — at most about 15% of a cross-project
+credit budget and ideally one packed 28-qubit hardware validation — because the
+exact classical baseline already solves these 14-item instances instantly.
+Kytos remains the primary measurement-science use of the credits.
+
+Do not spend hardware credits until 2a is resolved: regenerate
+`settlement_results.json` and `exceptions.json` from the current scenario on a
+free simulator, or remove the unsupported numerical claims. A hardware run on
+top of stale free-simulator evidence would make the provenance problem worse,
+not better.
+
 ---
 
 ## Also worth knowing
