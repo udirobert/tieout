@@ -264,3 +264,39 @@ travel with the project rather than being re-derived per event:
 - Steps 1–2 of the close are not ours, steps 4–5 are not implemented, and no days-saved number
   exists because there is no customer. Say so before a judge finds it.
 - Green means counted; orange means claim or frame. Don't let a future cut swap them.
+---
+
+## UGREEN AI NAS — additive Close Vault probe (2026-12-09)
+
+Detailed plan: [UGREEN-NAS.md](UGREEN-NAS.md).
+
+**Verdict:** a strong practical fit **if** the entry is framed as evidence
+readiness plus correction memory, not generic invoice reconciliation. The
+additive product seam is:
+
+```text
+authorized NAS finance folders
+  → standalone Close Vault evidence packet
+  → optional import into tieout / close-keeper
+  → existing exception review, governed memory, and write-back path
+```
+
+The NAS Skill must not become a second write path into ledgers, workbooks,
+H-MEM, SQLite memory, or accounting systems. It inventories and hashes scoped
+files, extracts cited facts, groups duplicates, prepares candidate matches and
+exceptions, captures correction candidates, and writes only approval-gated
+Markdown/tag/archive artifacts. Tieout remains the system of judgment.
+
+Differentiator to protect: **source-linked evidence + governed correction
+memory**. Every extracted amount should carry SHA-256/path/citation lineage;
+every correction candidate should carry exact tenant/entity/account/currency
+scope and later pass through the existing `record_correction → propose_rule →
+validate → activate` lifecycle. If the demo collapses into “AI extracted some
+invoices”, it is not differentiated enough to choose over the EnigmaGift
+Archive Trail entry.
+
+Deadline outcome: as of 2026-12-10 the owner is treating the UGREEN prize cohort
+as missed. Devpost still shows an editable December 16 deadline, but official
+rules/updates say finalists had already been selected before the Archive Trail
+submission existed. Do not spend further submission-specific effort unless
+UGREEN confirms a valid second or corrected judging path.

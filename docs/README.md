@@ -89,6 +89,7 @@ carries the "construction, not model evidence" banner:
 | [**close_keeper/README.md**](../close_keeper/README.md) | The Strands agent for the close: the working agreement, the governed write path, the Seapoint MCP connection, and what is verified |
 | [**close_keeper/app.py**](../close_keeper/app.py) | The close desk — the customer-facing surface: load, queue, decide, memory, history |
 | [**HACKATHONS.md**](HACKATHONS.md) | close-keeper's next entries: which events admit an existing project, and what each needs |
+| [**UGREEN-NAS.md**](UGREEN-NAS.md) | The additive UGREEN AI NAS probe: Close Vault evidence intake upstream of the close desk, with source hashes and correction-memory candidates |
 
 ### Deeper docs, each carrying its own measured caveats
 
