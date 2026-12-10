@@ -777,3 +777,24 @@ as missed. Devpost still shows an editable December 16 deadline, but official
 rules/updates say finalists had already been selected before the Archive Trail
 submission existed. Do not spend further submission-specific effort unless
 UGREEN confirms a valid second or corrected judging path.
+
+## PLE provider-key setup — 2026-12-10
+
+Baseten and Nebius were checked as funded upstreams for exact open-weight
+`gpt-oss-120b` local development. Keys are local-only in the gitignored
+`tieout/.env`; no key is in the repo.
+
+- **Baseten:** key created in the `tynf` org and verified end-to-end through
+  a local LiteLLM PLE proxy. `gpt-oss-120b` returned the expected smoke-test
+  response. Local proxy files: `~/Dev/ple/kit/model_proxy/config.baseten.yaml`
+  and `start_baseten.sh`.
+- **Nebius:** key created, but the first API smoke test returned
+  `402 credit_balance_exhausted` for the `default-project` under the
+  `papaandthejimjams@gmail.com` Google login. Before relying on it, confirm
+  whether the funded Nebius balance belongs to another Google account or
+  project. Local proxy files are prepared as `config.nebius.yaml` and
+  `start_nebius.sh`, but Nebius is not yet a working upstream.
+
+Neither provider supplies the proprietary Gemini Flash model. They are valid
+only for the sponsored open-weight `gpt-oss-120b` path; a true Flash baseline
+still needs SandBase/GCP or another upstream that genuinely serves Gemini.
