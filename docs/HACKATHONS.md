@@ -961,3 +961,81 @@ drawing pixels, then stopped without replacing the stub `solution.py`. That
 is useful failure evidence for the writeup, but it predates the current
 uncommitted breadth-first/deliverable-gate harness changes and is not a
 current-harness measurement.
+
+### PLE fire-probe analysis and truthfulness fixes — 2026-12-10
+
+The first capped post-registration probe, `gptoss-fire-probe`, completed on
+`fire-test-validation-memo` using `google-cloud/gpt-oss-120b` through Baseten
+and `gpt-oss-120b-judge` as the local judge. Result: **0.120192**, status `ok`,
+1,643 seconds, 122 trajectory steps, 2,707,916 input tokens, 2,555,424 cached
+input tokens, and 73,384 output tokens. The judge awarded **25/208 weighted
+rubric points**. This is not dev-set evidence and not directly comparable with
+the earlier Gemini/Flash iteration results; it is a cheap-model probe of the
+current harness mechanics.
+
+Cost is still not provider-reconciled. At Baseten list prices
+($0.10 input / $0.50 output per 1M), the probe's upper conservative list-cost
+bound is **$0.307484** if cache reads are billed as ordinary input, and
+**$0.051941** if cached input is free. Treat these as bounds/estimates until
+Baseten billing is checked. The run remained far below the approved $25 cap.
+
+Useful failure evidence extracted from the probe:
+
+- the planner turned workspace-relative `output/` into root-level `/output`;
+  the deterministic deliverable gate fired twice before the worker corrected
+  course under `/app/files/output`;
+- the worker initially wrote plain text/Markdown into a `.docx` path, then
+  later produced a real ZIP-based Word file;
+- the verifier eventually returned an empty verdict, which the probe-time
+  harness treated as a PASS even though the artifact remained technically
+  wrong;
+- the final worker message claimed every criterion was satisfied, while the
+  rubric showed major factual and causal misses: adoption of Bianca's
+  unsupported 129 min figure, a nonsensical 10 min simulation crossing, a
+  percentage rather than minute-based validation framework, wrong checklist
+  disposition, and missing shared-through-wall/field-mean reasoning.
+
+Harness response, now committed locally in `~/Dev/ple-harness` as
+**9a9887a** (`verification: workspace-relative output handling and
+deterministic artifact lint`):
+
+- planner/worker/verifier prompts now require workspace-relative output
+  resolution, real binary formats, machine parsing, and source-precedence
+  disposition when project documents conflict;
+- deliverable extraction normalizes relative paths against `workdir` and the
+  missing-file gate accepts the workspace alias for mistaken `/output` paths;
+- a deterministic pre-verifier lint detects empty or plain-text/non-zip
+  `.docx`/`.xlsx`/`.pptx`/OpenDocument files, bad PDF/image/OLE/ZIP magic,
+  and missing required Office package members;
+- lint findings are sent back to the worker as format gaps before the model
+  verifier runs. The empty-verifier acceptance bug had already been fixed in
+  origin commit `00daaaf`, but the probe used the older dirty remote harness
+  and therefore still exhibited it.
+
+Verification performed locally without a paid probe: `py_compile`,
+`git diff --check`, extraction of the embedded lint script against fixture
+files, and a stubbed import/integration test of `deliverable_paths`,
+`path_candidates`, `missing_files`, and `artifact_format_gaps`. The lint
+correctly flagged a Markdown-bearing `.docx` and text-bearing `.pdf`, without
+flagging valid minimal `.docx`/PDF controls. The commit is local-only for now;
+it has **not** been pushed or deployed.
+
+Added `research/ple_probe_report.py` as the first experiment-ledger extractor.
+It reads a run directory containing `results.json`, `grade.json`,
+`capture.json`, `trajectory.json`, and `plan-verify.txt`, then emits JSON with
+score, tokens/cache share, conservative cost estimates, rubric point totals,
+artifact sizes, trajectory length, missing-deliverable rounds, empty-verifier
+events, artifact-format events, and rate-limit events. Example:
+
+```bash
+python3 research/ple_probe_report.py /path/to/run \
+  --input-price-per-million 0.10 --output-price-per-million 0.50 \
+  --out research/data/ple-ledger.json
+```
+
+Operational caution: the canonical remote harness checkout
+`nuncio-vultr:~/ple-harness` is still at probe-time commit `890c76f` with
+uncommitted `serve.py`/`submission.yaml` changes. Do not pull or check out over
+that dirty state blindly. Preserve it or deploy the new clean commit into a
+separate remote snapshot/build directory. No additional paid probe or full
+dev-set run has been started.
