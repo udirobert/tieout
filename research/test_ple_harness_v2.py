@@ -233,6 +233,19 @@ class TestPlanExtraction(unittest.TestCase):
         serve.archetypes(plan), ["checks_design_opt", "rubric_memo"]
     )
 
+  def test_zip_member_paths_deduped(self):
+    plan = (
+        "plan\n```deliverables\n"
+        "/app/files/output/submission.zip:lateral_schedule.xlsx\n"
+        "- /app/files/output/submission.zip!calculations.pdf\n"
+        "output/report.docx\n```\n"
+    )
+    paths = serve.deliverable_paths(plan, "/app/files")
+    self.assertEqual(
+        paths,
+        ["/app/files/output/submission.zip", "/app/files/output/report.docx"],
+    )
+
   def test_objective(self):
     self.assertEqual(
         serve.objective(self.PLAN), "minimize installed cost, USD"
@@ -484,7 +497,7 @@ class TestReadOnlyMCPGuard(unittest.TestCase):
     self.assertIn("called", out)
 
 
-def run_lint(tmp, paths):
+def run_lint(tmp, paths, index_total=None):
   env = dict(os.environ)
   env["CHECK_PATHS_B64"] = base64.b64encode(
       json.dumps(paths).encode()
@@ -492,6 +505,10 @@ def run_lint(tmp, paths):
   env["CHECK_WORKROOT_B64"] = base64.b64encode(
       os.path.normpath(tmp).encode()
   ).decode()
+  if index_total is not None:
+    idx = Path(tmp) / "workspace_index.json"
+    idx.write_text(json.dumps({"total_files": index_total}))
+    env["CHECK_INDEX_B64"] = base64.b64encode(str(idx).encode()).decode()
   result = subprocess.run(
       [sys.executable, "-c", serve.FORMAT_LINT_SCRIPT],
       capture_output=True, text=True, env=env, cwd=tmp, check=False,
@@ -622,6 +639,83 @@ class TestFormatLint(unittest.TestCase):
         z.writestr("plan.dxf", DXF)
       gaps = run_lint(tmp, [docx, xlsx, pdf, dxf, py, sub])
       self.assertEqual(gaps, [])
+
+
+def make_xlsx_rows(path, n_rows):
+  with zipfile.ZipFile(path, "w") as z:
+    z.writestr("xl/workbook.xml", "<workbook><sheets/></workbook>")
+    rows = "".join(
+        "<row><c><v>1</v></c></row>" for _ in range(n_rows)
+    )
+    z.writestr(
+        "xl/worksheets/sheet1.xml",
+        f"<worksheet><sheetData>{rows}</sheetData></worksheet>",
+    )
+
+
+class TestRegisterSparsity(unittest.TestCase):
+
+  def _zip_with(self, tmp, name, data):
+    p = os.path.join(tmp, "submission.zip")
+    with zipfile.ZipFile(p, "w") as z:
+      z.writestr(name, data)
+    return p
+
+  def test_sparse_register_xlsx_in_zip_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      xlsx = os.path.join(tmp, "constraint_register.xlsx")
+      make_xlsx_rows(xlsx, 4)  # header + 3 data rows
+      with open(xlsx, "rb") as fh:
+        sub = self._zip_with(tmp, "constraint_register.xlsx", fh.read())
+      gaps = run_lint(tmp, [sub], index_total=26)
+      self.assertTrue(
+          any("only 3 data row(s) across 26" in g["reason"] for g in gaps)
+      )
+
+  def test_sparse_register_csv_in_zip_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      sub = self._zip_with(
+          tmp, "constraint_register.csv", b"h1,h2\na,b\nc,d\n"
+      )
+      gaps = run_lint(tmp, [sub], index_total=26)
+      self.assertTrue(
+          any("only 2 data row(s) across 26" in g["reason"] for g in gaps)
+      )
+
+  def test_register_with_enough_rows_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      xlsx = os.path.join(tmp, "constraint_register.xlsx")
+      make_xlsx_rows(xlsx, 11)  # header + 10 data rows
+      with open(xlsx, "rb") as fh:
+        sub = self._zip_with(tmp, "constraint_register.xlsx", fh.read())
+      gaps = run_lint(tmp, [sub], index_total=26)
+      self.assertEqual(gaps, [])
+
+  def test_small_workspace_skips_check(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      sub = self._zip_with(
+          tmp, "constraint_register.csv", b"h1,h2\na,b\n"
+      )
+      gaps = run_lint(tmp, [sub], index_total=5)
+      self.assertEqual(gaps, [])
+      gaps = run_lint(tmp, [sub])
+      self.assertEqual(gaps, [])
+
+  def test_non_register_name_skipped(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      sub = self._zip_with(tmp, "summary.csv", b"h1,h2\na,b\n")
+      gaps = run_lint(tmp, [sub], index_total=26)
+      self.assertEqual(gaps, [])
+
+  def test_standalone_register_csv_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "constraint_register.csv")
+      with open(p, "w") as f:
+        f.write("h1,h2\na,b\nc,d\n")
+      gaps = run_lint(tmp, [p], index_total=26)
+      self.assertTrue(
+          any("only 2 data row(s) across 26" in g["reason"] for g in gaps)
+      )
 
 
 class TestProbeReport(unittest.TestCase):
