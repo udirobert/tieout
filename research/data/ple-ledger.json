@@ -4,7 +4,7 @@
     "date": "2026-12-10T16:47:57Z",
     "judge_model": "gpt-oss-120b-judge",
     "model": "google-cloud/gpt-oss-120b",
-    "run_dir": "ple-runs/gptoss-truthfulness-canary3",
+    "run_dir": "research/ple-runs/gptoss-truthfulness-canary3",
     "score": 0.069712,
     "submission": "plan-verify",
     "tasks": [
@@ -106,7 +106,7 @@
     "date": "2026-12-10T17:58:24Z",
     "judge_model": "gpt-oss-120b-judge",
     "model": "google-cloud/gpt-oss-120b",
-    "run_dir": "ple-runs/gptoss-budgeted-canary",
+    "run_dir": "research/ple-runs/gptoss-budgeted-canary",
     "score": 0.009615,
     "submission": "plan-verify",
     "tasks": [
@@ -227,7 +227,7 @@
     "date": "2026-12-10T23:16:23Z",
     "judge_model": "gpt-oss-120b",
     "model": "google-cloud/gpt-oss-120b",
-    "run_dir": "ple-runs/gptoss-v2-t0",
+    "run_dir": "research/ple-runs/gptoss-v2-t0",
     "score": 0.065705,
     "submission": "plan-verify",
     "tasks": [
@@ -376,6 +376,364 @@
         "seconds": null,
         "status": "its image did not build: TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi \\\n 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \\\n 239 | >>>  && rm -f ~/.gitconfig\n 240 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \\\"$UV_GITHUB_TOKEN\\\" ]; then git config --global url.\\\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\\\".insteadOf \\\"https://github.com/\\\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig\" did not complete successfully: exit code: 8\n; rerun to build it again",
         "task_id": "backfeed-energization-reply",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      }
+    ],
+    "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b"
+  },
+  {
+    "complete": false,
+    "date": "2026-12-11T13:08:42Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/gpt-oss-120b",
+    "run_dir": "research/ple-runs/gptoss-v2.1-t05b",
+    "score": 0.0,
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 20875,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": null,
+          "installed_cost_is_inf": true,
+          "mean_p": 0.0,
+          "objective_paid": 0.0,
+          "objective_raw": 0.0,
+          "paper_reward": 0.0,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": 4,
+            "precision": 0.0,
+            "recall_all": 0.0,
+            "recall_hard": 0.0,
+            "rows_filed": 1,
+            "wrong_rows": 1
+          },
+          "scenario_count": 7
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.114204,
+          "output_list_price": 0.026256,
+          "total_if_cached_input_free": 0.036688,
+          "total_if_no_cache_discount": 0.14046
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 3,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 1,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 4
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 672,
+        "status": "ok",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.908662,
+          "cached_input": 1037728,
+          "input": 1142040,
+          "output": 52513
+        },
+        "trajectory_steps": 109,
+        "trial": "attempt1/jobs/dev/wind-diaphragm-shear__anCg5hD"
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "engineers-estimate-check",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      }
+    ],
+    "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b"
+  },
+  {
+    "complete": false,
+    "date": "2026-12-11T16:36:57Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/glm-5.2",
+    "run_dir": "research/ple-runs/glm-v2.2-t1",
+    "score": 0.074038,
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 48896,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 20.533611,
+          "output_list_price": 1.738915,
+          "total_if_cached_input_free": 4.387649,
+          "total_if_no_cache_discount": 22.272526
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 65,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 2,
+          "verifier_rounds": 6
+        },
+        "judge": {
+          "criteria_passed": 30,
+          "criteria_total": 48,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "gpt-oss-120b-judge",
+          "possible_weighted_points": 208.0,
+          "weighted_points": 77.0
+        },
+        "kind": "ok",
+        "reward": 0.370192,
+        "score": 0.370192,
+        "seconds": 2941,
+        "status": "ok",
+        "task_id": "fire-test-validation-memo",
+        "tokens": {
+          "cache_share": 0.871005,
+          "cached_input": 12774912,
+          "input": 14666865,
+          "output": 395208
+        },
+        "trajectory_steps": 358,
+        "trial": "attempt1/jobs/dev/fire-test-validation-memo__ApHTHBG"
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "data-hall-device-takeoff",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "mv-conveyance-study",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "engineers-estimate-check",
         "tokens": {
           "cache_share": null,
           "cached_input": 0,

@@ -138,7 +138,7 @@ class TestPleFigures(unittest.TestCase):
           l for l in summary.splitlines()
           if l.startswith("| fire-test-validation-memo")
       )
-      self.assertIn("0.1971", fire)
+      self.assertIn("0.3702", fire)
       fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()
       self.assertIn("gptoss-v2-t0", fig2)
 
@@ -969,6 +969,46 @@ class TestBudgetWatch(unittest.TestCase):
         "not json",
     ])
     self.assertEqual(watch.parse_egress_bytes(log), (140, 960))
+
+
+class TestPerModelPricing(unittest.TestCase):
+
+  def test_default_prices_lookup(self):
+    self.assertEqual(
+        probe.default_prices("google-cloud/gpt-oss-120b"), (0.10, 0.50)
+    )
+    self.assertEqual(
+        probe.default_prices("google-cloud/glm-5.2"), (1.40, 4.40)
+    )
+    self.assertEqual(probe.default_prices(None), (None, None))
+    self.assertEqual(probe.default_prices("unknown-model"), (None, None))
+
+  def test_scan_uses_defaults_when_cli_omitted(self):
+    gptoss = probe.scan(
+        RUNS / "gptoss-budgeted-canary", None, None
+    )
+    glm = probe.scan(RUNS / "glm-v2.2-t1", None, None)
+    g_cost = gptoss["tasks"][0]["estimated_cost_usd"]
+    g_tok = gptoss["tasks"][0]["tokens"]["input"]
+    self.assertAlmostEqual(
+        g_cost["input_if_no_cache_discount"],
+        round(g_tok * 0.10 / 1_000_000, 6),
+    )
+    l_cost = glm["tasks"][0]["estimated_cost_usd"]
+    l_tok = glm["tasks"][0]["tokens"]["input"]
+    self.assertAlmostEqual(
+        l_cost["input_if_no_cache_discount"],
+        round(l_tok * 1.40 / 1_000_000, 6),
+    )
+
+  def test_cli_prices_override_defaults(self):
+    rec = probe.scan(RUNS / "gptoss-budgeted-canary", 0.10, 0.50)
+    cost = rec["tasks"][0]["estimated_cost_usd"]
+    tok = rec["tasks"][0]["tokens"]["input"]
+    self.assertAlmostEqual(
+        cost["input_if_no_cache_discount"],
+        round(tok * 0.10 / 1_000_000, 6),
+    )
 
 
 def _plan(archetype=None, objective="none"):

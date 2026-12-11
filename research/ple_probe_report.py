@@ -195,8 +195,36 @@ def task_record(run_dir, task, input_price, output_price):
   return record
 
 
+# USD per 1M input / output tokens, conservative uncached accounting; used
+# per-run only when the CLI prices are not passed.
+MODEL_DEFAULT_PRICES = {
+    "gpt-oss-120b": (0.10, 0.50),
+    "glm-5.2": (1.40, 4.40),
+    "gemini-3.8-flash": (0.30, 2.50),
+    "gemini-4-hydrogen": (0.50, 3.00),
+    "gemini-4-carbon": (1.25, 10.00),
+    "gemini-4-neon": (2.50, 15.00),
+    "claude-opus-5-5": (5.00, 25.00),
+}
+
+
+def default_prices(model):
+  """Per-model price lookup keyed on a substring of the model string."""
+  name = (model or "").lower()
+  for key, prices in MODEL_DEFAULT_PRICES.items():
+    if key in name:
+      return prices
+  return None, None
+
+
 def scan(run_dir, input_price, output_price):
   results = read_json(run_dir / "results.json")
+  if input_price is None or output_price is None:
+    in_def, out_def = default_prices(results.get("model"))
+    if input_price is None:
+      input_price = in_def
+    if output_price is None:
+      output_price = out_def
   return {
       "run_dir": str(run_dir),
       "submission": results.get("submission"),

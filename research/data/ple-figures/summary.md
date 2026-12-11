@@ -3,21 +3,21 @@
 | task_id | contract | role | latest score | status |
 |---|---|---|---|---|
 | data-hall-mep-routing | checks:solution.py | dev_pool | — | unmeasured |
-| fire-test-validation-memo | rubric:workspace_only | canary_6 | 0.1971 | ok |
+| fire-test-validation-memo | rubric:workspace_only | canary_6 | 0.3702 | ok |
 | data-hall-mep-routing-offset | checks:solution.py | dev_pool | — | unmeasured |
 | eor-review-corrections | checks:submission.zip | dev_pool | — | unmeasured |
 | foundation-strategy | checks:submission.zip | dev_pool | — | unmeasured |
 | landscape-sheet-revision | rubric:workspace_only | dev_pool | — | unmeasured |
 | data-center-site-model | checks:model.ifc | dev_pool | — | unmeasured |
-| engineers-estimate-check | rubric:mcp+workspace | canary_6 | — | unmeasured |
+| engineers-estimate-check | rubric:mcp+workspace | canary_6 | 0.0000 | not run |
 | footing-settlement-verification | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | solar-supplemental-review | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | solar-witness-test-package | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | frame-extension-method | checks:submission.zip | dev_pool | — | unmeasured |
 | fire-solve-convergence | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | les-mesh-resolution | rubric:mcp+workspace | dev_pool | — | unmeasured |
-| mv-conveyance-study | checks:submission.zip | canary_6 | — | unmeasured |
-| data-hall-device-takeoff | checks:submission.zip | canary_6 | — | unmeasured |
+| mv-conveyance-study | checks:submission.zip | canary_6 | 0.0000 | not run |
+| data-hall-device-takeoff | checks:submission.zip | canary_6 | 0.0000 | not run |
 | division-26-specifications | checks:submission.zip | dev_pool | — | unmeasured |
 | heat-rejection-life-cycle-cost | checks:submission.zip | dev_pool | — | unmeasured |
 | cooling-water-flush-plan | checks:submission.zip | dev_pool | — | unmeasured |
@@ -38,6 +38,6 @@ ERROR: failed to build: failed to solve: process "/bin/sh -c export UV_GITHUB_TO
 ; rerun to build it again |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 3
+- ledger runs: 5
 - catalog tasks: 29
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg
