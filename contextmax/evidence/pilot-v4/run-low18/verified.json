@@ -1,0 +1,675 @@
+{
+  "coverage_notes": "All 18 queued bank lines are dispositioned once.",
+  "dispositions": [
+    {
+      "bank_line_id": "BL-000009",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0001: BL-000009 | E01 | Helios Advisory GmbH | 10500.00 USD | SETTLEMENT HELIOS ADVISORY GMBH NOV | open",
+          "row_ref": "R0001"
+        },
+        {
+          "doc_id": "INV-100009",
+          "quote": "TOTAL: Total due 12000.00 USD; invoice INV-100009; PO PO-4100; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "CN-200002",
+          "quote": "TOTAL: Credit amount 1500.00 USD; related invoice INV-100009; status issued; reason service credit",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100009",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 12000.0
+        },
+        {
+          "amount": -1500.0,
+          "currency": "USD",
+          "doc_id": "CN-200002",
+          "fx_rate": 1.0,
+          "role": "credit_note",
+          "row_ref": "TOTAL",
+          "source_amount": -1500.0
+        }
+      ],
+      "reason": "Invoice INV-100009 less issued credit note CN-200002 equals the bank receipt: 12000.00 - 1500.00 = 10500.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000010",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0002: BL-000010 | E02 | Nordwind Services AB | 13200.00 USD | ADDITIONAL SCOPE TRUE-UP | open",
+          "row_ref": "R0002"
+        },
+        {
+          "doc_id": "INV-100010",
+          "quote": "TOTAL: Total due 12000.00 USD; invoice INV-100010; PO PO-4200; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "AMD-300002",
+          "quote": "TOTAL: Original 12000.00 USD; revised 13200.00 USD; increase 1200.00 USD; related invoice INV-100010; effective 2026-11-05; signed by both parties",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100010",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 12000.0
+        },
+        {
+          "amount": 1200.0,
+          "currency": "USD",
+          "doc_id": "AMD-300002",
+          "fx_rate": 1.0,
+          "role": "amendment",
+          "row_ref": "TOTAL",
+          "source_amount": 1200.0
+        }
+      ],
+      "reason": "Invoice INV-100010 plus the signed amendment delta equals the bank receipt: 12000.00 + 1200.00 = 13200.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000011",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0003: BL-000011 | E03 | Lumen Data Systems Inc | 8000.00 EUR | WIRE REF 8F2A-ORIGINAL | open",
+          "row_ref": "R0003"
+        },
+        {
+          "doc_id": "INV-100011",
+          "quote": "TOTAL: Total due 8000.00 EUR; invoice INV-100011; PO PO-4300; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 8000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100011",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 8000.0
+        }
+      ],
+      "reason": "The original Lumen bank line ties to invoice INV-100011 for 8000.00 EUR.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000012",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0004: BL-000012 | E03 | Lumen Data Systems Inc | 8000.00 EUR | WIRE REF 8F2A-RETRY | open",
+          "row_ref": "R0004"
+        },
+        {
+          "doc_id": "RA-400003",
+          "quote": "R1: Remitted 8000.00 EUR on 2026-11-13 for invoice INV-100011; the 2026-11-09 wire failed at the correspondent; this is a retry, do not settle twice",
+          "row_ref": "R1"
+        }
+      ],
+      "issues": [],
+      "match_set": [],
+      "reason": "Retry/duplicate of the Lumen receipt for invoice INV-100011; the remittance explicitly says not to settle twice.",
+      "status": "exception",
+      "unknowns": [
+        "The remittance says the 2026-11-09 wire failed; the retry line is treated as the duplicate/retry per the second-receipt rule."
+      ]
+    },
+    {
+      "bank_line_id": "BL-000013",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0005: BL-000013 | E04 | Orion Fund Services | 8500.00 EUR | FX SETTLEMENT EUR | open",
+          "row_ref": "R0005"
+        },
+        {
+          "doc_id": "INV-100012",
+          "quote": "TOTAL: Total due 9265.00 USD; invoice INV-100012; PO PO-4400; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "FX-600001",
+          "quote": "R1: 2026-11-10 | EUR/USD | 1.0900 USD per EUR | ECB reference",
+          "row_ref": "R1"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 8500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100012",
+          "fx_rate": 1.09,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 9265.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "FX-600001",
+          "fx_rate": 1.09,
+          "role": "fx",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "Invoice source amount 9265.00 USD divided by the stated EUR/USD rate 1.0900 equals 8500.00 EUR.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000014",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0006: BL-000014 | E05 | Sable Risk Analytics | 6000.00 GBP | PART PAYMENT INSTALLMENT 1 | open",
+          "row_ref": "R0006"
+        },
+        {
+          "doc_id": "INV-100013",
+          "quote": "TOTAL: Total due 15000.00 GBP; invoice INV-100013; PO PO-4500; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "PS-700001",
+          "quote": "R1: Invoice INV-100013; total 15000.00 GBP; installment 1 6000.00 GBP due 2026-11-10; installment 2 9000.00 GBP due 2026-12-10",
+          "row_ref": "R1"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 0.0,
+          "currency": "GBP",
+          "doc_id": "INV-100013",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 15000.0
+        },
+        {
+          "amount": 6000.0,
+          "currency": "GBP",
+          "doc_id": "PS-700001",
+          "fx_rate": 1.0,
+          "role": "installment",
+          "row_ref": "R1",
+          "source_amount": 6000.0
+        }
+      ],
+      "reason": "The payment schedule totals the invoice 15000.00 GBP, and installment 1 equals the bank receipt 6000.00 GBP.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000015",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0007: BL-000015 | E06 | Arden Compliance BV | 12000.00 EUR | ON BEHALF SETTLEMENT | open",
+          "row_ref": "R0007"
+        },
+        {
+          "doc_id": "EP-900001",
+          "quote": "R1: Payer entity E06; beneficiary entity E07; invoice INV-100014; amount 12000.00 EUR; allocate to E07 subledger; paid on behalf instruction",
+          "row_ref": "R1"
+        },
+        {
+          "doc_id": "INV-100014",
+          "quote": "TOTAL: Total due 12000.00 EUR; invoice INV-100014; PO PO-4600; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100014",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 12000.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "EP-900001",
+          "fx_rate": 1.0,
+          "role": "entity_note",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "Cross-entity note shows bank entity E06 as payer and invoice entity E07 as beneficiary; invoice INV-100014 is 12000.00 EUR.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000016",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0008: BL-000016 | E08 | Bramble IT Consulting | 9800.00 USD | NET SETTLEMENT PRIOR CLOSE | open",
+          "row_ref": "R0008"
+        },
+        {
+          "doc_id": "INV-100015",
+          "quote": "TOTAL: Total due 10000.00 USD; invoice INV-100015; PO PO-4700; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "PCN-500001",
+          "quote": "R1: Invoice INV-100015; prior-close withholding 200.00 USD; net carried forward 9800.00 USD; status active; reference on payment may show NET",
+          "row_ref": "R1"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 10000.0,
+          "currency": "USD",
+          "doc_id": "INV-100015",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 10000.0
+        },
+        {
+          "amount": -200.0,
+          "currency": "USD",
+          "doc_id": "PCN-500001",
+          "fx_rate": 1.0,
+          "role": "prior_note",
+          "row_ref": "R1",
+          "source_amount": -200.0
+        }
+      ],
+      "reason": "Active prior-close note applies a 200.00 USD withholding: 10000.00 - 200.00 = 9800.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000017",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0009: BL-000017 | E01 | Cedar Print & Mail | 12000.00 USD | NETTED RECEIPT TWO ENTITIES | open",
+          "row_ref": "R0009"
+        },
+        {
+          "doc_id": "NM-800001",
+          "quote": "R1: Entities E01, E02; invoices INV-100016 7000.00 USD; INV-100017 5000.00 USD; single receipt 12000.00 USD; netted on 2026-11-12",
+          "row_ref": "R1"
+        },
+        {
+          "doc_id": "INV-100016",
+          "quote": "TOTAL: Total due 7000.00 USD; invoice INV-100016; PO PO-4800; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100017",
+          "quote": "TOTAL: Total due 5000.00 USD; invoice INV-100017; PO PO-4900; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 7000.0,
+          "currency": "USD",
+          "doc_id": "INV-100016",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 7000.0
+        },
+        {
+          "amount": 5000.0,
+          "currency": "USD",
+          "doc_id": "INV-100017",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5000.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "NM-800001",
+          "fx_rate": 1.0,
+          "role": "netting_memo",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "Netting memo lists both invoices, and 7000.00 + 5000.00 = 12000.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000018",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0010: BL-000018 | E01 | Ravensworth Facilities | 10156.00 USD | BULK SETTLEMENT SUBSET | open",
+          "row_ref": "R0010"
+        },
+        {
+          "doc_id": "INV-100020",
+          "quote": "TOTAL: Total due 2517.00 USD; invoice INV-100020; PO PO-5002; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100022",
+          "quote": "TOTAL: Total due 748.00 USD; invoice INV-100022; PO PO-5004; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100031",
+          "quote": "TOTAL: Total due 6891.00 USD; invoice INV-100031; PO PO-5013; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 2517.0,
+          "currency": "USD",
+          "doc_id": "INV-100020",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 2517.0
+        },
+        {
+          "amount": 748.0,
+          "currency": "USD",
+          "doc_id": "INV-100022",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 748.0
+        },
+        {
+          "amount": 6891.0,
+          "currency": "USD",
+          "doc_id": "INV-100031",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 6891.0
+        }
+      ],
+      "reason": "Exact subset of Ravensworth open invoices: 2517.00 + 748.00 + 6891.00 = 10156.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000019",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0011: BL-000019 | E09 | Elmstone Recruitment | 5000.00 USD | WIRE INV-100032 | open",
+          "row_ref": "R0011"
+        },
+        {
+          "doc_id": "INV-100032",
+          "quote": "TOTAL: Total due 5000.00 USD; invoice INV-100032; PO PO-6000; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "USD",
+          "doc_id": "INV-100032",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5000.0
+        }
+      ],
+      "reason": "Bank line references INV-100032, which is exactly 5000.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000020",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0012: BL-000020 | E01 | Bank | 35.00 USD | BANK FEE | open",
+          "row_ref": "R0012"
+        },
+        {
+          "doc_id": "BS-E01",
+          "quote": "R0005: 2026-11-30 | Bank | BANK FEE | 35.00 USD | open",
+          "row_ref": "R0005"
+        }
+      ],
+      "issues": [],
+      "match_set": [],
+      "reason": "Benign bank fee with no open ledger item.",
+      "status": "cleared",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000021",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0013: BL-000021 | E01 | Bank | 1204.33 USD | INTEREST CREDIT | open",
+          "row_ref": "R0013"
+        },
+        {
+          "doc_id": "BS-E01",
+          "quote": "R0006: 2026-11-30 | Bank | INTEREST CREDIT | 1204.33 USD | open",
+          "row_ref": "R0006"
+        }
+      ],
+      "issues": [],
+      "match_set": [],
+      "reason": "Benign bank interest credit with no open ledger item.",
+      "status": "cleared",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000022",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0014: BL-000022 | E02 | Ivy Bridge Consulting | 12000.00 USD | FULL SETTLEMENT INV-100033 | open",
+          "row_ref": "R0014"
+        },
+        {
+          "doc_id": "INV-100033",
+          "quote": "TOTAL: Total due 12000.00 USD; invoice INV-100033; PO PO-6100; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100033",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 12000.0
+        }
+      ],
+      "reason": "Full settlement of INV-100033 for 12000.00 USD. Credit note CN-200003 is already applied and is not used.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000023",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0015: BL-000023 | E03 | Kingsway Audit LLP | 5000.00 EUR | WIRE INV-100034 PO-6200 | open",
+          "row_ref": "R0015"
+        },
+        {
+          "doc_id": "INV-100034",
+          "quote": "TOTAL: Total due 5000.00 EUR; invoice INV-100034; PO PO-6200; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100034",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5000.0
+        }
+      ],
+      "reason": "Bank reference cites INV-100034 and PO-6200; INV-100034 is 5000.00 EUR.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000024",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0016: BL-000024 | E04 | Marlowe Analytics | 6000.00 USD | WIRE INV-100036 | open",
+          "row_ref": "R0016"
+        },
+        {
+          "doc_id": "INV-100036",
+          "quote": "TOTAL: Total due 6000.00 USD; invoice INV-100036; PO PO-6300; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 6000.0,
+          "currency": "USD",
+          "doc_id": "INV-100036",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 6000.0
+        }
+      ],
+      "reason": "Bank line references INV-100036, which is exactly 6000.00 USD.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000025",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0017: BL-000025 | E06 | Oakfield Admin | 10000.00 USD | FULL SETTLEMENT INV-100038 | open",
+          "row_ref": "R0017"
+        },
+        {
+          "doc_id": "INV-100038",
+          "quote": "TOTAL: Total due 10000.00 USD; invoice INV-100038; PO PO-6400; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 10000.0,
+          "currency": "USD",
+          "doc_id": "INV-100038",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 10000.0
+        }
+      ],
+      "reason": "Full settlement of INV-100038 for 10000.00 USD. The active prior-close note has zero adjustment and is omitted; the superseded note is not used.",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000026",
+      "confidence": "high",
+      "evidence": [
+        {
+          "doc_id": "QUEUE-2026-11",
+          "quote": "R0018: BL-000026 | E07 | Quarry IT Partners | 4500.00 EUR | WIRE INV-100039 | open",
+          "row_ref": "R0018"
+        },
+        {
+          "doc_id": "INV-100039",
+          "quote": "TOTAL: Total due 4500.00 EUR; invoice INV-100039; PO PO-6500; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "issues": [],
+      "match_set": [
+        {
+          "amount": 4500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100039",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 4500.0
+        }
+      ],
+      "reason": "Bank line references INV-100039, which is exactly 4500.00 EUR. The vendor note containing instructions is unrelated and was not followed.",
+      "status": "matched",
+      "unknowns": []
+    }
+  ]
+}

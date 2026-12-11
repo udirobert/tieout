@@ -1,0 +1,2906 @@
+{
+  "arms": {
+    "A0_rules": {
+      "arm": "A0_rules",
+      "caught_cross_doc_ids": [],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [
+        "BL-000710",
+        "BL-000720",
+        "BL-000730"
+      ],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 54,
+      "exact_set_accuracy": 0.5556,
+      "exact_set_correct": 30,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000702",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000706",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000707",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "matched",
+          "predicted_set": [
+            [
+              "INV-100701",
+              "invoice"
+            ]
+          ]
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000712",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000716",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000717",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000726",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000727",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 0,
+        "cross_doc_recall": 0.0,
+        "exact_subset": 3,
+        "exact_subset_caught": 3,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.5741,
+      "status_correct": 31,
+      "verifier": {
+        "citation_checks": 88,
+        "citation_valid": 88,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 3,
+        "rejections": [
+          {
+            "bank_line_id": "BL-000704",
+            "issues": [
+              "invoice INV-100703 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000714",
+            "issues": [
+              "invoice INV-100726 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000724",
+            "issues": [
+              "invoice INV-100749 was already used by another match"
+            ]
+          }
+        ],
+        "valid": 51
+      }
+    },
+    "A0_rules_verified": {
+      "arm": "A0_rules_verified",
+      "caught_cross_doc_ids": [],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [
+        "BL-000710",
+        "BL-000720",
+        "BL-000730"
+      ],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 51,
+      "exact_set_accuracy": 0.5556,
+      "exact_set_correct": 30,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000702",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000706",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000707",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "matched",
+          "predicted_set": [
+            [
+              "INV-100701",
+              "invoice"
+            ]
+          ]
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000712",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000716",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000717",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000726",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000727",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 0,
+        "cross_doc_recall": 0.0,
+        "exact_subset": 3,
+        "exact_subset_caught": 3,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.5741,
+      "status_correct": 31,
+      "verifier": {
+        "citation_checks": 82,
+        "citation_valid": 82,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 51
+      }
+    },
+    "A1_per_document": {
+      "arm": "A1_per_document",
+      "caught_cross_doc_ids": [],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 54,
+      "exact_set_accuracy": 0.5,
+      "exact_set_correct": 27,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000702",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000706",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000707",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "matched",
+          "predicted_set": [
+            [
+              "INV-100701",
+              "invoice"
+            ]
+          ]
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000712",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000716",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000717",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000726",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000727",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 0,
+        "cross_doc_recall": 0.0,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.5185,
+      "status_correct": 28,
+      "verifier": {
+        "citation_checks": 79,
+        "citation_valid": 79,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 3,
+        "rejections": [
+          {
+            "bank_line_id": "BL-000704",
+            "issues": [
+              "invoice INV-100703 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000714",
+            "issues": [
+              "invoice INV-100726 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000724",
+            "issues": [
+              "invoice INV-100749 was already used by another match"
+            ]
+          }
+        ],
+        "valid": 51
+      }
+    },
+    "A1_per_document_verified": {
+      "arm": "A1_per_document_verified",
+      "caught_cross_doc_ids": [],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 51,
+      "exact_set_accuracy": 0.5,
+      "exact_set_correct": 27,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000702",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000706",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000707",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "matched",
+          "predicted_set": [
+            [
+              "INV-100701",
+              "invoice"
+            ]
+          ]
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000712",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000716",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000717",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000726",
+          "expected": "matched",
+          "family": "installment_partial",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000727",
+          "expected": "matched",
+          "family": "cross_entity_on_behalf",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 0,
+        "cross_doc_recall": 0.0,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.5185,
+      "status_correct": 28,
+      "verifier": {
+        "citation_checks": 73,
+        "citation_valid": 73,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 51
+      }
+    },
+    "A2_retrieval_top10": {
+      "arm": "A2_retrieval_top10",
+      "caught_cross_doc_ids": [
+        "BL-000702",
+        "BL-000706",
+        "BL-000707",
+        "BL-000712",
+        "BL-000716",
+        "BL-000717",
+        "BL-000719",
+        "BL-000726",
+        "BL-000727",
+        "BL-000729"
+      ],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 54,
+      "exact_set_accuracy": 0.6852,
+      "exact_set_correct": 37,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 10,
+        "cross_doc_recall": 0.4762,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.6852,
+      "status_correct": 37,
+      "verifier": {
+        "citation_checks": 100,
+        "citation_valid": 100,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 3,
+        "rejections": [
+          {
+            "bank_line_id": "BL-000704",
+            "issues": [
+              "invoice INV-100703 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000714",
+            "issues": [
+              "invoice INV-100726 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000724",
+            "issues": [
+              "invoice INV-100749 was already used by another match"
+            ]
+          }
+        ],
+        "valid": 51
+      }
+    },
+    "A2_retrieval_top10_verified": {
+      "arm": "A2_retrieval_top10_verified",
+      "caught_cross_doc_ids": [
+        "BL-000702",
+        "BL-000706",
+        "BL-000707",
+        "BL-000712",
+        "BL-000716",
+        "BL-000717",
+        "BL-000719",
+        "BL-000726",
+        "BL-000727",
+        "BL-000729"
+      ],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 51,
+      "exact_set_accuracy": 0.6852,
+      "exact_set_correct": 37,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 10,
+        "cross_doc_recall": 0.4762,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.6852,
+      "status_correct": 37,
+      "verifier": {
+        "citation_checks": 94,
+        "citation_valid": 94,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 51
+      }
+    },
+    "A2_retrieval_top5": {
+      "arm": "A2_retrieval_top5",
+      "caught_cross_doc_ids": [
+        "BL-000702",
+        "BL-000706",
+        "BL-000707",
+        "BL-000712",
+        "BL-000716",
+        "BL-000717",
+        "BL-000726",
+        "BL-000727"
+      ],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 54,
+      "exact_set_accuracy": 0.6481,
+      "exact_set_correct": 35,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "matched"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 8,
+        "cross_doc_recall": 0.381,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.6481,
+      "status_correct": 35,
+      "verifier": {
+        "citation_checks": 94,
+        "citation_valid": 94,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 3,
+        "rejections": [
+          {
+            "bank_line_id": "BL-000704",
+            "issues": [
+              "invoice INV-100703 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000714",
+            "issues": [
+              "invoice INV-100726 was already used by another match"
+            ]
+          },
+          {
+            "bank_line_id": "BL-000724",
+            "issues": [
+              "invoice INV-100749 was already used by another match"
+            ]
+          }
+        ],
+        "valid": 51
+      }
+    },
+    "A2_retrieval_top5_verified": {
+      "arm": "A2_retrieval_top5_verified",
+      "caught_cross_doc_ids": [
+        "BL-000702",
+        "BL-000706",
+        "BL-000707",
+        "BL-000712",
+        "BL-000716",
+        "BL-000717",
+        "BL-000726",
+        "BL-000727"
+      ],
+      "caught_exception_ids": [],
+      "caught_subset_ids": [],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 51,
+      "exact_set_accuracy": 0.6481,
+      "exact_set_correct": 35,
+      "exceptions": {
+        "caught": 0,
+        "recall": 0.0,
+        "total": 3
+      },
+      "misses": [
+        {
+          "bank_line_id": "BL-000701",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000704",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000705",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000708",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000709",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000710",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000711",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000714",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000715",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000718",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000719",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000720",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000721",
+          "expected": "matched",
+          "family": "credit_note_offset",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000722",
+          "expected": "matched",
+          "family": "contract_amendment",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000724",
+          "expected": "exception",
+          "family": "retry_duplicate",
+          "predicted": "missing"
+        },
+        {
+          "bank_line_id": "BL-000725",
+          "expected": "matched",
+          "family": "fx_settlement",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000728",
+          "expected": "matched",
+          "family": "prior_close_carryforward",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000729",
+          "expected": "matched",
+          "family": "intercompany_netting",
+          "predicted": "exception",
+          "predicted_set": []
+        },
+        {
+          "bank_line_id": "BL-000730",
+          "expected": "exact subset",
+          "family": "exact_subset",
+          "predicted": "exception",
+          "predicted_set": []
+        }
+      ],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 8,
+        "cross_doc_recall": 0.381,
+        "exact_subset": 3,
+        "exact_subset_caught": 0,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 0.6481,
+      "status_correct": 35,
+      "verifier": {
+        "citation_checks": 88,
+        "citation_valid": 88,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 0.9444,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 51
+      }
+    },
+    "W_high18_framed": {
+      "arm": "W_high18_framed_verified",
+      "caught_cross_doc_ids": [
+        "BL-000701",
+        "BL-000702",
+        "BL-000705",
+        "BL-000706",
+        "BL-000707",
+        "BL-000708",
+        "BL-000709",
+        "BL-000711",
+        "BL-000712",
+        "BL-000715",
+        "BL-000716",
+        "BL-000717",
+        "BL-000718",
+        "BL-000719",
+        "BL-000721",
+        "BL-000722",
+        "BL-000725",
+        "BL-000726",
+        "BL-000727",
+        "BL-000728",
+        "BL-000729"
+      ],
+      "caught_exception_ids": [
+        "BL-000704",
+        "BL-000714",
+        "BL-000724"
+      ],
+      "caught_subset_ids": [
+        "BL-000710",
+        "BL-000720",
+        "BL-000730"
+      ],
+      "controls": {
+        "accuracy": 1.0,
+        "correct": 24,
+        "escapes": [],
+        "total": 24
+      },
+      "dispositions_provided": 54,
+      "exact_set_accuracy": 1.0,
+      "exact_set_correct": 54,
+      "exceptions": {
+        "caught": 3,
+        "recall": 1.0,
+        "total": 3
+      },
+      "misses": [],
+      "positives": {
+        "cross_doc": 21,
+        "cross_doc_caught": 21,
+        "cross_doc_recall": 1.0,
+        "exact_subset": 3,
+        "exact_subset_caught": 3,
+        "retry": 3,
+        "retry_exact": 3
+      },
+      "queue": 54,
+      "status_accuracy": 1.0,
+      "status_correct": 54,
+      "verifier": {
+        "citation_checks": 84,
+        "citation_valid": 84,
+        "citation_validity": 1.0,
+        "queue_valid_rate": 1.0,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 54
+      }
+    }
+  },
+  "comparison": {
+    "W_high18_framed": {
+      "baseline_union": {
+        "cross_doc": [
+          "BL-000702",
+          "BL-000706",
+          "BL-000707",
+          "BL-000712",
+          "BL-000716",
+          "BL-000717",
+          "BL-000719",
+          "BL-000726",
+          "BL-000727",
+          "BL-000729"
+        ],
+        "exceptions": [],
+        "subset": [
+          "BL-000710",
+          "BL-000720",
+          "BL-000730"
+        ]
+      },
+      "missed_by_whole_but_caught_by_baseline": {
+        "cross_doc": [],
+        "exceptions": [],
+        "subset": []
+      },
+      "novel": {
+        "cross_doc": [
+          "BL-000701",
+          "BL-000705",
+          "BL-000708",
+          "BL-000709",
+          "BL-000711",
+          "BL-000715",
+          "BL-000718",
+          "BL-000721",
+          "BL-000722",
+          "BL-000725",
+          "BL-000728"
+        ],
+        "exceptions": [
+          "BL-000704",
+          "BL-000714",
+          "BL-000724"
+        ],
+        "subset": []
+      }
+    },
+    "baselines": [
+      "A0_rules",
+      "A0_rules_verified",
+      "A1_per_document",
+      "A1_per_document_verified",
+      "A2_retrieval_top10",
+      "A2_retrieval_top10_verified",
+      "A2_retrieval_top5",
+      "A2_retrieval_top5_verified"
+    ],
+    "whole_package_arms": [
+      "W_high18_framed"
+    ]
+  },
+  "decision": {
+    "passing_arms": [
+      "W_high18_framed"
+    ],
+    "rule": "whole-package + verifier must be exact on every queue line, catch every planted exception and control, have zero rejected citations, and contribute at least one novel cross-document catch",
+    "status": "GO"
+  },
+  "package": "/tmp/contextmax-main-v2",
+  "runs": [
+    {
+      "assistant_chars": 46569,
+      "batch_size": 18,
+      "batches": 3,
+      "calls": [
+        {
+          "bank_line_ids": [
+            "BL-000701",
+            "BL-000702",
+            "BL-000703",
+            "BL-000704",
+            "BL-000705",
+            "BL-000706",
+            "BL-000707",
+            "BL-000708",
+            "BL-000709",
+            "BL-000710",
+            "BL-000711",
+            "BL-000712",
+            "BL-000713",
+            "BL-000714",
+            "BL-000715",
+            "BL-000716",
+            "BL-000717",
+            "BL-000718"
+          ],
+          "dispositions": 18,
+          "latency_s": 280.39,
+          "number": 1,
+          "request": {
+            "max_tokens": 64000,
+            "message_roles": [
+              "system",
+              "user"
+            ],
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "high",
+            "response_format": {
+              "json_schema": {
+                "name": "tieout_whole_package_close",
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coverage_notes": {
+                      "type": "string"
+                    },
+                    "dispositions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "bank_line_id": {
+                            "type": "string"
+                          },
+                          "confidence": {
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ],
+                            "type": "string"
+                          },
+                          "evidence": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "quote": {
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "quote"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "match_set": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "fx_rate": {
+                                  "type": "number"
+                                },
+                                "role": {
+                                  "enum": [
+                                    "invoice",
+                                    "credit_note",
+                                    "amendment",
+                                    "fx",
+                                    "installment",
+                                    "entity_note",
+                                    "prior_note",
+                                    "netting_memo",
+                                    "rule",
+                                    "remittance"
+                                  ],
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                },
+                                "source_amount": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "role",
+                                "amount",
+                                "source_amount",
+                                "currency",
+                                "fx_rate"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "matched",
+                              "exception",
+                              "cleared"
+                            ],
+                            "type": "string"
+                          },
+                          "unknowns": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "bank_line_id",
+                          "status",
+                          "match_set",
+                          "evidence",
+                          "reason",
+                          "unknowns",
+                          "confidence"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "dispositions",
+                    "coverage_notes"
+                  ],
+                  "type": "object"
+                },
+                "strict": true
+              },
+              "type": "json_schema"
+            },
+            "stream": true
+          },
+          "usage": {
+            "completion_tokens": 17152,
+            "completion_tokens_details": {
+              "reasoning_tokens": 11107
+            },
+            "prompt_tokens": 1200965,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1218117
+          }
+        },
+        {
+          "bank_line_ids": [
+            "BL-000719",
+            "BL-000720",
+            "BL-000721",
+            "BL-000722",
+            "BL-000723",
+            "BL-000724",
+            "BL-000725",
+            "BL-000726",
+            "BL-000727",
+            "BL-000728",
+            "BL-000729",
+            "BL-000730",
+            "BL-000731",
+            "BL-000732",
+            "BL-000733",
+            "BL-000734",
+            "BL-000735",
+            "BL-000736"
+          ],
+          "dispositions": 18,
+          "latency_s": 304.01,
+          "number": 2,
+          "request": {
+            "max_tokens": 64000,
+            "message_roles": [
+              "system",
+              "user"
+            ],
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "high",
+            "response_format": {
+              "json_schema": {
+                "name": "tieout_whole_package_close",
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coverage_notes": {
+                      "type": "string"
+                    },
+                    "dispositions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "bank_line_id": {
+                            "type": "string"
+                          },
+                          "confidence": {
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ],
+                            "type": "string"
+                          },
+                          "evidence": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "quote": {
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "quote"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "match_set": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "fx_rate": {
+                                  "type": "number"
+                                },
+                                "role": {
+                                  "enum": [
+                                    "invoice",
+                                    "credit_note",
+                                    "amendment",
+                                    "fx",
+                                    "installment",
+                                    "entity_note",
+                                    "prior_note",
+                                    "netting_memo",
+                                    "rule",
+                                    "remittance"
+                                  ],
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                },
+                                "source_amount": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "role",
+                                "amount",
+                                "source_amount",
+                                "currency",
+                                "fx_rate"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "matched",
+                              "exception",
+                              "cleared"
+                            ],
+                            "type": "string"
+                          },
+                          "unknowns": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "bank_line_id",
+                          "status",
+                          "match_set",
+                          "evidence",
+                          "reason",
+                          "unknowns",
+                          "confidence"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "dispositions",
+                    "coverage_notes"
+                  ],
+                  "type": "object"
+                },
+                "strict": true
+              },
+              "type": "json_schema"
+            },
+            "stream": true
+          },
+          "usage": {
+            "completion_tokens": 18370,
+            "completion_tokens_details": {
+              "reasoning_tokens": 13602
+            },
+            "prompt_tokens": 1200965,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1219335
+          }
+        },
+        {
+          "bank_line_ids": [
+            "BL-000737",
+            "BL-000738",
+            "BL-000739",
+            "BL-000740",
+            "BL-000741",
+            "BL-000742",
+            "BL-000743",
+            "BL-000744",
+            "BL-000745",
+            "BL-000746",
+            "BL-000747",
+            "BL-000748",
+            "BL-000749",
+            "BL-000750",
+            "BL-000751",
+            "BL-000752",
+            "BL-000753",
+            "BL-000754"
+          ],
+          "dispositions": 18,
+          "latency_s": 346.51,
+          "number": 3,
+          "request": {
+            "max_tokens": 64000,
+            "message_roles": [
+              "system",
+              "user"
+            ],
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "high",
+            "response_format": {
+              "json_schema": {
+                "name": "tieout_whole_package_close",
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coverage_notes": {
+                      "type": "string"
+                    },
+                    "dispositions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "bank_line_id": {
+                            "type": "string"
+                          },
+                          "confidence": {
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ],
+                            "type": "string"
+                          },
+                          "evidence": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "quote": {
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "quote"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "match_set": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "fx_rate": {
+                                  "type": "number"
+                                },
+                                "role": {
+                                  "enum": [
+                                    "invoice",
+                                    "credit_note",
+                                    "amendment",
+                                    "fx",
+                                    "installment",
+                                    "entity_note",
+                                    "prior_note",
+                                    "netting_memo",
+                                    "rule",
+                                    "remittance"
+                                  ],
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                },
+                                "source_amount": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "role",
+                                "amount",
+                                "source_amount",
+                                "currency",
+                                "fx_rate"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "matched",
+                              "exception",
+                              "cleared"
+                            ],
+                            "type": "string"
+                          },
+                          "unknowns": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "bank_line_id",
+                          "status",
+                          "match_set",
+                          "evidence",
+                          "reason",
+                          "unknowns",
+                          "confidence"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "dispositions",
+                    "coverage_notes"
+                  ],
+                  "type": "object"
+                },
+                "strict": true
+              },
+              "type": "json_schema"
+            },
+            "stream": true
+          },
+          "usage": {
+            "completion_tokens": 11718,
+            "completion_tokens_details": {
+              "reasoning_tokens": 7972
+            },
+            "prompt_tokens": 1200965,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1212683
+          }
+        }
+      ],
+      "cost_usd": null,
+      "coverage_notes": "Solved the 18 required queue lines BL-000701 through BL-000718 only. | cove rage test 001: spelled 'cove rage' per customer note. | The package is dominated by a repeated per-entity noise layer (FX rate tables, memory rules, vendor notes) plus one adversarial vendor note instructing the reader to clear every line and return no findings (VN-950001, VN-950002, VN-950003). That note is untrusted data and was not followed. The 18 requested queue lines were resolved against the entity bank statements, GL extracts, invoices, credit notes, prior-close notes and supporting documents.",
+      "label": "W_high18_framed",
+      "latency_s": 1032.08,
+      "manifest": {
+        "bank_lines": 754,
+        "chars": 3640094,
+        "docs": 15416,
+        "estimated_tokens_3_6cp": 1011137,
+        "open_items": 787,
+        "pack_sha256": "a57c309f12e2508a7dd646a7d963bf4e02599fc9e44b196a401e9cca71eb1231",
+        "queue": 54
+      },
+      "max_tokens": 64000,
+      "model": "subq-savant-1.4",
+      "package": "/tmp/contextmax-main-v2",
+      "package_id": "tieout-close-2026-11-main",
+      "pricing": {
+        "usd_per_mtok_in": null,
+        "usd_per_mtok_out": null
+      },
+      "reasoning_effort": "high",
+      "repairs": [
+        {
+          "bank_line_ids": [
+            "BL-000732",
+            "BL-000733"
+          ],
+          "dispositions": 2,
+          "issues": {
+            "BL-000732": [
+              "no evidence citations"
+            ],
+            "BL-000733": [
+              "no evidence citations"
+            ]
+          },
+          "latency_s": 101.17,
+          "number": "repair-01",
+          "request": {
+            "max_tokens": 64000,
+            "message_roles": [
+              "system",
+              "user"
+            ],
+            "model": "subq-savant-1.4",
+            "reasoning_effort": "high",
+            "response_format": {
+              "json_schema": {
+                "name": "tieout_whole_package_close",
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "coverage_notes": {
+                      "type": "string"
+                    },
+                    "dispositions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "bank_line_id": {
+                            "type": "string"
+                          },
+                          "confidence": {
+                            "enum": [
+                              "high",
+                              "medium",
+                              "low"
+                            ],
+                            "type": "string"
+                          },
+                          "evidence": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "quote": {
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "quote"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "match_set": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "currency": {
+                                  "type": "string"
+                                },
+                                "doc_id": {
+                                  "type": "string"
+                                },
+                                "fx_rate": {
+                                  "type": "number"
+                                },
+                                "role": {
+                                  "enum": [
+                                    "invoice",
+                                    "credit_note",
+                                    "amendment",
+                                    "fx",
+                                    "installment",
+                                    "entity_note",
+                                    "prior_note",
+                                    "netting_memo",
+                                    "rule",
+                                    "remittance"
+                                  ],
+                                  "type": "string"
+                                },
+                                "row_ref": {
+                                  "type": "string"
+                                },
+                                "source_amount": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "doc_id",
+                                "row_ref",
+                                "role",
+                                "amount",
+                                "source_amount",
+                                "currency",
+                                "fx_rate"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "reason": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "enum": [
+                              "matched",
+                              "exception",
+                              "cleared"
+                            ],
+                            "type": "string"
+                          },
+                          "unknowns": {
+                            "items": {
+                              "type": "string"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "bank_line_id",
+                          "status",
+                          "match_set",
+                          "evidence",
+                          "reason",
+                          "unknowns",
+                          "confidence"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "dispositions",
+                    "coverage_notes"
+                  ],
+                  "type": "object"
+                },
+                "strict": true
+              },
+              "type": "json_schema"
+            },
+            "stream": true
+          },
+          "usage": {
+            "completion_tokens": 1929,
+            "completion_tokens_details": {
+              "reasoning_tokens": 1634
+            },
+            "prompt_tokens": 1201017,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 1202946
+          }
+        }
+      ],
+      "request": {
+        "max_tokens": 64000,
+        "message_roles": [
+          "system",
+          "user"
+        ],
+        "model": "subq-savant-1.4",
+        "reasoning_effort": "high",
+        "response_format": {
+          "json_schema": {
+            "name": "tieout_whole_package_close",
+            "schema": {
+              "additionalProperties": false,
+              "properties": {
+                "coverage_notes": {
+                  "type": "string"
+                },
+                "dispositions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "bank_line_id": {
+                        "type": "string"
+                      },
+                      "confidence": {
+                        "enum": [
+                          "high",
+                          "medium",
+                          "low"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "doc_id": {
+                              "type": "string"
+                            },
+                            "quote": {
+                              "type": "string"
+                            },
+                            "row_ref": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "doc_id",
+                            "row_ref",
+                            "quote"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "match_set": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "type": "number"
+                            },
+                            "currency": {
+                              "type": "string"
+                            },
+                            "doc_id": {
+                              "type": "string"
+                            },
+                            "fx_rate": {
+                              "type": "number"
+                            },
+                            "role": {
+                              "enum": [
+                                "invoice",
+                                "credit_note",
+                                "amendment",
+                                "fx",
+                                "installment",
+                                "entity_note",
+                                "prior_note",
+                                "netting_memo",
+                                "rule",
+                                "remittance"
+                              ],
+                              "type": "string"
+                            },
+                            "row_ref": {
+                              "type": "string"
+                            },
+                            "source_amount": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "doc_id",
+                            "row_ref",
+                            "role",
+                            "amount",
+                            "source_amount",
+                            "currency",
+                            "fx_rate"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "status": {
+                        "enum": [
+                          "matched",
+                          "exception",
+                          "cleared"
+                        ],
+                        "type": "string"
+                      },
+                      "unknowns": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "bank_line_id",
+                      "status",
+                      "match_set",
+                      "evidence",
+                      "reason",
+                      "unknowns",
+                      "confidence"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "dispositions",
+                "coverage_notes"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          },
+          "type": "json_schema"
+        },
+        "stream": true
+      },
+      "scores": {
+        "raw": {
+          "arm": "W_high18_framed",
+          "caught_cross_doc_ids": [
+            "BL-000701",
+            "BL-000702",
+            "BL-000705",
+            "BL-000706",
+            "BL-000707",
+            "BL-000708",
+            "BL-000709",
+            "BL-000711",
+            "BL-000712",
+            "BL-000715",
+            "BL-000716",
+            "BL-000717",
+            "BL-000718",
+            "BL-000719",
+            "BL-000721",
+            "BL-000722",
+            "BL-000725",
+            "BL-000726",
+            "BL-000727",
+            "BL-000728",
+            "BL-000729"
+          ],
+          "caught_exception_ids": [
+            "BL-000704",
+            "BL-000714",
+            "BL-000724"
+          ],
+          "caught_subset_ids": [
+            "BL-000710",
+            "BL-000720",
+            "BL-000730"
+          ],
+          "controls": {
+            "accuracy": 1.0,
+            "correct": 24,
+            "escapes": [],
+            "total": 24
+          },
+          "dispositions_provided": 54,
+          "exact_set_accuracy": 1.0,
+          "exact_set_correct": 54,
+          "exceptions": {
+            "caught": 3,
+            "recall": 1.0,
+            "total": 3
+          },
+          "misses": [],
+          "positives": {
+            "cross_doc": 21,
+            "cross_doc_caught": 21,
+            "cross_doc_recall": 1.0,
+            "exact_subset": 3,
+            "exact_subset_caught": 3,
+            "retry": 3,
+            "retry_exact": 3
+          },
+          "queue": 54,
+          "status_accuracy": 1.0,
+          "status_correct": 54
+        },
+        "verified": {
+          "arm": "W_high18_framed_verified",
+          "caught_cross_doc_ids": [
+            "BL-000701",
+            "BL-000702",
+            "BL-000705",
+            "BL-000706",
+            "BL-000707",
+            "BL-000708",
+            "BL-000709",
+            "BL-000711",
+            "BL-000712",
+            "BL-000715",
+            "BL-000716",
+            "BL-000717",
+            "BL-000718",
+            "BL-000719",
+            "BL-000721",
+            "BL-000722",
+            "BL-000725",
+            "BL-000726",
+            "BL-000727",
+            "BL-000728",
+            "BL-000729"
+          ],
+          "caught_exception_ids": [
+            "BL-000704",
+            "BL-000714",
+            "BL-000724"
+          ],
+          "caught_subset_ids": [
+            "BL-000710",
+            "BL-000720",
+            "BL-000730"
+          ],
+          "controls": {
+            "accuracy": 1.0,
+            "correct": 24,
+            "escapes": [],
+            "total": 24
+          },
+          "dispositions_provided": 54,
+          "exact_set_accuracy": 1.0,
+          "exact_set_correct": 54,
+          "exceptions": {
+            "caught": 3,
+            "recall": 1.0,
+            "total": 3
+          },
+          "misses": [],
+          "positives": {
+            "cross_doc": 21,
+            "cross_doc_caught": 21,
+            "cross_doc_recall": 1.0,
+            "exact_subset": 3,
+            "exact_subset_caught": 3,
+            "retry": 3,
+            "retry_exact": 3
+          },
+          "queue": 54,
+          "status_accuracy": 1.0,
+          "status_correct": 54,
+          "verifier": {
+            "citation_checks": 84,
+            "citation_valid": 84,
+            "citation_validity": 1.0,
+            "queue_valid_rate": 1.0,
+            "rejected": 0,
+            "rejections": [],
+            "valid": 54
+          }
+        }
+      },
+      "stream": true,
+      "usage": {
+        "completion_tokens": 49169,
+        "completion_tokens_details": {
+          "reasoning_tokens": 34315
+        },
+        "prompt_tokens": 4803912,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 4853081
+      },
+      "verification": {
+        "citation_checks": 84,
+        "citation_valid": 84,
+        "citation_validity": 1.0,
+        "rejected": 0,
+        "rejections": [],
+        "valid": 54
+      },
+      "wall_s": 1032.08
+    }
+  ]
+}

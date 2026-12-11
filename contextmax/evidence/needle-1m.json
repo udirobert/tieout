@@ -1,0 +1,25 @@
+{
+  "chars": 3600150,
+  "approx_tokens_3_6cp": 1000042,
+  "parsed": {
+    "head": "NEEDLE-HEAD-ALPHA-7291",
+    "tail": "NEEDLE-TAIL-OMEGA-4837"
+  },
+  "head_ok": true,
+  "tail_ok": true,
+  "usage": {
+    "prompt_tokens": 978368,
+    "completion_tokens": 108,
+    "total_tokens": 978476,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 72
+    }
+  },
+  "latency_s": 74.88,
+  "status": 200,
+  "effort": "low",
+  "note": "Produced by contextmax.needle at 3.6M chars; head and tail both recovered."
+}

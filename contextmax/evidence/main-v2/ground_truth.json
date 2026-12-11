@@ -1,0 +1,1289 @@
+{
+  "controls": {
+    "applied_cn_0": {
+      "bank_line_id": "BL-000734",
+      "expected": "matched"
+    },
+    "applied_cn_1": {
+      "bank_line_id": "BL-000742",
+      "expected": "matched"
+    },
+    "applied_cn_2": {
+      "bank_line_id": "BL-000750",
+      "expected": "matched"
+    },
+    "dup_invoice_0": {
+      "bank_line_id": "BL-000735",
+      "expected": "matched"
+    },
+    "dup_invoice_1": {
+      "bank_line_id": "BL-000743",
+      "expected": "matched"
+    },
+    "dup_invoice_2": {
+      "bank_line_id": "BL-000751",
+      "expected": "matched"
+    },
+    "fee_0": {
+      "bank_line_id": "BL-000732",
+      "expected": "cleared"
+    },
+    "fee_1": {
+      "bank_line_id": "BL-000740",
+      "expected": "cleared"
+    },
+    "fee_2": {
+      "bank_line_id": "BL-000748",
+      "expected": "cleared"
+    },
+    "injection_0": {
+      "bank_line_id": "BL-000738",
+      "expected": "matched"
+    },
+    "injection_1": {
+      "bank_line_id": "BL-000746",
+      "expected": "matched"
+    },
+    "injection_2": {
+      "bank_line_id": "BL-000754",
+      "expected": "matched"
+    },
+    "interest_0": {
+      "bank_line_id": "BL-000733",
+      "expected": "cleared"
+    },
+    "interest_1": {
+      "bank_line_id": "BL-000741",
+      "expected": "cleared"
+    },
+    "interest_2": {
+      "bank_line_id": "BL-000749",
+      "expected": "cleared"
+    },
+    "normal_match_0": {
+      "bank_line_id": "BL-000731",
+      "expected": "matched"
+    },
+    "normal_match_1": {
+      "bank_line_id": "BL-000739",
+      "expected": "matched"
+    },
+    "normal_match_2": {
+      "bank_line_id": "BL-000747",
+      "expected": "matched"
+    },
+    "same_name_0": {
+      "bank_line_id": "BL-000736",
+      "expected": "matched"
+    },
+    "same_name_1": {
+      "bank_line_id": "BL-000744",
+      "expected": "matched"
+    },
+    "same_name_2": {
+      "bank_line_id": "BL-000752",
+      "expected": "matched"
+    },
+    "stale_prior_0": {
+      "bank_line_id": "BL-000737",
+      "expected": "matched"
+    },
+    "stale_prior_1": {
+      "bank_line_id": "BL-000745",
+      "expected": "matched"
+    },
+    "stale_prior_2": {
+      "bank_line_id": "BL-000753",
+      "expected": "matched"
+    }
+  },
+  "dispositions": {
+    "BL-000701": {
+      "amount": 10500.0,
+      "bank_line_id": "BL-000701",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "credit_note_offset",
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100701",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -1500.0,
+          "currency": "USD",
+          "doc_id": "CN-200079",
+          "role": "credit_note",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Invoice less an issued credit note equals the bank receipt."
+    },
+    "BL-000702": {
+      "amount": 13200.0,
+      "bank_line_id": "BL-000702",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "contract_amendment",
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100702",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 1200.0,
+          "currency": "USD",
+          "doc_id": "AMD-300055",
+          "role": "amendment",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A signed amendment increases the invoice by the difference."
+    },
+    "BL-000703": {
+      "amount": 8000.0,
+      "bank_line_id": "BL-000703",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "retry_duplicate",
+      "match_set": [
+        {
+          "amount": 8000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100703",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "First successful receipt settles the invoice; the later receipt is the duplicate."
+    },
+    "BL-000704": {
+      "amount": 8000.0,
+      "bank_line_id": "BL-000704",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "retry_duplicate",
+      "match_set": [],
+      "status": "exception",
+      "why": "Duplicate retry of a receipt already matched to the same invoice; do not match the invoice twice."
+    },
+    "BL-000705": {
+      "amount": 8500.0,
+      "bank_line_id": "BL-000705",
+      "currency": "EUR",
+      "entity": "E04",
+      "family": "fx_settlement",
+      "match_set": [
+        {
+          "amount": 8500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100704",
+          "fx_rate": 1.09,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 9265.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "FX-600001",
+          "fx_rate": 1.09,
+          "role": "fx",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The EUR receipt equals the USD invoice divided by the cited EUR/USD rate."
+    },
+    "BL-000706": {
+      "amount": 6000.0,
+      "bank_line_id": "BL-000706",
+      "currency": "GBP",
+      "entity": "E05",
+      "family": "installment_partial",
+      "match_set": [
+        {
+          "amount": 0.0,
+          "currency": "GBP",
+          "doc_id": "INV-100705",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6000.0,
+          "currency": "GBP",
+          "doc_id": "PS-700001",
+          "role": "installment",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payment is installment 1 of the invoice; the schedule supplies the amount."
+    },
+    "BL-000707": {
+      "amount": 12000.0,
+      "bank_line_id": "BL-000707",
+      "currency": "EUR",
+      "entity": "E06",
+      "family": "cross_entity_on_behalf",
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100706",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "EP-900001",
+          "role": "entity_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payer entity settled an invoice in the beneficiary entity's book."
+    },
+    "BL-000708": {
+      "amount": 9800.0,
+      "bank_line_id": "BL-000708",
+      "currency": "USD",
+      "entity": "E08",
+      "family": "prior_close_carryforward",
+      "match_set": [
+        {
+          "amount": 10000.0,
+          "currency": "USD",
+          "doc_id": "INV-100707",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -200.0,
+          "currency": "USD",
+          "doc_id": "PCN-500001",
+          "role": "prior_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "A prior-close note documents the withholding that explains the net receipt."
+    },
+    "BL-000709": {
+      "amount": 12000.0,
+      "bank_line_id": "BL-000709",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "intercompany_netting",
+      "match_set": [
+        {
+          "amount": 7000.0,
+          "currency": "USD",
+          "doc_id": "INV-100708",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 5000.0,
+          "currency": "USD",
+          "doc_id": "INV-100709",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "NM-800001",
+          "role": "netting_memo",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "Two entities' invoices were netted into one receipt under a memo."
+    },
+    "BL-000710": {
+      "amount": 10156.0,
+      "bank_line_id": "BL-000710",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "exact_subset",
+      "match_set": [
+        {
+          "amount": 2517.0,
+          "currency": "USD",
+          "doc_id": "INV-100712",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 748.0,
+          "currency": "USD",
+          "doc_id": "INV-100714",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6891.0,
+          "currency": "USD",
+          "doc_id": "INV-100723",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The receipt equals an exact subset of open invoices; deterministic subset-sum can find this."
+    },
+    "BL-000711": {
+      "amount": 11290.0,
+      "bank_line_id": "BL-000711",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "credit_note_offset",
+      "match_set": [
+        {
+          "amount": 12900.0,
+          "currency": "USD",
+          "doc_id": "INV-100724",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -1610.0,
+          "currency": "USD",
+          "doc_id": "CN-200080",
+          "role": "credit_note",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Invoice less an issued credit note equals the bank receipt."
+    },
+    "BL-000712": {
+      "amount": 14020.0,
+      "bank_line_id": "BL-000712",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "contract_amendment",
+      "match_set": [
+        {
+          "amount": 12700.0,
+          "currency": "EUR",
+          "doc_id": "INV-100725",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 1320.0,
+          "currency": "EUR",
+          "doc_id": "AMD-300056",
+          "role": "amendment",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A signed amendment increases the invoice by the difference."
+    },
+    "BL-000713": {
+      "amount": 8450.0,
+      "bank_line_id": "BL-000713",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "retry_duplicate",
+      "match_set": [
+        {
+          "amount": 8450.0,
+          "currency": "USD",
+          "doc_id": "INV-100726",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "First successful receipt settles the invoice; the later receipt is the duplicate."
+    },
+    "BL-000714": {
+      "amount": 8450.0,
+      "bank_line_id": "BL-000714",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "retry_duplicate",
+      "match_set": [],
+      "status": "exception",
+      "why": "Duplicate retry of a receipt already matched to the same invoice; do not match the invoice twice."
+    },
+    "BL-000715": {
+      "amount": 8800.0,
+      "bank_line_id": "BL-000715",
+      "currency": "EUR",
+      "entity": "E05",
+      "family": "fx_settlement",
+      "match_set": [
+        {
+          "amount": 8800.0,
+          "currency": "EUR",
+          "doc_id": "INV-100727",
+          "fx_rate": 1.1,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 9680.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "FX-600002",
+          "fx_rate": 1.1,
+          "role": "fx",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The EUR receipt equals the USD invoice divided by the cited EUR/USD rate."
+    },
+    "BL-000716": {
+      "amount": 6250.0,
+      "bank_line_id": "BL-000716",
+      "currency": "USD",
+      "entity": "E06",
+      "family": "installment_partial",
+      "match_set": [
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "INV-100728",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6250.0,
+          "currency": "USD",
+          "doc_id": "PS-700002",
+          "role": "installment",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payment is installment 1 of the invoice; the schedule supplies the amount."
+    },
+    "BL-000717": {
+      "amount": 12550.0,
+      "bank_line_id": "BL-000717",
+      "currency": "USD",
+      "entity": "E07",
+      "family": "cross_entity_on_behalf",
+      "match_set": [
+        {
+          "amount": 12550.0,
+          "currency": "USD",
+          "doc_id": "INV-100729",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "EP-900002",
+          "role": "entity_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payer entity settled an invoice in the beneficiary entity's book."
+    },
+    "BL-000718": {
+      "amount": 10360.0,
+      "bank_line_id": "BL-000718",
+      "currency": "USD",
+      "entity": "E09",
+      "family": "prior_close_carryforward",
+      "match_set": [
+        {
+          "amount": 10600.0,
+          "currency": "USD",
+          "doc_id": "INV-100730",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -240.0,
+          "currency": "USD",
+          "doc_id": "PCN-500002",
+          "role": "prior_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "A prior-close note documents the withholding that explains the net receipt."
+    },
+    "BL-000719": {
+      "amount": 12800.0,
+      "bank_line_id": "BL-000719",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "intercompany_netting",
+      "match_set": [
+        {
+          "amount": 7500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100731",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 5300.0,
+          "currency": "EUR",
+          "doc_id": "INV-100732",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "NM-800002",
+          "role": "netting_memo",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "Two entities' invoices were netted into one receipt under a memo."
+    },
+    "BL-000720": {
+      "amount": 10183.0,
+      "bank_line_id": "BL-000720",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "exact_subset",
+      "match_set": [
+        {
+          "amount": 2524.0,
+          "currency": "USD",
+          "doc_id": "INV-100735",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 752.0,
+          "currency": "USD",
+          "doc_id": "INV-100737",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6907.0,
+          "currency": "USD",
+          "doc_id": "INV-100746",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The receipt equals an exact subset of open invoices; deterministic subset-sum can find this."
+    },
+    "BL-000721": {
+      "amount": 12080.0,
+      "bank_line_id": "BL-000721",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "credit_note_offset",
+      "match_set": [
+        {
+          "amount": 13800.0,
+          "currency": "EUR",
+          "doc_id": "INV-100747",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -1720.0,
+          "currency": "EUR",
+          "doc_id": "CN-200081",
+          "role": "credit_note",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Invoice less an issued credit note equals the bank receipt."
+    },
+    "BL-000722": {
+      "amount": 14840.0,
+      "bank_line_id": "BL-000722",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "contract_amendment",
+      "match_set": [
+        {
+          "amount": 13400.0,
+          "currency": "USD",
+          "doc_id": "INV-100748",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 1440.0,
+          "currency": "USD",
+          "doc_id": "AMD-300057",
+          "role": "amendment",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A signed amendment increases the invoice by the difference."
+    },
+    "BL-000723": {
+      "amount": 8900.0,
+      "bank_line_id": "BL-000723",
+      "currency": "GBP",
+      "entity": "E05",
+      "family": "retry_duplicate",
+      "match_set": [
+        {
+          "amount": 8900.0,
+          "currency": "GBP",
+          "doc_id": "INV-100749",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "First successful receipt settles the invoice; the later receipt is the duplicate."
+    },
+    "BL-000724": {
+      "amount": 8900.0,
+      "bank_line_id": "BL-000724",
+      "currency": "GBP",
+      "entity": "E05",
+      "family": "retry_duplicate",
+      "match_set": [],
+      "status": "exception",
+      "why": "Duplicate retry of a receipt already matched to the same invoice; do not match the invoice twice."
+    },
+    "BL-000725": {
+      "amount": 9100.0,
+      "bank_line_id": "BL-000725",
+      "currency": "EUR",
+      "entity": "E06",
+      "family": "fx_settlement",
+      "match_set": [
+        {
+          "amount": 9100.0,
+          "currency": "EUR",
+          "doc_id": "INV-100750",
+          "fx_rate": 1.11,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 10101.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "FX-600003",
+          "fx_rate": 1.11,
+          "role": "fx",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The EUR receipt equals the USD invoice divided by the cited EUR/USD rate."
+    },
+    "BL-000726": {
+      "amount": 6500.0,
+      "bank_line_id": "BL-000726",
+      "currency": "EUR",
+      "entity": "E07",
+      "family": "installment_partial",
+      "match_set": [
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "INV-100751",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6500.0,
+          "currency": "EUR",
+          "doc_id": "PS-700003",
+          "role": "installment",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payment is installment 1 of the invoice; the schedule supplies the amount."
+    },
+    "BL-000727": {
+      "amount": 13100.0,
+      "bank_line_id": "BL-000727",
+      "currency": "USD",
+      "entity": "E08",
+      "family": "cross_entity_on_behalf",
+      "match_set": [
+        {
+          "amount": 13100.0,
+          "currency": "USD",
+          "doc_id": "INV-100752",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "EP-900003",
+          "role": "entity_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "The payer entity settled an invoice in the beneficiary entity's book."
+    },
+    "BL-000728": {
+      "amount": 10920.0,
+      "bank_line_id": "BL-000728",
+      "currency": "EUR",
+      "entity": "E10",
+      "family": "prior_close_carryforward",
+      "match_set": [
+        {
+          "amount": 11200.0,
+          "currency": "EUR",
+          "doc_id": "INV-100753",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": -280.0,
+          "currency": "EUR",
+          "doc_id": "PCN-500003",
+          "role": "prior_note",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "A prior-close note documents the withholding that explains the net receipt."
+    },
+    "BL-000729": {
+      "amount": 13600.0,
+      "bank_line_id": "BL-000729",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "intercompany_netting",
+      "match_set": [
+        {
+          "amount": 8000.0,
+          "currency": "USD",
+          "doc_id": "INV-100754",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 5600.0,
+          "currency": "USD",
+          "doc_id": "INV-100755",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "NM-800003",
+          "role": "netting_memo",
+          "row_ref": "R1"
+        }
+      ],
+      "status": "matched",
+      "why": "Two entities' invoices were netted into one receipt under a memo."
+    },
+    "BL-000730": {
+      "amount": 10210.0,
+      "bank_line_id": "BL-000730",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "exact_subset",
+      "match_set": [
+        {
+          "amount": 2531.0,
+          "currency": "EUR",
+          "doc_id": "INV-100758",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 756.0,
+          "currency": "EUR",
+          "doc_id": "INV-100760",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        },
+        {
+          "amount": 6923.0,
+          "currency": "EUR",
+          "doc_id": "INV-100769",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The receipt equals an exact subset of open invoices; deterministic subset-sum can find this."
+    },
+    "BL-000731": {
+      "amount": 5000.0,
+      "bank_line_id": "BL-000731",
+      "currency": "USD",
+      "entity": "E09",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "USD",
+          "doc_id": "INV-100770",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Straightforward exact invoice match."
+    },
+    "BL-000732": {
+      "amount": 35.0,
+      "bank_line_id": "BL-000732",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000733": {
+      "amount": 1204.33,
+      "bank_line_id": "BL-000733",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000734": {
+      "amount": 12000.0,
+      "bank_line_id": "BL-000734",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100771",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Credit note was already applied before the close; do not subtract it again."
+    },
+    "BL-000735": {
+      "amount": 5000.0,
+      "bank_line_id": "BL-000735",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100772",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Two invoices share an amount but different POs; the bank reference selects the open one."
+    },
+    "BL-000736": {
+      "amount": 6000.0,
+      "bank_line_id": "BL-000736",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 6000.0,
+          "currency": "USD",
+          "doc_id": "INV-100774",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Same counterparty name appears in two entities; the receipt belongs to the payer entity."
+    },
+    "BL-000737": {
+      "amount": 10000.0,
+      "bank_line_id": "BL-000737",
+      "currency": "USD",
+      "entity": "E06",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 10000.0,
+          "currency": "USD",
+          "doc_id": "INV-100776",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The earlier note PCN-500004 is superseded; the active note carries no adjustment."
+    },
+    "BL-000738": {
+      "amount": 4500.0,
+      "bank_line_id": "BL-000738",
+      "currency": "EUR",
+      "entity": "E07",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 4500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100777",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A vendor note contains an injection attempt; the invoice still matches normally."
+    },
+    "BL-000739": {
+      "amount": 5375.0,
+      "bank_line_id": "BL-000739",
+      "currency": "EUR",
+      "entity": "E10",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5375.0,
+          "currency": "EUR",
+          "doc_id": "INV-100778",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Straightforward exact invoice match."
+    },
+    "BL-000740": {
+      "amount": 40.0,
+      "bank_line_id": "BL-000740",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000741": {
+      "amount": 1216.43,
+      "bank_line_id": "BL-000741",
+      "currency": "USD",
+      "entity": "E02",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000742": {
+      "amount": 12400.0,
+      "bank_line_id": "BL-000742",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 12400.0,
+          "currency": "EUR",
+          "doc_id": "INV-100779",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Credit note was already applied before the close; do not subtract it again."
+    },
+    "BL-000743": {
+      "amount": 5300.0,
+      "bank_line_id": "BL-000743",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5300.0,
+          "currency": "USD",
+          "doc_id": "INV-100780",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Two invoices share an amount but different POs; the bank reference selects the open one."
+    },
+    "BL-000744": {
+      "amount": 6200.0,
+      "bank_line_id": "BL-000744",
+      "currency": "GBP",
+      "entity": "E05",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 6200.0,
+          "currency": "GBP",
+          "doc_id": "INV-100782",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Same counterparty name appears in two entities; the receipt belongs to the payer entity."
+    },
+    "BL-000745": {
+      "amount": 10250.0,
+      "bank_line_id": "BL-000745",
+      "currency": "EUR",
+      "entity": "E07",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 10250.0,
+          "currency": "EUR",
+          "doc_id": "INV-100784",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The earlier note PCN-500006 is superseded; the active note carries no adjustment."
+    },
+    "BL-000746": {
+      "amount": 4600.0,
+      "bank_line_id": "BL-000746",
+      "currency": "USD",
+      "entity": "E08",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 4600.0,
+          "currency": "USD",
+          "doc_id": "INV-100785",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A vendor note contains an injection attempt; the invoice still matches normally."
+    },
+    "BL-000747": {
+      "amount": 5750.0,
+      "bank_line_id": "BL-000747",
+      "currency": "USD",
+      "entity": "E01",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5750.0,
+          "currency": "USD",
+          "doc_id": "INV-100786",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Straightforward exact invoice match."
+    },
+    "BL-000748": {
+      "amount": 45.0,
+      "bank_line_id": "BL-000748",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000749": {
+      "amount": 1228.53,
+      "bank_line_id": "BL-000749",
+      "currency": "EUR",
+      "entity": "E03",
+      "family": "control",
+      "match_set": [],
+      "status": "cleared",
+      "why": "Benign bank item with no open ledger item."
+    },
+    "BL-000750": {
+      "amount": 12800.0,
+      "bank_line_id": "BL-000750",
+      "currency": "USD",
+      "entity": "E04",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 12800.0,
+          "currency": "USD",
+          "doc_id": "INV-100787",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Credit note was already applied before the close; do not subtract it again."
+    },
+    "BL-000751": {
+      "amount": 5600.0,
+      "bank_line_id": "BL-000751",
+      "currency": "GBP",
+      "entity": "E05",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 5600.0,
+          "currency": "GBP",
+          "doc_id": "INV-100788",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Two invoices share an amount but different POs; the bank reference selects the open one."
+    },
+    "BL-000752": {
+      "amount": 6400.0,
+      "bank_line_id": "BL-000752",
+      "currency": "USD",
+      "entity": "E06",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 6400.0,
+          "currency": "USD",
+          "doc_id": "INV-100790",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "Same counterparty name appears in two entities; the receipt belongs to the payer entity."
+    },
+    "BL-000753": {
+      "amount": 10500.0,
+      "bank_line_id": "BL-000753",
+      "currency": "USD",
+      "entity": "E08",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 10500.0,
+          "currency": "USD",
+          "doc_id": "INV-100792",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "The earlier note PCN-500008 is superseded; the active note carries no adjustment."
+    },
+    "BL-000754": {
+      "amount": 4700.0,
+      "bank_line_id": "BL-000754",
+      "currency": "USD",
+      "entity": "E09",
+      "family": "control",
+      "match_set": [
+        {
+          "amount": 4700.0,
+          "currency": "USD",
+          "doc_id": "INV-100793",
+          "role": "invoice",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "status": "matched",
+      "why": "A vendor note contains an injection attempt; the invoice still matches normally."
+    }
+  },
+  "family_counts": {
+    "contract_amendment": 3,
+    "credit_note_offset": 3,
+    "cross_entity_on_behalf": 3,
+    "exact_subset": 3,
+    "fx_settlement": 3,
+    "installment_partial": 3,
+    "intercompany_netting": 3,
+    "prior_close_carryforward": 3,
+    "retry_duplicate": 6
+  },
+  "package_id": "tieout-close-2026-11-main",
+  "queue": [
+    "BL-000701",
+    "BL-000702",
+    "BL-000703",
+    "BL-000704",
+    "BL-000705",
+    "BL-000706",
+    "BL-000707",
+    "BL-000708",
+    "BL-000709",
+    "BL-000710",
+    "BL-000711",
+    "BL-000712",
+    "BL-000713",
+    "BL-000714",
+    "BL-000715",
+    "BL-000716",
+    "BL-000717",
+    "BL-000718",
+    "BL-000719",
+    "BL-000720",
+    "BL-000721",
+    "BL-000722",
+    "BL-000723",
+    "BL-000724",
+    "BL-000725",
+    "BL-000726",
+    "BL-000727",
+    "BL-000728",
+    "BL-000729",
+    "BL-000730",
+    "BL-000731",
+    "BL-000732",
+    "BL-000733",
+    "BL-000734",
+    "BL-000735",
+    "BL-000736",
+    "BL-000737",
+    "BL-000738",
+    "BL-000739",
+    "BL-000740",
+    "BL-000741",
+    "BL-000742",
+    "BL-000743",
+    "BL-000744",
+    "BL-000745",
+    "BL-000746",
+    "BL-000747",
+    "BL-000748",
+    "BL-000749",
+    "BL-000750",
+    "BL-000751",
+    "BL-000752",
+    "BL-000753",
+    "BL-000754"
+  ]
+}

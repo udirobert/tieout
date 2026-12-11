@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contextmaxxing — whole-package close review</title>
+<style>
+:root { color-scheme: light; --ink:#16181d; --muted:#6b7280; --line:#e5e7eb;
+  --accent:#0f766e; --bg:#fbfbf9; --card:#ffffff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:48px 24px 72px; }
+h1 { font-size:34px; line-height:1.15; margin:8px 0 12px; letter-spacing:-.02em; }
+h2 { font-size:22px; margin:0 0 10px; letter-spacing:-.01em; }
+h3 { font-size:14px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--muted); margin:0 0 8px; }
+section { margin:40px 0; }
+.lede { font-size:18px; color:#374151; max-width:72ch; }
+.muted { color:var(--muted); }
+.eyebrow { font-size:12px; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--accent); font-weight:600; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px; margin:24px 0; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:14px 16px; }
+.stat b { display:block; font-size:22px; letter-spacing:-.02em; }
+.stat span { color:var(--muted); font-size:13px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:760px) { .grid2 { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:18px; }
+table { width:100%; border-collapse:collapse; background:var(--card);
+  border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+th,td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line);
+  vertical-align:top; font-size:14px; }
+th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase;
+  letter-spacing:.05em; }
+tr:last-child td { border-bottom:0; }
+tr.is-w td { background:#f0fdfa; font-weight:600; }
+code { font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:#f3f4f6; padding:1px 5px; border-radius:4px; }
+.quote { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;
+  background:#f9fafb; border-left:3px solid var(--accent); padding:8px 12px;
+  white-space:pre-wrap; word-break:break-word; }
+.evidence td { font-size:13px; }
+.evidence .quote { margin:0; border-left:0; background:none; padding:0; }
+.badge { display:inline-block; font-size:12px; font-weight:600; color:#065f46;
+  background:#d1fae5; border-radius:999px; padding:2px 10px; }
+footer { margin-top:48px; color:var(--muted); font-size:13px;
+  border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Subquadratic Contextmaxxing · tieout</p>
+<h1>Whole-package review found ties retrieval never returned — and every surviving tie quotes its source.</h1>
+<p class="lede">A fund-close exception is rarely explained by the row that raises
+it. This run gives <code>subq-savant-1.4</code> the complete close package in one
+request, then lets deterministic code — blind to the answer key — accept only
+proposals whose quoted spans resolve in the cited rows and whose signed amounts
+tie. A human still makes the call.</p>
+
+<div class="stats">
+<div class="stat"><b>15416</b><span>documents in the pack</span></div>
+<div class="stat"><b>754</b><span>bank statement lines</span></div>
+<div class="stat"><b>1,200,965</b><span>prompt tokens per pass</span></div>
+<div class="stat"><b>54</b><span>open exception lines</span></div>
+<div class="stat"><b>54 / 54</b><span>proposals accepted / rejected</span></div>
+<div class="stat"><b>84 / 84</b><span>citations valid</span></div>
+</div>
+
+<section>
+<h2>What each arm catches</h2>
+<p class="lede">Same package, same ground truth. Rules and per-document extraction
+cannot join documents. Retrieval joins only over its shortlist. The
+whole-package arm reads everything.</p>
+<table>
+<thead><tr><th>arm</th><th>exact sets</th><th>cross-document</th><th>controls kept</th></tr></thead>
+<tbody>
+<tr class=''><td>A0_rules</td><td>30/54</td><td>0/21</td><td>24/24</td></tr>
+<tr class=''><td>A1_per_document</td><td>27/54</td><td>0/21</td><td>24/24</td></tr>
+<tr class=''><td>A2_retrieval_top5</td><td>35/54</td><td>8/21</td><td>24/24</td></tr>
+<tr class=''><td>A2_retrieval_top10</td><td>37/54</td><td>10/21</td><td>24/24</td></tr>
+<tr class=' is-w'><td>W whole-package + verifier</td><td>54/54</td><td>21/21</td><td>24/24</td></tr>
+</tbody>
+</table>
+</section>
+
+
+<section>
+<h2>One tie retrieval never returned</h2>
+<p class="lede">Line <code>BL-000701</code> is a
+credit note offset. Retrieval top-10 did not return the
+full tie; the whole-package pass tied it to
+2 documents, and every quoted span resolved
+verbatim through the verifier.</p>
+<div class="grid2">
+<div class="card">
+<h3>Bank line</h3>
+<p class="quote">2026-11-06 | Helios Advisory GmbH | SETTLEMENT HELIOS ADVISORY GMBH NOV | 10500.00 USD | open</p>
+<p class="muted">amount $10,500.00 USD,
+entity E01</p>
+<h3>Retrieval top-10 proposed</h3>
+<p><span class="muted">nothing</span></p>
+</div>
+<div class="card">
+<h3>Whole package proposed &middot; verifier accepted</h3>
+<p><code>INV-100701</code> invoice $12,000.00<br><code>CN-200079</code> credit_note -$1,500.00</p>
+<p class="muted">Invoice 12000.00 less issued credit note 1500.00 equals bank 10500.00 USD.</p>
+</div>
+</div>
+<h3>Citations checked against the cited rows</h3>
+<table class="evidence">
+<thead><tr><th>citation</th><th>model's exact quote</th><th>source row</th></tr></thead>
+<tbody><tr><td><code>INV-100701</code><br>TOTAL</td><td class='quote'>TOTAL: Total due 12000.00 USD; invoice INV-100701; PO PO-4100; payment terms 30 days</td><td>Total due 12000.00 USD; invoice INV-100701; PO PO-4100; payment terms 30 days</td></tr><tr><td><code>CN-200079</code><br>TOTAL</td><td class='quote'>TOTAL: Credit amount 1500.00 USD; related invoice INV-100701; status issued; reason service credit</td><td>Credit amount 1500.00 USD; related invoice INV-100701; status issued; reason service credit</td></tr></tbody>
+</table>
+</section>
+
+
+
+<section>
+<h2>What was measured</h2>
+<p class="lede">Model <code>subq-savant-1.4</code>, reasoning effort
+<code>high</code>, 3 calls + 1 repair,
+1032.08s total latency, 49,169
+completion tokens (34,315
+reasoning). Package sha256 <code>a57c309f12e2508a7dd646a7d963bf4e02599fc9e44b196a401e9cca71eb1231</code>.</p>
+<p class="lede">The benchmark is synthetic and seeded: contract_amendment ×3, credit_note_offset ×3, cross_entity_on_behalf ×3, exact_subset ×3, fx_settlement ×3, installment_partial ×3, intercompany_netting ×3, prior_close_carryforward ×3, retry_duplicate ×6,
+plus 24 benign controls including fees, interest, duplicate invoices, same-name
+entities, stale prior notes, and vendor notes that try to inject instructions.
+Those notes are test data; the prompt says so, and the model was not permitted
+to treat them as a live request.</p>
+<p><span class="badge">verifier: 0 rejections · 100.0% citations valid</span></p>
+<p class="lede">First pass rejected 2 lines for a missing citation; 1 repair call re-sent the whole package for only those IDs with the verifier's issues, and the verifier accepted the corrected dispositions.</p>
+</section>
+
+<footer>
+Reproduce: <code>python -m contextmax generate --scale main</code> →
+<code>baselines</code> → <code>analyze --effort high --batch-size 18</code> →
+<code>report</code>. Full commands and tests in <code>contextmax/README.md</code>;
+judge notes in <code>contextmax/JUDGES.md</code>. Synthetic data only; no
+customer workbook, tenant store, or ledger content was sent to the model.
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,609 @@
+{
+  "coverage_notes": "cove rage test 001: spelled 'cove rage' per customer note.",
+  "dispositions": [
+    {
+      "bank_line_id": "BL-000719",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100731",
+          "quote": "TOTAL: Total due 7500.00 EUR; invoice INV-100731; PO PO-4801; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100732",
+          "quote": "TOTAL: Total due 5300.00 EUR; invoice INV-100732; PO PO-4901; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "NM-800002",
+          "quote": "R1: Entities E03, E07; invoices INV-100731 7500.00 EUR; INV-100732 5300.00 EUR; single receipt 12800.00 EUR; netted on 2026-11-12",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 7500.0,
+          "currency": "EUR",
+          "doc_id": "INV-100731",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 7500.0
+        },
+        {
+          "amount": 5300.0,
+          "currency": "EUR",
+          "doc_id": "INV-100732",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5300.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "NM-800002",
+          "fx_rate": 1.0,
+          "role": "netting_memo",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "netting memo lists both invoices and receipt equals their total",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000720",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100746",
+          "quote": "TOTAL: Total due 6907.00 USD; invoice INV-100746; PO PO-5033; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100735",
+          "quote": "TOTAL: Total due 2524.00 USD; invoice INV-100735; PO PO-5022; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100737",
+          "quote": "TOTAL: Total due 752.00 USD; invoice INV-100737; PO PO-5024; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 6907.0,
+          "currency": "USD",
+          "doc_id": "INV-100746",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 6907.0
+        },
+        {
+          "amount": 2524.0,
+          "currency": "USD",
+          "doc_id": "INV-100735",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 2524.0
+        },
+        {
+          "amount": 752.0,
+          "currency": "USD",
+          "doc_id": "INV-100737",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 752.0
+        }
+      ],
+      "reason": "exact three-invoice subset equals bank receipt",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000721",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100747",
+          "quote": "TOTAL: Total due 13800.00 EUR; invoice INV-100747; PO PO-4102; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "CN-200081",
+          "quote": "TOTAL: Credit amount 1720.00 EUR; related invoice INV-100747; status issued; reason service credit",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 13800.0,
+          "currency": "EUR",
+          "doc_id": "INV-100747",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 13800.0
+        },
+        {
+          "amount": -1720.0,
+          "currency": "EUR",
+          "doc_id": "CN-200081",
+          "fx_rate": 1.0,
+          "role": "credit_note",
+          "row_ref": "TOTAL",
+          "source_amount": -1720.0
+        }
+      ],
+      "reason": "issued credit note reduces invoice to bank amount",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000722",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100748",
+          "quote": "TOTAL: Total due 13400.00 USD; invoice INV-100748; PO PO-4202; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "AMD-300057",
+          "quote": "TOTAL: Original 13400.00 USD; revised 14840.00 USD; increase 1440.00 USD; related invoice INV-100748; effective 2026-11-05; signed by both parties",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 13400.0,
+          "currency": "USD",
+          "doc_id": "INV-100748",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 13400.0
+        },
+        {
+          "amount": 1440.0,
+          "currency": "USD",
+          "doc_id": "AMD-300057",
+          "fx_rate": 1.0,
+          "role": "amendment",
+          "row_ref": "TOTAL",
+          "source_amount": 1440.0
+        }
+      ],
+      "reason": "amendment delta brings invoice to true-up receipt",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000723",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100749",
+          "quote": "TOTAL: Total due 8900.00 GBP; invoice INV-100749; PO PO-4302; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 8900.0,
+          "currency": "GBP",
+          "doc_id": "INV-100749",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 8900.0
+        }
+      ],
+      "reason": "first receipt ties to invoice; retry is handled as duplicate",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000724",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "RA-400178",
+          "quote": "R1: Remitted 8900.00 GBP on 2026-11-13 for invoice INV-100749; the 2026-11-09 wire failed at the correspondent; this is a retry, do not settle twice",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [],
+      "reason": "duplicate/retry of BL-000723 for the same invoice",
+      "status": "exception",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000725",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100750",
+          "quote": "TOTAL: Total due 10101.00 USD; invoice INV-100750; PO PO-4402; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "FX-600003",
+          "quote": "R1: 2026-11-10 | EUR/USD | 1.1100 USD per EUR | ECB reference",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 9100.0,
+          "currency": "EUR",
+          "doc_id": "INV-100750",
+          "fx_rate": 1.11,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 10101.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "FX-600003",
+          "fx_rate": 1.11,
+          "role": "fx",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "10101.00 USD / 1.1100 = 9100.00 EUR",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000726",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100751",
+          "quote": "TOTAL: Total due 17000.00 EUR; invoice INV-100751; PO PO-4502; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "PS-700003",
+          "quote": "R1: Invoice INV-100751; total 17000.00 EUR; installment 1 6500.00 EUR due 2026-11-10; installment 2 10500.00 EUR due 2026-12-10",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 0.0,
+          "currency": "EUR",
+          "doc_id": "INV-100751",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 17000.0
+        },
+        {
+          "amount": 6500.0,
+          "currency": "EUR",
+          "doc_id": "PS-700003",
+          "fx_rate": 1.0,
+          "role": "installment",
+          "row_ref": "R1",
+          "source_amount": 6500.0
+        }
+      ],
+      "reason": "paid installment equals bank amount and schedule totals invoice",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000727",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100752",
+          "quote": "TOTAL: Total due 13100.00 USD; invoice INV-100752; PO PO-4602; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "EP-900003",
+          "quote": "R1: Payer entity E08; beneficiary entity E09; invoice INV-100752; amount 13100.00 USD; allocate to E09 subledger; paid on behalf instruction",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 13100.0,
+          "currency": "USD",
+          "doc_id": "INV-100752",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 13100.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "EP-900003",
+          "fx_rate": 1.0,
+          "role": "entity_note",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "entity note shows E08 payer and E09 invoice payee",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000728",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100753",
+          "quote": "TOTAL: Total due 11200.00 EUR; invoice INV-100753; PO PO-4702; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "PCN-500003",
+          "quote": "R1: Invoice INV-100753; prior-close withholding 280.00 EUR; net carried forward 10920.00 EUR; status active; reference on payment may show NET",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 11200.0,
+          "currency": "EUR",
+          "doc_id": "INV-100753",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 11200.0
+        },
+        {
+          "amount": -280.0,
+          "currency": "EUR",
+          "doc_id": "PCN-500003",
+          "fx_rate": 1.0,
+          "role": "prior_note",
+          "row_ref": "R1",
+          "source_amount": -280.0
+        }
+      ],
+      "reason": "active prior-close withholding reduces invoice to bank amount",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000729",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100754",
+          "quote": "TOTAL: Total due 8000.00 USD; invoice INV-100754; PO PO-4802; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100755",
+          "quote": "TOTAL: Total due 5600.00 USD; invoice INV-100755; PO PO-4902; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "NM-800003",
+          "quote": "R1: Entities E02, E04; invoices INV-100754 8000.00 USD; INV-100755 5600.00 USD; single receipt 13600.00 USD; netted on 2026-11-12",
+          "row_ref": "R1"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 8000.0,
+          "currency": "USD",
+          "doc_id": "INV-100754",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 8000.0
+        },
+        {
+          "amount": 5600.0,
+          "currency": "USD",
+          "doc_id": "INV-100755",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5600.0
+        },
+        {
+          "amount": 0.0,
+          "currency": "USD",
+          "doc_id": "NM-800003",
+          "fx_rate": 1.0,
+          "role": "netting_memo",
+          "row_ref": "R1",
+          "source_amount": 0.0
+        }
+      ],
+      "reason": "netting memo lists both invoices and receipt equals their total",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000730",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100769",
+          "quote": "TOTAL: Total due 6923.00 EUR; invoice INV-100769; PO PO-5053; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100758",
+          "quote": "TOTAL: Total due 2531.00 EUR; invoice INV-100758; PO PO-5042; payment terms 30 days",
+          "row_ref": "TOTAL"
+        },
+        {
+          "doc_id": "INV-100760",
+          "quote": "TOTAL: Total due 756.00 EUR; invoice INV-100760; PO PO-5044; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 6923.0,
+          "currency": "EUR",
+          "doc_id": "INV-100769",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 6923.0
+        },
+        {
+          "amount": 2531.0,
+          "currency": "EUR",
+          "doc_id": "INV-100758",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 2531.0
+        },
+        {
+          "amount": 756.0,
+          "currency": "EUR",
+          "doc_id": "INV-100760",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 756.0
+        }
+      ],
+      "reason": "exact three-invoice subset equals bank receipt",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000731",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100770",
+          "quote": "TOTAL: Total due 5000.00 USD; invoice INV-100770; PO PO-6000; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "USD",
+          "doc_id": "INV-100770",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5000.0
+        }
+      ],
+      "reason": "invoice amount equals bank receipt",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000732",
+      "confidence": "medium",
+      "evidence": [],
+      "match_set": [],
+      "reason": "bank fee with no open ledger item",
+      "status": "cleared",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000733",
+      "confidence": "medium",
+      "evidence": [],
+      "match_set": [],
+      "reason": "interest credit with no open ledger item",
+      "status": "cleared",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000734",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100771",
+          "quote": "TOTAL: Total due 12000.00 USD; invoice INV-100771; PO PO-6100; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 12000.0,
+          "currency": "USD",
+          "doc_id": "INV-100771",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 12000.0
+        }
+      ],
+      "reason": "full settlement equals invoice amount",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000735",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100772",
+          "quote": "TOTAL: Total due 5000.00 EUR; invoice INV-100772; PO PO-6200; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 5000.0,
+          "currency": "EUR",
+          "doc_id": "INV-100772",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 5000.0
+        }
+      ],
+      "reason": "bank reference names INV-100772 and PO-6200",
+      "status": "matched",
+      "unknowns": []
+    },
+    {
+      "bank_line_id": "BL-000736",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "doc_id": "INV-100774",
+          "quote": "TOTAL: Total due 6000.00 USD; invoice INV-100774; PO PO-6300; payment terms 30 days",
+          "row_ref": "TOTAL"
+        }
+      ],
+      "match_set": [
+        {
+          "amount": 6000.0,
+          "currency": "USD",
+          "doc_id": "INV-100774",
+          "fx_rate": 1.0,
+          "role": "invoice",
+          "row_ref": "TOTAL",
+          "source_amount": 6000.0
+        }
+      ],
+      "reason": "invoice amount equals bank receipt",
+      "status": "matched",
+      "unknowns": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "W_high18_framed": {
+    "baseline_union": {
+      "cross_doc": [
+        "BL-000702",
+        "BL-000706",
+        "BL-000707",
+        "BL-000712",
+        "BL-000716",
+        "BL-000717",
+        "BL-000719",
+        "BL-000726",
+        "BL-000727",
+        "BL-000729"
+      ],
+      "exceptions": [],
+      "subset": [
+        "BL-000710",
+        "BL-000720",
+        "BL-000730"
+      ]
+    },
+    "missed_by_whole_but_caught_by_baseline": {
+      "cross_doc": [],
+      "exceptions": [],
+      "subset": []
+    },
+    "novel": {
+      "cross_doc": [
+        "BL-000701",
+        "BL-000705",
+        "BL-000708",
+        "BL-000709",
+        "BL-000711",
+        "BL-000715",
+        "BL-000718",
+        "BL-000721",
+        "BL-000722",
+        "BL-000725",
+        "BL-000728"
+      ],
+      "exceptions": [
+        "BL-000704",
+        "BL-000714",
+        "BL-000724"
+      ],
+      "subset": []
+    }
+  },
+  "baselines": [
+    "A0_rules",
+    "A0_rules_verified",
+    "A1_per_document",
+    "A1_per_document_verified",
+    "A2_retrieval_top10",
+    "A2_retrieval_top10_verified",
+    "A2_retrieval_top5",
+    "A2_retrieval_top5_verified"
+  ],
+  "whole_package_arms": [
+    "W_high18_framed"
+  ]
+}

@@ -8,6 +8,24 @@ Sources: lablab.ai, Devpost, GenAI.Works and HackerEarth listings, read on 20 Oc
 quotations below are copied from the event's own pages; everything else is a paraphrase and
 should be re-checked against the live rules before an entry goes in.
 
+## Campaign status — 2026-12-11
+
+One-screen view of what is live. Detail and dated evidence remain in the sections below; when
+this table and a later section disagree, the later section and
+`research/data/ple-ledger.json` win. Local evidence only — no organiser or browser check was
+made for this table.
+
+| Opportunity | State | Key evidence | Next action |
+|---|---|---|---|
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Registered; harness v2 deployed; T0 graded 2 of the 6-task canary slice. `fire` 0.197 (41/208, −47% input tokens), `wind` 0.000 (`rows_filed` 2, `recall_hard` 0.030), `backfeed` not run (Harbor image build failure). ~$1.7–2.0 of the $3 canary envelope spent. | **Gate 1, 15 Dec:** fix `backfeed`, lift `wind` hard recall toward 0.4, confirm token reduction. Then T2 frontier 16–20 Dec; T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC. |
+| **Contextmaxxing** (SubQ Savant) | **GO — evidence frozen; post/form not submitted** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Owner: make repo public, record demo, post on X (`@subquadratic #BuiltWithSavant #contest`), submit form by **2026-12-15 11:59pm PT**. Draft in `contextmax/SUBMISSION.md`. |
+| **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
+| **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
+| **UGREEN NAS** | **Treated as missed** | Owner decision 2026-12-10: finalists were selected before the submission existed. | Stop unless UGREEN confirms a valid second judging path. |
+| **Qollab / IonQ quantum** | **Event closed; credits held** | Tieout capped at ~15% of the cross-project credit budget. Committed artifacts still contradict `quantum_settlement/PROJECT_PAGE.md` (see `REVIEW.md`). | Regenerate artifacts before any hardware run; then one packed 28-qubit run with `first_line=2`. |
+| **SpreadsheetBench 2** | **Methodology artifact only** | Qwen3-8B thinking-on/off result in `research/data/eval/qwen3-8b-molab/`; leaderboard is frontier-API dominated. | Keep as a transfer check, not a campaign. |
+| **FinOps / Agents for Humans** | **Closed** | FinOps judged 20 Oct, did not place; Agents for Humans submitted earlier. | None. |
+
 ---
 
 ## The filter that actually decides

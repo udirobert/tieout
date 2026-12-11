@@ -1,0 +1,188 @@
+[
+  {
+    "bank_line_ids": [
+      "BL-000009",
+      "BL-000010",
+      "BL-000011",
+      "BL-000012",
+      "BL-000013",
+      "BL-000014",
+      "BL-000015",
+      "BL-000016",
+      "BL-000017",
+      "BL-000018",
+      "BL-000019",
+      "BL-000020",
+      "BL-000021",
+      "BL-000022",
+      "BL-000023",
+      "BL-000024",
+      "BL-000025",
+      "BL-000026"
+    ],
+    "dispositions": 18,
+    "latency_s": 367.63,
+    "number": 1,
+    "request": {
+      "max_tokens": 64000,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "model": "subq-savant-1.4",
+      "reasoning_effort": "high",
+      "response_format": {
+        "json_schema": {
+          "name": "tieout_whole_package_close",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "coverage_notes": {
+                "type": "string"
+              },
+              "dispositions": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "bank_line_id": {
+                      "type": "string"
+                    },
+                    "confidence": {
+                      "enum": [
+                        "high",
+                        "medium",
+                        "low"
+                      ],
+                      "type": "string"
+                    },
+                    "evidence": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "doc_id": {
+                            "type": "string"
+                          },
+                          "quote": {
+                            "type": "string"
+                          },
+                          "row_ref": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "doc_id",
+                          "row_ref",
+                          "quote"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "match_set": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "amount": {
+                            "type": "number"
+                          },
+                          "currency": {
+                            "type": "string"
+                          },
+                          "doc_id": {
+                            "type": "string"
+                          },
+                          "fx_rate": {
+                            "type": "number"
+                          },
+                          "role": {
+                            "enum": [
+                              "invoice",
+                              "credit_note",
+                              "amendment",
+                              "fx",
+                              "installment",
+                              "entity_note",
+                              "prior_note",
+                              "netting_memo",
+                              "rule",
+                              "remittance"
+                            ],
+                            "type": "string"
+                          },
+                          "row_ref": {
+                            "type": "string"
+                          },
+                          "source_amount": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "doc_id",
+                          "row_ref",
+                          "role",
+                          "amount",
+                          "source_amount",
+                          "currency",
+                          "fx_rate"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "matched",
+                        "exception",
+                        "cleared"
+                      ],
+                      "type": "string"
+                    },
+                    "unknowns": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "bank_line_id",
+                    "status",
+                    "match_set",
+                    "evidence",
+                    "reason",
+                    "unknowns",
+                    "confidence"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dispositions",
+              "coverage_notes"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "stream": true
+    },
+    "usage": {
+      "completion_tokens": 25312,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19416
+      },
+      "prompt_tokens": 37586,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 62898
+    }
+  }
+]
