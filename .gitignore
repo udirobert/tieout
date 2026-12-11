@@ -39,6 +39,15 @@ videos/close-keeper-finops/assets/*
 !videos/close-keeper-finops/assets/img/
 videos/close-keeper-finops/assets/img/*
 !videos/close-keeper-finops/assets/img/cap-*.png
+
+# Media: video renders stay out of the repo (space).
+*.mp4
+*.mov
+*.webm
+*.mkv
+# ...except the close-keeper film's two small real-run footage clips (470 KB).
+!videos/close-keeper-finops/assets/footage/*.mp4
+
 run.log
 results.json
 *.xlsx

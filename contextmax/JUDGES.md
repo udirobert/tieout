@@ -8,8 +8,9 @@ source row?**
 Entry: tieout whole-package close review. Model: `subq-savant-1.4` through
 `https://api.subq.ai/v1/chat/completions`, strict JSON schema, SSE streaming.
 Everything below is reproducible from a seeded generator; no client data is in
-the package. Launch cut: `demo/tieout-launch-vertical.mp4` (42.0s, 9:16);
-longer walkthrough: `demo/tieout-contextmax-demo.mp4` (65.7s, 1080p).
+the package. Launch cut: 42.0s, 1080×1920 (9:16), attached to the X post; video
+files are gitignored, with the poster and transcript in `demo/`. Longer
+walkthrough: 65.7s, 1080p, kept locally with the render.
 
 ## What Savant does here
 

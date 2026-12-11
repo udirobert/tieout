@@ -1,10 +1,10 @@
 # tieout Contextmaxxing entry
 
-Launch cut: [`demo/tieout-launch-vertical.mp4`](demo/tieout-launch-vertical.mp4)
-(42.0s, 1080×1920, 9:16; poster `demo/launch-poster.jpg`; transcript
-`demo/launch-narration.txt`). Longer walkthrough:
-[`demo/tieout-contextmax-demo.mp4`](demo/tieout-contextmax-demo.mp4) (65.7s,
-1080p). Judge-readable dashboard: [`dashboard/index.html`](dashboard/index.html).
+Launch cut: 42.0s, 1080×1920 (9:16), attached to the X post. Video files are
+gitignored; poster `demo/launch-poster.jpg` and transcript
+`demo/launch-narration.txt` are in the repo. A 65.7s walkthrough (1080p) stays
+local with the render. Judge-readable dashboard:
+[`dashboard/index.html`](dashboard/index.html).
 
 Whole-package close review, measured against the deterministic baselines the
 tieout product already ships.

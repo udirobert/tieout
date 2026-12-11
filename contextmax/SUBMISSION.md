@@ -33,7 +33,8 @@ Re-run it: github.com/udirobert/tieout
 ```
 
 277 counted characters (the URL counts as 23). Attach
-`contextmax/demo/tieout-launch-vertical.mp4` natively so it plays in-feed.
+`contextmax/demo/tieout-launch-vertical.mp4` natively so it plays in-feed. Video
+files are gitignored; the render lives next to this pack, not in the repo.
 Alternative shorter opener if needed:
 
 ```
@@ -61,10 +62,11 @@ Thread (optional, for the Most Viral angle):
 
 ## Launch cut (primary attachment)
 
-`contextmax/demo/tieout-launch-vertical.mp4` — 42.0s, 1080×1920 (9:16),
-30 fps, H.264 + AAC 48 kHz, −14 LUFS master. Music-led at 100 BPM with a
-manufactured drop at 19.2s; nine sparse VO lines; every story beat reads muted
-from on-screen type. Poster: `contextmax/demo/launch-poster.jpg`. Transcript:
+`contextmax/demo/tieout-launch-vertical.mp4` (local; gitignored) — 42.0s,
+1080×1920 (9:16), 30 fps, H.264 + AAC 48 kHz, −14.3 LUFS master. Music-led at
+100 BPM with a manufactured drop at 19.2s; nine sparse VO lines; every story
+beat reads muted from on-screen type. Poster:
+`contextmax/demo/launch-poster.jpg`. Transcript:
 `contextmax/demo/launch-narration.txt`.
 
 Beats:
@@ -118,10 +120,11 @@ Re-run the benchmark: github.com/udirobert/tieout
 
 ## Walkthrough (longer cut)
 
-`contextmax/demo/tieout-contextmax-demo.mp4` — 65.7s, 1920×1080, 30 fps,
-Samantha narration, captions baked in. Poster: `contextmax/demo/poster.jpg`.
-Transcript: `contextmax/demo/narration.txt`. Source stage:
-`contextmax/dashboard/demo.html` (six deterministic scenes rendered at 1080p).
+`contextmax/demo/tieout-contextmax-demo.mp4` (local; gitignored) — 65.7s,
+1920×1080, 30 fps, Samantha narration, captions baked in. Poster:
+`contextmax/demo/poster.jpg`. Transcript: `contextmax/demo/narration.txt`.
+Source stage: `contextmax/dashboard/demo.html` (six deterministic scenes
+rendered at 1080p).
 
 Beats:
 
