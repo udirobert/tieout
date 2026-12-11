@@ -8,7 +8,7 @@ source row?**
 Entry: tieout whole-package close review. Model: `subq-savant-1.4` through
 `https://api.subq.ai/v1/chat/completions`, strict JSON schema, SSE streaming.
 Everything below is reproducible from a seeded generator; no client data is in
-the package.
+the package. Demo: `demo/tieout-contextmax-demo.mp4` (65.7s, 1080p).
 
 ## What Savant does here
 

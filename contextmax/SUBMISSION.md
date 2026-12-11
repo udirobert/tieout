@@ -23,13 +23,16 @@ This file prepares every field; do not post or submit until the owner says go.
 ```
 Pointed @subquadratic Savant at an entire 1.2M-token fund close — no chunking, no RAG.
 
-It tied 21/21 cross-document exceptions that rules and retrieval missed. Every quote verified against its source row. 0/24 benign controls flagged.
+It tied 21/21 cross-document exceptions rules and retrieval missed. Every quote verified against its source row. 0/24 controls flagged.
+
+github.com/udirobert/tieout
 
 #BuiltWithSavant #contest
 ```
 
-Repo link goes in the post (X counts links as 23 chars; the draft is ~270 with it,
-verify before posting). Alternative shorter opener if needed:
+275 counted characters (the URL counts as 23). Attach
+`contextmax/demo/tieout-contextmax-demo.mp4` natively so it plays in-feed.
+Alternative shorter opener if needed:
 
 ```
 1.2M tokens. A whole fund close. No chunking, no RAG.
@@ -93,7 +96,8 @@ numbers (self-contained, no server).
 - [x] README reproduce commands match the frozen package
 - [x] demo captured (65.7s, 1080p) and checked at every scene boundary
 - [x] dashboard shows formatted counts and "single context" wording
-- [ ] repo is public and contains no secrets (check `.env` is ignored)
+- [x] repo is public and contains no secrets (`git ls-files .env` empty; root
+      `.env` ignored) — https://github.com/udirobert/tieout
 - [ ] X post includes repo link + demo, tags `@subquadratic`,
       `#BuiltWithSavant`, `#contest`
 - [ ] form short description ≤500 chars
