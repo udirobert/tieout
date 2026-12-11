@@ -57,6 +57,8 @@
 <text x='429.3' y='415.1' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-truthfulness-canary3 (n=1 tasks)</text>
 <rect x='321.6' y='496.6' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
 <text x='337.6' y='514.6' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-budgeted-canary (n=2 tasks)</text>
+<rect x='314.4' y='428.4' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<text x='330.4' y='446.4' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2-t0 (n=2 tasks)</text>
 <rect x='90.0' y='54.0' width='400.0' height='46.0' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
 <circle cx='105' cy='68' r='5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <text x='116.0' y='72.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>public reference harness baseline (docs/HACKATHONS.md)</text>

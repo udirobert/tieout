@@ -129,6 +129,13 @@ class TestPleFigures(unittest.TestCase):
         line = next(l for l in summary.splitlines() if l.startswith(f"| {tid}"))
         self.assertNotIn("| — |", line)
         self.assertIn("| ok |", line)
+      fire = next(
+          l for l in summary.splitlines()
+          if l.startswith("| fire-test-validation-memo")
+      )
+      self.assertIn("0.1971", fire)
+      fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()
+      self.assertIn("gptoss-v2-t0", fig2)
 
   def test_empty_ledger_resilience(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -211,6 +218,15 @@ class TestPlanExtraction(unittest.TestCase):
         serve.archetypes(self.PLAN), ["rubric_memo", "checks_design_opt"]
     )
     self.assertEqual(serve.archetypes("no blocks"), [])
+
+  def test_archetypes_plural_and_bullets(self):
+    plan = (
+        "plan\n```archetypes\n- checks_design_opt\n* rubric_memo\n"
+        "bogus_label\n```\n"
+    )
+    self.assertEqual(
+        serve.archetypes(plan), ["checks_design_opt", "rubric_memo"]
+    )
 
   def test_objective(self):
     self.assertEqual(
@@ -675,6 +691,113 @@ class TestImageAttachmentInAgent(unittest.TestCase):
     self.assertEqual(m["content"][0]["text"], "Attached images from tool calls:")
     self.assertEqual(m["content"][2]["type"], "image_url")
     self.assertEqual(serve.prune_old_images(messages), 0)
+
+
+DOCX_NS = (
+    '<w:document xmlns:w="http://x/"><w:body>'
+    "<w:p><w:r><w:t>Hello memo</w:t></w:r></w:p>"
+    "<w:tbl><w:tr><w:tc><w:p><w:r><w:t>A</w:t></w:r></w:p></w:tc>"
+    "<w:tc><w:p><w:r><w:t>B</w:t></w:r></w:p></w:tc></w:tr></w:tbl>"
+    "</w:body></w:document>"
+)
+
+
+def run_index(tmp, outdir):
+  env = dict(os.environ)
+  env["INDEX_WORKDIR_B64"] = base64.b64encode(
+      os.path.normpath(tmp).encode()
+  ).decode()
+  env["INDEX_OUT_B64"] = base64.b64encode(outdir.encode()).decode()
+  result = subprocess.run(
+      [sys.executable, "-c", serve.WORKSPACE_INDEX_SCRIPT],
+      capture_output=True, text=True, env=env, cwd=tmp, check=False,
+  )
+  assert result.returncode == 0, result.stderr
+  return result.stdout
+
+
+class TestWorkspaceIndex(unittest.TestCase):
+
+  def _fixture(self, tmp):
+    Path(tmp, "notes.md").write_text("# heading\nbody line\n")
+    Path(tmp, "data.csv").write_text("a,b\n1,2\n")
+    make_docx(os.path.join(tmp, "memo.docx"), DOCX_NS)
+    Path(tmp, "plan.dxf").write_bytes(DXF)
+    Path(tmp, "scan.pdf").write_bytes(
+        b"%PDF-1.4\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n"
+    )
+    os.makedirs(os.path.join(tmp, "output"))
+    Path(tmp, "output", "draft.txt").write_text("must be skipped\n")
+
+  def test_index_extracts_and_skips_output(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      self._fixture(tmp)
+      outdir = os.path.join(tmp, "ple_work")
+      out = run_index(tmp, outdir)
+      self.assertIn("INDEX_DIGEST_BEGIN", out)
+      self.assertIn("INDEX_DIGEST_END", out)
+      digest = out.split("INDEX_DIGEST_BEGIN")[1].split("INDEX_DIGEST_END")[0]
+      self.assertIn("notes.md", digest)
+      self.assertIn("data.csv", digest)
+      self.assertIn("memo.docx", digest)
+      self.assertIn("plan.dxf", digest)
+      self.assertIn("scan.pdf", digest)
+      self.assertNotIn("draft.txt", digest)
+      index = json.loads(
+          Path(outdir, "workspace_index.json").read_text()
+      )
+      paths = [f["rel_path"] for f in index["files"]]
+      self.assertNotIn(os.path.join("output", "draft.txt"), paths)
+      self.assertEqual(index["total_files"], len(index["files"]))
+      docx_entry = next(
+          f for f in index["files"] if f["rel_path"] == "memo.docx"
+      )
+      self.assertIn("1 paragraphs, 1 table rows", docx_entry["summary"])
+      extracted = Path(docx_entry["extracted_path"]).read_text()
+      self.assertIn("Hello memo", extracted)
+      self.assertIn("A | B", extracted)
+      md_entry = next(
+          f for f in index["files"] if f["rel_path"] == "notes.md"
+      )
+      self.assertTrue(Path(md_entry["extracted_path"]).exists())
+      self.assertIn("lines", md_entry["summary"])
+
+
+class ExecSession(FakeSession):
+  """FakeSession whose exec() returns a canned output string."""
+
+  def __init__(self, output="", **kw):
+    super().__init__(**kw)
+    self.output = output
+
+  async def exec(self, command, timeout_sec=120):
+    self.exec_calls.append((command, timeout_sec))
+    return {"exit_code": 0, "output": self.output}
+
+
+class TestEvidenceStatus(unittest.TestCase):
+
+  def test_evidence_present(self):
+    session = ExecSession(
+        output=(
+            "/tmp/ple_work/evidence.json 1234\n"
+            "/tmp/ple_work/calc_report.json 56\n"
+        )
+    )
+    status = asyncio.run(serve.evidence_status(session))
+    self.assertIn("present (1234 bytes)", status)
+    self.assertIn("calc_report.json present (56 bytes)", status)
+
+  def test_evidence_missing(self):
+    session = ExecSession(
+        output=(
+            "/tmp/ple_work/evidence.json MISSING\n"
+            "/tmp/ple_work/calc_report.json MISSING\n"
+        )
+    )
+    status = asyncio.run(serve.evidence_status(session))
+    self.assertIn("Evidence ledger status: MISSING", status)
+    self.assertIn("skipped structured", status)
 
 
 if __name__ == "__main__":

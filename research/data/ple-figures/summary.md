@@ -3,7 +3,7 @@
 | task_id | contract | role | latest score | status |
 |---|---|---|---|---|
 | data-hall-mep-routing | checks:solution.py | dev_pool | — | unmeasured |
-| fire-test-validation-memo | rubric:workspace_only | canary_6 | 0.0192 | ok |
+| fire-test-validation-memo | rubric:workspace_only | canary_6 | 0.1971 | ok |
 | data-hall-mep-routing-offset | checks:solution.py | dev_pool | — | unmeasured |
 | eor-review-corrections | checks:submission.zip | dev_pool | — | unmeasured |
 | foundation-strategy | checks:submission.zip | dev_pool | — | unmeasured |
@@ -29,9 +29,15 @@
 | emergency-spillway-check | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | pre-application-capacity-response | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | permission-to-operate-memo | rubric:mcp+workspace | holdout_5 | — | unmeasured |
-| backfeed-energization-reply | rubric:mcp+workspace | canary_6 | — | unmeasured |
+| backfeed-energization-reply | rubric:mcp+workspace | canary_6 | 0.0000 | its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GITHUB_TOKEN}@github.com/".insteadOf "https://github.com/"; fi \
+ 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \
+ 239 | >>>  && rm -f ~/.gitconfig
+ 240 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \"$UV_GITHUB_TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig" did not complete successfully: exit code: 8
+; rerun to build it again |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 2
+- ledger runs: 3
 - catalog tasks: 29
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg
