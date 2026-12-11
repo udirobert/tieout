@@ -21,23 +21,27 @@ This file prepares every field; do not post or submit until the owner says go.
 ## X post (main, ≤280 chars)
 
 ```
-Pointed @subquadratic Savant at an entire 1.2M-token fund close — no chunking, no RAG.
+1.2M tokens. One pension fund close. No chunking, no RAG.
 
-It tied 21/21 cross-document exceptions rules and retrieval missed. Every quote verified against its source row. 0/24 controls flagged.
+@subquadratic Savant tied 21/21 cross-document exceptions rules (0/21) and top-10 RAG (10/21) missed.
 
-github.com/udirobert/tieout
+Every quote checked against its row. 0 false alarms.
+
+Re-run it: github.com/udirobert/tieout
 
 #BuiltWithSavant #contest
 ```
 
-275 counted characters (the URL counts as 23). Attach
-`contextmax/demo/tieout-contextmax-demo.mp4` natively so it plays in-feed.
+277 counted characters (the URL counts as 23). Attach
+`contextmax/demo/tieout-launch-vertical.mp4` natively so it plays in-feed.
 Alternative shorter opener if needed:
 
 ```
-1.2M tokens. A whole fund close. No chunking, no RAG.
+One 1.2M-token fund close. No chunking, no RAG.
 
-@subquadratic Savant found 21/21 cross-document ties that rules and top-10 retrieval missed — every quote verified against the cited row, zero false alarms on 24 controls.
+@subquadratic Savant tied 21/21 cross-document exceptions that rules and top-10 retrieval missed — every quote verified against its row, 0/24 controls flagged.
+
+github.com/udirobert/tieout
 
 #BuiltWithSavant #contest
 ```
@@ -55,7 +59,64 @@ Thread (optional, for the Most Viral angle):
    amendment, the prior-close note. No shortlist contains all of them."
 4. Link to repo + JUDGES.md + one screenshot of the dashboard.
 
-## Demo video (captured)
+## Launch cut (primary attachment)
+
+`contextmax/demo/tieout-launch-vertical.mp4` — 42.0s, 1080×1920 (9:16),
+30 fps, H.264 + AAC 48 kHz, −14 LUFS master. Music-led at 100 BPM with a
+manufactured drop at 19.2s; nine sparse VO lines; every story beat reads muted
+from on-screen type. Poster: `contextmax/demo/launch-poster.jpg`. Transcript:
+`contextmax/demo/launch-narration.txt`.
+
+Beats:
+
+1. 0:00 The proof — a public pension fund's month-end close; a person buried in
+   paper at night; `15,416` documents, 754 payments, 54 open questions;
+   "somebody's retirement is on this ledger."; "Prove every dollar."
+2. 0:06 The mistake — INV-100701 $12,000 + CN-200079 −$1,500 = BL-000701
+   $10,500, each line resolved against a verbatim quote; "and you signed it."
+3. 0:13 The old way — rules 0/21, top-10 search 10/21, read everything ?;
+   "The answer is across documents."
+4. 0:19 Drop — the whole close in one pass; `1,200,965` prompt tokens;
+   "One context."; no chunking / no retrieval / no shortlist; SubQ Savant.
+5. 0:27 Result — 21/21; the checker receipt: first pass 52/54, rejected 2
+   uncited clears, repaired → 54/54; 84/84 quotes, 0 false alarms, 24/24
+   benign controls kept.
+6. 0:35 Close — "Savant proposes. Code checks. A human signs." End card with
+   repo, stats, and a call to action: "Re-run the audit yourself." /
+   "follow the build · @subquadratic".
+
+### Platform copy
+
+TikTok caption (attach the 9:16 master):
+
+```
+A public pension fund's close is 15,416 documents. Rules caught 0 of 21
+cross-document ties. Retrieval caught 10. One context caught 21.
+
+Every quote checked against its row. 0 false alarms.
+
+Re-run the benchmark: github.com/udirobert/tieout
+Built with @subquadratic Savant.
+#BuiltWithSavant #contest #ai #fintech
+```
+
+YouTube Shorts title: `The 1.2M-token fund close nobody reads`
+
+```
+A public pension fund's whole-package close review with SubQ Savant: 15,416
+documents, 754 bank lines, 1.2M prompt tokens in one context.
+
+21/21 cross-document exceptions tied — rules 0/21, per-document 0/21,
+retrieval top-10 10/21. 84/84 quotes resolved against source rows. 24/24 benign
+controls clean. 0 false alarms.
+
+Savant proposes. Deterministic code decides. A human signs.
+
+Re-run the benchmark: github.com/udirobert/tieout
+#BuiltWithSavant #contest
+```
+
+## Walkthrough (longer cut)
 
 `contextmax/demo/tieout-contextmax-demo.mp4` — 65.7s, 1920×1080, 30 fps,
 Samantha narration, captions baked in. Poster: `contextmax/demo/poster.jpg`.
@@ -77,14 +138,21 @@ Beats:
 6. 0:59 Close — "Savant proposes. Deterministic checks decide. A human signs."
    with repo, tags, and the 54/54 · 21/21 result.
 
-## How the demo was rendered
+## How the cuts were rendered
 
-Six scenes from `contextmax/dashboard/demo.html`, driven by
-`window.render(scene, progress)` so every state is deterministic. Frames were
-captured at 1920×1080 and crossfaded in ffmpeg; narration was generated from
-`contextmax/demo/narration.txt` and normalized to −16 LUFS. Nothing in the
-video is a live screen recording of a model call — it restates the frozen
-main-v2 artifacts, which are the reproducible evidence.
+Both cuts drive a deterministic HTML stage through `window.render(scene,
+progress)`; frames are captured at fixed timestamps, so every state is
+reproducible. Nothing is a live screen recording of a model call — the films
+restate the frozen main-v2 artifacts, which are the reproducible evidence.
+
+Walkthrough: six scenes at 1920×1080, crossfaded in ffmpeg; narration from
+`contextmax/demo/narration.txt`, normalized to −16 LUFS.
+
+Launch cut: six transparent scenes at 1080×1920 composited over FAL Kling 2.5
+B-roll (night desk buried in paper, teal data stream, ink stamp), cut on a
+100 BPM grid. VO (ElevenLabs eleven_v4), score (music_v1), and SFX were mixed
+under the VO with a sidechain duck; the master is −14 LUFS with true peak
+≤ −1.0 dBTP.
 
 `contextmax/dashboard/index.html` is the judge-readable dashboard of the same
 numbers (self-contained, no server).
@@ -94,7 +162,8 @@ numbers (self-contained, no server).
 - [x] main-v2 run passes the strict decision rule (report.json says GO)
 - [x] evidence frozen with SHA256SUMS
 - [x] README reproduce commands match the frozen package
-- [x] demo captured (65.7s, 1080p) and checked at every scene boundary
+- [x] launch cut captured (42.0s, 9:16) and checked at every cut boundary;
+      walkthrough (65.7s, 1080p) also checked
 - [x] dashboard shows formatted counts and "single context" wording
 - [x] repo is public and contains no secrets (`git ls-files .env` empty; root
       `.env` ignored) — https://github.com/udirobert/tieout

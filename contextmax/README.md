@@ -1,8 +1,10 @@
 # tieout Contextmaxxing entry
 
-Demo: [`demo/tieout-contextmax-demo.mp4`](demo/tieout-contextmax-demo.mp4)
-(65.7s, 1080p; poster `demo/poster.jpg`; transcript `demo/narration.txt`).
-Judge-readable dashboard: [`dashboard/index.html`](dashboard/index.html).
+Launch cut: [`demo/tieout-launch-vertical.mp4`](demo/tieout-launch-vertical.mp4)
+(42.0s, 1080×1920, 9:16; poster `demo/launch-poster.jpg`; transcript
+`demo/launch-narration.txt`). Longer walkthrough:
+[`demo/tieout-contextmax-demo.mp4`](demo/tieout-contextmax-demo.mp4) (65.7s,
+1080p). Judge-readable dashboard: [`dashboard/index.html`](dashboard/index.html).
 
 Whole-package close review, measured against the deterministic baselines the
 tieout product already ships.

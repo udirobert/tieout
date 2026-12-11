@@ -1,0 +1,11 @@
+tieout — launch cut v3 narration (42.0s, synthetic benchmark)
+
+00:02.0  Every month, a public pension fund must prove every dollar.
+00:06.9  Twelve thousand invoiced. Ten five hundred in the bank.
+00:10.9  Miss the credit note, and you sign wrong numbers.
+00:14.3  Rules catch none. Search catches ten of twenty-one.
+00:19.8  So Savant reads the whole close. One point two million tokens.
+00:27.6  Twenty-one of twenty-one. Every quote checked against its row.
+00:32.4  The checker said no to the first pass. Twice.
+00:35.7  Savant proposes. Code checks. You sign.
+00:39.5  It's all public. Re-run it.
