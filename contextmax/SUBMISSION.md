@@ -15,10 +15,16 @@ This file prepares every field; do not post or submit until the owner says go.
 | Project name | tieout — whole-package close review |
 | Short description (≤500 chars) | `tieout gives SubQ Savant an entire synthetic fund close — 15,416 documents, 754 bank lines, ~1.2M prompt tokens — in one context, then accepts a disposition only if every quoted span resolves in the cited row and the signed amounts tie. On a seeded benchmark, whole-package review tied 21/21 cross-document exceptions (rules 0/21, per-document 0/21, retrieval top-10 10/21) with 0/24 benign controls flagged and 0 verifier rejections. Savant proposes; deterministic code and a human decide.` (490 chars, fits) |
 | Public repo link | `https://github.com/udirobert/tieout` — **must be public before submitting** |
-| Link to X post | _(after posting)_ |
+| Link to X post | https://x.com/persidiandotcom/status/2131520632177197487 |
 | 18+ / rules checkbox | owner confirms |
 
 ## X post (main, ≤280 chars)
+
+Posted 2026-12-11 from **@persidiandotcom** (owner-authorized), 42s video
+attached natively:
+https://x.com/persidiandotcom/status/2131520632177197487
+Replies carry the verifier mechanism, the retrieval gap, repo + entry page, and
+the YouTube/TikTok links.
 
 ```
 1.2M tokens. One pension fund close. No chunking, no RAG.
@@ -179,8 +185,8 @@ numbers (self-contained, no server).
 - [x] dashboard shows formatted counts and "single context" wording
 - [x] repo is public and contains no secrets (`git ls-files .env` empty; root
       `.env` ignored) — https://github.com/udirobert/tieout
-- [ ] X post includes repo link + demo, tags `@subquadratic`,
-      `#BuiltWithSavant`, `#contest`
+- [x] X post posted 2026-12-11 from @persidiandotcom with repo link + 42s demo,
+      tagging `@subquadratic`, `#BuiltWithSavant`, `#contest`
 - [ ] form short description ≤500 chars
 - [ ] owner confirms identity fields, eligibility, and posting time
 
