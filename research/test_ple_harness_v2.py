@@ -87,6 +87,11 @@ fig_spec = importlib.util.spec_from_file_location("ple_figures", FIG_PATH)
 figures = importlib.util.module_from_spec(fig_spec)
 fig_spec.loader.exec_module(figures)
 
+WATCH_PATH = "/Users/udingethe/Dev/tieout/research/ple_budget_watch.py"
+watch_spec = importlib.util.spec_from_file_location("ple_budget_watch", WATCH_PATH)
+watch = importlib.util.module_from_spec(watch_spec)
+watch_spec.loader.exec_module(watch)
+
 
 class TestPleFigures(unittest.TestCase):
 
@@ -798,6 +803,78 @@ class TestEvidenceStatus(unittest.TestCase):
     status = asyncio.run(serve.evidence_status(session))
     self.assertIn("Evidence ledger status: MISSING", status)
     self.assertIn("skipped structured", status)
+
+
+class TestBudgetWatch(unittest.TestCase):
+
+  def test_compute_cost_uncached(self):
+    self.assertAlmostEqual(
+        watch.compute_cost_usd(1_000_000, 500_000, 0, 0.10, 0.50),
+        0.10 + 0.25,
+    )
+
+  def test_compute_cost_cached_default_conservative(self):
+    # cached_price=None defaults to input price (conservative accounting)
+    self.assertAlmostEqual(
+        watch.compute_cost_usd(1_000_000, 0, 400_000, 0.10, 0.50),
+        0.10,
+    )
+    self.assertAlmostEqual(
+        watch.compute_cost_usd(1_000_000, 0, 400_000, 0.10, 0.50, 0.02),
+        0.06 + 0.008,
+    )
+
+  def test_compute_cost_clamps(self):
+    self.assertAlmostEqual(
+        watch.compute_cost_usd(100, 50, 10_000, 0.10, 0.50, 0.02),
+        (0 * 0.10 + 100 * 0.02 + 50 * 0.50) / 1_000_000,
+    )
+    self.assertEqual(watch.compute_cost_usd(0, 0, 0, 0.10, 0.50), 0.0)
+
+  def test_completed_usage_trial_results(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      trial = Path(tmp, "attempt1", "jobs", "dev", "task-a__x")
+      trial.mkdir(parents=True)
+      (trial / "result.json").write_text(json.dumps({
+          "agent_result": {
+              "n_input_tokens": 1000,
+              "n_output_tokens": 200,
+              "n_cache_tokens": 300,
+          }
+      }))
+      self.assertEqual(
+          watch.completed_usage(tmp), (1000, 200, 300, 1)
+      )
+
+  def test_completed_usage_results_fallback(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      Path(tmp, "results.json").write_text(json.dumps({
+          "tasks": [
+              {"tokens": {"input": 500, "output": 50, "cached_input": 100}},
+              {"tokens": {"input": 700, "output": 70, "cached_input": 0}},
+          ]
+      }))
+      self.assertEqual(
+          watch.completed_usage(tmp), (1200, 120, 100, 2)
+      )
+
+  def test_completed_usage_empty(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      self.assertEqual(watch.completed_usage(tmp), (0, 0, 0, 0))
+
+  def test_parse_egress_bytes(self):
+    log = "\n".join([
+        json.dumps({"kind": "start", "bytes_up": 999}),
+        json.dumps({"kind": "allowed", "bytes_up": 50, "bytes_down": 50}),
+        json.dumps(
+            {"kind": "closed", "bytes_up": 100, "bytes_down": 900}
+        ),
+        json.dumps(
+            {"kind": "closed", "bytes_up": 40, "bytes_down": 60}
+        ),
+        "not json",
+    ])
+    self.assertEqual(watch.parse_egress_bytes(log), (140, 960))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""Provider-agnostic live budget watcher for PLE eval runs.
+
+Monitors a running `eval/run.py` process (by PID/PGID) and terminates its
+process group when estimated spend reaches a hard dollar cap. Cost combines:
+
+- completed-trial usage read from `result.json`/`results.json` inside the run
+  directory (provider-agnostic: works for Baseten, Nebius, Vertex, Anthropic)
+- in-flight usage estimated from live `plebench-egress` docker proxy byte
+  counters, converted to tokens with a conservative bytes-per-token factor
+
+Stdlib only; no paid API calls are ever made by this watcher.
+"""
+
+import argparse
+import glob
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+
+def compute_cost_usd(
+    input_tokens,
+    output_tokens,
+    cached_tokens,
+    input_price,
+    output_price,
+    cached_price=None,
+):
+  """Cost in USD for the given token counts and per-million prices."""
+  cached_p = input_price if cached_price is None else cached_price
+  cached = min(max(0, int(cached_tokens or 0)), max(0, int(input_tokens or 0)))
+  uncached = max(0, int(input_tokens or 0) - cached)
+  return (
+      uncached * input_price
+      + cached * cached_p
+      + max(0, int(output_tokens or 0)) * output_price
+  ) / 1_000_000.0
+
+
+def completed_usage(run_dir):
+  """Sums token usage across completed trials in a run directory.
+
+  Args:
+    run_dir: PLE eval run directory.
+
+  Returns:
+    `(input_tok, output_tok, cached_tok, n_completed_trials)`. Falls back to
+    `results.json` task token sums when no per-trial `result.json` exists.
+  """
+  run_dir = str(run_dir)
+  pattern = os.path.join(
+      run_dir, "attempt1", "jobs", "dev", "*", "result.json"
+  )
+  input_tok = output_tok = cached_tok = n = 0
+  seen = set()
+  for path in sorted(glob.glob(pattern)):
+    trial = os.path.dirname(path)
+    if trial in seen:
+      continue
+    seen.add(trial)
+    try:
+      with open(path) as fh:
+        data = json.load(fh)
+    except (OSError, ValueError):
+      continue
+    agent = data.get("agent_result") or {}
+    try:
+      input_tok += int(agent.get("n_input_tokens") or 0)
+      output_tok += int(agent.get("n_output_tokens") or 0)
+      cached_tok += int(agent.get("n_cache_tokens") or 0)
+      n += 1
+    except (TypeError, ValueError):
+      continue
+  if n:
+    return input_tok, output_tok, cached_tok, n
+  results_path = os.path.join(run_dir, "results.json")
+  try:
+    with open(results_path) as fh:
+      data = json.load(fh)
+  except (OSError, ValueError):
+    return 0, 0, 0, 0
+  for task in data.get("tasks", []):
+    tokens = task.get("tokens") or {}
+    try:
+      input_tok += int(tokens.get("input") or 0)
+      output_tok += int(tokens.get("output") or 0)
+      cached_tok += int(
+          tokens.get("cache") or tokens.get("cached_input") or 0
+      )
+      n += 1
+    except (TypeError, ValueError):
+      continue
+  return input_tok, output_tok, cached_tok, n
+
+
+def parse_egress_bytes(log_text):
+  """Sums `bytes_up`/`bytes_down` across `"closed"` egress log frames."""
+  up = down = 0
+  for line in (log_text or "").splitlines():
+    line = line.strip()
+    if not line.startswith("{"):
+      continue
+    try:
+      obj = json.loads(line)
+    except ValueError:
+      continue
+    if obj.get("kind") != "closed":
+      continue
+    try:
+      up += int(obj.get("bytes_up") or 0)
+      down += int(obj.get("bytes_down") or 0)
+    except (TypeError, ValueError):
+      continue
+  return up, down
+
+
+def active_egress_bytes():
+  """Sums live egress bytes across running `plebench-egress` containers."""
+  try:
+    ps = subprocess.run(
+        [
+            "docker", "ps", "--filter", "name=plebench-egress",
+            "--format", "{{.Names}}",
+        ],
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+  except (OSError, subprocess.SubprocessError):
+    return 0, 0
+  up = down = 0
+  for name in ps.stdout.split():
+    try:
+      logs = subprocess.run(
+          ["docker", "logs", name],
+          capture_output=True, text=True, timeout=15, check=False,
+      )
+    except (OSError, subprocess.SubprocessError):
+      continue
+    u, d = parse_egress_bytes((logs.stdout or "") + "\n" + (logs.stderr or ""))
+    up += u
+    down += d
+  return up, down
+
+
+def _utcnow():
+  return datetime.now(timezone.utc).isoformat()
+
+
+def _log(path, message):
+  with open(path, "a") as fh:
+    fh.write(f"{_utcnow()} {message}\n")
+
+
+def _terminate(pid, log):
+  """Escalates SIGINT -> SIGTERM -> SIGKILL on the watched process group."""
+  for sig, wait in (
+      (signal.SIGINT, 15), (signal.SIGTERM, 15), (signal.SIGKILL, 0),
+  ):
+    try:
+      os.killpg(pid, sig)
+    except (ProcessLookupError, PermissionError):
+      try:
+        os.kill(pid, sig)
+      except (ProcessLookupError, PermissionError):
+        return
+    _log(log, f"sent {signal.Signals(sig).name} to pgid/pid {pid}")
+    if wait:
+      deadline = time.monotonic() + wait
+      while time.monotonic() < deadline:
+        try:
+          os.kill(pid, 0)
+        except ProcessLookupError:
+          return
+        time.sleep(1)
+
+
+def main(argv=None):
+  parser = argparse.ArgumentParser(
+      description=(
+          "Provider-agnostic live budget watcher for PLE eval runs: "
+          "terminates the watched process group when estimated spend "
+          "reaches --cap-usd."
+      )
+  )
+  parser.add_argument(
+      "--pid", type=int, required=True,
+      help="process/PGID to monitor and terminate on cap",
+  )
+  parser.add_argument(
+      "--run-dir", type=str, required=True,
+      help="PLE eval run directory (e.g. /home/linuxuser/ple/runs/x)",
+  )
+  parser.add_argument(
+      "--cap-usd", type=float, required=True, help="hard dollar cap",
+  )
+  parser.add_argument(
+      "--input-price-per-million", type=float, required=True,
+  )
+  parser.add_argument(
+      "--output-price-per-million", type=float, required=True,
+  )
+  parser.add_argument(
+      "--cached-input-price-per-million", type=float, default=None,
+      help=(
+          "defaults to --input-price-per-million for conservative "
+          "accounting"
+      ),
+  )
+  parser.add_argument(
+      "--log", type=str, required=True,
+      help="append-only UTC timestamped log file",
+  )
+  parser.add_argument("--poll-sec", type=int, default=30)
+  parser.add_argument(
+      "--bytes-per-token", type=float, default=3.5,
+      help="conservative egress JSON bytes to tokens conversion",
+  )
+  parser.add_argument(
+      "--no-egress", action="store_true",
+      help="disable live docker egress estimation",
+  )
+  args = parser.parse_args(argv)
+
+  _log(
+      args.log,
+      f"watcher start pid={args.pid} cap={args.cap_usd} "
+      f"in_price={args.input_price_per_million} "
+      f"out_price={args.output_price_per_million} "
+      f"cached_price={args.cached_input_price_per_million} "
+      f"run_dir={args.run_dir}",
+  )
+  while True:
+    try:
+      os.kill(args.pid, 0)
+    except ProcessLookupError:
+      _log(args.log, f"watched pid {args.pid} exited — watcher done")
+      return 0
+    in_tok, out_tok, cached_tok, n_trials = completed_usage(args.run_dir)
+    completed_usd = compute_cost_usd(
+        in_tok, out_tok, cached_tok,
+        args.input_price_per_million,
+        args.output_price_per_million,
+        args.cached_input_price_per_million,
+    )
+    egress_up = egress_down = 0
+    inflight_usd = 0.0
+    if not args.no_egress:
+      egress_up, egress_down = active_egress_bytes()
+      inflight_usd = compute_cost_usd(
+          int(egress_up / args.bytes_per_token),
+          int(egress_down / args.bytes_per_token),
+          0,
+          args.input_price_per_million,
+          args.output_price_per_million,
+          args.cached_input_price_per_million,
+      )
+    total_usd = completed_usd + inflight_usd
+    _log(
+        args.log,
+        f"total_usd={total_usd:.6f} completed_usd={completed_usd:.6f} "
+        f"inflight_usd={inflight_usd:.6f} completed_trials={n_trials} "
+        f"in={in_tok} cached={cached_tok} out={out_tok} "
+        f"egress_up={egress_up} egress_down={egress_down}",
+    )
+    if total_usd >= args.cap_usd:
+      _log(
+          args.log,
+          f"cap reached: {total_usd:.6f} >= {args.cap_usd} — "
+          f"terminating pid {args.pid}",
+      )
+      _terminate(args.pid, args.log)
+      return 2
+    time.sleep(args.poll_sec)
+
+
+if __name__ == "__main__":
+  sys.exit(main())
