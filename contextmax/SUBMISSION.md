@@ -59,8 +59,17 @@ Thread (optional, for the Most Viral angle):
    ties even at top-10. A tie lives across the invoice, the credit note, the
    amendment, the prior-close note. No shortlist contains all of them."
 4. Link to repo + JUDGES.md + one screenshot of the dashboard.
+5. The 42s cut, if watching beats reading:
+   https://www.youtube.com/shorts/FB6BSFQH1FU ·
+   https://www.tiktok.com/@papajimjam/video/7718167641239604498
 
 ## Launch cut (primary attachment)
+
+Published 2026-12-11 (owner-authorized):
+
+- YouTube Shorts — https://www.youtube.com/shorts/FB6BSFQH1FU
+- TikTok (@papajimjam) — https://www.tiktok.com/@papajimjam/video/7718167641239604498
+- Entry page — https://udirobert.github.io/tieout/contextmax.html
 
 `contextmax/demo/tieout-launch-vertical.mp4` (local; gitignored) — 42.0s,
 1080×1920 (9:16), 30 fps, H.264 + AAC 48 kHz, −14.3 LUFS master. Music-led at
