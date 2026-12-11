@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>tieout — one close, one context</title>
+<meta name="description" content="A public pension fund's month-end close — 15,416 documents and 1.2M tokens read in one context. Savant proposes; deterministic code checks every quote; a human signs. 21/21 cross-document exceptions tied." />
+<meta property="og:title" content="tieout — one close, one context" />
+<meta property="og:description" content="15,416 documents. 1.2M tokens. One context. 21/21 cross-document exceptions tied; every quote checked against its row." />
+<meta property="og:image" content="assets/contextmax-poster.jpg" />
+<style>
+  :root {
+    --bg: #06090d;
+    --panel: #0b1118;
+    --ink: #f3f6f9;
+    --muted: #9aa4b1;
+    --dim: #626c79;
+    --teal: #2dd4bf;
+    --amber: #f5b64a;
+    --line: rgba(243, 246, 249, 0.12);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 18px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(900px 500px at 82% -10%, rgba(45, 212, 191, 0.10), transparent 60%),
+      radial-gradient(700px 460px at -8% 30%, rgba(245, 182, 74, 0.06), transparent 65%);
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+  .mark { font: 700 22px/1 var(--sans); letter-spacing: -0.04em; }
+  .mark b { color: var(--teal); }
+  nav { display: flex; gap: 18px; font: 500 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .kicker { font: 600 12px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin: 72px 0 22px; }
+  h1 { font: 400 68px/1.02 var(--serif); letter-spacing: -0.02em; margin: 0 0 22px; }
+  h1 em { font-style: italic; }
+  .lede { font: 400 22px/1.5 var(--sans); color: #c6cdd6; margin: 0 0 18px; max-width: 640px; }
+  .sub { font: 400 15px/1.6 var(--sans); color: var(--dim); margin: 0; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font: 400 34px/1.15 var(--serif); margin: 0 0 16px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .mono { font-family: var(--mono); }
+  .film { display: block; margin: 30px 0 0; text-decoration: none; }
+  .film img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 14px; }
+  .film .cap { display: flex; justify-content: space-between; gap: 14px; margin-top: 12px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+  .film .cap b { color: var(--amber); font-weight: 600; }
+  .stat { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 26px 0 0; }
+  .stat div { background: var(--panel); padding: 22px 24px; }
+  .stat b { display: block; font: 600 38px/1 var(--sans); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat span { display: block; margin-top: 8px; font: 400 12px/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .bars { margin: 28px 0 0; display: grid; gap: 18px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 16px; font: 500 13px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .bar-row .track { height: 12px; border-radius: 6px; background: #131a22; overflow: hidden; }
+  .bar-row .fill { height: 100%; border-radius: 6px; background: var(--dim); }
+  .bar-row.us .fill { background: var(--teal); box-shadow: 0 0 24px rgba(45, 212, 191, 0.35); }
+  .bar-row .val { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .receipt { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 22px 24px; font: 400 14px/1.7 var(--mono); color: var(--muted); }
+  .receipt b { color: var(--ink); font-weight: 600; }
+  .receipt .ok { color: var(--teal); }
+  .receipt .warn { color: var(--amber); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 22px; }
+  .cols h3 { font: 600 13px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
+  ul { margin: 0; padding-left: 18px; color: #c6cdd6; }
+  li { margin: 0 0 8px; }
+  code { font: 400 0.92em var(--mono); background: #10161e; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .links a { display: inline-block; padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font: 600 13px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .links a.primary { background: var(--amber); border-color: var(--amber); color: #12100a; }
+  .links a:hover { border-color: var(--muted); }
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--dim); font: 400 13px/1.7 var(--mono); }
+  footer a { color: var(--muted); text-decoration: none; }
+  @media (max-width: 620px) {
+    h1 { font-size: 46px; }
+    .lede { font-size: 19px; }
+    .stat { grid-template-columns: 1fr; }
+    .cols { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 96px 1fr 44px; font-size: 11px; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">tie<b>out</b></div>
+    <nav>
+      <a href="#film">Film</a>
+      <a href="#problem">Problem</a>
+      <a href="#measure">Measure</a>
+      <a href="#reproduce">Reproduce</a>
+      <a href="https://github.com/udirobert/tieout">Repo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="kicker">Contextmaxxing &middot; SubQ Savant</p>
+  <h1>One close.<br /><em>One context.</em></h1>
+  <p class="lede">A public pension fund closes 15,416 documents a month. Miss one credit note and you sign wrong numbers. This is a benchmark of reading the whole thing in a single pass — and refusing to accept a dollar that cannot be tied back to its row.</p>
+  <p class="sub">Synthetic package &middot; public data &middot; every number re-runnable from the repo.</p>
+
+  <a class="film" id="film" href="https://github.com/udirobert/tieout/tree/main/contextmax">
+    <img src="assets/contextmax-poster.jpg" alt="A public pension fund's month-end close: 15,416 documents, 754 payments, 54 open questions. Prove every dollar." />
+    <span class="cap"><span><b>42s</b> &middot; the launch cut</span><span>9:16 &middot; sound optional</span></span>
+  </a>
+
+  <section id="problem">
+    <h2>The mistake everyone makes</h2>
+    <p>A vendor invoices <span class="mono">$12,000</span>. A credit note for <span class="mono">−$1,500</span> lands separately. The bank shows <span class="mono">$10,500</span>. Read any one document and you clear <span class="mono">$12,000</span> against <span class="mono">$10,500</span> — or you miss the credit entirely.</p>
+    <p>Fund books are full of these. The answer is rarely inside one document; it is the tie between an invoice, a credit note, an amendment, and a prior-close note. Someone has to read the whole package, then prove each number.</p>
+  </section>
+
+  <section id="measure">
+    <h2>What the old tools catch</h2>
+    <p class="muted">Same package. Same answer key. 21 cross-document exceptions planted.</p>
+    <div class="bars">
+      <div class="bar-row"><span>Rules</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0/21</span></div>
+      <div class="bar-row"><span>Per-document</span><span class="track"><span class="fill" style="width:0%"></span></span><span class="val">0/21</span></div>
+      <div class="bar-row"><span>Retrieval top-10</span><span class="track"><span class="fill" style="width:47.6%"></span></span><span class="val">10/21</span></div>
+      <div class="bar-row us"><span>Whole package</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val">21/21</span></div>
+    </div>
+    <p class="muted" style="margin-top:22px">No shortlist contains all of them. Reading everything does.</p>
+  </section>
+
+  <section id="entry">
+    <h2>Savant reads the whole close</h2>
+    <p>One request: 15,416 documents and 754 bank lines, <b>1,200,965 prompt tokens</b> in a single context. No chunking, no retrieval, no shortlist. Savant proposes a disposition and an exact quote for every line.</p>
+    <p>Then the model stops mattering. A golden-blind verifier resolves each quote inside the cited row, sums the signed amounts, and checks the role-specific facts. A disposition is accepted only if the arithmetic ties. A human signs.</p>
+    <div class="receipt">
+      <div>queue <b>54</b> lines &middot; first pass <b>52/54</b></div>
+      <div class="warn">&#8627; checker rejected 2 uncited clears</div>
+      <div>&#8627; repaired &rarr; <span class="ok">54/54 accepted</span></div>
+      <div>quotes resolved <b>84/84</b> &middot; cross-document ties <b>21/21</b> &middot; benign controls <b>24/24</b> &middot; false alarms <b>0</b></div>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <h2>The receipt</h2>
+    <div class="stat">
+      <div><b>15,416</b><span>documents</span></div>
+      <div><b>754</b><span>bank lines</span></div>
+      <div><b>1,200,965</b><span>prompt tokens, one pass</span></div>
+      <div><b>21/21</b><span>cross-document ties</span></div>
+      <div><b>84/84</b><span>quotes resolved</span></div>
+      <div><b>0</b><span>false alarms</span></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Model <span class="mono">subq-savant-1.4</span> &middot; deterministic baselines <span class="mono">rules 0/21</span>, <span class="mono">per-document 0/21</span>, <span class="mono">retrieval 10/21</span>.</p>
+  </section>
+
+  <section id="reproduce">
+    <h2>Check it yourself</h2>
+    <p>The corpus is seeded and synthetic. The evidence, the answer key, the baselines, and the verifier are all in the repo. Re-run the benchmark and compare.</p>
+    <div class="cols">
+      <div>
+        <h3>Read</h3>
+        <ul>
+          <li><a href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Submission pack</a></li>
+          <li><a href="https://github.com/udirobert/tieout/blob/main/contextmax/JUDGES.md">Judge notes</a></li>
+          <li><a href="https://github.com/udirobert/tieout/tree/main/contextmax/evidence">Frozen evidence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Run</h3>
+        <ul>
+          <li><a href="https://github.com/udirobert/tieout/blob/main/contextmax/README.md">Benchmark + verifier</a></li>
+          <li><a href="https://github.com/udirobert/tieout/tree/main/contextmax/dashboard">Judge dashboard</a></li>
+          <li><a href="https://github.com/udirobert/tieout">github.com/udirobert/tieout</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="links">
+      <a class="primary" href="https://github.com/udirobert/tieout">Re-run the audit</a>
+      <a href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Read the claim</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    tieout &middot; human-reviewed close reconciliation &middot; built with SubQ Savant<br />
+    Synthetic benchmark (public pension fund, seeded generator). No client data.<br />
+    <a href="https://github.com/udirobert/tieout">Repo</a> &middot; <a href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Submission</a> &middot; <a href="https://x.com/subquadratic">@subquadratic</a>
+  </div>
+</footer>
+
+</body>
+</html>
