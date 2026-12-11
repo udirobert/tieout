@@ -57,8 +57,11 @@ Each Harness v2.1 component maps directly to a measured failure class rather tha
 
 - **Figure 2:** `research/data/ple-figures/fig2-score-vs-cost-pareto.svg` — Score vs. cost per task against public PLE reference baselines and the `0.138` prize floor.
 - **Token & cost engineering:**
-  - Surgical `edit_file` + line-bounded `read_file` + proactive `COMPACT_AT_TOKENS` compaction + pre-repair compaction at 60% threshold.
-  - Early evidence: `fire-test-validation-memo` reached `0.1971` at 2.58M input tokens (~$0.307 conservative uncached) vs `0.1394` at 4.85M input tokens ($0.573) in v1 — **+41% score at 47% fewer input tokens**.
+  - Surgical `edit_file` + line-bounded `read_file` + proactive `COMPACT_AT_TOKENS` compaction with `COMPACT_COOLDOWN_TURNS=12` (eliminating per-turn prefix-cache thrashing caught in T1) + strict `allows_optimization(plan)` gating (eliminating false optimization rounds on pure rubric tasks).
+  - Early evidence:
+    - `fire-test-validation-memo` on `gpt-oss-120b`: `0.1971` at 2.58M input tokens (~$0.307) vs `0.1394` at 4.85M input tokens ($0.573) in v1 — **+41% score at 47% fewer input tokens**.
+    - `wind-diaphragm-shear` on `gpt-oss-120b` v2.1 (`$0` pre-indexer): input tokens dropped **52%** (`2.39M → 1.14M`) and wall time dropped **55%** (`1,503s → 672s`, `$0.140`).
+    - `fire-test-validation-memo` on `glm-5.2` v2.2: `0.3702` (`77/208`, 30/48 criteria) exposed two ~60% token-burn bugs (false rubric optimization rounds + per-turn compaction thrashing), both fixed in v2.3 (`82161c1`).
   - Conservative cost accounting: provider billing reconciliation on Baseten confirmed cached input tokens were billed at list rate (`$0.10/1M`), so all internal plots report conservative uncached totals alongside cache share.
 - **Stochasticity & Stage 2 variance:** `[TBD: Insert 3x replicate mean/min/max on 3–4 representative tasks from T3.]`
 
@@ -66,12 +69,12 @@ Each Harness v2.1 component maps directly to a measured failure class rather tha
 
 ## 5. Cross-Model Generalizability (Rubric: 15 pts · ~300 words)
 
-Matched-slice evaluation across three distinct model families using identical Harness v2.1 code (only `model_api` switched):
+Matched-slice evaluation across three distinct model families using identical Harness v2.x code (only `model_api` switched):
 
-| Model | Family | Modality | Matched Canary Score | Mean Cost/Task | Key Scaling Finding |
+| Model | Family | Modality | Matched Canary Evidence (so far) | Mean Cost/Task | Key Scaling Finding |
 |---|---|---|---:|---:|---|
-| `google-cloud/gpt-oss-120b` | OpenAI open-weight | Text-only | `[TBD: T0.5/T1]` | `[TBD]` | Cheap plumbing/mechanics; hits causal & vision ceilings |
-| `google-cloud/glm-5.2` | Zhipu GLM | Text-only (1M ctx) | `[TBD: T1]` | `[TBD]` | `[TBD: extraction & reasoning lift vs gpt-oss]` |
+| `google-cloud/gpt-oss-120b` | OpenAI open-weight | Text-only | `fire`: `0.1971`; `wind`: `0.0000` | `$0.14–$0.31` | Cheap plumbing/mechanics; hits causal & 26-doc extraction ceiling |
+| `google-cloud/glm-5.2` | Zhipu GLM | Text-only (1M ctx) | `fire`: `0.3702` (77/208); `wind` draft-1 offline: `0.1556` (`O_raw=0.812`, `precision=1.0`, `recall_hard=0.606`) | `[TBD: T1b v2.3]` | Major causal & 26-doc extraction lift with `$0` pre-indexer |
 | `google-cloud/gemini-4-carbon` | Google Gemini 4 | Multimodal | `[TBD: T2]` | `[TBD]` | `[TBD: vision + Pareto efficiency]` |
 | `google-cloud/gemini-4-neon` | Google Gemini 4 | Multimodal | `[TBD: T2]` | `[TBD]` | `[TBD: peak score vs cost trade-off]` |
 

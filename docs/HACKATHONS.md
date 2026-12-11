@@ -1266,9 +1266,83 @@ and 12-request MCP handshake) and launched T0 (`gptoss-v2-t0`) on
   50-min run. Archetype tagging (`['rubric_memo']`), compaction, and deeper
   numeric verifier checks all fired cleanly. (Single draw; replicate discipline
   still applies.)
-- **`wind-diaphragm-shear`:** actively running under T0 cap.
-- **Operational blocker discovered on `backfeed-energization-reply`:** Harbor
-  image build failed (`nextcloud_browser/scripts/install.sh` with
-  `NEXTCLOUD_VERSION=31.0.10`, exit code 8), so Harbor skipped it as not run.
-  This affects the 12-task `rubric:mcp+workspace` family and needs a zero-cost
-  root-cause check before T1/T2 MCP runs.
+- **`wind-diaphragm-shear` (completed in T0):** `0.0000` (1,280s, 2.12M in /
+  88.6k out, total T0 Baseten spend **$0.542**). Adversarial verifier
+  eliminated v1's false PASS and caught the exact fatal gaps (missing `tiedown`
+  column + voided register), but the worker skipped `/tmp/ple_work/evidence.json`
+  (`rows_filed=2`, `recall_hard=0.030`, `precision=0.50`).
+- **Operational blocker root-caused on `backfeed-energization-reply`:** Harbor
+  image build failed (`nextcloud_browser/scripts/install.sh` exit code 8)
+  solely because `www.collaboraonline.com` returned **HTTP 500** on its GPG
+  keyring download. Auditing the other cached MCP tasks confirmed neither
+  `engineers-estimate-check` nor `footing-settlement-verification` depends on
+  Collabora.
+
+### Harness v2.1–v2.3, dedicated `ple-runner`, and T1 `glm-5.2` validation — 2026-12-11
+
+**Harness releases pushed to `thisyearnofear/ple-harness` (`master`):**
+- **`87035df` (v2.1):** deterministic `$0` workspace pre-indexer
+  (`WORKSPACE_INDEX_SCRIPT` → `/tmp/ple_work/workspace_index.json` +
+  `/tmp/ple_work/extracted/*.txt` injected before Turn 1), verifier
+  `evidence.json` presence check, bulleted/plural `archetypes` parsing.
+- **`618a7ed`:** added required Apache-2.0 `LICENSE` at commit root.
+- **`72a8e40` (v2.2):** strips `.zip:member`/`.zip!member` suffixes and
+  deduplicates in `deliverable_paths()`; adds general deterministic
+  register-sparsity lint (`<6` data rows in `*register*.{xlsx,csv}` across
+  `>=10` indexed project documents).
+- **`82161c1` (v2.3):** blocks optimization rounds on pure rubric tasks via
+  `allows_optimization(plan)`, adds cache-preserving compaction cooldown
+  (`COMPACT_COOLDOWN_TURNS=12`, 50% batch drop in `shorten()`), and adds
+  heading-tolerant strict `is_verifier_pass()`. Verified locally with
+  **71/71 unit tests** in `research/test_ple_harness_v2.py` (including
+  `ple_figures.py` and `ple_budget_watch.py`).
+
+**Infrastructure migration off `nuncio-vultr`:**
+- During T0.5 (`gptoss-v2.1-t05b` on `nuncio-vultr`), `wind-diaphragm-shear`
+  finished in **672s** at **$0.140** (**1.14M input tokens** — a **52% token
+  drop** vs v1's 2.39M, confirming the `$0` pre-indexer's efficiency gain,
+  while confirming `gpt-oss-120b`'s 26-doc reasoning ceiling at `0.0000`).
+- Building `engineers-estimate-check`'s multi-stage MCP image grew Docker build
+  cache past 42 GB on the shared 150 GB production box (`nuncio-vultr`). We
+  halted T0.5b cleanly (`$0.140` total), reclaimed build cache on `nuncio-vultr`
+  (**58 GB free**, zero services affected), and provisioned a dedicated Vultr
+  CPU runner using expiring Vultr credits ($122.22 expiring ~Dec 15):
+  - **`ple-runner`** (`149.28.50.36`, Vultr `vhp-8c-16gb`, New York): **8
+    High-Performance vCPUs · 15 GiB RAM (+8 GiB swap) · 328 GB NVMe** (241 GB
+    free after image builds), Ubuntu 24.04 LTS, Docker CE 29.10.2, Harbor
+    0.20.0, `litellm-proxy.service` (Baseten + Nebius, UFW-scoped to Docker
+    bridge `172.16.0.0/12 -> 4000`), and provider-agnostic
+    `ple_budget_watch.py` (`research/ple_budget_watch.py`).
+
+**T1 (`glm-v2.2-t1`, `google-cloud/glm-5.2` via Nebius + `gpt-oss-120b-judge`):**
+- `ple_budget_watch.py` enforced the **$35.00** conservative uncached cap
+  cleanly (`$35.15` → SIGINT/SIGTERM).
+- **`fire-test-validation-memo` (completed):** **`0.370192`** (**77/208**
+  weighted points, **30/48** criteria, 49 min, 14.67M in / 87% cached / 395k
+  out, `$22.27` conservative est.) — nearly **2x** `gpt-oss` v2 (`0.1971`) and
+  matching Flash's reference score (`0.370`), unlocking multiple 10-point
+  causal criteria. Trajectory autopsy exposed two ~60% token-burn bugs (false
+  rubric optimization rounds + per-turn compaction thrashing), both fixed in
+  **v2.3 (`82161c1`)**.
+- **`wind-diaphragm-shear` (terminated by cap mid-trial before verifier ran;
+  offline `$0` deterministic grade of captured 45.9 KB `submission.zip`):**
+  - **`paper_score`:** **`0.1556`** (already above the `0.138` Stage-2 prize
+    floor on Draft 1 before a single verifier/repair round; kept as `not run`
+    in `results.json`/`ple-ledger.json` for strict truthfulness).
+  - **`register`:** **31 judged + 23 neutral rows, 0 wrong rows, `precision =
+    1.000`, `recall_hard = 0.606`** (crushing Gate 1's `>0.4` target).
+  - **Physics & cost:** `installed_cost = $211,015.50` vs `$171,415.15` bound
+    (**`O_raw = 0.8123`**), `max_deflection_in = 0.479 in`, `mean_p = 0.3889`
+    (`O_raw` unpaid only because `feasible_all = False` with 11 remaining
+    checks unverified before termination).
+
+**Active run — T1b (`glm-v2.3-t1b` on `ple-runner`, Harness v2.3 `82161c1`):**
+- Clean snapshot `/root/ple-harness-v2.3-82161c1-glm-t1b` passed **`kit check`**
+  across all stages (`glm-5.2` via Nebius in 0.9s, smoke, 32-request MCP).
+- Running **`wind-diaphragm-shear` + `engineers-estimate-check`** (both images
+  reused, zero rebuild, 241 GB free) under a hard **$30.00** conservative cap
+  (`PLE_HARNESS_BUDGET_SEC=3600`, `COMPACT_AT_TOKENS=100000`,
+  `COMPACT_COOLDOWN_TURNS=12`, `JUDGE_MODEL=gpt-oss-120b`; eval `PID 191047`,
+  watcher `PID 192944`, completion watcher `PID 192945`). Next gate: Dec 16
+  Vertex AI frontier access for **T2** (`gemini-4-carbon` vs `gemini-4-neon` +
+  `view_image`).
