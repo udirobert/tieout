@@ -971,5 +971,162 @@ class TestBudgetWatch(unittest.TestCase):
     self.assertEqual(watch.parse_egress_bytes(log), (140, 960))
 
 
+def _plan(archetype=None, objective="none"):
+  parts = ["plan"]
+  if archetype:
+    parts.append(f"```archetype\n{archetype}\n```")
+  parts.append(f"```objective\n{objective}\n```")
+  return "\n".join(parts)
+
+
+class TestAllowsOptimization(unittest.TestCase):
+
+  def test_rubric_memo_with_objective_blocked(self):
+    self.assertFalse(
+        serve.allows_optimization(
+            _plan("rubric_memo", "|E| = |S - D|, normalized edit distance")
+        )
+    )
+
+  def test_rubric_mcp_with_objective_blocked(self):
+    self.assertFalse(
+        serve.allows_optimization(
+            _plan("rubric_mcp", "maximize records updated")
+        )
+    )
+
+  def test_none_variants_blocked(self):
+    for obj in ("none", "none (validation only)", "n/a"):
+      self.assertFalse(
+          serve.allows_optimization(_plan("checks_design_opt", obj)), obj
+      )
+
+  def test_design_opt_objective_allowed(self):
+    self.assertTrue(
+        serve.allows_optimization(
+            _plan("checks_design_opt", "minimize installed cost, USD")
+        )
+    )
+
+  def test_no_archetype_block_with_objective_allowed(self):
+    self.assertTrue(
+        serve.allows_optimization(_plan(None, "minimize installed cost"))
+    )
+
+
+class TestVerifierPass(unittest.TestCase):
+
+  def test_plain_and_emphasis_pass(self):
+    self.assertTrue(serve.is_verifier_pass("PASS"))
+    self.assertTrue(serve.is_verifier_pass("**PASS — objective: 123**"))
+    self.assertTrue(serve.is_verifier_pass("pass — all constraints met"))
+
+  def test_heading_above_pass(self):
+    self.assertTrue(serve.is_verifier_pass("## Audit Complete\n\nPASS"))
+
+  def test_rejects(self):
+    self.assertFalse(serve.is_verifier_pass(""))
+    self.assertFalse(serve.is_verifier_pass("   \n"))
+    self.assertFalse(
+        serve.is_verifier_pass("## Audit Complete\n\nPASS\n1. missing sheet")
+    )
+    self.assertFalse(serve.is_verifier_pass("1. failed to pass check"))
+    self.assertFalse(serve.is_verifier_pass("## Gaps\n\nFAIL\n1. thing"))
+
+
+class _FakeAgentMsg:
+
+  def __init__(self, tool_calls=None, content=None):
+    self.tool_calls = tool_calls
+    self.content = content
+
+  def model_dump(self, exclude_none=True):
+    d = {"role": "assistant"}
+    if self.tool_calls:
+      d["tool_calls"] = self.tool_calls
+    if self.content:
+      d["content"] = self.content
+    return d
+
+
+def _fake_reply(msg, prompt_tokens=120_000):
+  return types.SimpleNamespace(
+      usage=types.SimpleNamespace(
+          prompt_tokens=prompt_tokens,
+          completion_tokens=10,
+          prompt_tokens_details=None,
+      ),
+      choices=[
+          types.SimpleNamespace(message=msg, finish_reason="stop")
+      ],
+  )
+
+
+class AgentSession(FakeSession):
+
+  async def usage(self, *args, **kwargs):
+    pass
+
+
+class TestCompactCooldown(unittest.TestCase):
+
+  def test_shorten_fires_once_per_cooldown(self):
+    calls = {"shorten": [], "create": 0}
+
+    async def fake_create(**kwargs):
+      calls["create"] += 1
+      if calls["create"] <= 15:
+        return _fake_reply(_FakeAgentMsg(tool_calls=[{
+            "id": f"call-{calls['create']}",
+            "function": {"name": "bash", "arguments": "{}"},
+        }]))
+      return _fake_reply(_FakeAgentMsg(content="done"))
+
+    async def fake_run_tool(session, fn, pending_images=None, read_only=False):
+      return "result"
+
+    async def fake_shorten(session, messages):
+      calls["shorten"].append(calls["create"])
+      return True
+
+    saved = (
+        serve.COMPACT_AT_TOKENS,
+        serve.COMPACT_COOLDOWN_TURNS,
+        serve.run_tool,
+        serve.shorten,
+        serve.client,
+    )
+    serve.COMPACT_AT_TOKENS = 100_000
+    serve.COMPACT_COOLDOWN_TURNS = 12
+    serve.run_tool = fake_run_tool
+    serve.shorten = fake_shorten
+    serve.client = types.SimpleNamespace(
+        chat=types.SimpleNamespace(
+            completions=types.SimpleNamespace(create=fake_create)
+        )
+    )
+    try:
+      out = asyncio.run(
+          serve.agent(
+              AgentSession(),
+              [{"role": "user", "content": "go"}],
+              [],
+              0,
+          )
+      )
+    finally:
+      (
+          serve.COMPACT_AT_TOKENS,
+          serve.COMPACT_COOLDOWN_TURNS,
+          serve.run_tool,
+          serve.shorten,
+          serve.client,
+      ) = saved
+    self.assertEqual(out, "done")
+    # prompt stays >= COMPACT_AT_TOKENS every turn, yet shorten() fires at
+    # most once inside the 12-turn cooldown window
+    self.assertEqual(len(calls["shorten"]), 1)
+
+
 if __name__ == "__main__":
   unittest.main()
