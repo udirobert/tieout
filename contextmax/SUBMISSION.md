@@ -52,29 +52,47 @@ Thread (optional, for the Most Viral angle):
    amendment, the prior-close note. No shortlist contains all of them."
 4. Link to repo + JUDGES.md + one screenshot of the dashboard.
 
-## Demo storyboard (~60s, screen recording)
+## Demo video (captured)
 
-Needs owner approval to launch a browser/recording (Playwright is paused).
+`contextmax/demo/tieout-contextmax-demo.mp4` — 65.7s, 1920×1080, 30 fps,
+Samantha narration, captions baked in. Poster: `contextmax/demo/poster.jpg`.
+Transcript: `contextmax/demo/narration.txt`. Source stage:
+`contextmax/dashboard/demo.html` (six deterministic scenes rendered at 1080p).
 
-1. Title card: "1.2M tokens. 54 exceptions. No chunking."
-2. Dashboard header: 15,416 docs, 754 bank lines, 1,200,965 prompt tokens per pass, model
-   `subq-savant-1.4`, high effort.
-3. Comparison table: rules 30/54, per-document 27/54, retrieval top-10 37/54,
-   whole package 54/54 — pause on the cross-document row (0 / 0 / 10 / 21).
-4. Worked example (BL-000701 or selected): bank line, retrieval returned
-   nothing, whole-package match set, three exact quotes beside their source rows.
-5. Verifier badge: 54/54 accepted, 84/84 citations valid, 0 rejections. First pass was 52/54; one repair call fixed the two uncited clears.
-6. Control card: duplicate invoice not flagged.
-7. Close: "Savant proposes. Deterministic checks decide. A human signs."
+Beats:
 
-Capture from `contextmax/dashboard/index.html` (self-contained, no server) plus a
-terminal replay of `python -m contextmax report`.
+1. 0:00 Hero — 15,416 documents, 754 bank lines, 1,200,965 prompt tokens,
+   "no chunking, no retrieval"; propose → verify → human.
+2. 0:12 The catch — BL-000701 receipt; retrieval top-10 returns no complete
+   tie; invoice $12,000 + credit note −$1,500 = $10,500 (verified tie stamp).
+3. 0:21 Precision — 84/84 quotes resolved, 54/54 accepted, 24/24 controls;
+   quote shown against its source row; 52/54 → one bounded repair → 54/54.
+4. 0:37 Comparison — bars: rules 0/21, per-document 0/21, retrieval 10/21,
+   whole package 21/21; families missed by every baseline; 11 novel ties.
+5. 0:48 Controls — 24/24 benign controls kept; duplicate invoice cleared, not
+   flagged; 0 escapes.
+6. 0:59 Close — "Savant proposes. Deterministic checks decide. A human signs."
+   with repo, tags, and the 54/54 · 21/21 result.
+
+## How the demo was rendered
+
+Six scenes from `contextmax/dashboard/demo.html`, driven by
+`window.render(scene, progress)` so every state is deterministic. Frames were
+captured at 1920×1080 and crossfaded in ffmpeg; narration was generated from
+`contextmax/demo/narration.txt` and normalized to −16 LUFS. Nothing in the
+video is a live screen recording of a model call — it restates the frozen
+main-v2 artifacts, which are the reproducible evidence.
+
+`contextmax/dashboard/index.html` is the judge-readable dashboard of the same
+numbers (self-contained, no server).
 
 ## Pre-submit gates
 
 - [x] main-v2 run passes the strict decision rule (report.json says GO)
 - [x] evidence frozen with SHA256SUMS
 - [x] README reproduce commands match the frozen package
+- [x] demo captured (65.7s, 1080p) and checked at every scene boundary
+- [x] dashboard shows formatted counts and "single context" wording
 - [ ] repo is public and contains no secrets (check `.env` is ignored)
 - [ ] X post includes repo link + demo, tags `@subquadratic`,
       `#BuiltWithSavant`, `#contest`

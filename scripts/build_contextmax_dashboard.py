@@ -304,17 +304,17 @@ footer {{ margin-top:48px; color:var(--muted); font-size:13px;
 <p class="eyebrow">Subquadratic Contextmaxxing · tieout</p>
 <h1>Whole-package review found ties retrieval never returned — and every surviving tie quotes its source.</h1>
 <p class="lede">A fund-close exception is rarely explained by the row that raises
-it. This run gives <code>subq-savant-1.4</code> the complete close package in one
-request, then lets deterministic code — blind to the answer key — accept only
-proposals whose quoted spans resolve in the cited rows and whose signed amounts
-tie. A human still makes the call.</p>
+it. This run gives <code>subq-savant-1.4</code> the complete close package in a
+single context, then lets deterministic code — blind to the answer key — accept
+only proposals whose quoted spans resolve in the cited rows and whose signed
+amounts tie. A human still makes the call.</p>
 
 <div class="stats">
-<div class="stat"><b>{_esc(m['docs'])}</b><span>documents in the pack</span></div>
-<div class="stat"><b>{_esc(m['bank_lines'])}</b><span>bank statement lines</span></div>
+<div class="stat"><b>{m['docs']:,}</b><span>documents in the pack</span></div>
+<div class="stat"><b>{m['bank_lines']:,}</b><span>bank statement lines</span></div>
 <div class="stat"><b>{pass_prompt:,}</b><span>prompt tokens per pass</span></div>
 <div class="stat"><b>{_esc(len(pkg['queue']))}</b><span>open exception lines</span></div>
-<div class="stat"><b>{_esc(v['valid'])} / {_esc(v['valid'] + v['rejected'])}</b><span>proposals accepted / rejected</span></div>
+<div class="stat"><b>{_esc(v['valid'])} / {_esc(v['valid'] + v['rejected'])}</b><span>proposals accepted / total</span></div>
 <div class="stat"><b>{_esc(v['citation_valid'])} / {_esc(v['citation_checks'])}</b><span>citations valid</span></div>
 </div>
 

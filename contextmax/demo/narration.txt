@@ -1,0 +1,6 @@
+1|Fifteen thousand documents. Seven hundred fifty-four bank lines. One point two million tokens. No chunking, no retrieval. Savant reads the whole close at once.
+2|Here's the catch. The receipt ties an invoice to a credit note, two separate documents. Top-ten retrieval never returns both.
+3|Every quote must resolve in the cited row; signed amounts must sum. Eighty-four of eighty-four quotes check out. Fifty-four proposals accepted. Zero rejections. First pass missed two uncited clears; one repair fixed both.
+4|Rules and per-document: zero cross-document ties. Retrieval: ten of twenty-one. The whole package: twenty-one, eleven invisible to every baseline.
+5|Zero false alarms. Twenty-four benign controls, including a duplicate invoice and a planted prompt injection, all stay clear. Precision is the product.
+6|Savant proposes. Deterministic checks decide. A human signs.
