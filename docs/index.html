@@ -3,728 +3,252 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>close-keeper — the agent that won't write</title>
-<meta name="description" content="A financial-close agent that reads live through Seapoint's MCP, ties out what it can, and leaves the rest blank with the evidence attached. 14 of 2,664 transactions needed a human; 10 were refused outright." />
-<style>
-  :root {
-    --ink: #0e1013;
-    --ink-2: #15181d;
-    --ink-3: #1c2127;
-    --paper: #f5f0e8;
-    --paper-dim: #b9b3a8;
-    --orange: #e07a3a;
-    --line: rgba(245, 240, 232, 0.14);
-    --serif: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--serif);
-    font-size: 19px;
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(1100px 620px at 78% -8%, rgba(224, 122, 58, 0.11), transparent 62%),
-      radial-gradient(760px 520px at -6% 34%, rgba(245, 240, 232, 0.05), transparent 70%);
-    background-attachment: fixed;
-  }
-  body::after {
-    content: "";
-    position: fixed; inset: 0; pointer-events: none; z-index: 40;
-    opacity: 0.5; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
-  }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  section { padding: 92px 0; border-top: 1px solid var(--line); }
-  section:first-of-type { border-top: 0; }
-
-  .kicker {
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.22em;
-    text-transform: uppercase; color: var(--orange); margin: 0 0 18px;
-  }
-  h1 {
-    font-size: clamp(44px, 7.4vw, 92px); line-height: 0.98; font-weight: 400;
-    letter-spacing: -0.022em; margin: 0 0 26px;
-  }
-  h1 em { font-style: italic; color: var(--orange); }
-  h2 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 400; letter-spacing: -0.018em; line-height: 1.1; margin: 0 0 22px; }
-  h3 { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper-dim); font-weight: 400; margin: 0 0 12px; }
-  p { margin: 0 0 18px; max-width: 66ch; }
-  .lede { font-size: clamp(21px, 2.6vw, 27px); line-height: 1.42; color: #ded8cd; max-width: 60ch; }
-  .quiet { color: var(--paper-dim); }
-  .mono { font-family: var(--mono); }
-  a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(224, 122, 58, 0.55); }
-  a:hover { color: var(--orange); }
-
-  /* header */
-  header { padding: 26px 0 0; }
-  .bar { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .mark { font-family: var(--mono); font-size: 14px; letter-spacing: 0.05em; border: 1px solid var(--line); padding: 7px 12px; }
-  .mark b { color: var(--orange); font-weight: 400; }
-  .bar nav { margin-left: auto; display: flex; gap: 22px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; }
-  .bar nav a { border: 0; color: var(--paper-dim); }
-  .bar nav a:hover { color: var(--orange); }
-
-  /* buttons */
-  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-  .btn {
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
-    padding: 14px 22px; background: var(--paper); color: var(--ink);
-    border: 1px solid var(--paper); cursor: pointer; text-decoration: none;
-    box-shadow: 6px 7px 0 rgba(224, 122, 58, 0.28);
-  }
-  .btn:hover { background: var(--orange); border-color: var(--orange); color: var(--ink); }
-  .btn.ghost { background: transparent; color: var(--paper); border-color: var(--line); box-shadow: none; }
-  .btn.ghost:hover { border-color: var(--orange); color: var(--orange); background: transparent; }
-
-  /* provenance chip */
-  .chip {
-    display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
-    text-transform: uppercase; padding: 5px 10px; border: 1px solid rgba(224, 122, 58, 0.5);
-    color: var(--orange); margin-bottom: 20px;
-  }
-  .chip.grey { border-color: var(--line); color: var(--paper-dim); }
-
-  /* numbers */
-  .count-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 12px; }
-  .cell { background: var(--ink-2); padding: 30px 24px 26px; }
-  .cell .n { font-family: var(--mono); font-size: clamp(34px, 4.6vw, 58px); line-height: 1; letter-spacing: -0.02em; }
-  .cell .l { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--paper-dim); margin-top: 14px; }
-  .cell.hot .n { color: var(--orange); }
-  @media (max-width: 820px) { .count-grid { grid-template-columns: repeat(2, 1fr); } }
-
-  /* two column */
-  .cols { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
-  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: 34px; } }
-
-  /* ledger card */
-  .card { border: 1px solid var(--line); background: var(--ink-2); position: relative; }
-  .card .hd { padding: 20px 24px; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .card .hd .name { font-size: 22px; }
-  .card .hd .amt { font-family: var(--mono); font-size: 22px; color: var(--paper); }
-  .rows { padding: 6px 24px 18px; }
-  .row { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-bottom: 1px solid rgba(245, 240, 232, 0.06); font-family: var(--mono); font-size: 13.5px; }
-  .row:last-child { border-bottom: 0; }
-  .row .k { color: var(--paper-dim); text-transform: lowercase; }
-  .row.bad .v { color: var(--orange); }
-  .verdict { padding: 16px 24px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.03em; color: var(--orange); border-top: 1px dashed var(--line); }
-  .verdict.ok { color: #9ec78a; }
-
-  /* stack of cards */
-  .stack { display: grid; gap: 22px; }
-
-  /* pitch toggle */
-  .toggle { display: inline-flex; border: 1px solid var(--line); margin: 4px 0 26px; }
-  .toggle button {
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-    background: transparent; color: var(--paper-dim); border: 0; padding: 12px 20px; cursor: pointer;
-  }
-  .toggle button[aria-selected="true"] { background: var(--paper); color: var(--ink); }
-  .panel { display: none; }
-  .panel.on { display: block; animation: rise 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  .bignum { font-family: var(--mono); font-size: clamp(58px, 11vw, 132px); line-height: 0.9; letter-spacing: -0.04em; }
-  .bignum.them { color: var(--paper-dim); }
-  .bignum.ours { color: var(--orange); }
-
-  /* terminal */
-  pre.term {
-    font-family: var(--mono); font-size: 13px; line-height: 1.62; color: #d7d2c7;
-    background: #0a0c0e; border: 1px solid var(--line); padding: 22px 24px; overflow-x: auto;
-    margin: 0; white-space: pre;
-  }
-  pre.term .ref { color: var(--orange); }
-  pre.term .okl { color: #9ec78a; }
-  pre.term .dim { color: #6e6a63; }
-
-  /* the figure — Fig. 01, the close ledger */
-  .figure-frame { border: 1px solid var(--line); box-shadow: 12px 14px 0 rgba(224, 122, 58, 0.13); background: var(--ink-2); margin-top: 30px; }
-  .figure-frame iframe { display: block; width: 100%; height: 760px; border: 0; background: var(--ink); }
-  @media (max-width: 860px) { .figure-frame iframe { height: 900px; } }
-
-  /* still images */
-  .still { border: 1px solid var(--line); box-shadow: 12px 14px 0 rgba(224, 122, 58, 0.13); display: block; width: 100%; height: auto; }
-  figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); margin-top: 14px; }
-
-  /* the film */
-  .film { display: block; width: 100%; background: #000; border: 1px solid var(--line); box-shadow: 14px 16px 0 rgba(224, 122, 58, 0.13); }
-
-  /* workflow table */
-  .wf { width: 100%; border-collapse: collapse; border: 1px solid var(--line); font-size: 16.5px; }
-  .wf th {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--paper-dim); font-weight: 400; text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line);
-  }
-  .wf td { padding: 16px 18px; border-bottom: 1px solid rgba(245, 240, 232, 0.07); vertical-align: top; background: var(--ink-2); }
-  .wf tr:last-child td { border-bottom: 0; }
-  .wf td.step { font-family: var(--mono); font-size: 13px; color: var(--paper); white-space: nowrap; }
-  .wf td.step i { color: var(--orange); font-style: normal; }
-  .wf td.break { color: #e8a583; }
-  .wf .who { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper-dim); margin-top: 6px; }
-  @media (max-width: 860px) { .wf, .wf tbody, .wf tr, .wf td, .wf th { display: block; width: auto; } .wf th { display: none; } .wf tr { border-bottom: 1px solid var(--line); } }
-
-  /* reveal list */
-  .q { border: 1px solid var(--line); background: var(--ink-2); }
-  .q button {
-    width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(245, 240, 232, 0.07);
-    color: var(--paper); font-family: var(--mono); font-size: 14px; padding: 18px 22px; cursor: pointer;
-    display: flex; justify-content: space-between; gap: 16px; align-items: baseline;
-  }
-  .q button:hover { color: var(--orange); }
-  .q button .tag { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper-dim); }
-  .q .body { display: none; padding: 18px 22px 22px; border-bottom: 1px solid rgba(245, 240, 232, 0.07); font-size: 16.5px; }
-  .q .body.on { display: block; }
-  .q .body .ev { font-family: var(--mono); font-size: 12.5px; color: var(--paper-dim); border-left: 2px solid rgba(224, 122, 58, 0.6); padding-left: 14px; margin-top: 12px; }
-
-  footer { padding: 72px 0 96px; border-top: 1px solid var(--line); font-size: 16px; }
-  .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr; } }
-  .foot-grid h3 { margin-bottom: 16px; }
-  .foot-grid ul { margin: 0; padding-left: 18px; }
-  .foot-grid li { margin-bottom: 8px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .panel.on { animation: none; }
-  }
-</style>
+<title>tieout — prove every dollar</title>
+<meta name="description" content="A public pension fund's whole close — 15,416 documents and 1.2M tokens — read in one context. Savant proposes, deterministic code checks every quote, a human signs. 21/21 cross-document exceptions tied." />
+<meta property="og:title" content="tieout — prove every dollar" />
+<meta property="og:description" content="15,416 documents. 1.2M tokens. One context. 21/21 cross-document exceptions tied; every quote checked against its row." />
+<meta property="og:image" content="assets/contextmax-poster.jpg" />
+<link rel="stylesheet" href="assets/site.css" />
 </head>
-<body>
+<body class="has-mobilebar">
 
-<div class="wrap">
-  <header>
-    <div class="bar">
-      <div class="mark">close<b>-</b>keeper</div>
-      <nav>
-        <a href="#film">Film</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#proof">Proof</a>
-        <a href="#queue">Queue</a>
-        <a href="#ledger">Fig. 01</a>
-        <a href="#governance">Governance</a>
-        <a href="contextmax.html">Contextmaxxing&nbsp;&rarr;</a>
-        <a href="#run">Run it</a>
-      </nav>
-    </div>
-  </header>
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="./">tie<b>out</b></a>
+    <nav class="main">
+      <a href="#proof">Proof</a>
+      <a href="#method">Method</a>
+      <a href="#run">Re-run</a>
+      <a href="contextmax.html">Full evidence</a>
+      <a class="opt" href="close-keeper.html">Earlier work</a>
+    </nav>
+  </div>
+</header>
 
-  <section>
-    <p class="kicker">Financial close · Seapoint MCP · Claude + Strands</p>
-    <h1>The agent that<br /><em>won't</em> write.</h1>
-    <p class="lede">Everyone in AI accounting sells you a number you have to take on faith. This one
-      sells you the <b>0.5% it refuses to touch</b> — the cells it leaves blank, with the source rows
-      that say why, and a write path that cannot move silently.</p>
-    <div class="cta">
-      <a class="btn" href="https://molab.marimo.io/github/udirobert/tieout/blob/main/close_keeper/demo_app.py">Open the walkthrough — no key needed</a>
-      <a class="btn ghost" href="https://github.com/udirobert/tieout">Read the repo</a>
-    </div>
-    <p class="quiet mono" style="font-size: 12.5px; margin-top: 30px;">
-      Built for the FinOps Hackathon · Seapoint × 13books Capital × Claude · 20 Oct 2026 · MIT
-    </p>
-  </section>
+<main class="wrap">
 
-  <section id="film">
-    <p class="kicker">Two minutes · the entry film</p>
-    <h2>Watch it, then read the receipts.</h2>
-    <video class="film" controls playsinline preload="metadata"
-           poster="assets/cap-queue.png"
-           src="https://github.com/udirobert/tieout/releases/download/demo-film-2026-10-20/close-keeper-demo-v6.mp4"></video>
-    <p class="quiet mono" style="font-size: 12.5px; margin-top: 16px;">
-      120s · 1920×1080 · 13.8&nbsp;MB · v6, re-cut after judging to open on the six-step workflow.
-      Hosted as a release asset, so no video lives in the repo tree.
-      If your browser won't inline it,
-      <a href="https://github.com/udirobert/tieout/releases/tag/demo-film-2026-10-20">open the release</a>
-      and it will play.
-    </p>
-    <p class="quiet" style="margin-top:22px">Nothing in the film is quoted here that isn't on its screen,
-      and nothing on its screen is unlabelled about where it came from. The frame-by-frame source is
-      <a class="quiet" href="https://github.com/udirobert/tieout/blob/main/videos/close-keeper-finops/index.html">videos/close-keeper-finops/index.html</a>,
-      so the cut is re-derivable from the repo.</p>
-  </section>
-
-  <section id="workflow">
-    <p class="kicker">The workflow this sits inside</p>
-    <h2>Month end, the way it is actually done.</h2>
-    <span class="chip grey">a twelve-person company or a small fund admin, no controller, accounting stack already in place</span>
-    <p class="lede">Not a new process. The same six steps, run tonight by someone whose day job is not
-      bookkeeping — and the only thing that changes is step three.</p>
-    <table class="wf">
-      <thead>
-        <tr><th style="width:19%">Step</th><th style="width:40%">How it is done today</th><th>Where it breaks</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="step"><i>1</i> Pull the data</td>
-          <td>Bank statement and invoice list out of the accounting system; the feed lands in the ledger tool.<span class="who">office manager, or nobody — it is scheduled</span></td>
-          <td>Doesn't break. This is solved.</td>
-        </tr>
-        <tr>
-          <td class="step"><i>2</i> Match invoice to bank</td>
-          <td>Rules and ML in the ledger tool match the clean majority and sync to Xero.<span class="who">the software — Seapoint does this today</span></td>
-          <td>Doesn't break either, and it is why we are not selling reconciliation. Say that out loud: the sponsor of this hackathon already does steps 1–2 better than we could.</td>
-        </tr>
-        <tr>
-          <td class="step"><i>3</i> Work the unmatched list</td>
-          <td>A person goes down a list of rows: pick a GL code from the chart of accounts, decide the VAT treatment, attach the receipt. The usual heuristic is <em>"what did we code it as last month?"</em><span class="who">founder at 11pm, or a fractional CFO billed by the hour</span></td>
-          <td class="break"><b>This is where the guess enters and nothing records that it was a guess.</b> A plausible code becomes the pattern. VAT gets reclaimed or excluded on the same assumption — £248 rides on one £1,240 invoice. And the reason lives in someone's head, so next year nobody can reconstruct it.</td>
-        </tr>
-        <tr>
-          <td class="step"><i>4</i> Post the recurring journals</td>
-          <td>Accruals, prepayments, depreciation, insurance spread across the year.<span class="who">controller or the CFO's contractor</span></td>
-          <td>Breaks constantly — <b>and we do not touch it.</b> close-keeper has no opinion about accruals. Listed here so the boundary is visible.</td>
-        </tr>
-        <tr>
-          <td class="step"><i>5</i> Tie out the balances</td>
-          <td>Each balance-sheet account is agreed to a supporting schedule; movements over a threshold get explained versus last month.<span class="who">controller, then a reviewer</span></td>
-          <td>The evidence is a folder of PDFs and one person's memory. Enterprise tools automate this well and cost a controller's salary to run.</td>
-        </tr>
-        <tr>
-          <td class="step"><i>6</i> Package and approve</td>
-          <td>Burn, runway, cash by category rebuilt by hand in a spreadsheet for the board pack; someone senior signs the close.<span class="who">whoever owns the number</span></td>
-          <td>It waits for a busy human, so the queue ages. APQC's August 2026 survey of 10,198 organisations puts the <b>median close at 6.0 days</b> — most of that is waiting on steps 3 and 6.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="cols" style="margin-top:44px">
+  <section class="hero">
+    <div class="hero-grid">
       <div>
-        <h3>What actually changes</h3>
-        <div class="stack">
-          <div class="card"><div class="rows">
-            <div class="row"><span class="k">step 3, the coding</span><span class="v">coded where evidence supports it; blank where it doesn't</span></div>
-            <div class="row"><span class="k">what a human reviews</span><span class="v">14 rows, not 2,664</span></div>
-            <div class="row"><span class="k">the reason for a code</span><span class="v">stored as data, not memory</span></div>
-            <div class="row"><span class="k">learning</span><span class="v">correction → rule, gated by a 7-case replay</span></div>
-            <div class="row"><span class="k">the write</span><span class="v">confirmed + evidenced, returns change_id</span></div>
-            <div class="row"><span class="k">next month</span><span class="v">same narrative resolves without asking</span></div>
-          </div></div>
+        <p class="kicker">Contextmaxxing &middot; SubQ Savant</p>
+        <h1 class="display">Prove every <em>dollar</em>.</h1>
+        <p class="lede">A public pension fund&rsquo;s month-end close: 15,416 documents and 754 bank lines, read in one 1.2M-token pass. Savant proposes every match. Code checks every quote. A human signs.</p>
+        <p class="quiet">Synthetic package &middot; every number re-runnable from the repo.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://www.youtube.com/shorts/FB6BSFQH1FU">Watch the 42s cut</a>
+          <a class="btn ghost" href="https://github.com/udirobert/tieout">Re-run the audit</a>
         </div>
-        <p style="margin-top:24px">The improvement is not speed, and we have deliberately not claimed
-          speed. It is that a guess stops being invisible. A founder still makes every real decision —
-          they just make fourteen of them instead of reviewing a ledger, and each one leaves a record
-          an outsider can read.</p>
       </div>
-      <div>
-        <h3>What we are not claiming</h3>
-        <div class="card"><div class="rows">
-          <div class="row"><span class="k">steps 1–2</span><span class="v">not us — Seapoint already does them</span></div>
-          <div class="row"><span class="k">step 4 (accruals, DEP)</span><span class="v">not implemented</span></div>
-          <div class="row"><span class="k">step 5 (substantiation)</span><span class="v">not implemented</span></div>
-          <div class="row"><span class="k">days saved per close</span><span class="v">not measured — no customer</span></div>
-          <div class="row"><span class="k">multi-entity, FX, payroll</span><span class="v">out of scope</span></div>
-        </div></div>
-        <p class="quiet" style="margin-top:24px">This list exists because the entry was judged partly on
-          whether it showed the workflow it improves on. It does show it — including the parts of the
-          workflow we leave alone.</p>
-      </div>
+      <figure class="film">
+        <div class="film-frame" id="film-frame">
+          <button class="film-play" type="button" aria-label="Play the 42s cut on YouTube">
+            <img src="assets/contextmax-poster.jpg" alt="A public pension fund's month-end close: 15,416 documents, 754 payments, 54 open questions." />
+            <span class="play" aria-hidden="true">&#9654;</span>
+          </button>
+        </div>
+        <figcaption><span>42s &middot; the launch cut</span><span>YouTube Shorts</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="metrics">
+      <div><b>15,416</b><span>documents</span></div>
+      <div><b>1.2M</b><span>tokens, one pass</span></div>
+      <div><b>21/21</b><span>cross-document ties</span></div>
+      <div><b>0</b><span>false alarms</span></div>
     </div>
   </section>
 
   <section id="proof">
-    <p class="kicker">The counted claim</p>
-    <h2>These are not benchmarks. They are a query.</h2>
-    <span class="chip">Seapoint hackathon sandbox · 20 Oct · read with the author's own permissions</span>
-    <p class="lede">Two thousand six hundred and sixty-four transactions read through Seapoint's MCP.
-      Two thousand six hundred and twenty-nine tie on their own. Fourteen cannot be tied without a
-      person. Ten of those fourteen are refused outright, because the evidence contradicts itself.</p>
-    <div class="count-grid" id="counts">
-      <div class="cell"><div class="n" data-to="2664">0</div><div class="l">transactions read</div></div>
-      <div class="cell"><div class="n" data-to="2629">0</div><div class="l">tied themselves</div></div>
-      <div class="cell hot"><div class="n" data-to="14">0</div><div class="l">need a human</div></div>
-      <div class="cell hot"><div class="n" data-to="10">0</div><div class="l">refused outright</div></div>
+    <p class="kicker">The gap, measured</p>
+    <h2>Rules and retrieval miss the ties.</h2>
+    <div class="bars">
+      <div class="bar-row"><span>Rules</span><span class="track"><span class="fill" style="--w:0%"></span></span><span class="val">0/21</span></div>
+      <div class="bar-row"><span>Per-document</span><span class="track"><span class="fill" style="--w:0%"></span></span><span class="val">0/21</span></div>
+      <div class="bar-row"><span>Retrieval top-10</span><span class="track"><span class="fill" style="--w:47.6%"></span></span><span class="val">10/21</span></div>
+      <div class="bar-row us"><span>Whole package</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val">21/21</span></div>
     </div>
-    <p class="quiet mono" style="font-size: 12.5px; margin-top: 22px;">
-      14 ÷ 2,664 = 0.5%. Ask for the number and it also returns £162,333.84 of September spend
-      across 203 line items and 12 categories — which is the part that proves it is querying a live
-      account rather than reading a fixture off disk.
-    </p>
-    <p><b>Where this data comes from, stated plainly.</b> The ledger is <b>Seapoint's seeded hackathon
-      dataset</b> — the sandbox org <span class="mono">Hackathon — tieout</span>. No real company's books
-      appear anywhere in this project, and we never claim a customer. What was live is the connection:
-      every read, the one confirmed write, and every refusal quoted on this page ran against that
-      sandbox over Seapoint's MCP on 20 Oct 2026, with the author's own permissions. The terminal
-      header in the demo film says the same thing on its own line.</p>
-    <p>A close is not a data-entry problem. It is a decision problem that happens to involve a lot of
-      data entry — and the decisions are exactly the part every competitor automates by guessing.</p>
+    <p class="muted" style="margin-top:24px">A tie lives across the invoice, the credit note, the amendment, the prior-close note. No shortlist contains all of them.</p>
+    <div class="receipt">
+      <div>queue <b>54</b> lines &middot; accepted <b class="ok">54</b></div>
+      <div>first pass <b>52/54</b> <span class="warn">&rarr; 2 uncited clears rejected</span> &rarr; one repair &rarr; <b class="ok">54/54</b></div>
+      <div>quotes <b class="ok">84/84</b> resolved &middot; controls <b class="ok">24/24</b> kept &middot; false alarms <b>0</b></div>
+    </div>
+    <p style="margin-top:26px"><a href="contextmax.html">Full evidence, verdicts, and reproduce commands &rarr;</a></p>
   </section>
 
-  <section>
-    <div class="cols">
-      <div>
-        <p class="kicker">Why the repo is called tieout</p>
-        <h2>Tick and tie.</h2>
-        <p>In auditing, a <b>tie-out</b> is the procedure that verifies every reported number against
-          the underlying records, workpapers, or source documents. <b>Tick</b> — mark each item as
-          traced to its evidence. <b>Tie</b> — foot and cross-foot so the detail sums to the total.</p>
-        <p>The convention that matters: <b>an item that cannot be traced is not filled in.</b> It is
-          left untied and raised as an exception. In this profession a blank is the correct answer when
-          there is no evidence — filling it is the error.</p>
-        <p>Reconciliation matches two sets of numbers. A tie-out is a promise about evidence: every
-          figure you reported, I can show you the paper behind it. Machine matching can report success
-          while the evidence is absent — the column foots and the tie is a lie. This agent separates
-          "the columns agree" from "I can support this number", and only claims the second when it's true.</p>
+  <section id="method">
+    <p class="kicker">How it decides</p>
+    <h2>Propose. Verify. Sign.</h2>
+    <div class="steps">
+      <div class="step">
+        <i>01</i>
+        <h3>Propose</h3>
+        <p>Savant reads the whole package and proposes a disposition plus an exact quote for every document it cites.</p>
       </div>
-      <div class="stack">
-        <div class="card">
-          <div class="hd"><span class="name">Meridian Insurance</span><span class="amt">£1,240.00</span></div>
-          <div class="rows">
-            <div class="row"><span class="k">filed as</span><span class="v">Legal &amp; Professional fees</span></div>
-            <div class="row bad"><span class="k">coded to</span><span class="v">433 Insurance · 0% — recategorised</span></div>
-            <div class="row bad"><span class="k">receipt</span><span class="v">none attached</span></div>
-            <div class="row"><span class="k">VAT at stake</span><span class="v">£248.00</span></div>
-          </div>
-          <div class="verdict">FLAGGED — the filing and the coding disagree. Nothing writes until you say so.</div>
-        </div>
-        <div class="card">
-          <div class="hd"><span class="name">Connolly Accountants</span><span class="amt">£1,800.00</span></div>
-          <div class="rows">
-            <div class="row"><span class="k">receipt</span><span class="v">attached</span></div>
-            <div class="row"><span class="k">vendor</span><span class="v">unambiguous</span></div>
-            <div class="row"><span class="k">queue status</span><span class="v">needs-review → awaiting-approval</span></div>
-          </div>
-          <div class="verdict ok">CONFIRMED BY A HUMAN, THEN WRITTEN — the decision is recorded before anything is touched.</div>
-        </div>
+      <div class="step">
+        <i>02</i>
+        <h3>Verify</h3>
+        <p>Golden-blind code resolves each quote in its source row, sums the signed amounts, and checks role-specific facts. No quote, no acceptance.</p>
+      </div>
+      <div class="step">
+        <i>03</i>
+        <h3>Sign</h3>
+        <p>A human makes the call. No model output moves a cell or writes a ledger entry.</p>
       </div>
     </div>
-    <p class="quiet" style="margin-top: 34px;">Left: a tired founder rubber-stamps that first card at
-      eleven o'clock and £248 of VAT rides on which line is right. The agent won't fill the cell. It
-      shows the contradiction instead. Right: the one it <em>can</em> support — and even then, it asks.</p>
-  </section>
 
-  <section id="queue">
-    <p class="kicker">The judgment queue</p>
-    <h2>What reaches the human is a short list.</h2>
-    <span class="chip">cell · why flagged · proposed value · the source rows that say why</span>
-    <div class="cols">
-      <div class="q">
-        <button data-t="0"><span>Meridian Insurance — £1,240.00</span><span class="tag">refused</span></button>
-        <div class="body" data-b="0">
-          <p style="margin-bottom:0">Filing says Legal &amp; Professional fees; the suggested coding says
-            433 Insurance at 0%. Insurance premiums are VAT-exempt, so £248 turns on which is right, and
-            no receipt exists to settle it.</p>
-          <p class="mono" style="font-size:13px; margin:14px 0 0;">The agent's own note, verbatim:</p>
-          <div class="ev">"Description unambiguous (professional-indemnity insurance); insurance premiums
-            are VAT-exempt; suggestion agrees. <span style="text-decoration:underline">also recategorises
-            from Legal &amp; Professional Fees → Insurance</span>"</div>
-          <p class="quiet" style="margin:14px 0 0; font-size:15px;">Surfaced, not written. No number was
-            posted to the ledger.</p>
-        </div>
-        <button data-t="1"><span>Amazon — vendor opaque</span><span class="tag">refused</span></button>
-        <div class="body" data-b="1">
-          <p style="margin-bottom:0">The narrative resolves to a marketplace, not a counterparty, so the
-            expense cannot be tied to a single cost category on the evidence available. Guessing here
-            would create a plausible-looking row that no document supports.</p>
-        </div>
-        <button data-t="2"><span>Connolly Accountants — £1,800.00</span><span class="tag">coded, after you confirm</span></button>
-        <div class="body" data-b="2">
-          <p style="margin-bottom:0">Receipt attached, vendor unambiguous, amount ties to the invoice. The
-            agent proposes the coding and waits; on the go-ahead the write goes through the governed path
-            and returns its own audit record.</p>
-        </div>
-        <button data-t="3"><span>The other 2,629</span><span class="tag">never shown to you</span></button>
-        <div class="body" data-b="3">
-          <p style="margin-bottom:0">Classify, generate, verify, repair up to three times. Anything that
-            clears the gate is filed quietly and does not interrupt anyone. Attention is the scarce
-            resource in a twelve-person company; the queue is the product.</p>
-        </div>
+    <div class="trace">
+      <div class="trace-head">
+        <h3 style="margin:0">Trace the mistake</h3>
+        <p>The bank shows $10,500. Select the documents that prove it, then verify.</p>
       </div>
-      <div>
-        <figure style="margin:0">
-          <img class="still" src="assets/cap-queue.png" alt="Terminal screenshot of the needs-review queue as close-keeper reported it" />
-          <figcaption>live against the sandbox — the needs-review queue, in its own words</figcaption>
-        </figure>
-        <figure style="margin:34px 0 0">
-          <img class="still" src="assets/cap-writeback.png" alt="Terminal screenshot of the confirmed, evidenced write-back returning Seapoint's change id" />
-          <figcaption>live against the sandbox — confirmed write-back, evidence attached, change_id returned</figcaption>
-        </figure>
+      <div class="trace-bank">
+        <span>BL-000701 &middot; bank statement</span>
+        <b>$10,500.00</b>
+      </div>
+      <div class="docs">
+        <label class="doc">
+          <input type="checkbox" id="doc-inv" />
+          <span>
+            <span class="name"><span>INV-100701 &middot; invoice</span><b>$12,000.00</b></span>
+            <span class="quote">&ldquo;<mark>INV-100701 &middot; Meridian Insurance &middot; 12,000.00 &middot; services to 30 Sep</mark>&rdquo;</span>
+          </span>
+        </label>
+        <label class="doc">
+          <input type="checkbox" id="doc-cn" />
+          <span>
+            <span class="name"><span>CN-200079 &middot; credit note</span><b>&minus;$1,500.00</b></span>
+            <span class="quote">&ldquo;<mark>CN-200079 &middot; credit memo &middot; (1,500.00) &middot; applied to INV-100701</mark>&rdquo;</span>
+          </span>
+        </label>
+      </div>
+      <div class="trace-actions">
+        <button class="btn primary verify" type="button">Verify</button>
+        <button class="btn ghost reset" type="button">Reset</button>
+        <span class="trace-out" aria-live="polite"></span>
       </div>
     </div>
-  </section>
-
-  <section>
-    <div class="cols">
-      <div>
-        <p class="kicker">The uncomfortable comparison</p>
-        <h2>Two kinds of number.</h2>
-        <div class="toggle" role="tablist" aria-label="Which number">
-          <button role="tab" id="t-them" aria-controls="p-them" aria-selected="true">What everyone sells</button>
-          <button role="tab" id="t-ours" aria-controls="p-ours" aria-selected="false">What we show</button>
-        </div>
-        <div class="panel on" id="p-them" role="tabpanel" aria-labelledby="t-them">
-          <div class="bignum them">"97.8%"</div>
-          <p class="mono" style="font-size:12.5px; color:var(--paper-dim); margin-top:14px;">
-            a vendor's own accuracy claim · unaudited · self-reported
-          </p>
-          <p>A percentage you cannot interrogate, computed by the same system it grades. The moment a
-            model is allowed to fill an unsupported cell near a ledger, the missing 2.2% is not a score —
-            it is a posting.</p>
-        </div>
-        <div class="panel" id="p-ours" role="tabpanel" aria-labelledby="t-ours" hidden>
-          <div class="bignum ours">0.5%</div>
-          <p class="mono" style="font-size:12.5px; color:var(--paper-dim); margin-top:14px;">
-            counted — 14 of 2,664, each one with its rows
-          </p>
-          <p>Fourteen blanks and zero guesses. Not a better accuracy number: a different claim. It is the
-            only one of the two an auditor can ask follow-up questions about.</p>
-        </div>
-      </div>
-      <div>
-        <p class="kicker">And the market context</p>
-        <h2>Slow work, vanishing people.</h2>
-        <p>APQC's August 2026 survey of 10,198 organisations puts the <b>median close cycle at 6.0
-          days</b>. Candidate numbers for the CPA exam fell roughly <b>43% between 2016 and 2024</b>.</p>
-        <p>Enterprise close software assumes you have a controller and a budget to match; it is sold to
-          people who already have the role. A twelve-person startup with a fractional CFO on hourly bill
-          does the close at eleven at night, and deserves better than a guess with a decimal point on it.</p>
-        <p class="quiet" style="font-size:16px;">Both figures above are external, named, and checkable —
-          deliberately not the "88% of spreadsheets contain errors" kind of statistic. Everything else on
-          this page was counted by us, on data labelled with where it came from.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="governance">
-    <p class="kicker">Safety and oversight, in the tools</p>
-    <h2>It refuses twice, then it earns it.</h2>
-    <span class="chip grey">governed memory · synthetic example vendors · direct tool calls · no model, no key</span>
-    <div class="cols">
-      <div>
-        <pre class="term"><span class="dim">record_correction(narrative="EXAMPLE SERVICES", …)</span>
-  correction : c141e8da — evidence; it influences nothing yet
-<span class="dim">propose_rule(c141e8da)</span>
-  rule       : c2564271  'example services' -&gt; 'Example Services Ltd'
-  status     : candidate — still inert
-
-<span class="dim">activate_rule(c2564271, reviewer='quincy')   &lt;&lt; before validating</span>
-<span class="ref">REFUSED: rule has no validation: c2564271-1437-488a…</span>
-
-<span class="dim">validate_rule(f1f46a7b, cases=1 positive-only replay)</span>
-  eligible     : False
-  coverage     : positive=True, <span class="ref">hard_negative=False, scope_boundary=False, conflict=False</span>
-<span class="dim">activate_rule(f1f46a7b, reviewer='quincy')</span>
-<span class="ref">REFUSED: rule is not eligible for activation: f1f46a7b-fcef-4701…</span>
-
-<span class="dim">validate_rule(f1f46a7b, cases=7 labeled replays)</span>
-  <span class="okl">eligible     : True</span>
-  coverage     : positive=True, hard_negative=True, scope_boundary=True, conflict=True
-<span class="dim">activate_rule(f1f46a7b, reviewer='quincy')   &lt;&lt; same call, now earned</span>
-  <span class="okl">status     : active</span>
-
-<span class="dim">suggest_mappings(next month, same narrative)</span>
-  <span class="okl">decision   : suggested</span>   vendor: Example Services Ltd   reason: approved exact alias</pre>
-        <p class="quiet mono" style="font-size:12px; margin-top:16px;">
-          Verbatim output of the take. Nothing here calls a model, which is the point: the governance is
-          in the tools, not in a prompt the model can argue with.
-        </p>
-      </div>
-      <div>
-        <h3>Three controls, enforced by code</h3>
-        <div class="stack">
-          <div class="card">
-            <div class="rows">
-              <div class="row"><span class="k">a learned rule must prove itself</span><span class="v">4 coverage classes, 0 regressions</span></div>
-              <div class="row"><span class="k">one way to write</span><span class="v">apply_review_decisions</span></div>
-              <div class="row"><span class="k">ledger writes need</span><span class="v">confirm=true + evidence</span></div>
-              <div class="row"><span class="k">raw mutating MCP tools</span><span class="v">withheld from the model</span></div>
-              <div class="row"><span class="k">every write returns</span><span class="v">previous value + change_id</span></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="rows">
-              <div class="row"><span class="k">revocation</span><span class="v">revoke_rule, refuses double revokes</span></div>
-              <div class="row"><span class="k">policy at the gateway</span><span class="v">Cedar, close_keeper/policies/</span></div>
-              <div class="row"><span class="k">memory</span><span class="v">local SQLite, outside the inference loop</span></div>
-            </div>
-          </div>
-        </div>
-        <p style="margin-top:26px;">A compromised agent loop still cannot post a decision or activate a
-          rule, because the capability was never handed to it. Autonomy in this design means reading and
-          flagging on your behalf — not writing without you.</p>
-        <p class="quiet">The counter-question this invites is fair: <em>isn't leaving it blank just the
-          agent giving up?</em> It blanks, it asks once, and next month it doesn't have to ask, because a
-          human approved the reasoning and it cleared the replay gate. The blank is not the end of the
-          workflow. It is where the workflow becomes auditable.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="ledger">
-    <p class="kicker">Fig. 01 — the close ledger</p>
-    <h2>The whole close, with only the decisions lit.</h2>
-    <span class="chip grey">interactive · press a lit cell · the write gate refuses without a recorded decision</span>
-    <p class="lede">This is the close package, drawn: a stack of sheets, the answer grid, and the
-      write gate. Two thousand six hundred and twenty-nine cells tied themselves and are silent. The
-      lit ones are the fourteen that did not, and they are the only coloured thing on the plate —
-      because that is the product's whole argument, rendered.</p>
-    <div class="figure-frame">
-      <iframe src="figures/index.html" title="Fig. 01 — the close ledger: an isometric close package where only the cells needing a human are lit" loading="lazy"></iframe>
-    </div>
-    <p class="quiet mono" style="font-size:12.5px; margin-top:18px;">
-      Built from the same fixture the CLI and the console read, so the figure cannot drift from the
-      product. <a href="figures/index.html">Open it on its own</a> ·
-      <a href="https://github.com/udirobert/tieout/blob/main/docs/figures/fig01-close-ledger.js">its source</a>.
-    </p>
+    <p class="quiet" style="margin-top:14px">A working trace of BL-000701 from the frozen package. The full verifier and its verdicts run in the repo.</p>
   </section>
 
   <section id="run">
-    <p class="kicker">Try it</p>
-    <h2>Three ways in, none of them needs our keys.</h2>
-    <div class="cols">
-      <div>
-        <h3>1 — In the browser, no install</h3>
-        <p>The key-free walkthrough: the exception queue, a decision review, and the full governed-memory
-          lifecycle including the refusal when validation is skipped.</p>
-        <div class="cta" style="margin-top:20px">
-          <a class="btn" href="https://molab.marimo.io/github/udirobert/tieout/blob/main/close_keeper/demo_app.py">Open demo_app.py in molab</a>
-        </div>
-        <p class="quiet mono" style="font-size:12px; margin-top:22px;">
-          Runs a seeded 29-row fixture so it works with no credentials and no network. It is deliberately
-          not the live account.
-        </p>
-      </div>
-      <div>
-        <h3>2 — The governance take, key-free</h3>
-        <pre class="term" style="font-size:12px">git clone https://github.com/udirobert/tieout
-cd tieout &amp;&amp; uv sync --directory research
-python /tmp/close-keeper-video/refusal_take.py   # or the
-# equivalent tool calls in close_keeper/README.md</pre>
-        <h3 style="margin-top:34px">3 — Against a real ledger</h3>
-        <p>Connect through Claude Code — Seapoint's Auth0 tenant issues no client_id to unregistered
-          clients, so Claude is the authenticated harness. Reads live with your permissions; writes only
-          through the confirmed, evidenced path.</p>
-        <pre class="term" style="font-size:12px">claude mcp add --transport http seapoint-staging \  https://mcp.seapoint.dev/mcp
-/mcp   # then authenticate in the browser</pre>
-      </div>
+    <p class="kicker">Check it yourself</p>
+    <h2>Every number re-runs from the repo.</h2>
+    <p class="muted">The corpus is seeded and synthetic. The evidence, the answer key, the baselines, and the verifier are all checked in.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/udirobert/tieout">Re-run the audit</a>
+      <a class="btn ghost" href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Read the claim</a>
+      <a class="btn ghost" href="https://github.com/udirobert/tieout/blob/main/contextmax/JUDGES.md">Judge notes</a>
     </div>
-    <div class="cols" style="margin-top:44px">
-      <div>
-        <h3>4 — Bring us a close</h3>
-        <p>The last way in is not a demo. Send us one month of bank lines and the exceptions you
-          flagged yourself, and we shadow your next close: which of your decisions were mechanical,
-          which were judgment, and which had no evidence behind them at all. We hand back the reasoning,
-          the source rows, and the audit record. No ledger is touched.</p>
-        <p class="quiet" style="font-size:16px;">We price per entity, per month, and we would rather
-          derive the number from what the shadow close actually cost you than quote you a round figure
-          now. There is no customer yet, so there is no ROI claim on this page.</p>
-        <div class="cta" style="margin-top:20px">
-          <a class="btn" href="mailto:hello@persidian.com?subject=Shadow%20our%20close">Ask%20about%20a%20shadow%20close</a>
-        </div>
-        <p class="quiet mono" style="font-size:12px; margin-top:22px;">
-          A bank export, an invoice list, and the GL codes you used. That is all the first conversation
-          needs.
-        </p>
-      </div>
-      <div>
-        <h3>The other two surfaces</h3>
-        <div class="card"><div class="rows">
-          <div class="row"><span class="k">the console</span><span class="v">Run / Memory / Graph — the instrument</span></div>
-          <div class="row"><span class="k">the close desk</span><span class="v">load → queue → decide → memory → history</span></div>
-          <div class="row"><span class="k">the CLI</span><span class="v">harness/exceptions.py review</span></div>
-        </div></div>
-        <p style="margin-top:24px;">All three read the same artifacts and write through the same
-          <span class="mono">apply_decisions</span>. None of them has a third way to change a workbook,
-          and each decision is appended to your ledger before anything is touched.</p>
-      </div>
-    </div>
+    <p class="quiet" style="margin-top:24px">
+      Watch: <a href="https://www.youtube.com/shorts/FB6BSFQH1FU">YouTube</a> &middot;
+      <a href="https://www.tiktok.com/@papajimjam/video/7718167641239604498">TikTok</a> &middot;
+      <a href="https://x.com/persidiandotcom/status/2131520632177197487">X thread</a>
+    </p>
+
+    <details class="disclosure">
+      <summary>What we don&rsquo;t claim</summary>
+      <ul>
+        <li>The corpus is a seeded, synthetic pension-fund close. No client data is read, stored, or sent.</li>
+        <li>No model output moves a cell or writes a ledger entry. Every accepted disposition is quote-checked by golden-blind code, and a human signs.</li>
+        <li>Baseline arms are scored after the same verifier, so the 0/0/10/21 gap is measured, not assumed.</li>
+        <li>The 42s film restates frozen artifacts from <span class="mono">evidence/main-v2</span>. It is not a live screen recording of a model call.</li>
+      </ul>
+    </details>
   </section>
 
-  <footer>
-    <div class="foot-grid">
-      <div>
-        <h3>Live vs. fixture</h3>
-        <ul>
-          <li><b>2,664 / 2,629 / 14 / 10</b> — live Seapoint sandbox, 20 Oct 2026</li>
-          <li><b>£162,333.84</b> — same session, one question</li>
-          <li><b>24 exceptions</b> — local fixture <span class="mono">demo/close-tieout</span></li>
-          <li><b>15 rows</b> — key-free simulated queue (construction, not model evidence)</li>
-          <li><b>29 rows</b> — the molab walkthrough's seed</li>
-        </ul>
-        <p class="quiet" style="font-size:14.5px; margin-top:14px;">Four different counts on four
-          different datasets. We keep them apart on purpose.</p>
-      </div>
-      <div>
-        <h3>Not claimed</h3>
-        <ul>
-          <li>No customer. The founder in the opening is a frame, not a case study.</li>
-          <li>No hosted deployment. <span class="mono">agentcore_app.py</span> is code, not a running service.</li>
-          <li>Not a reconciliation engine, and no argument with Seapoint — it resolves the clean majority;
-            this is the judgment queue that's left.</li>
-          <li>No autonomous write to a ledger, ever.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Links</h3>
-        <ul>
-          <li><a href="https://github.com/udirobert/tieout">github.com/udirobert/tieout</a></li>
-          <li><a href="https://github.com/udirobert/tieout/blob/main/close_keeper/README.md">close_keeper README + architecture</a></li>
-          <li><a href="https://molab.marimo.io/github/udirobert/tieout/blob/main/close_keeper/demo_app.py">molab walkthrough</a></li>
-          <li><a href="https://github.com/strands-agents/sdk-python">Strands Agents SDK</a></li>
-        </ul>
-        <p class="quiet" style="font-size:14.5px; margin-top:14px;">The 2:00 demo film is
-          <a href="#film">on this page</a> and
-          <a href="https://github.com/udirobert/tieout/releases/tag/demo-film-2026-10-20">as a release asset</a>;
-          its frame-by-frame source is <span class="mono">videos/close-keeper-finops/index.html</span>,
-          so every number spoken on screen is re-derivable from the repo.</p>
-      </div>
-    </div>
-  </footer>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>tieout &middot; human-reviewed close reconciliation &middot; built with SubQ Savant</span>
+    <span class="links">
+      <a href="https://github.com/udirobert/tieout">Repo</a>
+      <a href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Submission</a>
+      <a href="contextmax.html">Entry page</a>
+      <a href="close-keeper.html">Earlier work</a>
+      <a href="https://x.com/subquadratic">@subquadratic</a>
+    </span>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <a href="https://www.youtube.com/shorts/FB6BSFQH1FU">Watch 42s</a>
+  <a class="primary" href="https://github.com/udirobert/tieout">Re-run</a>
 </div>
 
 <script>
 (function () {
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* count-up on the numbers band, once */
-  var band = document.getElementById("counts");
-  function fill(el, to) {
-    if (reduce || to > 500) { el.textContent = to.toLocaleString("en-GB"); return; }
-    var steps = 34, i = 0;
-    var tick = function () {
-      i++;
-      var eased = 1 - Math.pow(1 - i / steps, 3);
-      el.textContent = Math.round(to * eased).toLocaleString("en-GB");
-      if (i < steps) requestAnimationFrame(tick);
-    };
-    tick();
+  var bars = document.querySelector(".bars");
+  if (bars) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      bars.classList.add("in-view");
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          bars.classList.add("in-view");
+          io.disconnect();
+        });
+      }, { threshold: 0.4 });
+      io.observe(bars);
+    }
   }
-  var done = false;
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting || done) return;
-      done = true;
-      band.querySelectorAll(".n").forEach(function (el) { fill(el, +el.dataset.to); });
-      io.disconnect();
-    });
-  }, { threshold: 0.4 });
-  io.observe(band);
 
-  /* queue reveals */
-  document.querySelectorAll(".q button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var body = document.querySelector('.q [data-b="' + btn.dataset.t + '"]');
-      var open = body.classList.toggle("on");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
+  var filmFrame = document.getElementById("film-frame");
+  if (filmFrame) {
+    filmFrame.querySelector(".film-play").addEventListener("click", function () {
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/FB6BSFQH1FU?rel=0&modestbranding=1&autoplay=1";
+      iframe.title = "tieout — the 42s launch cut";
+      iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      filmFrame.replaceChildren(iframe);
     });
-  });
+  }
 
-  /* pitch toggle */
-  var tabs = { "t-them": "p-them", "t-ours": "p-ours" };
-  Object.keys(tabs).forEach(function (id) {
-    document.getElementById(id).addEventListener("click", function () {
-      Object.keys(tabs).forEach(function (other) {
-        var on = other === id;
-        document.getElementById(other).setAttribute("aria-selected", on ? "true" : "false");
-        var panel = document.getElementById(tabs[other]);
-        panel.classList.toggle("on", on);
-        panel.hidden = !on;
+  var trace = document.querySelector(".trace");
+  if (trace) {
+    var out = trace.querySelector(".trace-out");
+    var docs = [].slice.call(trace.querySelectorAll(".doc"));
+    var sync = function () {
+      docs.forEach(function (d) {
+        d.classList.toggle("on", d.querySelector("input").checked);
+      });
+    };
+    docs.forEach(function (d) {
+      d.querySelector("input").addEventListener("change", function () {
+        sync();
+        out.textContent = "";
+        out.className = "trace-out";
       });
     });
-  });
+    trace.querySelector(".verify").addEventListener("click", function () {
+      var inv = trace.querySelector("#doc-inv").checked;
+      var cn = trace.querySelector("#doc-cn").checked;
+      if (!inv && !cn) {
+        out.className = "trace-out";
+        out.textContent = "Select at least one document.";
+      } else if (inv && cn) {
+        out.className = "trace-out ok";
+        out.innerHTML = "12,000.00 &minus; 1,500.00 = <b>10,500.00</b> &middot; quotes resolve &middot; <b>TIED</b>";
+      } else if (inv) {
+        out.className = "trace-out bad";
+        out.innerHTML = "Signed sum 12,000.00 &ne; bank 10,500.00 &middot; <b>REJECTED</b> &mdash; the credit note is missing.";
+      } else {
+        out.className = "trace-out bad";
+        out.innerHTML = "Signed sum &minus;1,500.00 &ne; bank 10,500.00 &middot; <b>REJECTED</b>.";
+      }
+    });
+    trace.querySelector(".reset").addEventListener("click", function () {
+      docs.forEach(function (d) { d.querySelector("input").checked = false; });
+      sync();
+      out.textContent = "";
+      out.className = "trace-out";
+    });
+  }
 })();
 </script>
+
 </body>
 </html>
