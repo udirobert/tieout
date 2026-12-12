@@ -4,10 +4,31 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>tieout — prove every dollar</title>
-<meta name="description" content="A public pension fund's whole close — 15,416 documents and 1.2M tokens — read in one context. Savant proposes, deterministic code checks every quote, a human signs. 21/21 cross-document exceptions tied." />
+<meta name="description" content="A synthetic public pension fund's month-end close — 15,416 documents and 1.2M tokens read in one context. Savant proposes; deterministic code checks every quote; a human signs. 21/21 cross-document exceptions tied." />
+<link rel="canonical" href="https://udirobert.github.io/tieout/" />
+<meta name="theme-color" content="#06090d" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="tieout" />
+<meta property="og:url" content="https://udirobert.github.io/tieout/" />
 <meta property="og:title" content="tieout — prove every dollar" />
 <meta property="og:description" content="15,416 documents. 1.2M tokens. One context. 21/21 cross-document exceptions tied; every quote checked against its row." />
-<meta property="og:image" content="assets/contextmax-poster.jpg" />
+<meta property="og:image" content="https://udirobert.github.io/tieout/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="tieout — Prove every dollar. 15,416 documents, 1.2M prompt tokens, 21/21 cross-document ties." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="tieout — prove every dollar" />
+<meta name="twitter:description" content="15,416 documents. 1.2M tokens. One context. 21/21 cross-document exceptions tied; every quote checked against its row." />
+<meta name="twitter:image" content="https://udirobert.github.io/tieout/assets/og.jpg" />
+<meta name="twitter:image:alt" content="tieout — Prove every dollar. 15,416 documents, 1.2M prompt tokens, 21/21 cross-document ties." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"tieout","description":"Human-reviewed month-end close reconciliation: a model proposes, deterministic code resolves every quoted span, a human signs.","url":"https://udirobert.github.io/tieout/","codeRepository":"https://github.com/udirobert/tieout","license":"https://github.com/udirobert/tieout/blob/main/LICENSE"}
+</script>
 <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body class="has-mobilebar">
@@ -19,8 +40,8 @@
       <a href="#proof">Proof</a>
       <a href="#method">Method</a>
       <a href="#run">Re-run</a>
-      <a href="contextmax.html">Full evidence</a>
-      <a class="opt" href="close-keeper.html">Earlier work</a>
+      <a href="evidence.html">Evidence</a>
+      <a class="opt" href="close-keeper.html">close-keeper</a>
     </nav>
   </div>
 </header>
@@ -30,23 +51,23 @@
   <section class="hero">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Contextmaxxing &middot; SubQ Savant</p>
+        <p class="kicker">Month-end close &middot; verified ties</p>
         <h1 class="display">Prove every <em>dollar</em>.</h1>
         <p class="lede">A public pension fund&rsquo;s month-end close: 15,416 documents and 754 bank lines, read in one 1.2M-token pass. Savant proposes every match. Code checks every quote. A human signs.</p>
         <p class="quiet">Synthetic package &middot; every number re-runnable from the repo.</p>
         <div class="actions">
-          <a class="btn primary" href="https://www.youtube.com/shorts/FB6BSFQH1FU">Watch the 42s cut</a>
+          <a class="btn primary" href="https://www.youtube.com/shorts/FB6BSFQH1FU">Watch the 42s film</a>
           <a class="btn ghost" href="https://github.com/udirobert/tieout">Re-run the audit</a>
         </div>
       </div>
       <figure class="film">
         <div class="film-frame" id="film-frame">
-          <button class="film-play" type="button" aria-label="Play the 42s cut on YouTube">
-            <img src="assets/contextmax-poster.jpg" alt="A public pension fund's month-end close: 15,416 documents, 754 payments, 54 open questions." />
+          <button class="film-play" type="button" aria-label="Play the 42s film on YouTube">
+            <img src="assets/poster.jpg" alt="A public pension fund's month-end close: 15,416 documents, 754 payments, 54 open questions." />
             <span class="play" aria-hidden="true">&#9654;</span>
           </button>
         </div>
-        <figcaption><span>42s &middot; the launch cut</span><span>YouTube Shorts</span></figcaption>
+        <figcaption><span>42s &middot; the film</span><span>YouTube Shorts</span></figcaption>
       </figure>
     </div>
 
@@ -73,7 +94,7 @@
       <div>first pass <b>52/54</b> <span class="warn">&rarr; 2 uncited clears rejected</span> &rarr; one repair &rarr; <b class="ok">54/54</b></div>
       <div>quotes <b class="ok">84/84</b> resolved &middot; controls <b class="ok">24/24</b> kept &middot; false alarms <b>0</b></div>
     </div>
-    <p style="margin-top:26px"><a href="contextmax.html">Full evidence, verdicts, and reproduce commands &rarr;</a></p>
+    <p style="margin-top:26px"><a href="evidence.html">Full evidence, verdicts, and reproduce commands &rarr;</a></p>
   </section>
 
   <section id="method">
@@ -137,8 +158,8 @@
     <p class="muted">The corpus is seeded and synthetic. The evidence, the answer key, the baselines, and the verifier are all checked in.</p>
     <div class="actions">
       <a class="btn primary" href="https://github.com/udirobert/tieout">Re-run the audit</a>
-      <a class="btn ghost" href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Read the claim</a>
-      <a class="btn ghost" href="https://github.com/udirobert/tieout/blob/main/contextmax/JUDGES.md">Judge notes</a>
+      <a class="btn ghost" href="https://github.com/udirobert/tieout/blob/main/contextmax/README.md">Benchmark + verifier</a>
+      <a class="btn ghost" href="https://github.com/udirobert/tieout/tree/main/contextmax/evidence">Frozen evidence</a>
     </div>
     <p class="quiet" style="margin-top:24px">
       Watch: <a href="https://www.youtube.com/shorts/FB6BSFQH1FU">YouTube</a> &middot;
@@ -164,9 +185,9 @@
     <span>tieout &middot; human-reviewed close reconciliation &middot; built with SubQ Savant</span>
     <span class="links">
       <a href="https://github.com/udirobert/tieout">Repo</a>
-      <a href="https://github.com/udirobert/tieout/blob/main/contextmax/SUBMISSION.md">Submission</a>
-      <a href="contextmax.html">Entry page</a>
-      <a href="close-keeper.html">Earlier work</a>
+      <a href="https://github.com/udirobert/tieout/blob/main/contextmax/README.md">Benchmark + verifier</a>
+      <a href="evidence.html">Evidence</a>
+      <a href="close-keeper.html">close-keeper</a>
       <a href="https://x.com/subquadratic">@subquadratic</a>
     </span>
   </div>
@@ -200,7 +221,7 @@
     filmFrame.querySelector(".film-play").addEventListener("click", function () {
       var iframe = document.createElement("iframe");
       iframe.src = "https://www.youtube-nocookie.com/embed/FB6BSFQH1FU?rel=0&modestbranding=1&autoplay=1";
-      iframe.title = "tieout — the 42s launch cut";
+      iframe.title = "tieout — the 42s film";
       iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
       filmFrame.replaceChildren(iframe);

@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>close-keeper — the agent that won't write</title>
 <meta name="description" content="A financial-close agent that reads live through Seapoint's MCP, ties out what it can, and leaves the rest blank with the evidence attached. 14 of 2,664 transactions needed a human; 10 were refused outright." />
+<link rel="canonical" href="https://udirobert.github.io/tieout/close-keeper.html" />
+<meta name="theme-color" content="#0e1013" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="tieout" />
+<meta property="og:url" content="https://udirobert.github.io/tieout/close-keeper.html" />
+<meta property="og:title" content="close-keeper — the agent that won't write" />
+<meta property="og:description" content="A close agent that leaves the hard 0.5% blank, with the source rows attached. 14 of 2,664 transactions needed a human; 10 were refused outright." />
+<meta property="og:image" content="https://udirobert.github.io/tieout/assets/og-close-keeper.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="close-keeper — The agent that won't write. 2,664 transactions, 14 needed a human, 10 refused outright." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="close-keeper — the agent that won't write" />
+<meta name="twitter:description" content="A close agent that leaves the hard 0.5% blank, with the source rows attached. 14 of 2,664 transactions needed a human; 10 were refused outright." />
+<meta name="twitter:image" content="https://udirobert.github.io/tieout/assets/og-close-keeper.jpg" />
+<meta name="twitter:image:alt" content="close-keeper — The agent that won't write. 2,664 transactions, 14 needed a human, 10 refused outright." />
 <style>
   :root {
     --ink: #0e1013;
@@ -216,15 +237,13 @@
         <a href="#queue">Queue</a>
         <a href="#ledger">Fig. 01</a>
         <a href="#governance">Governance</a>
-        <a href="./">tieout &middot; Contextmaxxing&nbsp;&rarr;</a>
+        <a href="./">tieout &rarr;</a>
         <a href="#run">Run it</a>
       </nav>
     </div>
   </header>
 
   <section>
-    <p class="quiet mono" style="font-size:13px; margin-bottom:26px;">Earlier work &middot; FinOps Hackathon, 20 Oct 2026 &middot;
-      current entry: <a href="./">Contextmaxxing &rarr;</a></p>
     <p class="kicker">Financial close · Seapoint MCP · Claude + Strands</p>
     <h1>The agent that<br /><em>won't</em> write.</h1>
     <p class="lede">Everyone in AI accounting sells you a number you have to take on faith. This one
@@ -235,7 +254,7 @@
       <a class="btn ghost" href="https://github.com/udirobert/tieout">Read the repo</a>
     </div>
     <p class="quiet mono" style="font-size: 12.5px; margin-top: 30px;">
-      Built for the FinOps Hackathon · Seapoint × 13books Capital × Claude · 20 Oct 2026 · MIT
+      Built on Seapoint&rsquo;s MCP &middot; Claude + Strands Agents &middot; MIT licensed
     </p>
   </section>
 
@@ -277,7 +296,7 @@
         <tr>
           <td class="step"><i>2</i> Match invoice to bank</td>
           <td>Rules and ML in the ledger tool match the clean majority and sync to Xero.<span class="who">the software — Seapoint does this today</span></td>
-          <td>Doesn't break either, and it is why we are not selling reconciliation. Say that out loud: the sponsor of this hackathon already does steps 1–2 better than we could.</td>
+          <td>Doesn't break either, and it is why we are not selling reconciliation. Say that out loud: the platform already does steps 1–2 better than we could.</td>
         </tr>
         <tr>
           <td class="step"><i>3</i> Work the unmatched list</td>
@@ -329,9 +348,8 @@
           <div class="row"><span class="k">days saved per close</span><span class="v">not measured — no customer</span></div>
           <div class="row"><span class="k">multi-entity, FX, payroll</span><span class="v">out of scope</span></div>
         </div></div>
-        <p class="quiet" style="margin-top:24px">This list exists because the entry was judged partly on
-          whether it showed the workflow it improves on. It does show it — including the parts of the
-          workflow we leave alone.</p>
+        <p class="quiet" style="margin-top:24px">This list exists because the workflow matters more than the
+          demo: it shows the steps we improve on, including the parts we leave alone.</p>
       </div>
     </div>
   </section>
@@ -339,7 +357,7 @@
   <section id="proof">
     <p class="kicker">The counted claim</p>
     <h2>These are not benchmarks. They are a query.</h2>
-    <span class="chip">Seapoint hackathon sandbox · 20 Oct · read with the author's own permissions</span>
+    <span class="chip">Seapoint sandbox &middot; seeded data &middot; read with the author's own permissions</span>
     <p class="lede">Two thousand six hundred and sixty-four transactions read through Seapoint's MCP.
       Two thousand six hundred and twenty-nine tie on their own. Fourteen cannot be tied without a
       person. Ten of those fourteen are refused outright, because the evidence contradicts itself.</p>
@@ -354,8 +372,8 @@
       across 203 line items and 12 categories — which is the part that proves it is querying a live
       account rather than reading a fixture off disk.
     </p>
-    <p><b>Where this data comes from, stated plainly.</b> The ledger is <b>Seapoint's seeded hackathon
-      dataset</b> — the sandbox org <span class="mono">Hackathon — tieout</span>. No real company's books
+    <p><b>Where this data comes from, stated plainly.</b> The ledger is <b>Seapoint's seeded sandbox
+      dataset</b> — synthetic books built to exercise a close. No real company's books
       appear anywhere in this project, and we never claim a customer. What was live is the connection:
       every read, the one confirmed write, and every refusal quoted on this page ran against that
       sandbox over Seapoint's MCP on 20 Oct 2026, with the author's own permissions. The terminal
