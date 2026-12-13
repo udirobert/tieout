@@ -2066,3 +2066,42 @@ target-model API compatibility and Pareto choice, (3) a complete/documented
 29-task artifact set generated through `eval/run.py`, and (4) the writeup.
 Frontier validation is still useful for target selection, but it is no longer a
 hard prerequisite for Stage-1 eligibility or artifact validity.
+
+### Organizer-fixed Stage-2 cost projection — 2026-12-13
+
+`research/ple_probe_report.py` now embeds the organizer-fixed Stage-2 pricing
+table from official Kaggle discussion `#761530` and projects every ledgered
+task token footprint across all 11 sponsored models. The method treats total
+input as inclusive of cached input, prices cached input at the fixed cache
+rate where available, and conservatively treats `N/A` cache pricing as no
+discount. `gemini-3.1-pro-preview` uses its <=200k base tier because the
+aggregate ledger cannot reconstruct per-call tier crossings; the harness's
+100k proactive-compaction threshold makes that a reasonable approximation.
+`research/ple_figures.py` now labels Figure 2 as an organizer-fixed Stage-2
+cost projection rather than local substrate spend; actual Baseten/Nebius spend
+remains separately visible in the ledger and summary.
+
+Example from the completed v2.13 wind control (**1.881M input / 1.730M
+cache-read / 70.5k output**): the same token footprint projects to **$0.195**
+on `gpt-oss-120b`, **$0.885** on Gemini 4 Hydrogen, **$1.014** on Gemini 3.8
+Flash, **$1.769** on Gemini 4 Neon, and **$2.359** on Gemini 4 Carbon/Claude
+Opus 5.5. The completed v2.10 backfeed footprint projects to **$0.529** on
+`gpt-oss`, **$1.35** on Hydrogen, **$2.70** on Neon, and **$3.60** on Carbon.
+These are token-envelope projections, not capability predictions: frontier
+models may use fewer or more turns and, crucially, may produce nonzero scores
+where `gpt-oss` produced stubs.
+
+Target-model implication: the public reference priors already in this log
+still make Gemini 4 Hydrogen the best value candidate (public reference
+**0.388–0.437** at roughly **$4.01–$7.74/task**), Carbon the stronger mid-cost
+candidate (**0.468** at **$7.16**), and Neon the maximum-score candidate
+(**0.484–0.525** at **$8.78–$18.13**). Because official scoring uses the fixed
+price table and all 11 sponsored models expose OpenAI Chat Completions, the
+harness does not need a model-specific API rewrite for Gemini targets. The
+remaining target risks are behavioral: vision payload compatibility, output
+verbosity, reasoning defaults, cache hit rate, and model-specific HTTP-400
+constraints. Frontier access remains unavailable locally: SandBase is negative,
+OpenRouter has no funded credit, native Gemini/Anthropic keys are invalid, and
+Vertex billing is closed. Kaggle threads about free AI Studio/Benchmarks proxy
+access are still unresolved and raise data-use/training-opt-out questions, so
+they are not an approved path without explicit owner and rules clearance.
