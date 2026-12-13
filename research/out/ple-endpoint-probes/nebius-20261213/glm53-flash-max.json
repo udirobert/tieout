@@ -1,0 +1,32 @@
+{
+  "text": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "",
+    "finish_reason": "length",
+    "input_tokens": 20,
+    "ok": true,
+    "output_tokens": 64,
+    "status": 200,
+    "tool_calls": 0
+  },
+  "tools": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "",
+    "finish_reason": "tool_calls",
+    "input_tokens": 170,
+    "ok": true,
+    "output_tokens": 43,
+    "status": 200,
+    "tool_calls": 1
+  },
+  "vision": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "",
+    "finish_reason": "length",
+    "input_tokens": 37,
+    "ok": true,
+    "output_tokens": 64,
+    "status": 200,
+    "tool_calls": 0
+  }
+}

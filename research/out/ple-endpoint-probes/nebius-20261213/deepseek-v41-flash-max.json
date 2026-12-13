@@ -1,0 +1,32 @@
+{
+  "text": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "ENDPOINT_PROBE_OK",
+    "finish_reason": "stop",
+    "input_tokens": 39,
+    "ok": true,
+    "output_tokens": 37,
+    "status": 200,
+    "tool_calls": 0
+  },
+  "tools": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "",
+    "finish_reason": "tool_calls",
+    "input_tokens": 307,
+    "ok": true,
+    "output_tokens": 43,
+    "status": 200,
+    "tool_calls": 1
+  },
+  "vision": {
+    "cache_read_tokens": 0,
+    "content_excerpt": "",
+    "finish_reason": "length",
+    "input_tokens": 221,
+    "ok": true,
+    "output_tokens": 64,
+    "status": 200,
+    "tool_calls": 0
+  }
+}

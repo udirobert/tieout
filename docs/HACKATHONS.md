@@ -2335,4 +2335,65 @@ compilation, Ruff on the touched test file, and git whitespace checks pass. A
 clean git-backed Harness v2.19 checkout is prepared on `ple-runner` at
 `/root/ple-harness-git-3318cc6` (HEAD
 `3318cc65e377f169a9c2eb2ded55a5bf6bae6ef0`, zero dirty files). No further paid
-run has been launched.
+run had been launched at that point.
+
+### v2.19 wind-control validation and Nebius endpoint compatibility probes — 2026-12-13
+
+The approved Nebius `gpt-oss-120b` Harness v2.19 positive control completed
+officially (status `ok`) in **223 s** under the **$0.50** cap. Exact accounting
+reconciled with the evaluator: **2,078,433 input / 1,935,888 cache-read /
+51,588 output tokens**, conservative Nebius cost **$0.342718**, 93.2% cache
+share, zero compactions, and zero rate-limit events. Most importantly, the
+control-plane fix validated end-to-end: the run produced **three verifier
+events/rounds** versus zero in both v2.15 and v2.16. The structured trace shows
+the exact intended sequence: deterministic gaps repeated byte-for-byte,
+`deterministic_artifact_stall` fired after two repair rounds, and Gate B then
+ran with the residual semantic/ledger gaps as untrusted context. A verbose
+verdict also triggered the bounded format-correction path and returned a
+criterion-shaped FAIL.
+
+The verifier was substantively useful rather than theater. It independently
+identified real defects the worker summary denied or omitted: too few deck-zone
+/chord/pier rows, wrong DXF layer names, register numerics absent from cited
+sources, missing calculation/design-basis sections, weak convergence evidence,
+and inconsistent cost rows. The final artifact remained score **0.0**, but it
+improved materially over v2.16: zip size grew from **25,687 to 62,152 bytes**,
+`Diaphragm` rows from 36 to 144, `Piers` from 2 to 4, register precision from
+**0.125 to 0.500**, matched register rows from 1 to 3, and wrong rows fell from
+7 to 3. Deterministic grading still reached seven scenario simulations. The
+remaining fatal semantics were unchanged in kind: infinite installed cost,
+146,038-inch maximum deflection, zero hard compliance, and register precision
+below the 0.60 floor. This is now strong evidence that the harness control
+plane is functioning while `gpt-oss` remains the artifact-quality bottleneck.
+
+The owner directed that remaining paid development spend use Nebius. The
+zero-cost model catalog audit found exact Nebius IDs for both leading cheap
+artifact-generation candidates: `deepseek-ai/DeepSeek-V4.1-Flash-1017`
+(image2text, 763B, 1,048K context, function calling, reasoning, **$0.30/M
+input, $0.006/M cached input, $1.20/M output**) and `zai-org/GLM-5.3-Flash`
+(image2text, 320B/18B-active, 1,024K context, **$0.15/M input, $0.03/M cached
+input, $0.50/M output**). Nebius explicitly documents implicit prefix caching
+and per-response cached-token usage. The exact `openai-compatible/<id>` model
+strings parse cleanly in the PLE kit with
+`model_base_url: https://api.tokenfactory.nebius.com/v1`, so artifact-generation
+provenance can name the real upstream model instead of hiding it behind a
+`google-cloud/*` alias.
+
+The tiny paid endpoint probe then validated both candidates against the
+harness's actual request shape (`reasoning_effort=max`,
+`max_completion_tokens`, OpenAI function tools, and `image_url` data-url vision
+blocks). At 64 output tokens both models sometimes ended in `length` because
+reasoning consumed the small budget; at 512 output tokens both completed all
+three checks:
+
+- DeepSeek V4.1 Flash: exact text response, one function tool call, and correct
+  vision answer (`red`); the second tool probe also reported 256 cached input
+  tokens, confirming cache usage metadata.
+- GLM-5.3-Flash: exact text response, one function tool call, and correct
+  vision answer (`red`).
+
+Total list-price probe cost was under **$0.001** across both models (about
+**$0.000692** DeepSeek plus **$0.000218** GLM). Sanitized probe outputs are in
+`research/out/ple-endpoint-probes/nebius-20261213/`. This validates endpoint
+compatibility only; it does not measure long-horizon engineering artifact
+quality.

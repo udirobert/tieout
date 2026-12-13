@@ -73,6 +73,8 @@
 <text x='358.4' y='522.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.15-wind-control (n=1 tasks)</text>
 <rect x='265.6' y='504.0' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
 <text x='281.6' y='522.0' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-gptoss-v2.16-wind-control (n=1 tasks)</text>
+<rect x='270.7' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<text x='286.7' y='522.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-gptoss-v2.19-wind-control (n=1 tasks)</text>
 <rect x='90.0' y='54.0' width='400.0' height='46.0' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
 <circle cx='105' cy='68' r='5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <text x='116.0' y='72.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>public reference harness baseline (docs/HACKATHONS.md)</text>

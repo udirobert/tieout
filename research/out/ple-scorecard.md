@@ -1,6 +1,6 @@
 # PLE hidden-weighted scorecard
 
-Generated: `2026-12-13T20:02:55.354466Z`
+Generated: `2026-12-13T20:26:17.837017Z`
 
 Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 `full-dev lower` counts missing/unmeasured dev tasks as zero; `renorm` renormalizes over domains with measurements and is directional only.
@@ -10,7 +10,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | submission | model | judge | runs | measured | mean meas. | full-dev lower | renorm | coverage | cost/meas. |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | plan-verify | google-cloud/glm-5.2 | gpt-oss-120b | 2 | 1 | 0.3702 | 0.0217 | 0.3702 | 0.059 | $54.23 |
-| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 7 | 3 | 0.0876 | 0.0139 | 0.1216 | 0.121 | $0.87 |
+| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 8 | 3 | 0.0876 | 0.0139 | 0.1216 | 0.121 | $0.99 |
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b-judge | 2 | 2 | 0.0096 | 0.0011 | 0.0153 | 0.085 | $0.58 |
 
 ## Runs
@@ -28,6 +28,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | gptoss-v2.13-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T17:28:35Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.22 |
 | gptoss-v2.15-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T19:11:26Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.39 |
 | nebius-gptoss-v2.16-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T19:53:56Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.33 |
+| nebius-gptoss-v2.19-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T20:24:14Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.34 |
 
 ## Domain detail by configuration group
 
