@@ -12,6 +12,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -92,6 +93,27 @@ WATCH_PATH = "/Users/udingethe/Dev/tieout/research/ple_budget_watch.py"
 watch_spec = importlib.util.spec_from_file_location("ple_budget_watch", WATCH_PATH)
 watch = importlib.util.module_from_spec(watch_spec)
 watch_spec.loader.exec_module(watch)
+
+DISK_WATCH_PATH = "/Users/udingethe/Dev/tieout/research/ple_disk_watch.py"
+disk_watch_spec = importlib.util.spec_from_file_location(
+    "ple_disk_watch", DISK_WATCH_PATH
+)
+disk_watch = importlib.util.module_from_spec(disk_watch_spec)
+disk_watch_spec.loader.exec_module(disk_watch)
+
+ENDPOINT_PROBE_PATH = "/Users/udingethe/Dev/tieout/research/ple_endpoint_probe.py"
+endpoint_probe_spec = importlib.util.spec_from_file_location(
+    "ple_endpoint_probe", ENDPOINT_PROBE_PATH
+)
+endpoint_probe = importlib.util.module_from_spec(endpoint_probe_spec)
+endpoint_probe_spec.loader.exec_module(endpoint_probe)
+
+PROXY_USAGE_PATH = "/Users/udingethe/Dev/tieout/research/ple_proxy_usage_logger.py"
+proxy_usage_spec = importlib.util.spec_from_file_location(
+    "ple_proxy_usage_logger", PROXY_USAGE_PATH
+)
+proxy_usage = importlib.util.module_from_spec(proxy_usage_spec)
+proxy_usage_spec.loader.exec_module(proxy_usage)
 
 
 class TestPleFigures(unittest.TestCase):
@@ -1890,6 +1912,163 @@ class TestBudgetWatch(unittest.TestCase):
             + ',"output_tokens":10,"cache_read_tokens":20}\n'
         )
       self.assertEqual(watch.live_usage(tmp), (1500, 20, 40, 2))
+
+
+class TestDiskWatch(unittest.TestCase):
+
+  def test_parse_size_bytes_decimal_and_binary_units(self):
+    self.assertEqual(disk_watch.parse_size_bytes("0B"), 0)
+    self.assertEqual(disk_watch.parse_size_bytes("45.77GB"), 45_770_000_000)
+    self.assertEqual(disk_watch.parse_size_bytes("1.5GiB"), int(1.5 * 1024**3))
+    self.assertEqual(disk_watch.parse_size_bytes("104.4GB"), 104_400_000_000)
+    self.assertEqual(disk_watch.parse_size_bytes("not-a-size"), 0)
+
+  def test_parse_docker_df_rows(self):
+    text = "\n".join([
+        json.dumps({
+            "Active": "4",
+            "Reclaimable": "45.77GB (94%)",
+            "Size": "48.51GB",
+            "TotalCount": "15",
+            "Type": "Images",
+        }),
+        json.dumps({
+            "Active": "0",
+            "Reclaimable": "54.29GB",
+            "Size": "104.4GB",
+            "TotalCount": "194",
+            "Type": "Build Cache",
+        }),
+        "not json",
+    ])
+    rows = disk_watch.parse_docker_df(text)
+    self.assertEqual(rows["images"]["active"], 4)
+    self.assertEqual(rows["images"]["total_count"], 15)
+    self.assertEqual(rows["images"]["size_bytes"], 48_510_000_000)
+    self.assertEqual(rows["images"]["reclaimable_bytes"], 45_770_000_000)
+    self.assertEqual(rows["build cache"]["size_bytes"], 104_400_000_000)
+    self.assertIn("images_gib=", disk_watch.docker_summary(rows))
+    self.assertIn("reclaim_build_cache_gib=", disk_watch.docker_summary(rows))
+
+  def test_filesystem_stats_shape(self):
+    stats = disk_watch.filesystem_stats("/")
+    self.assertGreater(stats["free_bytes"], 0)
+    self.assertGreater(stats["total_bytes"], stats["free_bytes"])
+    self.assertGreaterEqual(stats["free_inodes"], 0)
+    self.assertGreater(stats["total_inodes"], 0)
+
+  def test_docker_summary_unavailable_is_explicit(self):
+    self.assertEqual(disk_watch.docker_summary({}), "docker_df=unavailable")
+
+
+class TestEndpointProbe(unittest.TestCase):
+
+  def test_png_data_url_is_valid_png(self):
+    url = endpoint_probe.png_data_url(width=4, height=3, rgb=(1, 2, 3))
+    self.assertTrue(url.startswith("data:image/png;base64,"))
+    raw = base64.b64decode(url.split(",", 1)[1])
+    self.assertTrue(raw.startswith(b"\x89PNG\r\n\x1a\n"))
+    ihdr = raw.index(b"IHDR")
+    width, height = struct.unpack(">II", raw[ihdr + 4:ihdr + 12])
+    self.assertEqual((width, height), (4, 3))
+
+  def test_payload_matches_harness_parameter_shape(self):
+    body = endpoint_probe.payload(
+        "model-x",
+        [{"role": "user", "content": "hi"}],
+        64,
+        reasoning_effort="max",
+        tools=[endpoint_probe.echo_tool()],
+        tool_choice="auto",
+    )
+    self.assertEqual(body["model"], "model-x")
+    self.assertEqual(body["max_completion_tokens"], 64)
+    self.assertEqual(body["reasoning_effort"], "max")
+    self.assertEqual(body["tool_choice"], "auto")
+    self.assertEqual(body["tools"][0]["function"]["name"], "probe_echo")
+
+  def test_summarize_response_extracts_usage_and_tool_calls(self):
+    result = {
+        "ok": True,
+        "status": 200,
+        "body": {
+            "choices": [{
+                "finish_reason": "tool_calls",
+                "message": {
+                    "content": "",
+                    "tool_calls": [{"id": "call1"}],
+                },
+            }],
+            "usage": {
+                "prompt_tokens": 100,
+                "completion_tokens": 20,
+                "prompt_tokens_details": {"cached_tokens": 80},
+            },
+        },
+    }
+    summary = endpoint_probe.summarize_response(result)
+    self.assertTrue(summary["ok"])
+    self.assertEqual(summary["tool_calls"], 1)
+    self.assertEqual(summary["input_tokens"], 100)
+    self.assertEqual(summary["output_tokens"], 20)
+    self.assertEqual(summary["cache_read_tokens"], 80)
+    self.assertEqual(summary["finish_reason"], "tool_calls")
+
+  def test_summarize_response_preserves_http_error(self):
+    summary = endpoint_probe.summarize_response({
+        "ok": False,
+        "status": 400,
+        "error": {"message": "unknown parameter"},
+    })
+    self.assertFalse(summary["ok"])
+    self.assertEqual(summary["status"], 400)
+    self.assertEqual(summary["error"]["message"], "unknown parameter")
+
+
+class TestProxyUsageLogger(unittest.TestCase):
+
+  def test_usage_payload_extracts_dict_usage(self):
+    response = {
+        "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 30,
+            "prompt_tokens_details": {"cached_tokens": 96},
+        }
+    }
+    record = proxy_usage.usage_payload("judge-model", response, 10.0, 12.5)
+    self.assertEqual(record["model"], "judge-model")
+    self.assertEqual(record["input_tokens"], 120)
+    self.assertEqual(record["output_tokens"], 30)
+    self.assertEqual(record["cache_read_tokens"], 96)
+    self.assertEqual(record["latency_sec"], 2.5)
+    self.assertNotIn("messages", record)
+    self.assertNotIn("api_key", record)
+
+  def test_usage_payload_extracts_object_usage(self):
+    usage = types.SimpleNamespace(
+        prompt_tokens=10,
+        completion_tokens=2,
+        prompt_tokens_details=types.SimpleNamespace(cached_tokens=7),
+    )
+    response = types.SimpleNamespace(usage=usage)
+    record = proxy_usage.usage_payload("m", response)
+    self.assertEqual(
+        (record["input_tokens"], record["output_tokens"], record["cache_read_tokens"]),
+        (10, 2, 7),
+    )
+
+  def test_append_usage_writes_sanitized_jsonl(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      path = str(Path(tmp) / "usage.jsonl")
+      record = proxy_usage.usage_payload(
+          "judge",
+          {"usage": {"prompt_tokens": 1, "completion_tokens": 2}},
+      )
+      proxy_usage.append_usage(path, record)
+      rows = [json.loads(line) for line in Path(path).read_text().splitlines()]
+      self.assertEqual(len(rows), 1)
+      self.assertEqual(rows[0]["input_tokens"], 1)
+      self.assertNotIn("messages", rows[0])
 
 
 class TestPerModelPricing(unittest.TestCase):
