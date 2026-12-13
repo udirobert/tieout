@@ -1,0 +1,64 @@
+# PLE verifier corpus report
+
+Generated: `2026-12-13T14:13:14+00:00` — offline scan only; no model calls.
+
+## Scope and caveats
+
+- Harness role outputs in pre-v2.8 legacy `plan-verify.txt` logs are truncated at about 1000 characters. This corpus therefore classifies protocol state reliably when the verdict starts with PASS, but often cannot audit the full reasoning or criterion matrix. v2.8+ `ple_trace` events are preferred when present.
+- Cancelled evaluator outcomes and manual deterministic replays are diagnostic, not official completed measurements.
+- Legacy runs predate the v2.5 numbered criterion contract; absence of `C###` rows is expected and is reported as legacy evidence rather than a v2.5 failure.
+- `/tmp/ple_work/evidence.json` and `calc_report.json` contents are ephemeral in these captures. The corpus records observability mentions/sizes, not full ledger content.
+
+## Corpus summary
+
+- Trials scanned: **10**
+- Verifier events: **42**
+- Truncated verifier events: **24/42**
+- Trials with criteria blocks visible in captured planner output: **0**
+- Trials where evidence.json was observed missing: **2**
+- Trials with structured v2.8+ trace events: **0** (0 events)
+- Trials where a protocol PASS later regressed to non-PASS/empty: **2**
+
+### Trial classifications
+
+- `consistent_reject_or_repair_loop`: **5**
+- `false_pass_deterministic`: **1**
+- `false_pass_worker_claim`: **1**
+- `inconclusive_empty_verifier`: **1**
+- `inconclusive_text`: **1**
+- `unmeasured_reject_or_repair_loop`: **1**
+
+### Verifier-event dispositions
+
+- `empty`: **2**
+- `inconclusive_text`: **7**
+- `protocol_pass`: **4**
+- `reject_or_gap_list`: **29**
+
+## Trial table
+
+| run | task | model | verdicts | final verdict | deterministic outcome | classification |
+|---|---|---:|---:|---|---|---|
+| glm-v2.2-t1 | fire-test-validation-memo | glm-5.2 | 6 | inconclusive_text | rubric 0.3701923076923077; 30/48 criteria | `inconclusive_text` |
+| glm-v2.2-t1 | wind-diaphragm-shear | glm-5.2 | 1 | reject_or_gap_list | score 0.06058201058201059; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
+| glm-v2.3-t1b | wind-diaphragm-shear | glm-5.2 | 2 | inconclusive_text | score 0.046737213403880075; feasible=False; parse=True | `false_pass_worker_claim` |
+| gptoss-budgeted-canary | fire-test-validation-memo | gpt-oss-120b | 1 | reject_or_gap_list | rubric 0.019230769230769232; 2/48 criteria | `consistent_reject_or_repair_loop` |
+| gptoss-budgeted-canary | wind-diaphragm-shear | gpt-oss-120b | 7 | empty | score 0.0; feasible=False; parse=True | `inconclusive_empty_verifier` |
+| gptoss-truthfulness-canary3 | fire-test-validation-memo | gpt-oss-120b | 8 | reject_or_gap_list | rubric 0.13942307692307693; 10/48 criteria | `consistent_reject_or_repair_loop` |
+| gptoss-v2-t0 | fire-test-validation-memo | gpt-oss-120b | 6 | reject_or_gap_list | rubric 0.1971153846153846; 17/48 criteria | `consistent_reject_or_repair_loop` |
+| gptoss-v2-t0 | wind-diaphragm-shear | gpt-oss-120b | 6 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
+| gptoss-v2.1-t05b | wind-diaphragm-shear | gpt-oss-120b | 4 | protocol_pass | score 0.0; feasible=False; parse=True | `false_pass_deterministic` |
+| gptoss-v2.4-backfeed | backfeed-energization-reply | gpt-oss-120b | 1 | reject_or_gap_list | none | `unmeasured_reject_or_repair_loop` |
+
+## Highest-value observations
+
+- `glm-v2.3-t1b` / `wind-diaphragm-shear`: `false_pass_worker_claim` — trial was cancelled or interrupted; outcome is diagnostic; final worker message claims PASS/no unresolved gaps, but no protocol PASS is visible and deterministic checks fail.
+- `gptoss-v2.1-t05b` / `wind-diaphragm-shear`: `false_pass_deterministic` — protocol PASS contradicts deterministic checks.
+
+Protocol PASS regression / instability:
+- `glm-v2.2-t1` / `fire-test-validation-memo`: 2 protocol PASS event(s), but final verdict was `inconclusive_text`.
+- `gptoss-budgeted-canary` / `wind-diaphragm-shear`: 1 protocol PASS event(s), but final verdict was `empty`.
+
+## Instrumentation implication
+
+The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner now prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. The remaining measurement gap for future runs is durable capture of evidence/calculation ledger content or hashes, not merely their byte sizes.
