@@ -4,10 +4,12 @@
 Monitors a running `eval/run.py` process (by PID/PGID) and terminates its
 process group when estimated spend reaches a hard dollar cap. Cost combines:
 
-- completed-trial usage read from `result.json`/`results.json` inside the run
-  directory (provider-agnostic: works for Baseten, Nebius, Vertex, Anthropic)
-- in-flight usage estimated from live `plebench-egress` docker proxy byte
-  counters, converted to tokens with a conservative bytes-per-token factor
+- exact per-call usage written by Harness v2.6+ inside the live serve
+  container and read through Docker (`cost_source=exact_usage_log`); exported
+  `plan-verify.txt` usage frames are a postmortem/older-harness fallback
+- completed-trial usage read from `result.json`/`results.json` plus a
+  conservative Docker-egress estimate only until the first exact usage event
+  is available (provider-agnostic fallback for older harnesses)
 
 Stdlib only; no paid API calls are ever made by this watcher.
 """
@@ -16,6 +18,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -150,6 +153,33 @@ def parse_usage_events(log_text):
   return input_tok, output_tok, cached_tok, n
 
 
+def parse_usage_frames(log_text):
+  """Sums bare per-call JSON usage frames written inside a serve container."""
+  input_tok = output_tok = cached_tok = n = 0
+  for line in (log_text or "").splitlines():
+    line = line.strip()
+    if not line.startswith("{"):
+      continue
+    try:
+      obj = json.loads(line)
+    except ValueError:
+      continue
+    try:
+      input_tok += int(
+          obj.get("input_tokens") or obj.get("prompt_tokens") or 0
+      )
+      output_tok += int(
+          obj.get("output_tokens") or obj.get("completion_tokens") or 0
+      )
+      cached_tok += int(
+          obj.get("cache_read_tokens") or obj.get("cached_tokens") or 0
+      )
+      n += 1
+    except (TypeError, ValueError):
+      continue
+  return input_tok, output_tok, cached_tok, n
+
+
 def live_usage(run_dir):
   """Sums exact per-call usage mirrored into live trial harness logs."""
   pattern = os.path.join(
@@ -171,14 +201,65 @@ def live_usage(run_dir):
   return input_tok, output_tok, cached_tok, n
 
 
-def active_egress_bytes():
-  """Sums live egress bytes across running `plebench-egress` containers."""
+def eval_run_id(run_dir):
+  """Reads the latest eval-generated serve-stack run label from job files."""
+  for path in sorted(
+      glob.glob(os.path.join(str(run_dir), "attempt*", "job.yaml")),
+      reverse=True,
+  ):
+    try:
+      with open(path, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    except OSError:
+      continue
+    match = re.search(r"(?m)^\s+run:\s*([0-9a-f]{6,64})\s*$", text)
+    if match:
+      return match.group(1)
+  return None
+
+
+def active_container_usage(run_id=None):
+  """Sums in-flight exact usage files from running serve containers."""
+  command = ["docker", "ps", "--filter", "name=plebench-serve"]
+  if run_id:
+    command += ["--filter", f"label=plebench.run={run_id}"]
+  command += ["--format", "{{.Names}}"]
   try:
     ps = subprocess.run(
-        [
-            "docker", "ps", "--filter", "name=plebench-egress",
-            "--format", "{{.Names}}",
-        ],
+        command,
+        capture_output=True, text=True, timeout=10, check=False,
+    )
+  except (OSError, subprocess.SubprocessError):
+    return 0, 0, 0, 0
+  input_tok = output_tok = cached_tok = n = 0
+  for name in ps.stdout.split():
+    try:
+      cat = subprocess.run(
+          [
+              "docker", "exec", name, "sh", "-c",
+              "cat /tmp/ple_harness_usage.jsonl 2>/dev/null || true",
+          ],
+          capture_output=True, text=True, timeout=10, check=False,
+      )
+    except (OSError, subprocess.SubprocessError):
+      continue
+    i, o, c, count = parse_usage_frames(cat.stdout or "")
+    input_tok += i
+    output_tok += o
+    cached_tok += c
+    n += count
+  return input_tok, output_tok, cached_tok, n
+
+
+def active_egress_bytes(run_id=None):
+  """Sums live egress bytes across running `plebench-egress` containers."""
+  command = ["docker", "ps", "--filter", "name=plebench-egress"]
+  if run_id:
+    command += ["--filter", f"label=plebench.run={run_id}"]
+  command += ["--format", "{{.Names}}"]
+  try:
+    ps = subprocess.run(
+        command,
         capture_output=True, text=True, timeout=10, check=False,
     )
   except (OSError, subprocess.SubprocessError):
@@ -292,10 +373,32 @@ def main(argv=None):
       _log(args.log, f"watched pid {args.pid} exited — watcher done")
       return 0
     in_tok, out_tok, cached_tok, n_trials = completed_usage(args.run_dir)
-    live_in, live_out, live_cached, usage_events = live_usage(args.run_dir)
+    live_in, live_out, live_cached, live_events = live_usage(args.run_dir)
+    run_id = eval_run_id(args.run_dir)
+    active_in, active_out, active_cached, active_events = (
+        active_container_usage(run_id)
+    )
     egress_up = egress_down = 0
     inflight_usd = 0.0
-    if usage_events:
+    usage_events = active_events or live_events
+    if active_events:
+      cost_source = "exact_usage_log"
+      completed_usd = compute_cost_usd(
+          in_tok, out_tok, cached_tok,
+          args.input_price_per_million,
+          args.output_price_per_million,
+          args.cached_input_price_per_million,
+      )
+      inflight_usd = compute_cost_usd(
+          active_in, active_out, active_cached,
+          args.input_price_per_million,
+          args.output_price_per_million,
+          args.cached_input_price_per_million,
+      )
+      in_tok += active_in
+      out_tok += active_out
+      cached_tok += active_cached
+    elif live_events:
       cost_source = "exact_usage_log"
       in_tok, out_tok, cached_tok = live_in, live_out, live_cached
       completed_usd = compute_cost_usd(
@@ -313,7 +416,7 @@ def main(argv=None):
           args.cached_input_price_per_million,
       )
       if not args.no_egress:
-        egress_up, egress_down = active_egress_bytes()
+        egress_up, egress_down = active_egress_bytes(run_id)
         inflight_usd = compute_cost_usd(
             int(egress_up / args.bytes_per_token),
             int(egress_down / args.bytes_per_token),

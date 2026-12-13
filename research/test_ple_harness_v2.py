@@ -1145,6 +1145,28 @@ class TestBudgetWatch(unittest.TestCase):
     with tempfile.TemporaryDirectory() as tmp:
       self.assertEqual(watch.completed_usage(tmp), (0, 0, 0, 0))
 
+  def test_eval_run_id_from_job_yaml(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      attempt = Path(tmp, "attempt1")
+      attempt.mkdir()
+      (attempt / "job.yaml").write_text(
+          "agents:\n"
+          "  - kwargs:\n"
+          "      harness: plan-verify\n"
+          "      run: 8fb8fc7512af\n"
+          "      deliverables: {}\n"
+      )
+      attempt2 = Path(tmp, "attempt2")
+      attempt2.mkdir()
+      (attempt2 / "job.yaml").write_text(
+          "agents:\n  - kwargs:\n      run: abcdef123456\n"
+      )
+      self.assertEqual(watch.eval_run_id(tmp), "abcdef123456")
+
+  def test_eval_run_id_missing(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      self.assertIsNone(watch.eval_run_id(tmp))
+
   def test_parse_egress_bytes(self):
     log = "\n".join([
         json.dumps({"kind": "start", "bytes_up": 999}),
@@ -1170,6 +1192,14 @@ class TestBudgetWatch(unittest.TestCase):
     self.assertEqual(
         watch.parse_usage_events(log), (1600, 160, 270, 3)
     )
+
+  def test_parse_usage_frames(self):
+    log = (
+        '{"model":"m","input_tokens":1000,"output_tokens":100,"cache_read_tokens":250}\n'
+        '{"model":"m","prompt_tokens":500,"completion_tokens":50,"cached_tokens":20}\n'
+        '{"malformed"\n'
+    )
+    self.assertEqual(watch.parse_usage_frames(log), (1500, 150, 270, 2))
 
   def test_live_usage_trial_logs(self):
     with tempfile.TemporaryDirectory() as tmp:

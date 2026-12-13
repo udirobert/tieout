@@ -8,7 +8,7 @@ Sources: lablab.ai, Devpost, GenAI.Works and HackerEarth listings, read on 20 Oc
 quotations below are copied from the event's own pages; everything else is a paraphrase and
 should be re-checked against the live rules before an entry goes in.
 
-## Campaign status — 2026-12-11
+## Campaign status — 2026-12-12
 
 One-screen view of what is live. Detail and dated evidence remain in the sections below; when
 this table and a later section disagree, the later section and
@@ -17,8 +17,8 @@ made for this table.
 
 | Opportunity | State | Key evidence | Next action |
 |---|---|---|---|
-| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Registered; harness v2 deployed; T0 graded 2 of the 6-task canary slice. `fire` 0.197 (41/208, −47% input tokens), `wind` 0.000 (`rows_filed` 2, `recall_hard` 0.030), `backfeed` not run (Harbor image build failure). ~$1.7–2.0 of the $3 canary envelope spent. | **Gate 1, 15 Dec:** fix `backfeed`, lift `wind` hard recall toward 0.4, confirm token reduction. Then T2 frontier 16–20 Dec; T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC. |
-| **Contextmaxxing** (SubQ Savant) | **GO — evidence frozen; post/form not submitted** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Owner: make repo public, record demo, post on X (`@subquadratic #BuiltWithSavant #contest`), submit form by **2026-12-15 11:59pm PT**. Draft in `contextmax/SUBMISSION.md`. |
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.6 (`658a7bd`) adds live in-container exact usage accounting on top of v2.5 criterion/evidence coverage. `glm-5.2` fire officially `0.3702`; wind deterministic diagnostics `0.1556`/`0.1365`. The v2.4 backfeed retry produced a draft DOCX/evidence/calculation package but was cancelled by the `$1` watcher after egress fallback overestimated `$0.375` actual token cost as `$1.013`; no official measurement. A v2.6 `gpt-oss` wind regression is running under a `$1` cap. Frontier spend remains unapproved/unchanged. | Validate exact live accounting in the wind regression, inspect verifier/evidence behavior, then decide the next explicitly approved hiddenmix8 subset; create a final git-backed checkout at the chosen submission SHA. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
+| **Contextmaxxing** (SubQ Savant) | **Submitted — entry received (2026-12-12)** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Entry form submitted 2026-12-12 and confirmed; repo public; X post live. Winners announced the week of 21 Dec — record the outcome. |
 | **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
 | **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
 | **UGREEN NAS** | **Treated as missed** | Owner decision 2026-12-10: finalists were selected before the submission existed. | Stop unless UGREEN confirms a valid second judging path. |
@@ -1346,3 +1346,181 @@ and 12-request MCP handshake) and launched T0 (`gptoss-v2-t0`) on
   watcher `PID 192944`, completion watcher `PID 192945`). Next gate: Dec 16
   Vertex AI frontier access for **T2** (`gemini-4-carbon` vs `gemini-4-neon` +
   `view_image`).
+
+### T1b outcome and Gate 1 status — 2026-12-12
+
+**T1b (`glm-v2.3-t1b`) hit its $30 conservative cap inside
+`wind-diaphragm-shear`** (2,779 s, 21.5M input / 20.4M cached / 413k output)
+and never started `engineers-estimate-check`. The cap was deliberately
+conservative: Nebius bills GLM-5.2 cached input at **$0.14/M** versus **$1.40/M**
+uncached, so the run's list-price estimate was **$6.23**, not the watcher's
+$31.95 uncached upper bound. The important v2.3 efficiency signal is positive:
+compaction events fell from 65 on T1/fire to 21 on T1b/wind, cache share rose
+from 87.1% to 94.9%, and uncached input fell to 1.10M tokens. The remaining
+cost problem is not cache thrash alone; it is long verifier/repair trajectories
+and the lack of live exact token accounting in the watcher (which still uses
+conservative egress bytes while a trial is in flight).
+
+The kit refuses to regrade a cancelled evaluator, so the captured 38 KB
+`submission.zip` was replayed through the task's own deterministic verifier
+image with no network and no model spend. This is diagnostic rather than an
+official completed eval result: **paper score `0.136508`**, just below the
+**0.138** prize floor; `combined_score 0.0467`; `parse_ok true`; `rows_filed
+31`; `recall_hard 0.485`; `precision 0.806`; `wrong_rows 6`; `installed_cost
+$296,862` against the `$171,415` bound (`O_raw 0.5774`); `mean_p 0.3413`;
+`feasible_all_scenarios false`. Gate 1's wind mechanics are met (`rows_filed >
+0`, recall > 0.4), but cost/register quality regressed against T1's captured
+draft ($211k cost, recall 0.606, precision 1.000, diagnostic paper score
+0.1556). Most importantly, the v2.3 verifier's final PASS was still a false
+PASS: it claimed zero gaps and register precision 1.000 while the deterministic
+grader found six wrong rows and hard-constraint failures in every scenario.
+This is now the highest-priority harness failure mode, ahead of raw token
+reduction.
+
+**Gate 1 state:** wind mechanics met; the ≥40% token reduction was already met
+on gpt-oss T0 (2.58M vs the 4.85M canary, −47%). `backfeed-energization-reply`
+was retried on `ple-runner` 2026-12-12 with `gpt-oss-120b` under a $1.00 cap
+after `www.collaboraonline.com` returned 200 again, but the launcher failed
+before trial start because the shell could not find Harbor (`Harbor is not
+installed`) after task download; spend stayed **$0.000000** and no run directory
+or artifact was created. The failure is operational, not a task result.
+
+### Measurement/access gate and no-frontier-spend decision — 2026-12-13
+
+**Measurement infrastructure added (zero model spend):**
+`research/ple_scorecard.py` now computes hidden-weighted dev proxies with
+coverage guardrails; `research/data/ple-canary-hiddenmix8.json` defines the
+8-task canary (3 mechanical, 3 electrical, 1 civil, 1 structural);
+`research/ple_canary.py` dry-runs/executes validated canary subsets and merges
+results into the ledger; `research/ple_prepare_substrates.py` materializes
+substrate variants. Stage-A copies are staged at
+`ple-runner:/root/ple-substrate-stageA` as `planverify-neon`, `agy-neon`, and
+`hermes-neon`, but **no paid frontier run has been started**. Remote dry-run
+plumbing is staged at `ple-runner:/root/ple-research/research`. PLE-related
+unit tests: 82 passing before the later scorecard cost fix, and the focused
+scorecard tests still pass after it.
+
+**Important cost-accounting correction:** earlier scorecards summed cost only
+over measured tasks, hiding cancelled/unmeasured spend. The scorecard now
+counts every cataloged attempt. Consequence: `glm-v2.3-t1b` correctly appears
+as **0 measured tasks, $31.95 conservative uncached cost** (about **$6.23**
+at the provider cache-rate estimate), and the GLM configuration group's cost
+per measured task becomes **$54.23**, not $22.27. This is the truthful
+failure/cost signal: T1's 0.370 memo was real, but the GLM lane is not
+affordable as an iteration substrate.
+
+**Backfeed Gate-1 retry outcome:** the 2026-12-12 `gpt-oss` retry never
+started a model task. Its run log ends with `Harbor is not installed: uv tool
+install harbor==0.20.0 --with websockets`; the budget watcher exited at $0.
+This was an orchestration/PATH failure, not a task result. Backfeed remains
+unresolved; do not count the retry as evidence either way.
+
+**Frontier provider audit (metadata only unless noted):**
+- Baseten and Nebius catalogs expose open weights (`gpt-oss`, GLM, DeepSeek,
+  Kimi, Qwen, etc.) but **no Gemini 4 Neon/Carbon/Hydrogen and no Claude
+  Opus 5.5**. They cannot run the prize-lane substrate tournament, and `agy`
+  cannot use them because `agy` is Gemini-only.
+- SandBase metadata exposes the exact frontier models, but the org balance is
+  **−$0.022847** locally and remotely. Live model-card prices per 1M
+  input/output: Neon $3/$15, Carbon $4/$20, Hydrogen $1.5/$7.5, Opus 5.5
+  $4/$20, Flash $1.5/$7.5; cache reads are charged, not free.
+- OpenRouter metadata exposes the same exact frontier models at the same
+  frontier prices (Flash cheaper: $0.75/$3.75), and the key has a $10 cap.
+  However the account has never purchased credits. With explicit user approval
+  for a ≤$1 preflight, minimal Neon/Opus chat/tool calls all failed with
+  **HTTP 402 insufficient credits before generation**; no model spend occurred.
+- `ple-runner` has no `gcloud`, no Vertex ADC, and no `VERTEXAI_PROJECT`.
+
+**Decision:** the user selected **no frontier spend**. Full or reduced local
+Neon substrate tournaments are frozen. Until access changes, use public
+leaderboard substrate priors rather than paying to rediscover them: Hermes+Neon
+is the high-score reference (about 0.525 at $18.13/task) and agy+Neon is the
+efficient strong reference (about 0.507 at $10.13/task). Local work should be
+offline analysis, writeup/measurement hardening, and explicitly approved
+cheap open-model regression only. No frontier score claims from local runs.
+
+### T1b verifier false-PASS autopsy — 2026-12-13
+
+Offline deterministic replay of the cancelled `glm-v2.3-t1b` wind artifact is
+now documented in `research/out/ple-t1b-autopsy.md`. This is diagnostic, not an
+official measurement. The important new finding is the false-PASS mechanism:
+the verifier checked positive facts (parseability, row counts, citation
+existence, selected values, cost below cap) but never enumerated the full
+scenario × constraint-family matrix. It treated citation existence as register
+correctness and accepted worker-computed agreement quantities. Deterministic
+replay found recall-hard `0.4848`, precision `0.8065`, hard failures in every
+scenario, and pervasive unregistered constraint families. The highest-value
+zero-cost harness work is therefore a general constraint-ledger /
+verification-matrix control plane with explicit `unknown` states — not more
+open-model probing.
+
+### Harness v2.5 criterion-ledger contract — 2026-12-13
+
+`ple-harness` commit **`96950b0`** implements the first control-plane fix from
+the T1b autopsy, with **zero model spend**. Planner criteria are now extracted
+as atomic lines and assigned stable `C###` IDs. The worker is instructed to tag
+`/tmp/ple_work/evidence.json` and `calc_report.json` entries with
+`criterion_id`, scenario/coverage scope, source citation, artifact evidence,
+and `pass`/`fail`/`unknown`. The deterministic Tier-1 lint now audits that
+coverage directly: missing IDs, fail/unknown states, unnumbered entries, and
+out-of-range IDs become artifact gaps before verifier spend. A strict verifier
+`PASS` is also machine-rejected unless the verdict contains exactly one
+`C### | pass` disposition for every planner criterion; the first malformed
+PASS triggers one verifier retry rather than an immediate worker rebuild.
+
+Offline positive controls in `research/test_ple_harness_v2.py` cover the T1b
+failure shape: a confident no-gap PASS without C-numbered dispositions is
+rejected, valid complete dispositions pass, missing/duplicate/unknown/extra
+rows fail, and deterministic evidence-ledger coverage is enforced. PLE-focused
+suite: **103 tests passing**. Architecture figure updated to v2.5.
+
+The watcher was hardened further after the kit validation briefly overlapped
+with the backfeed image build: fallback Docker-egress accounting is now scoped
+to the eval-generated `plebench.run=<id>` label once `attempt*/job.yaml`
+exists, so an unrelated kit/eval stack cannot contaminate the pre-first-usage
+fallback estimate. At the time, exported Harness v2.4+ usage frames were
+expected to become the primary live path; the later backfeed autopsy below
+shows why they could not appear soon enough and why v2.6 in-container usage
+files were needed. The active backfeed watcher was restarted with this version;
+no eval process was interrupted.
+
+A full `kit check` of the `96950b0` `gpt-oss` snapshot passed submission parse,
+build, model proxy, WebSocket listen, smoke, and MCP stages on 2026-12-13.
+The trivial smoke/MCP tasks did **not** stall on the new evidence-ledger
+contract: smoke completed in 7 s (7 requests, 9,516 input / 1,506 output /
+1,472 cache-read tokens) and MCP in 49 s (12 requests, 16,560 input / 2,237
+output / 6,400 cache-read tokens). This is protocol validation only, not task
+quality evidence. The remaining kit warning is expected for a copied snapshot:
+it is not the root of a git repository, so a final git-backed checkout at the
+chosen submission SHA is still required. Any future substrate copy must be
+regenerated because the staged Stage-A copies predate `96950b0`.
+
+### Backfeed watcher false-cap autopsy and Harness v2.6 — 2026-12-13
+
+The v2.4 `gpt-oss` backfeed retry did start successfully once the 5.54 GB task
+image finished building. Environment setup completed at 08:57 UTC and the agent
+ran from 09:01 to 09:37 UTC. It produced a plausible draft package — including
+`/filesystem/Halbray_Backfeed_Reply.docx` (38 KB), `evidence.json`,
+`calc_report.json`, a supplemental workbook, and an OpenProject work package —
+but the budget watcher terminated the evaluator before verifier/official
+grading. This remains **unmeasured**, not a task result.
+
+The cancellation exposed a deeper accounting bug. Postmortem `plan-verify.txt`
+contains 124 exact usage frames totalling **3,523,862 input**, **3,388,896
+cache-read**, and **45,844 output** tokens across 119 serve requests. At
+Baseten `gpt-oss` conservative list rates (`$0.10/M` input, `$0.50/M` output,
+no published cache discount), actual cost was about **$0.3753**. The watcher
+instead terminated at **$1.0126** because it was still using conservative
+egress-byte estimation — a **2.70× overestimate**. The planned v2.4 exact path
+did not activate live because Harbor only exports `agent/plan-verify.txt` when
+the trial ends; the file is not visible in the run tree during the trial.
+
+**Harness v2.6 (`658a7bd`)** fixes that control-plane gap. The harness now also
+writes each exact usage frame as JSONL at `/tmp/ple_harness_usage.jsonl` inside
+the live serve container. `research/ple_budget_watch.py` reads those files via
+`docker exec`, scoped to the eval-generated `plebench.run=<id>` label, and adds
+active-trial usage to completed-trial `result.json` usage. Exported
+`plan-verify.txt` frames remain only a postmortem/older-harness fallback.
+PLE-focused tests: **104 passing**. A v2.6 `gpt-oss` wind regression has been
+launched under a **$1.00** hard cap to validate this path before further paid
+experiments.
