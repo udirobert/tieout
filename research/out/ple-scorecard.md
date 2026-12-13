@@ -1,0 +1,61 @@
+# PLE hidden-weighted scorecard
+
+Generated: `2026-12-13T08:08:50.518222Z`
+
+Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
+`full-dev lower` counts missing/unmeasured dev tasks as zero; `renorm` renormalizes over domains with measurements and is directional only.
+
+## Configuration groups (latest measured evidence per task)
+
+| submission | model | judge | runs | measured | mean meas. | full-dev lower | renorm | coverage | cost/meas. |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| plan-verify | google-cloud/glm-5.2 | gpt-oss-120b | 2 | 1 | 0.3702 | 0.0217 | 0.3702 | 0.059 | $54.23 |
+| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 2 | 2 | 0.0986 | 0.0116 | 0.1563 | 0.085 | $0.35 |
+| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b-judge | 2 | 2 | 0.0096 | 0.0011 | 0.0153 | 0.085 | $0.58 |
+
+## Runs
+
+| run | model | date | measured | mean meas. | full-dev lower | renorm | canary mean | cost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| gptoss-truthfulness-canary3 | google-cloud/gpt-oss-120b | 2026-12-10T16:47:57Z | 1 | 0.1394 | 0.0082 | 0.1394 | 0.1394 | $0.57 |
+| gptoss-budgeted-canary | google-cloud/gpt-oss-120b | 2026-12-10T17:58:24Z | 2 | 0.0096 | 0.0011 | 0.0153 | 0.0096 | $0.59 |
+| gptoss-v2-t0 | google-cloud/gpt-oss-120b | 2026-12-10T23:16:23Z | 2 | 0.0986 | 0.0116 | 0.1563 | 0.0986 | $0.56 |
+| gptoss-v2.1-t05b | google-cloud/gpt-oss-120b | 2026-12-11T13:08:42Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.14 |
+| glm-v2.2-t1 | google-cloud/glm-5.2 | 2026-12-11T16:36:57Z | 1 | 0.3702 | 0.0217 | 0.3702 | 0.3702 | $22.27 |
+| glm-v2.3-t1b | google-cloud/glm-5.2 | 2026-12-11T18:33:19Z | 0 | — | 0.0000 | — | — | $31.95 |
+
+## Domain detail by configuration group
+
+### plan-verify / google-cloud/glm-5.2
+
+| domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
+|---|---:|---:|---:|---:|
+| mechanical | 1/7 | 0.3702 | 0.0529 | 0.411 |
+| electrical | 0/9 | — | 0.0000 | 0.321 |
+| civil | 0/9 | — | 0.0000 | 0.161 |
+| structural | 0/4 | — | 0.0000 | 0.107 |
+
+### plan-verify / google-cloud/gpt-oss-120b
+
+| domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
+|---|---:|---:|---:|---:|
+| mechanical | 1/7 | 0.1971 | 0.0282 | 0.411 |
+| electrical | 0/9 | — | 0.0000 | 0.321 |
+| civil | 0/9 | — | 0.0000 | 0.161 |
+| structural | 1/4 | 0.0000 | 0.0000 | 0.107 |
+
+### plan-verify / google-cloud/gpt-oss-120b
+
+| domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
+|---|---:|---:|---:|---:|
+| mechanical | 1/7 | 0.0192 | 0.0027 | 0.411 |
+| electrical | 0/9 | — | 0.0000 | 0.321 |
+| civil | 0/9 | — | 0.0000 | 0.161 |
+| structural | 1/4 | 0.0000 | 0.0000 | 0.107 |
+
+## Interpretation guardrails
+
+- Partial-slice `renorm` is not a full dev score and must be read with coverage.
+- Latest-measured aggregation is not noise-controlled; do not promote harness changes from it without matched replicates.
+- Costs are conservative uncached estimates where provider billing is uncertain; run/group cost includes unmeasured and cancelled attempts.
+- Missing/unmeasured tasks count zero in `full-dev lower`, matching the artifact-submission risk.

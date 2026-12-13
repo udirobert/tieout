@@ -95,7 +95,13 @@ def checks_section(trial_dir):
   register = metrics.get("register")
   cost = metrics.get("installed_cost")
   cost_is_inf = isinstance(cost, float) and not math.isfinite(cost)
+  replay_marker = trial_dir / "verifier" / "REPLAY_SOURCE.txt"
+  measurement_source = (
+      "manual_deterministic_replay" if replay_marker.exists() else "evaluator"
+  )
   return {
+      "measurement_source": measurement_source,
+      "officially_measured": measurement_source == "evaluator",
       "parse_ok": metrics.get("parse_ok"),
       "mean_p": metrics.get("mean_p"),
       "hard_rate": metrics.get("hard_rate"),
@@ -122,7 +128,9 @@ def checks_section(trial_dir):
   }
 
 
-def task_record(run_dir, task, input_price, output_price):
+def task_record(
+    run_dir, task, input_price, output_price, cache_read_multiplier=None
+):
   trial = task.get("trial") or ""
   trial_dir = run_dir / trial
   grade = read_json(trial_dir / "verifier" / "grade.json")
@@ -192,19 +200,47 @@ def task_record(run_dir, task, input_price, output_price):
       if input_price is not None and output_price is not None
       else None
   )
+  record["estimated_cost_usd"]["total_if_cached_input_at_cache_rate"] = (
+      round(
+          (input_tokens - cached_tokens) * input_price / 1_000_000
+          + cached_tokens * input_price * cache_read_multiplier / 1_000_000
+          + output_tokens * output_price / 1_000_000,
+          6,
+      )
+      if input_price is not None
+      and output_price is not None
+      and cache_read_multiplier is not None
+      else None
+  )
   return record
 
 
 # USD per 1M input / output tokens, conservative uncached accounting; used
-# per-run only when the CLI prices are not passed.
+# per-run only when the CLI prices are not passed. Frontier Gemini/Claude
+# values are the live SandBase model-card prices observed 2026-12-13; cheap
+# open-model values are the Baseten/Nebius estimates already used by the
+# campaign ledger.
 MODEL_DEFAULT_PRICES = {
     "gpt-oss-120b": (0.10, 0.50),
     "glm-5.2": (1.40, 4.40),
-    "gemini-3.8-flash": (0.30, 2.50),
-    "gemini-4-hydrogen": (0.50, 3.00),
-    "gemini-4-carbon": (1.25, 10.00),
-    "gemini-4-neon": (2.50, 15.00),
-    "claude-opus-5-5": (5.00, 25.00),
+    "gemini-3.8-flash": (1.50, 7.50),
+    "gemini-4-hydrogen": (1.50, 7.50),
+    "gemini-4-carbon": (4.00, 20.00),
+    "gemini-4-neon": (3.00, 15.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+
+# Cache-read multipliers relative to uncached input price. Nebius GLM-5.2 is
+# $0.14/M cached versus $1.40/M uncached; SandBase frontier multipliers were
+# observed 2026-12-13. Cached tokens still cost money; treating them as free
+# is an optimistic lower bound only.
+MODEL_DEFAULT_CACHE_READ_MULTIPLIERS = {
+    "glm-5.2": 0.10,
+    "gemini-3.8-flash": 0.10,
+    "gemini-4-hydrogen": 0.05,
+    "gemini-4-carbon": 0.05,
+    "gemini-4-neon": 0.05,
+    "claude-opus-5-5": 0.05,
 }
 
 
@@ -217,6 +253,15 @@ def default_prices(model):
   return None, None
 
 
+def default_cache_read_multiplier(model):
+  """Per-model cache-read multiplier lookup keyed on the model string."""
+  name = (model or "").lower()
+  for key, multiplier in MODEL_DEFAULT_CACHE_READ_MULTIPLIERS.items():
+    if key in name:
+      return multiplier
+  return None
+
+
 def scan(run_dir, input_price, output_price):
   results = read_json(run_dir / "results.json")
   if input_price is None or output_price is None:
@@ -225,6 +270,7 @@ def scan(run_dir, input_price, output_price):
       input_price = in_def
     if output_price is None:
       output_price = out_def
+  cache_read_multiplier = default_cache_read_multiplier(results.get("model"))
   return {
       "run_dir": str(run_dir),
       "submission": results.get("submission"),
@@ -235,7 +281,9 @@ def scan(run_dir, input_price, output_price):
       "complete": results.get("complete"),
       "tasks_revision": results.get("tasks_revision"),
       "tasks": [
-          task_record(run_dir, task, input_price, output_price)
+          task_record(
+              run_dir, task, input_price, output_price, cache_read_multiplier
+          )
           for task in results.get("tasks") or []
       ],
   }

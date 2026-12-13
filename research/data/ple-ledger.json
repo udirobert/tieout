@@ -17,6 +17,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.48508,
           "output_list_price": 0.087921,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.107545,
           "total_if_no_cache_discount": 0.573001
         },
@@ -62,6 +63,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -119,6 +121,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.258396,
           "output_list_price": 0.033317,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.041167,
           "total_if_no_cache_discount": 0.291713
         },
@@ -166,8 +169,10 @@
           "installed_cost": null,
           "installed_cost_is_inf": true,
           "mean_p": 0.0,
+          "measurement_source": "evaluator",
           "objective_paid": 0.0,
           "objective_raw": 0.0,
+          "officially_measured": true,
           "paper_reward": 0.0,
           "parse_ok": true,
           "register": {
@@ -183,6 +188,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.238514,
           "output_list_price": 0.062636,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.078231,
           "total_if_no_cache_discount": 0.30115
         },
@@ -240,6 +246,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.257625,
           "output_list_price": 0.04926,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.09916,
           "total_if_no_cache_discount": 0.306885
         },
@@ -287,8 +294,10 @@
           "installed_cost": null,
           "installed_cost_is_inf": true,
           "mean_p": 0.0,
+          "measurement_source": "evaluator",
           "objective_paid": 0.0,
           "objective_raw": 0.0,
+          "officially_measured": true,
           "paper_reward": 0.0,
           "parse_ok": true,
           "register": {
@@ -304,6 +313,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.211573,
           "output_list_price": 0.044304,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.060392,
           "total_if_no_cache_discount": 0.255877
         },
@@ -349,6 +359,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -408,8 +419,10 @@
           "installed_cost": null,
           "installed_cost_is_inf": true,
           "mean_p": 0.0,
+          "measurement_source": "evaluator",
           "objective_paid": 0.0,
           "objective_raw": 0.0,
+          "officially_measured": true,
           "paper_reward": 0.0,
           "parse_ok": true,
           "register": {
@@ -425,6 +438,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.114204,
           "output_list_price": 0.026256,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.036688,
           "total_if_no_cache_discount": 0.14046
         },
@@ -470,6 +484,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": null,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -527,6 +542,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 20.533611,
           "output_list_price": 1.738915,
+          "total_if_cached_input_at_cache_rate": 6.176137,
           "total_if_cached_input_free": 4.387649,
           "total_if_no_cache_discount": 22.272526
         },
@@ -572,6 +588,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": 0.0,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -617,6 +634,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": 0.0,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -662,6 +680,7 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": 0.0,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },
@@ -707,6 +726,132 @@
         "estimated_cost_usd": {
           "input_if_no_cache_discount": 0.0,
           "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": 0.0,
+          "total_if_cached_input_free": 0.0,
+          "total_if_no_cache_discount": 0.0
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "not run",
+        "reward": null,
+        "score": 0.0,
+        "seconds": null,
+        "status": "not run",
+        "task_id": "engineers-estimate-check",
+        "tokens": {
+          "cache_share": null,
+          "cached_input": 0,
+          "input": 0,
+          "output": 0
+        },
+        "trajectory_steps": 0,
+        "trial": ""
+      }
+    ],
+    "tasks_revision": "9ca4de831267dd81750f958c6c6c58df6407104b"
+  },
+  {
+    "complete": false,
+    "date": "2026-12-11T18:33:19Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/glm-5.2",
+    "run_dir": "research/ple-runs/glm-v2.3-t1b",
+    "score": 0.0,
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 38287,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": 296862.43,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.3412698412698413,
+          "measurement_source": "manual_deterministic_replay",
+          "objective_paid": 0.0,
+          "objective_raw": 0.5774228486912271,
+          "officially_measured": false,
+          "paper_reward": 0.13650793650793652,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": 19,
+            "precision": 0.8064516129032258,
+            "recall_all": 0.4807692307692308,
+            "recall_hard": 0.48484848484848486,
+            "rows_filed": 31,
+            "wrong_rows": 6
+          },
+          "scenario_count": 7
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 30.135132,
+          "output_list_price": 1.8194,
+          "total_if_cached_input_at_cache_rate": 6.22513,
+          "total_if_cached_input_free": 3.366308,
+          "total_if_no_cache_discount": 31.954532
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 21,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "evaluator",
+        "reward": null,
+        "score": 0.0,
+        "seconds": 2779,
+        "status": "evaluator: CancelledError",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.948668,
+          "cached_input": 20420160,
+          "input": 21525094,
+          "output": 413500
+        },
+        "trajectory_steps": 355,
+        "trial": "attempt1/jobs/dev/wind-diaphragm-shear__6xE2AFz"
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.0,
+          "output_list_price": 0.0,
+          "total_if_cached_input_at_cache_rate": 0.0,
           "total_if_cached_input_free": 0.0,
           "total_if_no_cache_discount": 0.0
         },

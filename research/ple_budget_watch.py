@@ -119,6 +119,58 @@ def parse_egress_bytes(log_text):
   return up, down
 
 
+def parse_usage_events(log_text):
+  """Sums per-call harness usage lines in one `plan-verify.txt` log."""
+  input_tok = output_tok = cached_tok = n = 0
+  for line in (log_text or "").splitlines():
+    line = line.strip()
+    if not line.startswith("harness: usage {"):
+      continue
+    payload = line[len("harness: usage "):]
+    try:
+      obj = json.loads(payload)
+    except ValueError:
+      try:
+        obj = json.loads(payload.replace('\\"', '"'))
+      except ValueError:
+        continue
+    try:
+      input_tok += int(
+          obj.get("input_tokens") or obj.get("prompt_tokens") or 0
+      )
+      output_tok += int(
+          obj.get("output_tokens") or obj.get("completion_tokens") or 0
+      )
+      cached_tok += int(
+          obj.get("cache_read_tokens") or obj.get("cached_tokens") or 0
+      )
+      n += 1
+    except (TypeError, ValueError):
+      continue
+  return input_tok, output_tok, cached_tok, n
+
+
+def live_usage(run_dir):
+  """Sums exact per-call usage mirrored into live trial harness logs."""
+  pattern = os.path.join(
+      str(run_dir), "attempt1", "jobs", "dev", "*", "agent",
+      "plan-verify.txt",
+  )
+  input_tok = output_tok = cached_tok = n = 0
+  for path in sorted(glob.glob(pattern)):
+    try:
+      with open(path, errors="replace") as fh:
+        text = fh.read()
+    except OSError:
+      continue
+    i, o, c, count = parse_usage_events(text)
+    input_tok += i
+    output_tok += o
+    cached_tok += c
+    n += count
+  return input_tok, output_tok, cached_tok, n
+
+
 def active_egress_bytes():
   """Sums live egress bytes across running `plebench-egress` containers."""
   try:
@@ -240,31 +292,44 @@ def main(argv=None):
       _log(args.log, f"watched pid {args.pid} exited — watcher done")
       return 0
     in_tok, out_tok, cached_tok, n_trials = completed_usage(args.run_dir)
-    completed_usd = compute_cost_usd(
-        in_tok, out_tok, cached_tok,
-        args.input_price_per_million,
-        args.output_price_per_million,
-        args.cached_input_price_per_million,
-    )
+    live_in, live_out, live_cached, usage_events = live_usage(args.run_dir)
     egress_up = egress_down = 0
     inflight_usd = 0.0
-    if not args.no_egress:
-      egress_up, egress_down = active_egress_bytes()
-      inflight_usd = compute_cost_usd(
-          int(egress_up / args.bytes_per_token),
-          int(egress_down / args.bytes_per_token),
-          0,
+    if usage_events:
+      cost_source = "exact_usage_log"
+      in_tok, out_tok, cached_tok = live_in, live_out, live_cached
+      completed_usd = compute_cost_usd(
+          in_tok, out_tok, cached_tok,
           args.input_price_per_million,
           args.output_price_per_million,
           args.cached_input_price_per_million,
       )
+    else:
+      cost_source = "trial_usage_plus_egress"
+      completed_usd = compute_cost_usd(
+          in_tok, out_tok, cached_tok,
+          args.input_price_per_million,
+          args.output_price_per_million,
+          args.cached_input_price_per_million,
+      )
+      if not args.no_egress:
+        egress_up, egress_down = active_egress_bytes()
+        inflight_usd = compute_cost_usd(
+            int(egress_up / args.bytes_per_token),
+            int(egress_down / args.bytes_per_token),
+            0,
+            args.input_price_per_million,
+            args.output_price_per_million,
+            args.cached_input_price_per_million,
+        )
     total_usd = completed_usd + inflight_usd
     _log(
         args.log,
         f"total_usd={total_usd:.6f} completed_usd={completed_usd:.6f} "
         f"inflight_usd={inflight_usd:.6f} completed_trials={n_trials} "
         f"in={in_tok} cached={cached_tok} out={out_tok} "
-        f"egress_up={egress_up} egress_down={egress_down}",
+        f"egress_up={egress_up} egress_down={egress_down} "
+        f"usage_events={usage_events} cost_source={cost_source}",
     )
     if total_usd >= args.cap_usd:
       _log(

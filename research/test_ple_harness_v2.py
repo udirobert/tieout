@@ -123,7 +123,7 @@ class TestPleFigures(unittest.TestCase):
       ])
       fig3 = (Path(tmp) / "fig3-dev-task-coverage.svg").read_text()
       self.assertIn(
-          "Measured: 2/29 | Canary-6 measured: 2/6 |"
+          "Measured: 2/29 | Hiddenmix8 measured: 2/8 |"
           " Holdout-5 untouched: 5/5",
           fig3,
       )
@@ -139,6 +139,8 @@ class TestPleFigures(unittest.TestCase):
           if l.startswith("| fire-test-validation-memo")
       )
       self.assertIn("0.3702", fire)
+      self.assertIn("| hiddenmix8 |", fire)
+      self.assertIn("conservative uncached attempt cost:", summary)
       fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()
       self.assertIn("gptoss-v2-t0", fig2)
 
@@ -497,7 +499,7 @@ class TestReadOnlyMCPGuard(unittest.TestCase):
     self.assertIn("called", out)
 
 
-def run_lint(tmp, paths, index_total=None):
+def run_lint(tmp, paths, index_total=None, index_entries=None, expected_criteria=0):
   env = dict(os.environ)
   env["CHECK_PATHS_B64"] = base64.b64encode(
       json.dumps(paths).encode()
@@ -505,9 +507,13 @@ def run_lint(tmp, paths, index_total=None):
   env["CHECK_WORKROOT_B64"] = base64.b64encode(
       os.path.normpath(tmp).encode()
   ).decode()
-  if index_total is not None:
+  env["CHECK_EXPECTED_CRITERIA"] = str(expected_criteria)
+  if index_total is not None or index_entries is not None:
     idx = Path(tmp) / "workspace_index.json"
-    idx.write_text(json.dumps({"total_files": index_total}))
+    data = {"total_files": index_total or len(index_entries or [])}
+    if index_entries is not None:
+      data["files"] = index_entries
+    idx.write_text(json.dumps(data))
     env["CHECK_INDEX_B64"] = base64.b64encode(str(idx).encode()).decode()
   result = subprocess.run(
       [sys.executable, "-c", serve.FORMAT_LINT_SCRIPT],
@@ -641,6 +647,171 @@ class TestFormatLint(unittest.TestCase):
       self.assertEqual(gaps, [])
 
 
+def write_workspace_fixture(tmp, n=10, evidence=True, calc=True):
+  extracted_dir = Path(tmp) / "extracted"
+  extracted_dir.mkdir(exist_ok=True)
+  entries = []
+  for idx in range(1, n + 1):
+    rel = f"doc{idx}.pdf"
+    extracted = extracted_dir / f"doc{idx}.txt"
+    extracted.write_text("wind speed 115 pressure 0.85 cost 310000")
+    entries.append({"rel_path": rel, "extracted_path": str(extracted)})
+  if evidence:
+    Path(tmp, "evidence.json").write_text(json.dumps({
+        "items": [{"document": f"doc{idx}.pdf"} for idx in range(1, n + 1)]
+    }))
+  if calc:
+    Path(tmp, "calc_report.json").write_text("{}")
+  return entries
+
+
+def make_register_xlsx(path, rows):
+  def col_name(num):
+    out = ""
+    while num:
+      num, rem = divmod(num - 1, 26)
+      out = chr(ord("A") + rem) + out
+    return out
+
+  row_xml = []
+  for r_idx, row in enumerate(rows, 1):
+    cells = []
+    for c_idx, value in enumerate(row, 1):
+      ref = f"{col_name(c_idx)}{r_idx}"
+      cells.append(
+          f'<c r="{ref}" t="inlineStr"><is><t>{value}</t></is></c>'
+      )
+    row_xml.append("<row>" + "".join(cells) + "</row>")
+  with zipfile.ZipFile(path, "w") as z:
+    z.writestr("xl/workbook.xml", "<workbook><sheets/></workbook>")
+    z.writestr(
+        "xl/worksheets/sheet1.xml",
+        "<worksheet><sheetData>"
+        + "".join(row_xml)
+        + "</sheetData></worksheet>",
+    )
+
+
+class TestEvidenceAndRegisterAudit(unittest.TestCase):
+
+  def _zip_with(self, tmp, name, data):
+    p = os.path.join(tmp, "submission.zip")
+    with zipfile.ZipFile(p, "w") as z:
+      z.writestr(name, data)
+    return p
+
+  def test_missing_evidence_and_calc_report_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(tmp, [sub], index_entries=entries)
+      reasons = [g["reason"] for g in gaps]
+      self.assertTrue(any("evidence ledger is missing" in r for r in reasons))
+      self.assertTrue(any("calculation report is missing" in r for r in reasons))
+
+  def test_criterion_coverage_missing_entries_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp)
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=2
+      )
+      self.assertTrue(
+          any("no criterion_id coverage entries" in g["reason"] for g in gaps)
+      )
+
+  def test_criterion_coverage_fail_unknown_and_missing_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "checks": [
+              {"criterion_id": "C001", "status": "pass"},
+              {"criterion_id": "C002", "status": "unknown"},
+          ],
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "checks": [{"criterion_id": "C004", "status": "fail"}]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=3
+      )
+      reasons = [g["reason"] for g in gaps]
+      self.assertTrue(any("lack criterion coverage for C003" in r for r in reasons))
+      self.assertTrue(any("mark criteria fail/unknown: C002" in r for r in reasons))
+      self.assertTrue(any("out-of-range" in r for r in reasons))
+
+  def test_criterion_coverage_passes_when_all_ids_pass(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "checks": [
+              {"criterion_id": "C001", "status": "pass"},
+              {"criterion_id": "C002", "status": "pass"},
+          ],
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({"checks": []}))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=2
+      )
+      self.assertEqual(gaps, [])
+
+  def test_low_evidence_document_coverage_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=True)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "items": [{"document": "doc1.pdf"}, {"document": "doc2.pdf"}]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(tmp, [sub], index_entries=entries)
+      self.assertTrue(
+          any("names only 2/10 project documents" in g["reason"] for g in gaps)
+      )
+
+  def test_numeric_register_mismatch_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp)
+      rows = [["document", "requirement", "value"]]
+      rows += [[f"doc{i}.pdf", "wind speed", "115"] for i in range(1, 5)]
+      rows += [[f"doc{i}.pdf", "wind speed", "999"] for i in range(5, 9)]
+      xlsx = os.path.join(tmp, "constraint_register.xlsx")
+      make_register_xlsx(xlsx, rows)
+      with open(xlsx, "rb") as fh:
+        sub = self._zip_with(tmp, "constraint_register.xlsx", fh.read())
+      gaps = run_lint(tmp, [sub], index_entries=entries)
+      self.assertTrue(
+          any("numeric values in 4/8 auditable register rows" in g["reason"] for g in gaps)
+      )
+
+  def test_numeric_register_match_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp)
+      rows = [["document", "requirement", "value"]]
+      rows += [[f"doc{i}.pdf", "wind speed", "115"] for i in range(1, 9)]
+      xlsx = os.path.join(tmp, "constraint_register.xlsx")
+      make_register_xlsx(xlsx, rows)
+      with open(xlsx, "rb") as fh:
+        sub = self._zip_with(tmp, "constraint_register.xlsx", fh.read())
+      gaps = run_lint(tmp, [sub], index_entries=entries)
+      self.assertEqual(gaps, [])
+
+  def test_unknown_register_documents_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp)
+      rows = ["document,requirement,value"]
+      rows += [f"missing{i}.pdf,wind speed,115" for i in range(1, 7)]
+      sub = self._zip_with(
+          tmp, "constraint_register.csv", ("\n".join(rows) + "\n").encode()
+      )
+      gaps = run_lint(tmp, [sub], index_entries=entries)
+      self.assertTrue(
+          any("documents not present in the project workspace" in g["reason"] for g in gaps)
+      )
+
+
 def make_xlsx_rows(path, n_rows):
   with zipfile.ZipFile(path, "w") as z:
     z.writestr("xl/workbook.xml", "<workbook><sheets/></workbook>")
@@ -729,12 +900,30 @@ class TestProbeReport(unittest.TestCase):
     wind = tasks["wind-diaphragm-shear"]
     self.assertIsNone(fire["checks"])  # rubric task
     self.assertIsNotNone(wind["checks"])
+    self.assertEqual(wind["checks"]["measurement_source"], "evaluator")
+    self.assertTrue(wind["checks"]["officially_measured"])
     self.assertTrue(wind["checks"]["parse_ok"])
     self.assertIsNone(wind["checks"]["installed_cost"])
     self.assertTrue(wind["checks"]["installed_cost_is_inf"])
     self.assertEqual(wind["checks"]["scenario_count"], 7)
     self.assertEqual(wind["checks"]["register"]["rows_filed"], 0)
     self.assertIn("verifier_rounds", wind["events"])
+
+  def test_manual_deterministic_replay_is_diagnostic_not_official(self):
+    record = probe.scan(RUNS / "glm-v2.3-t1b", None, None)
+    tasks = {t["task_id"]: t for t in record["tasks"]}
+    wind = tasks["wind-diaphragm-shear"]
+    self.assertEqual(wind["status"], "evaluator: CancelledError")
+    self.assertEqual(wind["score"], 0.0)
+    self.assertIsNotNone(wind["checks"])
+    self.assertEqual(
+        wind["checks"]["measurement_source"], "manual_deterministic_replay"
+    )
+    self.assertFalse(wind["checks"]["officially_measured"])
+    self.assertAlmostEqual(
+        wind["checks"]["paper_reward"], 0.13650793650793652
+    )
+    self.assertEqual(wind["checks"]["register"]["precision"], 0.8064516129032258)
 
   def test_strict_json_with_infinity(self):
     record = probe.scan(
@@ -970,6 +1159,30 @@ class TestBudgetWatch(unittest.TestCase):
     ])
     self.assertEqual(watch.parse_egress_bytes(log), (140, 960))
 
+  def test_parse_usage_events(self):
+    log = (
+        "harness: indexed workspace\n"
+        'harness: usage {"model":"m","input_tokens":1000,"output_tokens":100,"cache_read_tokens":250}\n'
+        'harness: usage {"model":"m","input_tokens":500,"output_tokens":50,"cache_read_tokens":0}\n'
+        'harness: usage {\\"model\\":\\"m\\",\\"input_tokens\\":100,\\"output_tokens\\":10,\\"cache_read_tokens\\":20}\n'
+        'harness: usage {"malformed"'
+    )
+    self.assertEqual(
+        watch.parse_usage_events(log), (1600, 160, 270, 3)
+    )
+
+  def test_live_usage_trial_logs(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      for name, tokens in (("task-a__x", 1000), ("task-b__x", 500)):
+        agent_dir = Path(tmp, "attempt1", "jobs", "dev", name, "agent")
+        agent_dir.mkdir(parents=True)
+        agent_dir.joinpath("plan-verify.txt").write_text(
+            'harness: usage {"model":"m","input_tokens":'
+            + str(tokens)
+            + ',"output_tokens":10,"cache_read_tokens":20}\n'
+        )
+      self.assertEqual(watch.live_usage(tmp), (1500, 20, 40, 2))
+
 
 class TestPerModelPricing(unittest.TestCase):
 
@@ -982,6 +1195,26 @@ class TestPerModelPricing(unittest.TestCase):
     )
     self.assertEqual(probe.default_prices(None), (None, None))
     self.assertEqual(probe.default_prices("unknown-model"), (None, None))
+
+  def test_frontier_prices_and_cache_multipliers_match_sandbase_snapshot(self):
+    self.assertEqual(
+        probe.default_prices("google-cloud/gemini-4-neon"), (3.00, 15.00)
+    )
+    self.assertEqual(
+        probe.default_prices("google-cloud/gemini-4-carbon"), (4.00, 20.00)
+    )
+    self.assertEqual(
+        probe.default_prices("google-cloud/claude-opus-5-5"), (4.00, 20.00)
+    )
+    self.assertEqual(
+        probe.default_cache_read_multiplier("google-cloud/gemini-4-neon"), 0.05
+    )
+    self.assertEqual(
+        probe.default_cache_read_multiplier("google-cloud/glm-5.2"), 0.10
+    )
+    self.assertEqual(
+        probe.default_cache_read_multiplier("google-cloud/gpt-oss-120b"), None
+    )
 
   def test_scan_uses_defaults_when_cli_omitted(self):
     gptoss = probe.scan(
@@ -1054,6 +1287,180 @@ class TestAllowsOptimization(unittest.TestCase):
     )
 
 
+class TestVerificationContract(unittest.TestCase):
+
+  def test_plan_criteria_extraction(self):
+    plan = """plan
+```criteria
+- exact deliverable path output/submission.zip
+1. cost must remain below the governing cap
+* independently recompute shear agreement
+```
+```objective
+none
+```"""
+    self.assertEqual(
+        serve.plan_criteria(plan),
+        [
+            "exact deliverable path output/submission.zip",
+            "cost must remain below the governing cap",
+            "independently recompute shear agreement",
+        ],
+    )
+
+  def test_valid_dispositions_satisfy_contract(self):
+    verdict = """PASS — objective: $296,862 installed cost
+CRITERION_DISPOSITIONS
+C001 | pass | submission.zip exists and parses
+C002 | pass | independently recomputed cost $296,862 < $310,000 cap
+C003 | pass | shear residual 2.1% < 7.5% tolerance
+"""
+    self.assertEqual(serve.verification_contract_gaps(verdict, 3), [])
+    self.assertEqual(
+        serve.criterion_dispositions(verdict),
+        [(1, "pass"), (2, "pass"), (3, "pass")],
+    )
+
+  def test_missing_unknown_duplicate_and_extra_rows_rejected(self):
+    verdict = """PASS
+C001 | pass | ok
+C001 | pass | duplicate
+C002 | unknown | not checked
+C004 | pass | out of range
+"""
+    gaps = serve.verification_contract_gaps(verdict, 3)
+    self.assertTrue(any("missing criterion dispositions: 3" in g for g in gaps))
+    self.assertTrue(any("unexpected criterion numbers: 4" in g for g in gaps))
+    self.assertTrue(any("duplicate criterion numbers: 1" in g for g in gaps))
+    self.assertTrue(any("criteria left unknown inside PASS: 2" in g for g in gaps))
+
+  def test_t1b_positive_control_pass_without_matrix_is_rejected(self):
+    # T1b's verifier narrated a confident no-gap pass while deterministic
+    # replay found missing constraint coverage. A leading PASS alone must not
+    # satisfy the new coverage contract.
+    verdict = """PASS
+The submission is intact and the reviewer found no gaps — a clean PASS across
+all five verification stages. constraint_register.xlsx has 56 rows, all clauses
+verified to exist in cited non-superseded documents, precision 1.000.
+"""
+    gaps = serve.verification_contract_gaps(verdict, 3)
+    self.assertEqual(gaps, ["missing C-numbered criterion dispositions"])
+
+  def test_legacy_plan_without_criteria_does_not_create_contract_gaps(self):
+    self.assertEqual(serve.verification_contract_gaps("PASS", 0), [])
+
+
+class SolveSession(FakeSession):
+  """Minimal session surface for offline solve() control-flow tests."""
+
+  def __init__(self):
+    super().__init__()
+    self.workdir = "/filesystem/task"
+    self.instruction = "Build the required deliverable."
+    self.deadline = None
+    self.final_message = "worker summary"
+    self.logs = []
+
+  async def log(self, text):
+    self.logs.append(text)
+
+
+class TestSolveVerificationContract(unittest.TestCase):
+
+  def test_solve_retries_malformed_pass_and_requires_full_dispositions(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+    lint_calls = []
+    review_prompts = []
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      calls.append((len(calls) + 1, messages, final, read_only))
+      number = len(calls)
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if number == 3:
+        review_prompts.append(messages[-1]["content"])
+        return "PASS\nConfident narrative pass with no criterion matrix."
+      if number == 4:
+        review_prompts.append(messages[-1]["content"])
+        return (
+            "PASS\n"
+            "C001 | pass | submission.zip exists and parses\n"
+            "C002 | pass | independently recomputed cost is below cap\n"
+        )
+      raise AssertionError("solve should stop after the valid PASS")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(session, paths, workdir, expected_criteria=0):
+      lint_calls.append((paths, expected_criteria))
+      return []
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "worker summary")
+    self.assertEqual(len(calls), 4)
+    self.assertEqual(len(review_prompts), 2)
+    self.assertIn("C001: exact deliverable path", review_prompts[0])
+    self.assertIn("C002: cost must remain", review_prompts[0])
+    self.assertTrue(lint_calls)
+    self.assertTrue(all(call[1] == 2 for call in lint_calls))
+    self.assertTrue(
+        any("incomplete coverage contract" in line for line in session.logs)
+    )
+
+
 class TestVerifierPass(unittest.TestCase):
 
   def test_plain_and_emphasis_pass(self):
@@ -1089,12 +1496,16 @@ class _FakeAgentMsg:
     return d
 
 
-def _fake_reply(msg, prompt_tokens=120_000):
+def _fake_reply(msg, prompt_tokens=120_000, cached_tokens=0):
   return types.SimpleNamespace(
       usage=types.SimpleNamespace(
           prompt_tokens=prompt_tokens,
           completion_tokens=10,
-          prompt_tokens_details=None,
+          prompt_tokens_details=(
+              types.SimpleNamespace(cached_tokens=cached_tokens)
+              if cached_tokens
+              else None
+          ),
       ),
       choices=[
           types.SimpleNamespace(message=msg, finish_reason="stop")
@@ -1106,6 +1517,50 @@ class AgentSession(FakeSession):
 
   async def usage(self, *args, **kwargs):
     pass
+
+
+class LoggingAgentSession(AgentSession):
+
+  def __init__(self):
+    super().__init__()
+    self.logs = []
+
+  async def log(self, text):
+    self.logs.append(text)
+
+
+class TestExactUsageLogging(unittest.TestCase):
+
+  def test_agent_mirrors_usage_frame_to_harness_log(self):
+    async def fake_create(**kwargs):
+      return _fake_reply(
+          _FakeAgentMsg(content="done"),
+          prompt_tokens=1000,
+          cached_tokens=250,
+      )
+
+    saved = serve.client
+    serve.client = types.SimpleNamespace(
+        chat=types.SimpleNamespace(
+            completions=types.SimpleNamespace(create=fake_create)
+        )
+    )
+    try:
+      session = LoggingAgentSession()
+      out = asyncio.run(
+          serve.agent(session, [{"role": "user", "content": "go"}], [], 0)
+      )
+    finally:
+      serve.client = saved
+    self.assertEqual(out, "done")
+    usage_lines = [
+        line for line in session.logs if line.startswith("usage ")
+    ]
+    self.assertEqual(len(usage_lines), 1)
+    payload = json.loads(usage_lines[0][len("usage "):])
+    self.assertEqual(payload["input_tokens"], 1000)
+    self.assertEqual(payload["output_tokens"], 10)
+    self.assertEqual(payload["cache_read_tokens"], 250)
 
 
 class TestCompactCooldown(unittest.TestCase):

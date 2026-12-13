@@ -22,8 +22,18 @@ C_OK = "#059669"
 C_WARN = "#d97706"
 C_BAD = "#dc2626"
 
-ROLE_LABEL = {"canary_6": "CANARY-6", "holdout_5": "HOLDOUT-5", "dev_pool": "DEV"}
-ROLE_COLOR = {"canary_6": "#7c3aed", "holdout_5": "#0e7490", "dev_pool": "#475569"}
+ROLE_LABEL = {
+    "hiddenmix8": "H8",
+    "canary_6": "CANARY-6",
+    "holdout_5": "HOLDOUT-5",
+    "dev_pool": "DEV",
+}
+ROLE_COLOR = {
+    "hiddenmix8": "#7c3aed",
+    "canary_6": "#7c3aed",
+    "holdout_5": "#0e7490",
+    "dev_pool": "#475569",
+}
 CONTRACT_ORDER = [
     "rubric:mcp+workspace",
     "checks:submission.zip",
@@ -110,7 +120,7 @@ def box(x, y, w, h, title, lines, fill=C_PANEL, title_fill=C_TEXT,
 
 def fig1():
   b = []
-  b.append(text(550, 30, "Harness Architecture v2 — plan · work · verify",
+  b.append(text(550, 30, "Harness Architecture v2.5 — plan · work · verify",
                 size=17, weight="bold", anchor="middle"))
   # input -> planner -> worker -> gates -> output
   b += box(20, 70, 190, 90, "Task Input", [
@@ -128,16 +138,17 @@ def fig1():
       "gated view_image",
       "proactive compaction",
       "COMPACT_AT_TOKENS · prune<=2"], fill="#eef2ff")
-  b += box(540, 220, 250, 80, "Gate A — Tier-1 Lint ($0)", [
+  b += box(540, 220, 250, 92, "Gate A — Tier-1 Lint ($0)", [
       "missing_files + /output alias",
       "ZIP/XML/XLSX/DXF/PY checks",
-      "scratch-tree detection"], fill="#ecfdf5", title_fill=C_OK)
-  b += box(540, 70, 250, 100, "Gate B — Adversarial Verifier", [
+      "scratch-tree detection",
+      "criterion_id evidence coverage"], fill="#ecfdf5", title_fill=C_OK)
+  b += box(540, 70, 250, 112, "Gate B — Adversarial Verifier", [
       "read-only + MCP guard",
       "3-5 doc coverage sampling",
       "physics/cost recomputation",
-      "designation grep",
-      "anti-stall exit"], fill="#ecfdf5", title_fill=C_OK)
+      "C### criterion dispositions",
+      "unknown ≠ pass · anti-stall exit"], fill="#ecfdf5", title_fill=C_OK)
   b += box(850, 80, 220, 80, "Clean Deliverables", [
       "exported from output/",
       "final message recorded"], fill="#f0fdf4", title_fill=C_OK)
@@ -182,7 +193,7 @@ def fig1():
                 " (MAX_OPT_ROUNDS=2)", size=9.5, fill=C_MUTED,
                 anchor="middle"))
   # legend
-  b.append(rect(20, 400, 1060, 90, "#ffffff", stroke=C_BORDER))
+  b.append(rect(20, 400, 1060, 105, "#ffffff", stroke=C_BORDER))
   b.append(text(40, 425, "Read-only phases (planner, verifier) cannot invoke"
                 " mutating MCP tools — the harness refuses names matching the"
                 " mutating regex.", size=11, fill=C_TEXT))
@@ -190,10 +201,13 @@ def fig1():
                 "COMPACT_AT_TOKENS triggers image pruning (keep 1) then"
                 " shorten() once >=8 tool results; repair prompts compact at"
                 " 60% threshold.", size=11, fill=C_TEXT))
-  b.append(text(40, 465, "Anti-stall: 2 consecutive empty verdicts or an"
+  b.append(text(40, 465, "Coverage contract: planner criteria become stable C### IDs;"
+                " Gate A audits evidence coverage and Gate B must dispose every"
+                " criterion — missing/fail/unknown invalidates PASS.", size=11, fill=C_TEXT))
+  b.append(text(40, 485, "Anti-stall: 2 consecutive empty verdicts or an"
                 " identical repeated gap signature stops the verification"
                 " loop.", size=11, fill=C_TEXT))
-  return svg(1100, 520, b)
+  return svg(1100, 535, b)
 
 
 def load_ledger(path):
@@ -203,12 +217,29 @@ def load_ledger(path):
     return []
 
 
+def load_canary_ids(path):
+  try:
+    data = json.loads(Path(path).read_text())
+  except (OSError, ValueError):
+    return set()
+  return {
+      item.get("id") for item in data.get("tasks") or [] if item.get("id")
+  }
+
+
+def effective_role(task, canary_ids):
+  if task.get("id") in canary_ids:
+    return "hiddenmix8"
+  return task.get("canary_role") or "dev_pool"
+
+
 def run_points(ledger):
-  """Derives (name, cost_per_task, mean_score, n_measured) for each run."""
+  """Derives cost per measured outcome and mean measured score per run."""
   points = []
   for i, run in enumerate(ledger):
+    tasks = run.get("tasks") or []
     measured = [
-        t for t in run.get("tasks") or []
+        t for t in tasks
         if isinstance(t.get("score"), (int, float))
         and t.get("status") == "ok"
     ]
@@ -217,10 +248,10 @@ def run_points(ledger):
     mean_score = sum(t["score"] for t in measured) / len(measured)
     costs = [
         (t.get("estimated_cost_usd") or {}).get("total_if_no_cache_discount")
-        for t in measured
+        for t in tasks
     ]
-    costs = [c for c in costs if isinstance(c, (int, float))]
-    mean_cost = sum(costs) / len(costs) if costs else 0.0
+    total_cost = sum(c for c in costs if isinstance(c, (int, float)))
+    mean_cost = total_cost / len(measured)
     name = Path(run.get("run_dir") or f"run{i}").name
     points.append((name, mean_cost, mean_score, len(measured)))
   return points
@@ -256,8 +287,8 @@ def fig2(ledger):
     b.append(line(L - 5, y, L, y, stroke=C_TEXT))
     b.append(text(L - 10, y + 4, f"{tick:.2f}", size=10, fill=C_MUTED,
                   anchor="end"))
-  b.append(text(L + pw / 2, H - 22, "Cost per task (USD, log scale —"
-                " conservative uncached accounting)", size=11, anchor="middle"))
+  b.append(text(L + pw / 2, H - 22, "Cost per measured task outcome (USD, log scale —"
+                " conservative uncached, includes failed/cancelled attempts)", size=11, anchor="middle"))
   b.append(text(22, T + ph / 2, "Mean task score", size=11, anchor="middle",
                 style=" transform='rotate(-90 22 " + str(T + ph / 2) + ")'"))
   # prize floor
@@ -365,7 +396,8 @@ def latest_scores(ledger):
   return out
 
 
-def fig3(catalog, ledger):
+def fig3(catalog, ledger, canary_ids=None):
+  canary_ids = set(canary_ids or ())
   W, H = 1100, 740
   tasks = catalog.get("tasks") or []
   scores = latest_scores(ledger)
@@ -389,16 +421,16 @@ def fig3(catalog, ledger):
       rec = scores.get(tid)
       measured_flag = rec and isinstance(rec.get("score"), (int, float)) \
           and rec.get("status") == "ok"
+      role = effective_role(t, canary_ids)
       if measured_flag:
         measured += 1
-        if t.get("canary_role") == "canary_6":
+        if role == "hiddenmix8":
           canary_measured += 1
       if t.get("canary_role") == "holdout_5":
         holdout_total += 1
         if not measured_flag:
           holdout_unmeasured += 1
       b.append(text(60, y + 12, tid, size=10.5, fill=C_TEXT))
-      role = t.get("canary_role") or "dev_pool"
       rc = ROLE_COLOR.get(role, "#475569")
       b.append(rect(380, y, 74, row_h - 2, "#ffffff", stroke=rc, rx=8))
       b.append(text(417, y + 11, ROLE_LABEL.get(role, "DEV"), size=8.5,
@@ -422,15 +454,24 @@ def fig3(catalog, ledger):
                       fill="#94a3b8", anchor="middle"))
       y += row_h
     y += 8
+  canary_total = len(canary_ids) or 8
   b.append(text(550, H - 20,
-                f"Measured: {measured}/29 | Canary-6 measured:"
-                f" {canary_measured}/6 | Holdout-5 untouched:"
+                f"Measured: {measured}/29 | Hiddenmix8 measured:"
+                f" {canary_measured}/{canary_total} | Holdout-5 untouched:"
                 f" {holdout_unmeasured}/5",
                 size=12, anchor="middle", weight="bold", fill=C_TEXT))
   return svg(W, H, b)
 
 
-def summary_md(catalog, ledger, out_dir):
+def compact_status(value, limit=96):
+  text_value = " ".join(str(value or "unmeasured").split())
+  if len(text_value) > limit:
+    return text_value[: limit - 1].rstrip() + "…"
+  return text_value
+
+
+def summary_md(catalog, ledger, out_dir, canary_ids=None):
+  canary_ids = set(canary_ids or ())
   tasks = catalog.get("tasks") or []
   scores = latest_scores(ledger)
   lines = [
@@ -442,15 +483,38 @@ def summary_md(catalog, ledger, out_dir):
   for t in tasks:
     rec = scores.get(t["id"]) or {}
     score = rec.get("score")
-    lines.append(
-        f"| {t['id']} | {t['deliverable_contract']} | {t['canary_role']} |"
-        f" {f'{score:.4f}' if isinstance(score, (int, float)) else '—'} |"
-        f" {rec.get('status') or 'unmeasured'} |"
+    measured_score = (
+        isinstance(score, (int, float)) and rec.get("status") == "ok"
     )
+    lines.append(
+        f"| {t['id']} | {t['deliverable_contract']} | {effective_role(t, canary_ids)} |"
+        f" {f'{score:.4f}' if measured_score else '—'} |"
+        f" {compact_status(rec.get('status'))} |"
+    )
+  all_tasks = [
+      task
+      for run in ledger
+      for task in run.get("tasks") or []
+  ]
+  total_cost = sum(
+      (task.get("estimated_cost_usd") or {}).get("total_if_no_cache_discount") or 0
+      for task in all_tasks
+  )
+  cache_cost = sum(
+      (task.get("estimated_cost_usd") or {}).get("total_if_cached_input_at_cache_rate") or 0
+      for task in all_tasks
+  )
+  measured_count = sum(
+      1 for task in all_tasks
+      if task.get("status") == "ok" and isinstance(task.get("score"), (int, float))
+  )
   lines += [
       "",
       f"- ledger runs: {len(ledger)}",
       f"- catalog tasks: {len(tasks)}",
+      f"- measured task outcomes: {measured_count}",
+      f"- conservative uncached attempt cost: ${total_cost:.2f}",
+      f"- cache-rate attempt cost where known: ${cache_cost:.2f}",
       (
           "- figures: fig1-harness-v2-architecture.svg,"
           " fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg"
@@ -466,6 +530,8 @@ def main(argv=None):
   parser.add_argument(
       "--catalog", default="research/data/ple-dev-catalog.json")
   parser.add_argument(
+      "--canary", default="research/data/ple-canary-hiddenmix8.json")
+  parser.add_argument(
       "--out-dir", default="research/data/ple-figures")
   args = parser.parse_args(argv)
   ledger = load_ledger(args.ledger)
@@ -475,15 +541,16 @@ def main(argv=None):
     catalog = {"tasks": []}
   out = Path(args.out_dir)
   out.mkdir(parents=True, exist_ok=True)
+  canary_ids = load_canary_ids(args.canary)
   figures = {
       "fig1-harness-v2-architecture.svg": fig1(),
       "fig2-score-vs-cost-pareto.svg": fig2(ledger),
-      "fig3-dev-task-coverage.svg": fig3(catalog, ledger),
+      "fig3-dev-task-coverage.svg": fig3(catalog, ledger, canary_ids),
   }
   for name, content in figures.items():
     ET.fromstring(content)  # well-formedness gate
     (out / name).write_text(content)
-  summary_md(catalog, ledger, out)
+  summary_md(catalog, ledger, out, canary_ids)
   for name in figures:
     print(f"wrote {out / name} ({(out / name).stat().st_size} bytes)")
   print(f"wrote {out / 'summary.md'}")

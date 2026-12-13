@@ -87,3 +87,6 @@ skills-lock.json
 
 # H-MEM sidecar (TypeScript engine vendored for the Open Agent Hackathon)
 harness/hmem/node_modules/
+
+# Generated PLE substrate copies; regenerate with research/ple_prepare_substrates.py
+research/ple-substrates/

@@ -71,7 +71,7 @@
 <text x='790.0' y='243.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='260.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>backfeed-energization-reply</text>
 <rect x='380.0' y='248.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
-<text x='417.0' y='259.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='417.0' y='259.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='259.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
 <rect x='640.0' y='249.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='259.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
@@ -83,8 +83,8 @@
 <rect x='640.0' y='293.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='303.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='320.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>foundation-strategy</text>
-<rect x='380.0' y='308.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
-<text x='417.0' y='319.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<rect x='380.0' y='308.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='319.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='319.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
 <rect x='640.0' y='309.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='319.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
@@ -96,13 +96,13 @@
 <text x='790.0' y='335.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='352.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>mv-conveyance-study</text>
 <rect x='380.0' y='340.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
-<text x='417.0' y='351.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='417.0' y='351.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='351.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
 <rect x='640.0' y='341.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='351.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='368.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-hall-device-takeoff</text>
 <rect x='380.0' y='356.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
-<text x='417.0' y='367.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='417.0' y='367.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='367.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
 <rect x='640.0' y='357.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='367.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
@@ -113,8 +113,8 @@
 <rect x='640.0' y='373.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='383.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='400.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>heat-rejection-life-cycle-cost</text>
-<rect x='380.0' y='388.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
-<text x='417.0' y='399.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<rect x='380.0' y='388.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='399.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='399.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
 <rect x='640.0' y='389.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='399.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
@@ -126,7 +126,7 @@
 <text x='790.0' y='415.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='60.0' y='432.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>wind-diaphragm-shear</text>
 <rect x='380.0' y='420.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
-<text x='417.0' y='431.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='417.0' y='431.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='431.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Structural</text>
 <rect x='640.0' y='421.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='950.0' y='431.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.000</text>
@@ -150,8 +150,8 @@
 <text x='790.0' y='479.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
 <text x='30.0' y='504.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>checks:solution.py [2]</text>
 <text x='60.0' y='524.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>data-hall-mep-routing</text>
-<rect x='380.0' y='512.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
-<text x='417.0' y='523.0' font-size='8.5' fill='#475569' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DEV</text>
+<rect x='380.0' y='512.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
+<text x='417.0' y='523.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='523.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
 <rect x='640.0' y='513.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='523.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
@@ -164,7 +164,7 @@
 <text x='30.0' y='564.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>rubric:workspace_only [2]</text>
 <text x='60.0' y='584.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>fire-test-validation-memo</text>
 <rect x='380.0' y='572.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#7c3aed' stroke-width='1.2' />
-<text x='417.0' y='583.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>CANARY-6</text>
+<text x='417.0' y='583.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='583.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Mechanical</text>
 <rect x='640.0' y='573.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <rect x='640.0' y='573.0' width='111.1' height='12.0' rx='3' fill='#059669' stroke='none' stroke-width='1.2' />
@@ -182,5 +182,5 @@
 <text x='465.0' y='643.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
 <rect x='640.0' y='633.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='643.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
-<text x='550.0' y='720.0' font-size='12' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Measured: 2/29 | Canary-6 measured: 2/6 | Holdout-5 untouched: 5/5</text>
+<text x='550.0' y='720.0' font-size='12' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Measured: 2/29 | Hiddenmix8 measured: 2/8 | Holdout-5 untouched: 5/5</text>
 </svg>

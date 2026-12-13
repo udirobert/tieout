@@ -1,0 +1,61 @@
+{
+  "name": "hiddenmix8",
+  "version": "2026-12-13",
+  "purpose": "Iteration canary approximating the hidden-test discipline mixture while covering major grading and modality surfaces. Mechanical and electrical tasks dominate because they are 73.2% of the 56-task hidden set.",
+  "hidden_task_counts": {
+    "structural": 6,
+    "civil": 9,
+    "electrical": 18,
+    "mechanical": 23
+  },
+  "tasks": [
+    {
+      "id": "heat-rejection-life-cycle-cost",
+      "domain": "mechanical",
+      "surface": "checks/optimization",
+      "reason": "objective-quality candidate search and life-cycle cost modeling"
+    },
+    {
+      "id": "data-hall-mep-routing",
+      "domain": "mechanical",
+      "surface": "checks/spatial execution",
+      "reason": "routing, geometry, executable output, IFC/CAD adjacency"
+    },
+    {
+      "id": "fire-test-validation-memo",
+      "domain": "mechanical",
+      "surface": "rubric",
+      "reason": "deep evidence synthesis and numerical audit"
+    },
+    {
+      "id": "mv-conveyance-study",
+      "domain": "electrical",
+      "surface": "checks",
+      "reason": "deterministic engineering calculations and cost workbook"
+    },
+    {
+      "id": "data-hall-device-takeoff",
+      "domain": "electrical",
+      "surface": "checks/visual",
+      "reason": "drawing/PDF perception and extraction"
+    },
+    {
+      "id": "backfeed-energization-reply",
+      "domain": "electrical",
+      "surface": "rubric+MCP",
+      "reason": "MCP state, professional response, evidence use"
+    },
+    {
+      "id": "foundation-strategy",
+      "domain": "civil",
+      "surface": "checks-judge",
+      "reason": "civil reasoning plus machine/judge hybrid"
+    },
+    {
+      "id": "wind-diaphragm-shear",
+      "domain": "structural",
+      "surface": "checks",
+      "reason": "existing regression probe with hard numeric constraints"
+    }
+  ]
+}
