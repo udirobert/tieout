@@ -36,7 +36,7 @@ Important SHA distinction: the artifact-producing harness commit and the final s
 
 From `/Users/udingethe/Dev/ple`:
 
-- [ ] Docker is running with enough CPU, memory, and disk. The full dev set sizes slots around 6 CPUs / 16.25 GB each; world images are large (about 17 GB). Given this Mac's disk constraints, check free space and obtain explicit approval before image downloads.
+- [ ] Docker is running with enough CPU, memory, and disk. The full dev set sizes slots around 6 CPUs / 16.25 GB each; world images are large (about 17 GB). Given this Mac's disk constraints, use the remote runner. As of the v2.15 preflight it has 8 CPUs, about 16.75 GiB RAM, Docker 29.10.2, Harbor 0.20.0, and about 168 GiB free, but Docker already holds about 48 GiB of images and 104 GiB of build cache. Plan for serial `--trials 1`, monitor free disk continuously, and do not prune cache/images without explicit owner approval.
 - [ ] Harbor is the required version:
   ```bash
   uv tool install harbor==0.20.0 --with websockets
@@ -50,8 +50,8 @@ From `/Users/udingethe/Dev/ple`:
   export MODEL_PROXY_KEY=$(openssl rand -hex 24)
   kit/model_proxy/start.sh
   ```
-  However, the current Kaggle Evaluation page does **not** require Google Cloud/Vertex billing for local dev artifact generation. A self-hosted open-weight model or personal API model is allowed if the actual model is documented. The existing remote combined proxy (`gpt-oss-120b` via Baseten and `glm-5.2` via Nebius) is therefore a valid low-cost artifact-generation path, even though it is not evidence of frontier target-model behavior.
-- [ ] `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in an env file outside the harness repository, for example `/Users/udingethe/Dev/ple/local.env` or the remote runner's `/root/.ple-env-gptjudge`.
+  However, the current Kaggle Evaluation page does **not** require Google Cloud/Vertex billing for local dev artifact generation. A self-hosted open-weight model or personal API model is allowed if the actual model is documented. Prefer an accurate direct `openai-compatible/<exact-provider-model-id>` plus `model_base_url` over an alias that makes one upstream look like another model. For the current Baseten route, `kit.models.parse` accepts exact catalog IDs such as `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash`, `openai-compatible/zai-org/GLM-5.3-Flash`, and `openai-compatible/openai/gpt-oss-120b` with `model_base_url: https://inference.baseten.co/v1`. That records the actual artifact-generation model honestly in the manifest, even though it is not evidence of frontier target-model behavior. The existing remote combined LiteLLM proxy remains a fallback, not the preferred provenance path.
+- [ ] For direct open-model generation, `MODEL_API_KEY` is in an env file outside the harness repository and is the key for the exact `model_base_url` host. If a `google-cloud/<id>` alias/proxy path is used instead, `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in that env file. Never commit either key.
 - [ ] The judge configuration is deliberate and recorded. Paid frontier judge calls are not required for local dev artifact generation; an open/local judge such as `gpt-oss-120b` is acceptable when documented. Organizers re-score committed artifacts with the official judge. If a frontier judge is used, record that too.
 - [ ] Secrets live only in the env file outside the submission repo.
 - [ ] No prior unfinished `.plebench-` export directories or stale containers are interfering with the run.
@@ -159,4 +159,4 @@ Copy this table into the campaign log when the official run exists:
 
 ## 8. Current blocker state
 
-As of Harness v2.15, no official 29-task artifact set exists. Frontier access is still needed for target-model validation and cost/score evidence, but it is **not** a hard prerequisite for valid local dev artifacts under the current Kaggle Evaluation rules. The immediate missing decisions are: artifact-generation model (likely low-cost `gpt-oss-120b` unless a better funded open route is chosen), target Stage-2 `model_api`, exact budget cap, whether to use a coherent fresh run or documented mixed-version reruns, and explicit approval for the paid run. Positive-control tests and offline autopsies are not substitutes for these artifacts.
+As of Harness v2.15, no official 29-task artifact set exists. Frontier access is still needed for target-model validation and cost/score evidence, but it is **not** a hard prerequisite for valid local dev artifacts under the current Kaggle Evaluation rules. The immediate missing decisions are: artifact-generation model (`deepseek-ai/DeepSeek-V4.1-Flash` is the current cost/capability candidate, `zai-org/GLM-5.3-Flash` the vision-capable cheap alternative, and `openai/gpt-oss-120b` the proven-compatibility but low-quality fallback), target Stage-2 `model_api`, exact budget cap, whether to use a coherent fresh run or documented mixed-version reruns, and explicit approval for the paid validation/run. Positive-control tests and offline autopsies are not substitutes for these artifacts.

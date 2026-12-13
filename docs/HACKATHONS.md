@@ -2105,3 +2105,56 @@ OpenRouter has no funded credit, native Gemini/Anthropic keys are invalid, and
 Vertex billing is closed. Kaggle threads about free AI Studio/Benchmarks proxy
 access are still unresolved and raise data-use/training-opt-out questions, so
 they are not an approved path without explicit owner and rules clearance.
+
+### Direct open-model artifact-generation preflight — 2026-12-13
+
+The packaging audit advanced one step without starting an official run. On the
+remote runner, `python -m kit validate` accepts Harness v2.15, and
+`kit check --no-smoke` passes container build/reuse, websocket listen, and
+artifact absence checks. One correction to the earlier zero-spend audit: the
+`--no-smoke` path still performs a minimal model liveness ping. That single
+0.3-second `gpt-oss` ping was not anticipated, was not a smoke/task execution,
+and is expected to cost only a tiny fraction of a cent, but it was technically
+a generation call and is recorded here rather than hidden. No PLE task, judge
+run, or official artifact generation occurred.
+
+A better artifact-generation provenance path is now confirmed. `submission.yaml`
+does not need to disguise a personal open-model upstream as a sponsored
+`google-cloud/<id>` alias. The kit explicitly supports local-only
+`openai-compatible/<exact provider model id>` entries with a public HTTPS
+`model_base_url`; `kit.models.parse` accepts exact Baseten catalog IDs including
+`deepseek-ai/DeepSeek-V4.1-Flash`, `zai-org/GLM-5.3-Flash`, and
+`openai/gpt-oss-120b` at `https://inference.baseten.co/v1`. This makes the
+manifest honestly record the artifact-generation model while preserving the
+staff-approved ability to switch `submission.yaml` to a sponsored Stage-2 target
+before the final commit.
+
+Baseten metadata-only catalog audit (no generation) shows plausible artifact
+candidates:
+
+| candidate | input $/M | cache-read $/M | output $/M | modalities | preflight interpretation |
+|---|---:|---:|---:|---|---|
+| `deepseek-ai/DeepSeek-V4.1-Flash` | 0.30 | 0.007 | 1.20 | text+image | best cost/capability candidate; harness already recognizes `deepseek` as text-only conservatively |
+| `deepseek-ai/DeepSeek-V4-Flash-0731` | 0.13 | 0.028 | 0.26 | text | cheaper list price, older generation |
+| `zai-org/GLM-5.3-Flash` | 0.15 | 0.03 | 0.50 | text+image | cheap vision-capable GLM alternative |
+| `openai/gpt-oss-120b` | 0.10 | 0.10 | 0.50 | text | proven harness compatibility but measured stub/placeholder behavior |
+| `zai-org/GLM-5.3` / `5.4` | 1.40 | 0.14–0.18 | 4.40 | text+image | stronger but roughly an order of magnitude more expensive |
+
+Using the v2.13 wind token envelope as a rough per-task example, DeepSeek
+V4.1 Flash could be cheaper than `gpt-oss` once cache-read pricing applies,
+while prior evidence suggests it may be more capable. That is only a pricing
+projection, not a compatibility or quality measurement. A one-task validation
+is still required before trusting it with the official 29-task export.
+
+Dataset/task-image inventory is also clearer. Hugging Face metadata lists all
+29 tasks and only about **0.89 GiB** of repository file content, but this is not
+the Docker footprint: several task Dockerfiles install LibreOffice, databases,
+FreeCAD/gmsh/OpenMPI, GDAL, Node, and other heavy packages. The runner currently
+has about **168 GiB free**, plus **48 GiB images** and **104 GiB build cache**
+already present. A serial full run is plausible but must monitor disk; pruning
+cache/images requires explicit owner approval and was not done.
+
+The full PLE-focused offline suite remains green at **180/180**. The remaining
+paid gate is therefore narrow and explicit: choose the artifact-generation
+model, approve a small compatibility validation cap, then approve the serial
+29-task artifact run with a hard dollar cap and disk monitor.
