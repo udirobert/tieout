@@ -2226,3 +2226,27 @@ validation, not an expectation that `gpt-oss` will suddenly become a good
 structural engineer: verify that empty contracted sheets are repaired or stop
 cheaply, ledger-only gaps no longer consume every round, the verifier actually
 runs, and exact cost accounting still reconciles.
+
+### Harness v2.17 vision-capable artifact-model recognition — 2026-12-13
+
+Harness v2.17 is committed as **`ae71c9f`** (`harness v2.17: recognize cheap
+vision artifact models`). It is an orthogonal artifact-generation preparation
+patch, not part of the actively running v2.16 control: Baseten's metadata-only
+catalog audit identifies `deepseek-ai/DeepSeek-V4.1-Flash` and
+`zai-org/GLM-5.3/5.4` as text+image candidates, but the harness conservatively
+treated every `deepseek` model as text-only and did not know the newer GLM
+families. v2.17 therefore enables the existing gated `view_image` path only
+for the exact newer families (`deepseek-v4.1`, `glm-5.3`, `glm-5.4`) while
+leaving `gpt-oss`, GLM 5.2, older DeepSeek V4, and unknown models conservative.
+This does **not** prove endpoint image-payload compatibility; the tiny
+endpoint probe remains a required paid preflight before choosing either model
+for the official artifact export.
+
+Separately, the owner approved a **Nebius Token Factory `gpt-oss-120b`**
+positive control for Harness v2.16 under a **$0.75** hard cap. The remote
+Nebius-only LiteLLM proxy is running on port 4001; Docker bridge access is
+UFW-scoped to `172.16.0.0/12` just like the existing port-4000 proxy. This
+uses the same open model as the v2.15 control, only billed through Nebius at
+the conservative rate of **$0.15/M input + $0.60/M output**. The run is
+`nebius-gptoss-v2.16-wind-control`; exact usage accounting was live from the
+first model calls.

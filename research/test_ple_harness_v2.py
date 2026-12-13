@@ -221,11 +221,21 @@ class TestVision(unittest.TestCase):
     self.assertTrue(serve.supports_vision("gemini-3-pro", env_override=""))
     self.assertTrue(serve.supports_vision("claude-opus-4", env_override=""))
     self.assertTrue(serve.supports_vision("gpt-5.2", env_override=""))
+    self.assertTrue(
+        serve.supports_vision("deepseek-ai/DeepSeek-V4.1-Flash", env_override="")
+    )
+    self.assertTrue(
+        serve.supports_vision("zai-org/GLM-5.3-Flash", env_override="")
+    )
+    self.assertTrue(serve.supports_vision("zai-org/GLM-5.4", env_override=""))
 
   def test_text_models(self):
     self.assertFalse(serve.supports_vision("gpt-oss-120b", env_override=""))
     self.assertFalse(serve.supports_vision("glm-5.2", env_override=""))
     self.assertFalse(serve.supports_vision("deepseek-v4", env_override=""))
+    self.assertFalse(
+        serve.supports_vision("deepseek-ai/DeepSeek-V4-Flash-0731", env_override="")
+    )
     self.assertFalse(serve.supports_vision("mystery-model", env_override=""))
 
   def test_env_override(self):
