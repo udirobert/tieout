@@ -21,6 +21,7 @@ Stdlib only.
 import argparse
 import collections
 import json
+import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -59,8 +60,7 @@ def domain_key(value):
 
 
 def finite_number(value):
-  return isinstance(value, (int, float)) and value == value and value not in (
-      float("inf"), float("-inf"))
+  return isinstance(value, (int, float)) and math.isfinite(value)
 
 
 def score_value(task):

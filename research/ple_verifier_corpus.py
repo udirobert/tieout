@@ -410,7 +410,7 @@ def iter_dicts(obj):
 def criterion_number(value):
   if isinstance(value, int):
     return value
-  match = re.fullmatch(r"C?0*(\d{1,4})", str(value or "").strip(), re.I)
+  match = re.fullmatch(r"C?0*(\d{1,4})", str(value or "").strip(), re.IGNORECASE)
   return int(match.group(1)) if match else None
 
 
@@ -440,7 +440,7 @@ def parse_exec_ledger_line(line):
       break
   if not path:
     return None
-  match = re.match(r"^(.*)' \(\d+(?:\.\d+)?s\)$", rest, re.S)
+  match = re.match(r"^(.*)' \(\d+(?:\.\d+)?s\)$", rest, re.DOTALL)
   if not match:
     return None
   encoded = match.group(1)
@@ -621,12 +621,12 @@ def citation_present(item):
     text = " ".join(
         str(item.get(key) or "") for key in ("details", "description")
     )
-  if re.search(r"\.(?:pdf|docx|xlsx|csv|dxf|ifc|xml)\b", text, re.I):
+  if re.search(r"\.(?:pdf|docx|xlsx|csv|dxf|ifc|xml)\b", text, re.IGNORECASE):
     return True
   return bool(re.search(
       r"\b(?:section|clause|table|appendix|page|sheet|spec|drawing)\s*[A-Za-z0-9.-]+",
       text,
-      re.I,
+      re.IGNORECASE,
   ))
 
 
@@ -644,7 +644,7 @@ def artifact_present(item):
     concrete_shape = bool(
         "/" in compact
         or re.search(r"\d", compact)
-        or re.search(r"\b(?:row|sheet|column|worksheet|table)\b", compact, re.I)
+        or re.search(r"\b(?:row|sheet|column|worksheet|table)\b", compact, re.IGNORECASE)
     )
     if len(compact) >= 12 and concrete_shape and compact not in {
         "artifact exists", "file exists", "yes", "true",
@@ -659,7 +659,7 @@ def artifact_present(item):
   return bool(re.search(
       r"(?:^|[\s/])(?:output/|submission\.zip)|\.(?:pdf|docx|xlsx|csv|dxf|ifc|zip|md|json)\b",
       text,
-      re.I,
+      re.IGNORECASE,
   ))
 
 
@@ -704,7 +704,7 @@ def calculation_units_present(item):
   return bool(re.search(
       r"\b(?:mph|psf|kips?|kn|kn/m2|kpa|mpa|usd|dollars?|kw|mw|kwh|ft|feet|meters?|mm|in|deg|degrees|%)\b|\$",
       flattened_text(item),
-      re.I,
+      re.IGNORECASE,
   ))
 
 

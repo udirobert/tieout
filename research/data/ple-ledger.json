@@ -1779,5 +1779,102 @@
       }
     ],
     "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
+  },
+  {
+    "complete": true,
+    "date": "2026-12-13T22:06:59Z",
+    "judge_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "run_dir": "research/ple-runs/nebius-deepseek-v2.19-wind-validation",
+    "score": 0.161905,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 55269,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": 410574.0,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.40476190476190477,
+          "measurement_source": "evaluator",
+          "objective_paid": 0.0,
+          "objective_raw": 0.41750122998533756,
+          "officially_measured": true,
+          "paper_reward": 0.16190476190476194,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": 23,
+            "precision": 1.0,
+            "recall_all": 0.6538461538461539,
+            "recall_hard": 0.6060606060606061,
+            "rows_filed": 34,
+            "wrong_rows": 0
+          },
+          "scenario_count": 7
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 6.37881,
+          "output_list_price": 0.330062,
+          "total_if_cached_input_at_cache_rate": 0.759968,
+          "total_if_cached_input_free": 0.638562,
+          "total_if_no_cache_discount": 6.708872
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 21,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.161905,
+        "score": 0.161905,
+        "seconds": 2911,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 13.661238,
+          "google-cloud/gemini-3.1-pro-preview": 9.40416,
+          "google-cloud/gemini-3.8-flash": 6.640542,
+          "google-cloud/gemini-4-argon": 13.661238,
+          "google-cloud/gemini-4-carbon": 13.661238,
+          "google-cloud/gemini-4-hydrogen": 5.122964,
+          "google-cloud/gemini-4-neon": 10.245928,
+          "google-cloud/gemma-4-26b": 0.622796,
+          "google-cloud/glm-5.2": 5.482704,
+          "google-cloud/gpt-oss-120b": 2.012662,
+          "google-cloud/llama-4-maverick": 7.758254
+        },
+        "status": "ok",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.951637,
+          "cached_input": 20234368,
+          "input": 21262699,
+          "output": 275052
+        },
+        "trajectory_steps": 192,
+        "trial": "attempt1/jobs/dev/wind-diaphragm-shear__o99UsBq"
+      }
+    ],
+    "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
   }
 ]

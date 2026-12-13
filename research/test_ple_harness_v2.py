@@ -2581,6 +2581,10 @@ none
 
     self.assertEqual(result, "worker summary")
     self.assertEqual(len(calls), 4)
+    worker_prompt = calls[1][1][-1]["content"]
+    self.assertIn("Existing Deliverables Before Worker Phase", worker_prompt)
+    self.assertIn("/output/submission.zip", worker_prompt)
+    self.assertIn("preserve valid content", worker_prompt)
     self.assertEqual(len(review_prompts), 2)
     self.assertIn("C001: exact deliverable path", review_prompts[0])
     self.assertIn("C002: cost must remain", review_prompts[0])

@@ -2406,30 +2406,33 @@ after **2,911 s**, under a **$1.25** hard cap. It is the first cheap
 open-weight run to clear the **0.138** prize floor: **score 0.161905**,
 **21,262,699 input / 20,234,368 cache-read (95.2%) / 275,052 output** tokens,
 final reconciled cost **$0.759968** at Nebius list rates ($0.30 / $0.006 /
-$1.20 per million). The run is mirrored at
+$1.20 per million). Artifact-export provenance records harness commit
+`d59041e50f8168c026a46588a196620fd0101fc3`: a clean child of v2.19 that only
+switches `submission.yaml` to the exact direct-Nebius DeepSeek model/base URL
+and sets `PLE_HARNESS_BUDGET_SEC=3600`. The run is mirrored at
 `research/ple-runs/nebius-deepseek-v2.19-wind-validation/` and is now in the
 ledger and scorecard.
 
-The caveat is judge provenance, and it is material. The run env carried only
-`HF_TOKEN` and `MODEL_API_KEY`, so the kit's `judge_env` fell back to the
-submission's own endpoint and recorded `judge_model =
-deepseek-ai/DeepSeek-V4.1-Flash-1017`: **the model judged its own rubric**.
-The paper score shows `grader_reward 0.0656`, `O_raw 0.4175`,
-`feasible_all false`, `mean_h 0.3442`, so the reported 0.161905 is
-`0.4 × p` with the objective term zero — i.e. the entire reported score comes
-from the self-judged 40% rubric component. The deterministic grader component
-is independent and stays at 0.0656. Treat 0.1619 as an upward-caveated upper
-estimate until an independent-judge regrade exists.
+Judge provenance needs a precise qualification. The run env initially carried
+only `HF_TOKEN` and `MODEL_API_KEY`, so the kit metadata records the fallback
+`judge_model = deepseek-ai/DeepSeek-V4.1-Flash-1017`. For this deterministic
+`checks:submission.zip` task that is metadata, not evidence of self-judging:
+`tests/paper_score.py` deterministically rebuilds `0.4 p + 0.6 [h=1] O'` from
+`metrics.json`, and the register/grader code is local Python with no model API
+path. The reported `0.161905` is exactly `0.4 × mean_p` (`mean_p = 0.404762`)
+with the objective term zero. No independent-judge regrade is needed for this
+wind score. Judge independence remains material for the separate rubric/MCP
+tasks in the broader export.
 
 For context, T1's diagnostic paper score was 0.1556 and T1b's 0.1365, but
-those used different judges and harness versions, so this is not a clean
-head-to-head. The earlier `nebius-deepseek-v2.19-wind-control` was cancelled
-at 11.76M input and remains a 0.0 ledger record; this validation is the first
-completed DeepSeek measurement. Next decision: regrade the captured
-deliverables with an independent judge (e.g. `glm-5.2-judge` or
-`gpt-oss-120b-judge` on the Nebius proxy) before treating floor clearance as
-evidence, then decide whether DeepSeek V4.1 Flash is the artifact-generation
-model for the 29-task dev export.
+those used different harness versions, so this is not a clean head-to-head. The
+earlier `nebius-deepseek-v2.19-wind-control` was cancelled at 11.76M input and
+remains a 0.0 ledger record; this validation is the first completed DeepSeek
+measurement and the first completed cheap-model artifact-generation result
+above the prize floor. It validates DeepSeek V4.1 Flash as the leading
+artifact-generation candidate, while its high installed cost (`$410.6k` versus
+the `$171.4k` bound) and zero hard-compliance scenarios show that artifact
+generation quality still needs substantial improvement.
 
 ### DeepSeek direct-Nebius wind validation: strong partial artifact, budget/config autopsy — 2026-12-13
 
@@ -2502,6 +2505,39 @@ and surgically repair defects rather than independently reproduce them. Harness
 v2.23 (`8ccb435`) adds `PLE_HARNESS_BUDGET_SEC=3600` to `submission.yaml`, so
 dev artifact generation now uses the intended one-hour planner/worker/verifier
 allocation instead of silently inheriting the full six-hour task limit. The
-PLE-focused offline suite passes **205/205** after these changes. The combined
-v2.23 control still needs a bounded paid validation before broader artifact
-export.
+PLE-focused offline suite passes **205/205** after these changes. The completed
+DeepSeek wind validation had already exercised the one-hour budget through a
+v2.19-child artifact commit; the broader export below exercises the v2.22
+reuse/evidence controls directly rather than spending on another single-task
+control first.
+
+### DeepSeek v2.22 28-task artifact-export run launched — 2026-12-13
+
+Following the completed wind validation, the owner-approved broad artifact
+export started on `ple-runner` at **22:08 UTC** as
+`/root/ple/runs/nebius-deepseek-v222-dev28-60346b9`. It covers the **28
+catalog tasks other than `wind-diaphragm-shear`**; the separately completed
+wind run is intended to supply the 29th artifact through the official kit
+exporter/merge path if validation accepts it. The artifact-generation harness
+is commit **`60346b9`**, a clean child of Harness v2.22 (`c4c20fe`) that changes
+only `submission.yaml` to `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017`,
+`model_base_url: https://api.tokenfactory.nebius.com/v1`, and
+`PLE_HARNESS_BUDGET_SEC=3600`. The exact commit has been fetched back into the
+local harness repository under the artifact-v222 ref for provenance. This is a
+documented successive-version artifact set: wind comes from the v2.19-child
+`d59041e`, while the remaining tasks are intended to come from the v2.22-child
+`60346b9`; final artifacts must still be merged only through
+`uv run python -m kit artifacts <submission-dir> --from <run-dir>`.
+
+Spending controls are explicit: cache-aware hard cap **$35.00** at Nebius list
+rates (**$0.30/M input, $0.006/M cached input, $1.20/M output**), 30-second
+watcher polling, and a separate disk watcher. The judge is independent direct
+Nebius `openai/gpt-oss-120b`; unlike harness calls, those direct judge calls
+are not yet in exact per-call watcher accounting, so the run record must
+reserve/document judge spend separately. The local port-4001 proxy has since
+been upgraded with the sanitized `usage_jsonl` callback for future runs, but
+this already-launched export does not use it. At **22:17 UTC** the run was
+still in the Hugging Face task-download phase (about 69% of 30,164 files, with
+429 retries), had **zero model tokens and zero model cost**, and the runner had
+about **164 GiB free**. No artifact quality or completion result should be
+inferred yet.
