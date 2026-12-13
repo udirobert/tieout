@@ -1,6 +1,6 @@
 # PLE verifier corpus report
 
-Generated: `2026-12-13T16:33:54+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T17:54:38+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
@@ -12,21 +12,21 @@ Generated: `2026-12-13T16:33:54+00:00` — offline scan only; no model calls.
 
 ## Corpus summary
 
-- Trials scanned: **12**
-- Verifier events: **48**
-- Truncated verifier events: **24/48**
-- Trials with criteria blocks visible in captured planner output: **1**
-- Trials where evidence.json was observed missing: **3**
-- Trials with structured v2.8+ trace events: **1** (11 events)
+- Trials scanned: **13**
+- Verifier events: **50**
+- Truncated verifier events: **24/50**
+- Trials with criteria blocks visible in captured planner output: **2**
+- Trials where evidence.json was observed missing: **4**
+- Trials with structured v2.8+ trace events: **2** (24 events)
 - Structured verifier format-retry events: **1**
-- Structured evidence-ledger events: **3**; trials with any captured ledger content: **2**
-- Legacy ledger cat fragments: **3**; deduped analyzable ledger observations: **5** across **2** trials
+- Structured evidence-ledger events: **7**; trials with any captured ledger content: **3**
+- Legacy ledger cat fragments: **3**; deduped analyzable ledger observations: **9** across **3** trials
 - Trials with high-risk ledger-quality patterns: **1** ever / **1** latest
 - Trials where a protocol PASS later regressed to non-PASS/empty: **2**
 
 ### Trial classifications
 
-- `consistent_reject_or_repair_loop`: **7**
+- `consistent_reject_or_repair_loop`: **8**
 - `false_pass_deterministic`: **1**
 - `false_pass_worker_claim`: **1**
 - `inconclusive_empty_verifier`: **1**
@@ -36,9 +36,9 @@ Generated: `2026-12-13T16:33:54+00:00` — offline scan only; no model calls.
 ### Verifier-event dispositions
 
 - `empty`: **2**
-- `inconclusive_text`: **7**
+- `inconclusive_text`: **8**
 - `protocol_pass`: **4**
-- `reject_or_gap_list`: **35**
+- `reject_or_gap_list`: **36**
 
 ## Trial table
 
@@ -54,6 +54,7 @@ Generated: `2026-12-13T16:33:54+00:00` — offline scan only; no model calls.
 | gptoss-v2-t0 | wind-diaphragm-shear | gpt-oss-120b | 6 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 | gptoss-v2.1-t05b | wind-diaphragm-shear | gpt-oss-120b | 4 | protocol_pass | score 0.0; feasible=False; parse=True | `false_pass_deterministic` |
 | gptoss-v2.10-backfeed-retry | backfeed-energization-reply | gpt-oss-120b | 5 | reject_or_gap_list | rubric 0.06557377049180328; 3/17 criteria | `consistent_reject_or_repair_loop` |
+| gptoss-v2.13-wind-control | wind-diaphragm-shear | gpt-oss-120b | 2 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 | gptoss-v2.4-backfeed | backfeed-energization-reply | gpt-oss-120b | 1 | reject_or_gap_list | none | `unmeasured_reject_or_repair_loop` |
 | gptoss-v2.6-wind-regression | wind-diaphragm-shear | gpt-oss-120b | 1 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 

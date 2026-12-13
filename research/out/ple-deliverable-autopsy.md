@@ -1,6 +1,6 @@
 # PLE deliverable/artifact autopsy report
 
-Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T17:54:56+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
@@ -12,15 +12,15 @@ Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
 
 ## Summary
 
-- Trials scanned: **13**
-- Trials with captured instructions: **12**
-- Trials with deliverable capture metadata: **12**
-- Trials with artifact content available locally: **7**
-- Trials with hard deterministic content failures: **1**
+- Trials scanned: **14**
+- Trials with captured instructions: **13**
+- Trials with deliverable capture metadata: **13**
+- Trials with artifact content available locally: **8**
+- Trials with hard deterministic content failures: **2**
 
 ### Contract statuses
 
-- `exact_archive_contract`: **6**
+- `exact_archive_contract`: **7**
 - `no_extractable_contract`: **1**
 - `output_directory_contract`: **4**
 - `single_file_contract`: **2**
@@ -29,15 +29,15 @@ Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
 
 - `analyzed_file`: **1**
 - `analyzed_file_set`: **3**
-- `analyzed_zip`: **3**
+- `analyzed_zip`: **4**
 - `content_unavailable`: **5**
 - `no_capture`: **1**
 
 ### Surface/content statuses among analyzed artifacts
 
 - surface `unmeasured`: **6**
-- surface `valid`: **7**
-- content `high_risk`: **1**
+- surface `valid`: **8**
+- content `high_risk`: **2**
 - content `low_risk`: **6**
 - content `unmeasured`: **6**
 
@@ -56,6 +56,7 @@ Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
 | gptoss-v2.1-t05b | engineers-estimate-check | no_extractable_contract | no_capture | unmeasured | unmeasured | none |
 | gptoss-v2.1-t05b | wind-diaphragm-shear | exact_archive_contract | content_unavailable | unmeasured | unmeasured | 0 |
 | gptoss-v2.10-backfeed-retry | backfeed-energization-reply | single_file_contract | analyzed_file_set | valid | low_risk | 0.0655738 |
+| gptoss-v2.13-wind-control | wind-diaphragm-shear | exact_archive_contract | analyzed_zip | valid | high_risk | 0 |
 | gptoss-v2.4-backfeed | backfeed-energization-reply | single_file_contract | analyzed_file_set | valid | low_risk | none |
 | gptoss-v2.6-wind-regression | wind-diaphragm-shear | exact_archive_contract | analyzed_zip | valid | high_risk | 0 |
 
@@ -90,6 +91,21 @@ Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
 - status `analyzed_file_set`, surface `valid`, content `low_risk`, hash verified `True`
 - outcome: reward 0.06557377049180328; rubric criteria 3/17; weighted 4.0/61.0
 - passing surface/provenance checks include: artifact_hash_verified; file_set_inventory; docx_container_valid; docx_text_present
+
+### `gptoss-v2.13-wind-control` / `wind-diaphragm-shear`
+
+- status `analyzed_zip`, surface `valid`, content `high_risk`, hash verified `True`
+- outcome: reward 0.0
+- failures/warnings:
+  - markdown_required_tables: design_basis.md has 0 markdown table(s); expected at least 2
+  - placeholder_text_in_workbook: lateral_schedule.xlsx: 9 explicit placeholder text cell(s)
+  - thin_pdf_text: calculations.pdf yielded only 42 text characters
+  - xlsx_distinct_value_count: lateral_schedule.xlsx/ShearWalls has 1 distinct `scenario` value(s); the instruction states 12
+  - zero_dominant_numeric_content: lateral_schedule.xlsx: 35/35 numeric cells are zero
+  - template_like_cell_values: lateral_schedule.xlsx: 9 template-like cell values
+  - thin_dxf_entities: diaphragm_plan.dxf contains only 1 drawable entities
+  - xlsx_sheet_thin_rows: lateral_schedule.xlsx/DeckZones has only 1 data row(s)
+- passing surface/provenance checks include: artifact_hash_verified; zip_open; zip_member_set_exact; artifact_member_nonempty; xlsx_sheet_count
 
 ### `gptoss-v2.4-backfeed` / `backfeed-energization-reply`
 

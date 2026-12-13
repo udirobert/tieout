@@ -1872,3 +1872,56 @@ submission SHA. The central unresolved submission blocker is unchanged: no
 official 29-task dev artifact set exists, and the frontier model/access decision
 is unresolved. No smoke run, task execution, paid endpoint, or frontier probe
 was used for this slice.
+
+### Harness v2.13 wind positive control — 2026-12-13
+
+The approved end-to-end control ran as `gptoss-v2.13-wind-control` on
+`wind-diaphragm-shear` using Harness v2.13 **`6f0a16b`**, `gpt-oss-120b`, and a
+**$0.50** hard cap. It completed normally: official score **0.000**, status
+`ok`, **1,133 s**, **1,880,958 input / 1,730,144 cache-read / 70,491 output**
+tokens (**92.0%** cache share), and exact conservative cost **$0.223341** using
+authoritative completed-trial usage. No compactions occurred; the run is a
+harness-control measurement, not evidence of improved engineering capability.
+
+The control-plane result is positive. Planner extraction worked end-to-end:
+the structured trace records 12 criteria, one deliverable, five exact zip
+members, and two workbook-schema specifications. Deterministic lint emitted
+four actionable gap rounds, including missing/insufficient evidence coverage,
+wrong-shape or incomplete criterion coverage, and unsupported numeric register
+values. Both verifier verdicts were concrete reject/gap-list verdicts; there
+was no protocol PASS, no empty verifier verdict, and no deterministic false
+PASS. Hash-deduped evidence/calculation ledger snapshots were captured with
+SHA256 and byte counts, and exact final watcher reconciliation matched the
+evaluator usage.
+
+The artifact result is equally clear and negative. The zip satisfies the exact
+surface contract: five required members, correct workbook sheet count and
+columns, and verified manifest hash provenance. Offline content autopsy still
+classifies it **high-risk** because `lateral_schedule.xlsx` contains nine
+explicit placeholder/`DUMMY` cells, all **35/35** numeric workbook cells are
+zero, scenario-indexed sheets contain only **1 of 12** required wind
+scenarios, `design_basis.md` has neither required table, `calculations.pdf`
+yields only 42 extractable characters, and the DXF contains only one drawable
+entity. The deterministic score is therefore consistent: parseable but
+infeasible, unbounded cost, `mean_p=0`, `objective=0`. Compared with v2.6,
+the register did become more concrete (0 rows filed in v2.6 versus 6 filed, 5
+matched, 1 wrong in v2.13), while time/cost fell from 46.3 min/$0.373 to
+18.9 min/$0.223. That is evidence of improved auditability/control
+efficiency, not a score or engineering-quality improvement.
+
+The offline corpus now covers **13 trials / 50 verifier events**; the artifact
+autopsy covers **14 trials / 8 harvested artifacts**, with hard content
+failures in both v2.6 and v2.13 wind zips. The central new prevention target
+is no longer zip/workbook surface syntax: it is deterministic in-loop rejection
+of explicit placeholder rows, zero-dominant workbook content, missing scenario
+coverage, thin calculation PDFs, and one-entity DXF drawings before verifier
+spend. Harness v2.14 citation validation remains unmeasured on a real task.
+
+The artifact-export provenance warning was also diagnosed. The runner's
+git-backed v2.13 checkout was exactly `6f0a16b` and `serve.py` content matched
+the commit; the “uncommitted changes” warning came from the executable bit on
+`serve.py`, intentional run-specific `submission.yaml` model/env edits, and
+the exported untracked `artifacts/` directory. Thus the warning does not imply
+a serve.py code mismatch, but final submission artifacts still require a clean
+run-specific commit/provenance procedure. This was a single-task control, not
+submission artifact progress.

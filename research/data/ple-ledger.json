@@ -1027,5 +1027,84 @@
       }
     ],
     "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
+  },
+  {
+    "complete": true,
+    "date": "2026-12-13T17:28:35Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/gpt-oss-120b",
+    "run_dir": "research/ple-runs/gptoss-v2.13-wind-control",
+    "score": 0.0,
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 54536,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": null,
+          "installed_cost_is_inf": true,
+          "mean_p": 0.0,
+          "measurement_source": "evaluator",
+          "objective_paid": 0.0,
+          "objective_raw": 0.0,
+          "officially_measured": true,
+          "paper_reward": 0.0,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": 5,
+            "precision": 0.8333333333333334,
+            "recall_all": 0.09615384615384616,
+            "recall_hard": 0.030303030303030304,
+            "rows_filed": 6,
+            "wrong_rows": 1
+          },
+          "scenario_count": 7
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.188096,
+          "output_list_price": 0.035245,
+          "total_if_cached_input_at_cache_rate": null,
+          "total_if_cached_input_free": 0.050327,
+          "total_if_no_cache_discount": 0.223341
+        },
+        "events": {
+          "artifact_format_gap_events": 4,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 1133,
+        "status": "ok",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.919821,
+          "cached_input": 1730144,
+          "input": 1880958,
+          "output": 70491
+        },
+        "trajectory_steps": 115,
+        "trial": "attempt1/jobs/dev/wind-diaphragm-shear__L4SSG7K"
+      }
+    ],
+    "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
   }
 ]
