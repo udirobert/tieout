@@ -1677,6 +1677,22 @@ class TestExactUsageLogging(unittest.TestCase):
     self.assertEqual(payload["cache_read_tokens"], 250)
 
 
+class TestTraceLogging(unittest.TestCase):
+
+  def test_trace_frame_is_structured_and_bounded(self):
+    line = serve.trace_frame(
+        "verifier_verdict", "x" * (serve.TRACE_TEXT_CHARS + 50),
+        round=2,
+    )
+    self.assertTrue(line.startswith("ple_trace "))
+    payload = json.loads(line[len("ple_trace "):])
+    self.assertEqual(payload["event"], "verifier_verdict")
+    self.assertEqual(payload["round"], 2)
+    self.assertTrue(payload["truncated"])
+    self.assertEqual(len(payload["text"]), serve.TRACE_TEXT_CHARS)
+    self.assertLess(len(line), 20000)
+
+
 class TestCompactCooldown(unittest.TestCase):
 
   def test_shorten_fires_once_per_cooldown(self):
