@@ -171,6 +171,193 @@ class TestLogExtraction(unittest.TestCase):
     self.assertEqual(state["row_count"], 2)
 
 
+class TestLedgerQuality(unittest.TestCase):
+
+  def test_legacy_cat_fragment_is_decoded(self):
+    output = 'exit_code=0\n{\n  "criteria_coverage": []\n}'
+    line = (
+        'exec {"command": "cat /tmp/ple_work/evidence.json", "timeout_sec": 120} -> '
+        + repr(output)
+        + ' (0.2s)'
+    )
+    row = corpus.parse_exec_ledger_line(line)
+    self.assertIsNotNone(row)
+    self.assertEqual(row["path"], "/tmp/ple_work/evidence.json")
+    self.assertEqual(row["kind"], "evidence")
+    self.assertTrue(row["partial"])
+    self.assertIn('"criteria_coverage": []', row["text"])
+
+  def test_structured_citation_and_artifact_fields_count_as_evidence(self):
+    self.assertTrue(corpus.citation_present({"section": "2.1"}))
+    self.assertTrue(corpus.citation_present({"clause": "26 05 19-2.3"}))
+    self.assertFalse(corpus.citation_present({"section": "unknown"}))
+    self.assertTrue(corpus.citation_present({
+        "document": "unknown",
+        "section": "2.1",
+    }))
+    self.assertTrue(corpus.artifact_present({
+        "artifact_evidence": "parsed Piers worksheet rows 2-31",
+    }))
+    self.assertTrue(corpus.artifact_present({"artifact_path": "output/design_basis.md"}))
+    self.assertTrue(corpus.artifact_present({
+        "artifact": "unknown",
+        "artifact_path": "output/design_basis.md",
+    }))
+    self.assertFalse(corpus.artifact_present({"artifact_evidence": "yes"}))
+    self.assertFalse(corpus.calculation_method_present({
+        "value": 10,
+        "computed_value": 10,
+        "units": "psf",
+    }))
+    self.assertTrue(corpus.calculation_method_present({
+        "value": 10,
+        "formula": "q=0.00256*V^2",
+    }))
+
+  def test_generic_repeated_pass_coverage_is_high_risk(self):
+    evidence = {
+        "criteria_coverage": [
+            {
+                "criterion_id": f"C{index:03d}",
+                "status": "pass",
+                "source": "submission.zip",
+                "details": "All required artifacts satisfied.",
+            }
+            for index in range(1, 4)
+        ]
+    }
+    analysis = corpus.analyze_ledger_text(json.dumps(evidence), "evidence")
+    self.assertEqual(analysis["status"], "high_risk")
+    self.assertEqual(analysis["risk_counts"]["generic_pass_text"], 3)
+    self.assertEqual(analysis["risk_counts"]["repeated_generic_pass_text"], 3)
+    self.assertEqual(analysis["risk_counts"]["thin_pass_evidence"], 3)
+    self.assertEqual(analysis["risk_counts"]["missing_source_citation"], 3)
+    self.assertEqual(analysis["risk_counts"]["missing_artifact_evidence"], 3)
+
+  def test_placeholder_zero_unitless_calculations_are_high_risk(self):
+    calculations = {
+        "calculations": [
+            {
+                "criterion_id": f"C{index:03d}",
+                "status": "pass",
+                "description": f"Placeholder calc for C{index:03d}",
+                "value": 0,
+                "units": "",
+            }
+            for index in range(1, 4)
+        ]
+    }
+    analysis = corpus.analyze_ledger_text(
+        json.dumps(calculations), "calculation"
+    )
+    self.assertEqual(analysis["status"], "high_risk")
+    self.assertEqual(analysis["risk_counts"]["placeholder_calculation"], 3)
+    self.assertEqual(analysis["risk_counts"]["repeated_placeholder_calculations"], 3)
+    self.assertEqual(analysis["risk_counts"]["zero_unitless_result"], 3)
+    self.assertEqual(analysis["risk_counts"]["missing_formula_or_method"], 3)
+
+  def test_concrete_cited_quantitative_ledgers_are_low_risk(self):
+    evidence = {
+        "criteria_coverage": [
+            {
+                "criterion_id": "C001",
+                "status": "pass",
+                "document_path": "project/AHJ Letter.pdf",
+                "clause": "2.1",
+                "artifact_path": "output/design_basis.md",
+                "details": "Risk Category III and V=115 mph are carried into the design basis.",
+            }
+        ]
+    }
+    calculations = {
+        "calculations": [
+            {
+                "criterion_id": "C001",
+                "status": "pass",
+                "formula": "q=0.00256*Kz*Kzt*Kd*V^2",
+                "inputs": {"V": 115},
+                "value": 31.2,
+                "units": "psf",
+                "residual": 0.0,
+            }
+        ]
+    }
+    evidence_analysis = corpus.analyze_ledger_text(
+        json.dumps(evidence), "evidence"
+    )
+    calculation_analysis = corpus.analyze_ledger_text(
+        json.dumps(calculations), "calculation"
+    )
+    self.assertEqual(evidence_analysis["status"], "low_risk")
+    self.assertEqual(evidence_analysis["risk_counts"], {})
+    self.assertEqual(calculation_analysis["status"], "low_risk")
+    self.assertEqual(calculation_analysis["risk_counts"], {})
+
+  def test_truncated_json_still_yields_fragment_fields(self):
+    truncated = (
+        '{"criteria_coverage":[{"criterion_id":"C001","status":"pass",'
+        '"source":"submission.zip","details":"All required artifacts satisfied."},'
+        '{"criterion_id":"C002"'
+    )
+    analysis = corpus.analyze_ledger_text(
+        truncated, "evidence", partial_input=True
+    )
+    self.assertFalse(analysis["parse_ok"])
+    self.assertEqual(analysis["extraction"], "fragment_fields")
+    self.assertEqual(analysis["status"], "high_risk")
+    self.assertEqual(analysis["risk_counts"]["generic_pass_text"], 1)
+
+  def test_truncated_fragment_without_entries_is_unauditable_not_low_risk(self):
+    analysis = corpus.analyze_ledger_text(
+        '{"criteria_coverage":[{"criterion_id"', "evidence", partial_input=True
+    )
+    self.assertEqual(analysis["status"], "unauditable_no_criterion_entries")
+    self.assertEqual(analysis["extraction"], "no_entries")
+    self.assertFalse(analysis["parse_ok"])
+
+  def test_ever_high_latest_low_distinguishes_repaired_ledger_state(self):
+    bad = json.dumps({
+        "criteria_coverage": [{
+            "criterion_id": "C001",
+            "status": "pass",
+            "details": "All required artifacts satisfied.",
+        }]
+    })
+    good = json.dumps({
+        "criteria_coverage": [{
+            "criterion_id": "C001",
+            "status": "pass",
+            "document_path": "project/AHJ Letter.pdf",
+            "clause": "2.1",
+            "artifact_path": "output/design_basis.md",
+            "details": "V=115 mph is carried into the design basis.",
+        }]
+    })
+    observations = [
+        {
+            "path": "/tmp/ple_work/evidence.json",
+            "kind": "evidence",
+            "source": "ple_trace",
+            "text": bad,
+            "partial": False,
+            "line_index": 10,
+        },
+        {
+            "path": "/tmp/ple_work/evidence.json",
+            "kind": "evidence",
+            "source": "ple_trace",
+            "text": good,
+            "partial": False,
+            "line_index": 20,
+        },
+    ]
+    quality = corpus.analyze_ledger_observations(observations)
+    self.assertEqual(quality["status"], "high_risk")
+    self.assertEqual(quality["latest_status"], "low_risk")
+    self.assertTrue(quality["ever"]["hard_risk"])
+    self.assertFalse(quality["latest"]["hard_risk"])
+
+
 class TestCorpusScan(unittest.TestCase):
 
   def test_protocol_pass_contradicting_failed_checks_is_false_pass(self):
@@ -321,6 +508,47 @@ class TestCorpusScan(unittest.TestCase):
           trial_record["evidence_ledger_events"][0]["sha256"], "ledger-sha"
       )
       self.assertTrue(trial_record["evidence"]["evidence_content_captured"])
+
+  def test_legacy_ledger_cat_fragment_feeds_quality_analysis(self):
+    evidence = {
+        "criteria_coverage": [
+            {
+                "criterion_id": "C001",
+                "status": "pass",
+                "source": "submission.zip",
+                "details": "All required artifacts satisfied.",
+            }
+        ]
+    }
+    output = "exit_code=0\n" + json.dumps(evidence, indent=2)
+    with tempfile.TemporaryDirectory() as tmp:
+      trial = make_trial(
+          tmp,
+          verdicts=["1. Missing tiedown column"],
+          metrics=failing_wind_metrics(),
+          result_reward=0.0,
+      )
+      log = trial / "agent" / "plan-verify.txt"
+      with log.open("a") as handle:
+        handle.write('harness: bash {"command":"cat /tmp/ple_work/evidence.json"}\n')
+        handle.write(
+            'exec {"command": "cat /tmp/ple_work/evidence.json", "timeout_sec": 120} -> '
+            + repr(output)
+            + " (0.2s)\n"
+        )
+      trials = corpus.scan(tmp)
+      trial_record = trials[0]
+      quality = trial_record["ledger_quality"]
+      self.assertEqual(len(trial_record["legacy_ledger_fragments"]), 1)
+      self.assertTrue(trial_record["evidence"]["evidence_content_captured"])
+      self.assertEqual(quality["status"], "high_risk")
+      self.assertEqual(quality["latest_status"], "high_risk")
+      self.assertTrue(quality["ever"]["hard_risk"])
+      self.assertIn("generic_pass_text", quality["ever"]["risk_flags"])
+      self.assertIn(
+          "high-risk ledger-quality",
+          "; ".join(trial_record["classification_reasons"]),
+      )
 
   def test_rejection_without_outcome_is_unmeasured_not_consistent(self):
     with tempfile.TemporaryDirectory() as tmp:

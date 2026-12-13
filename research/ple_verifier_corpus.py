@@ -15,6 +15,7 @@ report. Stdlib only.
 """
 
 import argparse
+import ast
 import collections
 import json
 import math
@@ -54,6 +55,42 @@ NEGATED_GAP_RE = re.compile(
     r"\b(?:no|zero|without)\s+(?:gaps?|missing\s+\w+|(?:blank/)?placeholders?(?:\s+cells)?)\b",
     re.IGNORECASE,
 )
+LEDGER_PATH_KINDS = {
+    "/tmp/ple_work/evidence.json": "evidence",
+    "/tmp/ple_work/calc_report.json": "calculation",
+}
+PLACEHOLDER_RE = re.compile(
+    r"\b(?:placeholder|todo|tbd|dummy|not implemented|xxx)\b", re.IGNORECASE
+)
+GENERIC_PASS_DETAILS = {
+    "pass",
+    "passed",
+    "done",
+    "complete",
+    "completed",
+    "criterion satisfied",
+    "requirement satisfied",
+    "requirements satisfied",
+    "all requirements satisfied",
+    "all required artifacts satisfied",
+}
+HARD_LEDGER_FLAGS = {
+    "generic_pass_text",
+    "placeholder_text",
+    "repeated_generic_pass_text",
+    "placeholder_calculation",
+    "repeated_placeholder_calculations",
+}
+SOFT_LEDGER_FLAGS = {
+    "thin_pass_evidence",
+    "missing_source_citation",
+    "missing_artifact_evidence",
+    "missing_formula_or_method",
+    "pass_without_numeric_result",
+    "unitless_numeric_result",
+    "zero_unitless_result",
+    "unnumbered_criterion",
+}
 
 
 def read_json(path, default=None):
@@ -119,7 +156,7 @@ def event_blocks(log_text, prefix):
 def trace_events(log_text):
   """Parse v2.8+ structured `ple_trace` role events from a harness log."""
   events = []
-  for line in (log_text or "").splitlines():
+  for line_index, line in enumerate((log_text or "").splitlines()):
     if line.startswith("harness: ple_trace "):
       encoded = line[len("harness: ple_trace "):]
     elif line.startswith("ple_trace "):
@@ -131,6 +168,7 @@ def trace_events(log_text):
     except ValueError:
       continue
     if isinstance(payload, dict) and payload.get("ple_trace"):
+      payload["_line_index"] = line_index
       events.append(payload)
   return events
 
@@ -335,6 +373,588 @@ def evidence_observability(log_text):
   }
 
 
+def compact_text(value):
+  return re.sub(r"\s+", " ", str(value or "").strip().lower())
+
+
+def iter_dicts(obj):
+  if isinstance(obj, dict):
+    yield obj
+    for value in obj.values():
+      yield from iter_dicts(value)
+  elif isinstance(obj, list):
+    for value in obj:
+      yield from iter_dicts(value)
+
+
+def criterion_number(value):
+  if isinstance(value, int):
+    return value
+  match = re.fullmatch(r"C?0*(\d{1,4})", str(value or "").strip(), re.I)
+  return int(match.group(1)) if match else None
+
+
+def criterion_label(number):
+  return f"C{number:03d}" if number is not None else "unnumbered"
+
+
+def parse_exec_ledger_line(line):
+  """Decode one simple legacy `exec cat <ledger>` log line.
+
+  Legacy Harbor logs encode tool output as a repr-like single-quoted string.
+  These fragments are often truncated, so this function deliberately returns
+  partial text rather than pretending the ledger was completely captured.
+  """
+  if not line.startswith("exec ") or "} -> '" not in line:
+    return None
+  meta_text, rest = line[len("exec "):].split("} -> '", 1)
+  try:
+    meta = json.loads(meta_text + "}")
+  except ValueError:
+    return None
+  command = str(meta.get("command") or "")
+  path = None
+  for candidate in LEDGER_PATH_KINDS:
+    if re.fullmatch(r"\s*cat\s+" + re.escape(candidate) + r"\s*", command):
+      path = candidate
+      break
+  if not path:
+    return None
+  match = re.match(r"^(.*)' \(\d+(?:\.\d+)?s\)$", rest, re.S)
+  if not match:
+    return None
+  encoded = match.group(1)
+  try:
+    output = ast.literal_eval("'" + encoded + "'")
+  except (SyntaxError, ValueError):
+    output = encoded.replace("\\n", "\n").replace("\\'", "'")
+  output = str(output)
+  if output.startswith("exit_code=0\n"):
+    output = output.split("\n", 1)[1]
+  elif output.startswith("exit_code="):
+    return None
+  return {
+      "path": path,
+      "kind": LEDGER_PATH_KINDS[path],
+      "source": "legacy_exec_fragment",
+      "text": output,
+      "partial": True,
+      "command": command,
+  }
+
+
+def legacy_ledger_exec_fragments(log_text):
+  fragments = []
+  for line_index, line in enumerate((log_text or "").splitlines()):
+    row = parse_exec_ledger_line(line)
+    if row:
+      row["line_index"] = line_index
+      fragments.append(row)
+  return fragments
+
+
+def parse_json_document(text):
+  try:
+    return json.loads(text)
+  except (TypeError, ValueError):
+    return None
+
+
+def criterion_entries_from_json(document):
+  entries = []
+  for item in iter_dicts(document):
+    if not isinstance(item, dict) or "criterion_id" not in item:
+      continue
+    lower = {str(key).lower(): value for key, value in item.items()}
+    entries.append(lower)
+  return entries
+
+
+FRAGMENT_ENTRY_RE = re.compile(
+    r"\{[^{}]*?[\"']criterion_id[\"']\s*:\s*[\"']?(C?0*\d{1,4})[\"']?[^{}]*?(?:\}|$)",
+    re.IGNORECASE | re.DOTALL,
+)
+FRAGMENT_FIELDS = (
+    "status",
+    "details",
+    "description",
+    "source",
+    "source_citation",
+    "citation",
+    "reference",
+    "document",
+    "document_path",
+    "clause",
+    "section",
+    "scenario",
+    "scope",
+    "artifact",
+    "artifact_path",
+    "artifact_evidence",
+    "deliverable",
+    "deliverable_path",
+    "output",
+    "evidence",
+    "formula",
+    "inputs",
+    "assumptions",
+    "method",
+    "calculation",
+    "value",
+    "result",
+    "computed_value",
+    "required_value",
+    "residual",
+    "tolerance",
+    "units",
+    "unit",
+)
+
+
+def fragment_scalar(raw):
+  try:
+    return json.loads(raw)
+  except ValueError:
+    pass
+  if raw in ("true", "false"):
+    return raw == "true"
+  if raw == "null":
+    return None
+  try:
+    return float(raw) if "." in raw else int(raw)
+  except ValueError:
+    return raw.strip("\"'")
+
+
+def criterion_entries_from_fragment(text):
+  entries = []
+  for match in FRAGMENT_ENTRY_RE.finditer(text or ""):
+    raw_entry = match.group(0)
+    entry = {"criterion_id": match.group(1)}
+    for field in FRAGMENT_FIELDS:
+      field_match = re.search(
+          r"[\"']" + re.escape(field) + r"[\"']\s*:\s*"
+          r"(\"(?:\\.|[^\"\\])*\"|-?\d+(?:\.\d+)?|true|false|null)",
+          raw_entry,
+          re.IGNORECASE | re.DOTALL,
+      )
+      if field_match:
+        entry[field] = fragment_scalar(field_match.group(1))
+    entries.append(entry)
+  return entries
+
+
+def meaningful(value):
+  return value not in (None, "", [], {})
+
+
+def numeric_value(value):
+  if isinstance(value, bool):
+    return None
+  if isinstance(value, (int, float)) and math.isfinite(value):
+    return float(value)
+  try:
+    return float(str(value).strip())
+  except (TypeError, ValueError):
+    return None
+
+
+def flattened_text(item):
+  parts = []
+
+  def collect(value):
+    if isinstance(value, dict):
+      for subvalue in value.values():
+        collect(subvalue)
+    elif isinstance(value, list):
+      for subvalue in value:
+        collect(subvalue)
+    elif value is not None:
+      parts.append(str(value))
+
+  collect(item)
+  return " ".join(parts)
+
+
+def first_present(item, keys):
+  for key in keys:
+    value = item.get(key)
+    if meaningful(value):
+      return value
+  return None
+
+
+def citation_present(item):
+  for key in (
+      "document", "document_path", "citation", "source_citation", "clause",
+      "section", "reference",
+  ):
+    value = item.get(key)
+    if meaningful(value):
+      text = compact_text(value)
+      if text not in {"unknown", "n/a", "na", "none", "unreferenced"}:
+        return True
+  value = item.get("source")
+  if meaningful(value):
+    text = flattened_text(value)
+  else:
+    text = " ".join(
+        str(item.get(key) or "") for key in ("details", "description")
+    )
+  if re.search(r"\.(?:pdf|docx|xlsx|csv|dxf|ifc|xml)\b", text, re.I):
+    return True
+  return bool(re.search(
+      r"\b(?:section|clause|table|appendix|page|sheet|spec|drawing)\s*[A-Za-z0-9.-]+",
+      text,
+      re.I,
+  ))
+
+
+def artifact_present(item):
+  explicit_texts = []
+  for key in (
+      "artifact", "artifact_path", "artifact_evidence", "deliverable",
+      "deliverable_path", "output", "evidence",
+  ):
+    value = item.get(key)
+    if not meaningful(value):
+      continue
+    explicit_texts.append(flattened_text(value))
+    compact = compact_text(value)
+    concrete_shape = bool(
+        "/" in compact
+        or re.search(r"\d", compact)
+        or re.search(r"\b(?:row|sheet|column|worksheet|table)\b", compact, re.I)
+    )
+    if len(compact) >= 12 and concrete_shape and compact not in {
+        "artifact exists", "file exists", "yes", "true",
+    }:
+      return True
+  if explicit_texts:
+    text = " ".join(explicit_texts)
+  else:
+    text = " ".join(
+        str(item.get(key) or "") for key in ("details", "description")
+    )
+  return bool(re.search(
+      r"(?:^|[\s/])(?:output/|submission\.zip)|\.(?:pdf|docx|xlsx|csv|dxf|ifc|zip|md|json)\b",
+      text,
+      re.I,
+  ))
+
+
+def quantitative_present(item):
+  if first_present(item, (
+      "value", "values", "computed_value", "required_value", "residual",
+      "tolerance", "inputs", "formula",
+  )) is not None:
+    return True
+  text = " ".join(
+      str(item.get(key) or "")
+      for key in (
+          "details", "description", "formula", "inputs", "assumptions",
+          "residual", "tolerance",
+      )
+  )
+  return bool(re.search(r"\d", text))
+
+
+def generic_coverage_text(item):
+  details = compact_text(item.get("details") or item.get("description")).rstrip(".")
+  return (
+      details in GENERIC_PASS_DETAILS
+      or details.startswith("all required artifacts satisfied")
+      or bool(PLACEHOLDER_RE.search(details))
+  )
+
+
+def calculation_method_present(item):
+  if first_present(item, (
+      "formula", "inputs", "assumptions", "method", "calculation",
+      "residual", "tolerance",
+  )) is not None:
+    return True
+  text = flattened_text(item)
+  return bool(re.search(r"\d[^.]{0,80}[=×*/]\s*[-+]?\d", text))
+
+
+def calculation_units_present(item):
+  if meaningful(item.get("units") or item.get("unit")):
+    return True
+  return bool(re.search(
+      r"\b(?:mph|psf|kips?|kn|kn/m2|kpa|mpa|usd|dollars?|kw|mw|kwh|ft|feet|meters?|mm|in|deg|degrees|%)\b|\$",
+      flattened_text(item),
+      re.I,
+  ))
+
+
+def add_risk(counts, examples, flag, label):
+  counts[flag] += 1
+  if len(examples[flag]) < 8:
+    examples[flag].append(label)
+
+
+def analyze_ledger_text(text, kind, partial_input=False):
+  """Analyze one captured ledger snapshot or fragment without model judgment."""
+  text = text or ""
+  document = parse_json_document(text)
+  parse_ok = document is not None
+  if parse_ok:
+    entries = criterion_entries_from_json(document)
+    extraction = "json"
+  else:
+    entries = criterion_entries_from_fragment(text)
+    extraction = "fragment_fields" if entries else "no_entries"
+
+  counts = collections.Counter()
+  examples = collections.defaultdict(list)
+  status_counts = collections.Counter()
+  generic_details = collections.Counter()
+  placeholder_calc_count = 0
+  pass_entries = 0
+
+  for item in entries:
+    number = criterion_number(item.get("criterion_id"))
+    label = criterion_label(number)
+    status = str(item.get("status") or "unknown").strip().lower()
+    status_counts[status or "unknown"] += 1
+    if number is None:
+      add_risk(counts, examples, "unnumbered_criterion", label)
+    if status != "pass":
+      continue
+    pass_entries += 1
+    whole_text = flattened_text(item)
+    details = compact_text(item.get("details") or item.get("description")).rstrip(".")
+
+    if kind == "evidence":
+      if PLACEHOLDER_RE.search(whole_text):
+        add_risk(counts, examples, "placeholder_text", label)
+      if generic_coverage_text(item):
+        add_risk(counts, examples, "generic_pass_text", label)
+        if details:
+          generic_details[details] += 1
+      if not citation_present(item) and not artifact_present(item) and not quantitative_present(item):
+        add_risk(counts, examples, "thin_pass_evidence", label)
+      if not citation_present(item):
+        add_risk(counts, examples, "missing_source_citation", label)
+      if not artifact_present(item):
+        add_risk(counts, examples, "missing_artifact_evidence", label)
+    else:
+      if PLACEHOLDER_RE.search(whole_text):
+        add_risk(counts, examples, "placeholder_calculation", label)
+        placeholder_calc_count += 1
+      value = None
+      for key in ("value", "computed_value", "required_value", "result"):
+        value = numeric_value(item.get(key))
+        if value is not None:
+          break
+      if value is None:
+        add_risk(counts, examples, "pass_without_numeric_result", label)
+      elif not calculation_units_present(item):
+        add_risk(counts, examples, "unitless_numeric_result", label)
+        if value == 0:
+          add_risk(counts, examples, "zero_unitless_result", label)
+      if not calculation_method_present(item):
+        add_risk(counts, examples, "missing_formula_or_method", label)
+
+  if kind == "evidence":
+    repeated = [count for count in generic_details.values() if count >= 2]
+    if repeated:
+      involved = sum(repeated)
+      counts["repeated_generic_pass_text"] += involved
+      if not examples["repeated_generic_pass_text"]:
+        examples["repeated_generic_pass_text"] = list(
+            examples.get("generic_pass_text") or ["unnumbered"]
+        )[:8]
+  else:
+    if placeholder_calc_count >= 2 or (
+        pass_entries >= 3 and placeholder_calc_count * 2 >= pass_entries
+    ):
+      counts["repeated_placeholder_calculations"] += placeholder_calc_count
+      if not examples["repeated_placeholder_calculations"]:
+        examples["repeated_placeholder_calculations"] = list(
+            examples.get("placeholder_calculation") or ["unnumbered"]
+        )[:8]
+
+  flags = set(counts)
+  if not entries:
+    status = "unauditable_no_criterion_entries"
+  elif status_counts.get("pass", 0) == 0:
+    status = "no_pass_entries"
+  elif flags & HARD_LEDGER_FLAGS:
+    status = "high_risk"
+  elif flags & SOFT_LEDGER_FLAGS:
+    status = "medium_risk"
+  else:
+    status = "low_risk"
+
+  findings = []
+  for flag in sorted(flags, key=lambda item: (item not in HARD_LEDGER_FLAGS, item)):
+    labels = ",".join(examples.get(flag) or [])
+    findings.append(f"{flag}: {counts[flag]} entr{'y' if counts[flag] == 1 else 'ies'} ({labels})")
+
+  return {
+      "kind": kind,
+      "status": status,
+      "input_chars": len(text),
+      "partial_input": bool(partial_input),
+      "parse_ok": parse_ok,
+      "extraction": extraction,
+      "entry_count": len(entries),
+      "pass_entries": status_counts.get("pass", 0),
+      "fail_entries": status_counts.get("fail", 0),
+      "unknown_entries": status_counts.get("unknown", 0),
+      "risk_counts": dict(sorted(counts.items())),
+      "risk_examples": {
+          key: values for key, values in sorted(examples.items()) if values
+      },
+      "findings": findings,
+  }
+
+
+def merge_ledger_observations(structured_events, legacy_fragments):
+  observations = []
+  for event in structured_events or []:
+    path = event.get("path")
+    if path not in LEDGER_PATH_KINDS:
+      continue
+    observations.append({
+        "path": path,
+        "kind": LEDGER_PATH_KINDS[path],
+        "source": "ple_trace",
+        "text": str(event.get("text") or ""),
+        "partial": bool(event.get("truncated") or event.get("content_truncated")),
+        "round": event.get("round"),
+        "sha256": event.get("sha256"),
+        "ledger_bytes": event.get("ledger_bytes"),
+        "excerpt_bytes": event.get("excerpt_bytes"),
+        "line_index": event.get("line_index"),
+    })
+  observations.extend(legacy_fragments or [])
+  observations.sort(key=lambda row: row.get("line_index") if row.get("line_index") is not None else 10**9)
+
+  unique = []
+  seen = set()
+  for row in observations:
+    key = (row.get("path"), row.get("sha256") or "", row.get("text") or "")
+    if key in seen:
+      continue
+    seen.add(key)
+    unique.append(row)
+  return unique
+
+
+def ledger_risk_rank(status):
+  return {
+      "high_risk": 4,
+      "medium_risk": 3,
+      "low_risk": 2,
+      "no_pass_entries": 1,
+      "unauditable_no_criterion_entries": 1,
+      "no_content": 0,
+  }.get(status, 0)
+
+
+def analyze_ledger_observations(observations):
+  if not observations:
+    return {
+        "status": "no_content",
+        "latest_status": "no_content",
+        "event_count": 0,
+        "events": [],
+        "latest_by_kind": {},
+        "ever": {
+            "risk_flags": [],
+            "hard_risk": False,
+            "observations_with_hard_risk": 0,
+            "observations_with_medium_risk": 0,
+            "findings": [],
+        },
+    }
+
+  events = []
+  for row in observations:
+    analysis = analyze_ledger_text(
+        row.get("text") or "",
+        row.get("kind") or LEDGER_PATH_KINDS.get(row.get("path"), "evidence"),
+        partial_input=row.get("partial"),
+    )
+    analysis.update({
+        "path": row.get("path"),
+        "source": row.get("source"),
+        "round": row.get("round"),
+        "sha256": row.get("sha256"),
+        "ledger_bytes": row.get("ledger_bytes"),
+        "excerpt_bytes": row.get("excerpt_bytes"),
+        "line_index": row.get("line_index"),
+    })
+    events.append(analysis)
+
+  latest_by_kind = {}
+  for event_index, event in enumerate(events):
+    latest_by_kind[event.get("kind")] = {
+        "event_index": event_index,
+        "status": event.get("status"),
+        "risk_counts": event.get("risk_counts") or {},
+        "source": event.get("source"),
+        "round": event.get("round"),
+        "sha256": event.get("sha256"),
+        "partial_input": event.get("partial_input"),
+    }
+  ever_flags = sorted({
+      flag
+      for event in events
+      for flag in (event.get("risk_counts") or {})
+  })
+  latest_flags = sorted({
+      flag
+      for event in latest_by_kind.values()
+      for flag in (event.get("risk_counts") or {})
+  })
+  findings = []
+  for event in events:
+    for finding in event.get("findings") or []:
+      if finding not in findings:
+        findings.append(finding)
+  latest_status = "no_content"
+  if latest_by_kind:
+    latest_status = max(
+        (event.get("status") for event in latest_by_kind.values()),
+        key=ledger_risk_rank,
+    )
+  ever_status = max(
+      (event.get("status") for event in events), key=ledger_risk_rank
+  )
+  return {
+      "status": ever_status,
+      "latest_status": latest_status,
+      "event_count": len(events),
+      "events": events,
+      "latest_by_kind": latest_by_kind,
+      "parse_failures": sum(1 for event in events if not event.get("parse_ok")),
+      "partial_events": sum(1 for event in events if event.get("partial_input")),
+      "ever": {
+          "risk_flags": ever_flags,
+          "hard_risk": bool(set(ever_flags) & HARD_LEDGER_FLAGS),
+          "observations_with_hard_risk": sum(
+              1
+              for event in events
+              if set(event.get("risk_counts") or {}) & HARD_LEDGER_FLAGS
+          ),
+          "observations_with_medium_risk": sum(
+              1
+              for event in events
+              if set(event.get("risk_counts") or {}) & SOFT_LEDGER_FLAGS
+          ),
+          "findings": findings[:20],
+      },
+      "latest": {
+          "risk_flags": latest_flags,
+          "hard_risk": bool(set(latest_flags) & HARD_LEDGER_FLAGS),
+      },
+  }
+
+
 def scenario_summary(metrics):
   scenarios = metrics.get("scenarios") or {}
   failed_counts = collections.Counter()
@@ -515,6 +1135,7 @@ def extract_trial(trial_dir, run_name):
           "excerpt_bytes": event.get("excerpt_bytes"),
           "truncated": bool(event.get("truncated")),
           "content_truncated": bool(event.get("content_truncated")),
+          "line_index": event.get("_line_index"),
           "text": str(event.get("text") or ""),
       }
       for event in traces
@@ -539,15 +1160,22 @@ def extract_trial(trial_dir, run_name):
   trace_counts = collections.Counter(
       str(event.get("event") or "unknown") for event in traces
   )
+  legacy_ledger_fragments = legacy_ledger_exec_fragments(log_text)
+  ledger_observations = merge_ledger_observations(
+      evidence_ledger_events, legacy_ledger_fragments
+  )
+  ledger_quality = analyze_ledger_observations(ledger_observations)
+
   evidence = evidence_observability(log_text)
   evidence["trace_events"] = len(evidence_ledger_events)
+  evidence["legacy_fragment_events"] = len(legacy_ledger_fragments)
   evidence["evidence_content_captured"] = any(
-      event.get("path") == "/tmp/ple_work/evidence.json" and event.get("text")
-      for event in evidence_ledger_events
+      row.get("path") == "/tmp/ple_work/evidence.json" and row.get("text")
+      for row in ledger_observations
   )
   evidence["calc_content_captured"] = any(
-      event.get("path") == "/tmp/ple_work/calc_report.json" and event.get("text")
-      for event in evidence_ledger_events
+      row.get("path") == "/tmp/ple_work/calc_report.json" and row.get("text")
+      for row in ledger_observations
   )
 
   task_name = result.get("task_name") or trial_dir.name.split("__", 1)[0]
@@ -600,6 +1228,8 @@ def extract_trial(trial_dir, run_name):
       },
       "deterministic_gap_events": deterministic_gap_events,
       "evidence_ledger_events": evidence_ledger_events,
+      "legacy_ledger_fragments": legacy_ledger_fragments,
+      "ledger_quality": ledger_quality,
       "verdicts": verdicts,
       "verifier_sequence": {
           "protocol_pass_events": sum(
@@ -635,6 +1265,12 @@ def classify_trial(record):
   final = verdicts[-1] if verdicts else None
   deterministic_pass = outcome.get("passes_deterministic_gate")
   cancelled = record.get("cancelled")
+  ledger_ever = ((record.get("ledger_quality") or {}).get("ever") or {})
+  if ledger_ever.get("hard_risk"):
+    hard_flags = sorted(set(ledger_ever.get("risk_flags") or []) & HARD_LEDGER_FLAGS)
+    reasons.append(
+        "high-risk ledger-quality pattern(s) observed: " + ",".join(hard_flags)
+    )
 
   if cancelled:
     reasons.append("trial was cancelled or interrupted; outcome is diagnostic")
@@ -793,10 +1429,43 @@ def corpus_summary(trials):
       "evidence_ledger_events": sum(
           len(trial.get("evidence_ledger_events") or []) for trial in trials
       ),
+      "legacy_ledger_fragment_events": sum(
+          len(trial.get("legacy_ledger_fragments") or []) for trial in trials
+      ),
+      "ledger_quality_events": sum(
+          (trial.get("ledger_quality") or {}).get("event_count", 0)
+          for trial in trials
+      ),
+      "trials_with_ledger_quality_analysis": sum(
+          1
+          for trial in trials
+          if (trial.get("ledger_quality") or {}).get("event_count")
+      ),
+      "trials_with_ledger_hard_risk": sum(
+          1
+          for trial in trials
+          if ((trial.get("ledger_quality") or {}).get("ever") or {}).get("hard_risk")
+      ),
+      "trials_with_latest_ledger_hard_risk": sum(
+          1
+          for trial in trials
+          if ((trial.get("ledger_quality") or {}).get("latest") or {}).get("hard_risk")
+      ),
+      "ledger_quality_statuses": dict(sorted(collections.Counter(
+          (trial.get("ledger_quality") or {}).get("status")
+          for trial in trials
+          if (trial.get("ledger_quality") or {}).get("event_count")
+      ).items())),
       "trials_with_evidence_ledger_content": sum(
           1
           for trial in trials
           if (trial.get("evidence") or {}).get("evidence_content_captured")
+      ),
+      "trials_with_any_ledger_content": sum(
+          1
+          for trial in trials
+          if (trial.get("evidence") or {}).get("evidence_content_captured")
+          or (trial.get("evidence") or {}).get("calc_content_captured")
       ),
       "trials_pass_regressed_to_nonpass": sum(
           1
@@ -819,7 +1488,8 @@ def markdown_report(corpus):
       "- Harness role outputs in pre-v2.8 legacy `plan-verify.txt` logs are truncated at about 1000 characters. This corpus therefore classifies protocol state reliably when the verdict starts with PASS, but often cannot audit the full reasoning or criterion matrix. v2.8+ `ple_trace` events are preferred when present.",
       "- Cancelled evaluator outcomes and manual deterministic replays are diagnostic, not official completed measurements.",
       "- Legacy runs predate the v2.5 numbered criterion contract; absence of `C###` rows is expected and is reported as legacy evidence rather than a v2.5 failure.",
-      "- `/tmp/ple_work/evidence.json` and `calc_report.json` contents are ephemeral in these captures. The corpus records observability mentions/sizes, not full ledger content.",
+      "- `/tmp/ple_work/evidence.json` and `calc_report.json` contents are ephemeral in most legacy captures. When a worker explicitly cat'ed one into the preserved log, this corpus analyzes that partial repr fragment; fragments are useful for detecting concrete gaming patterns but are not complete ledger capture. v2.10 structured `evidence_ledger` events are preferred when present.",
+      "- Ledger-quality statuses are deterministic risk flags, not engineering correctness verdicts: `low_risk` means only that the captured pass rows contain concrete-looking citations/artifacts/formulas, not that those citations or calculations are true.",
       "",
       "## Corpus summary",
       "",
@@ -830,7 +1500,9 @@ def markdown_report(corpus):
       f"- Trials where evidence.json was observed missing: **{summary.get('trials_with_evidence_missing_observed', 0)}**",
       f"- Trials with structured v2.8+ trace events: **{summary.get('trials_with_structured_trace', 0)}** ({summary.get('structured_trace_events', 0)} events)",
       f"- Structured verifier format-retry events: **{summary.get('format_retry_events', 0)}**",
-      f"- Structured evidence-ledger events: **{summary.get('evidence_ledger_events', 0)}** across **{summary.get('trials_with_evidence_ledger_content', 0)}** trials with evidence content",
+      f"- Structured evidence-ledger events: **{summary.get('evidence_ledger_events', 0)}**; trials with any captured ledger content: **{summary.get('trials_with_any_ledger_content', 0)}**",
+      f"- Legacy ledger cat fragments: **{summary.get('legacy_ledger_fragment_events', 0)}**; deduped analyzable ledger observations: **{summary.get('ledger_quality_events', 0)}** across **{summary.get('trials_with_ledger_quality_analysis', 0)}** trials",
+      f"- Trials with high-risk ledger-quality patterns: **{summary.get('trials_with_ledger_hard_risk', 0)}** ever / **{summary.get('trials_with_latest_ledger_hard_risk', 0)}** latest",
       f"- Trials where a protocol PASS later regressed to non-PASS/empty: **{summary.get('trials_pass_regressed_to_nonpass', 0)}**",
       "",
       "### Trial classifications",
@@ -915,11 +1587,28 @@ def markdown_report(corpus):
           f"{sequence.get('protocol_pass_events', 0)} protocol PASS event(s), "
           f"but final verdict was `{((trial.get('verdicts') or [{}])[-1]).get('disposition', 'none')}`."
       )
+  ledger_risks = [
+      trial for trial in trials
+      if ((trial.get("ledger_quality") or {}).get("ever") or {}).get("hard_risk")
+  ]
+  if ledger_risks:
+    lines.append("")
+    lines.append("Ledger-quality high-risk patterns:")
+    for trial in ledger_risks:
+      quality = trial.get("ledger_quality") or {}
+      ever = quality.get("ever") or {}
+      hard_flags = sorted(set(ever.get("risk_flags") or []) & HARD_LEDGER_FLAGS)
+      finding = (ever.get("findings") or [""])[0]
+      lines.append(
+          f"- `{trial.get('run')}` / `{trial.get('task_id')}`: "
+          f"ever `{quality.get('status')}`, latest `{quality.get('latest_status')}`; "
+          f"hard flags {', '.join(hard_flags)}; first finding: {finding}."
+      )
   lines += [
       "",
       "## Instrumentation implication",
       "",
-      "The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the remaining observability gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts; the scanner extracts those events and records whether ledger content was captured.",
+      "The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the capture gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts. The corpus analyzer now audits both those structured events and partial legacy cat fragments for deterministic ledger-quality risks — generic pass text, placeholder calculations, thin citations/artifact evidence, missing formulas, and zero/unitless results — without treating a partial fragment as complete evidence.",
       "",
   ]
   return "\n".join(lines)
@@ -928,7 +1617,7 @@ def markdown_report(corpus):
 def build_corpus(root=DEFAULT_RUNS):
   trials = scan(root)
   return {
-      "schema_version": "ple-verifier-corpus-v1",
+      "schema_version": "ple-verifier-corpus-v2",
       "generated_at": utcnow(),
       "source_root": portable_path(root),
       "summary": corpus_summary(trials),

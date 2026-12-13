@@ -1628,12 +1628,15 @@ validation only, not a task-score claim.
 
 The scan also quantifies why v2.8 was necessary: **24/43** verifier events in
 the already-paid corpus are truncated at roughly 1,000 characters, no planner
-criteria blocks are fully visible, and `/tmp/ple_work` evidence/calculation
-ledger contents were ephemeral in every captured run. v2.8 structured traces
+criteria blocks are fully visible, and complete `/tmp/ple_work`
+evidence/calculation ledgers were ephemeral in every captured run. Three small
+repr-like worker `cat` fragments survive in the v2.6 wind log, but they are
+partial evidence only: they can prove concrete bad patterns that are visible,
+not completeness or cleanliness of the full ledger. v2.8 structured traces
 address durable planner/verifier/worker text capture, but they did not close
 the ledger-content gap.
 
-Harness v2.10 (`d6f51f4`) closes that observability gap offline. At each
+Harness v2.10 (`d6f51f4`) closes that capture gap offline. At each
 verification-loop round the harness now hashes the complete evidence and
 calculation ledgers in the task container, records byte counts and bounded
 12,000-byte excerpts as hash-deduped `evidence_ledger` trace events, and caps
@@ -1642,11 +1645,36 @@ newline-heavy JSON cannot silently truncate the event. The corpus scanner
 extracts path, SHA256, byte/excerpt sizes, content truncation flags, and text
 from those events. This uses local container shell probes only — no model
 tokens — and is positive-control instrumentation, not a task-score claim.
-Corpus tests: **17 passing**; PLE-focused suite: **133 passing**, including
-same-conversation verdict correction, uncorrectable-verdict behavior, ledger
-hash/dedupe, bounded-excerpt, serialized-line-limit, and watcher final-cost
-reconciliation controls. No new model calls or task executions were performed
-for this scan, v2.9, or v2.10.
+
+The corpus schema is now v2 and includes a deterministic ledger-quality
+analyzer. It merges structured v2.10 `evidence_ledger` events with exact
+legacy `cat /tmp/ple_work/evidence.json` / `calc_report.json` fragments,
+parses complete JSON when available, conservatively extracts flat criterion
+fields from truncated fragments, and separates **ever** risk from **latest**
+risk so repaired ledgers are not permanently condemned. Hard flags cover
+generic pass text, repeated generic pass rows, placeholder calculations, and
+repeated placeholder clusters; soft flags cover thin pass evidence, missing
+source citations or artifact evidence, missing formulas/methods, nonnumeric
+pass rows, unitless numeric results, zero-unitless results, and unnumbered
+criteria. A `low_risk` status is not an engineering correctness verdict — it
+means only that the captured rows look concrete enough to audit.
+
+On the real already-paid corpus, the analyzer has no structured v2.10 events
+yet, but it independently rediscovers the documented v2.6 wind gaming pattern
+from the surviving legacy fragments: one trial has captured ledger content,
+two deduped observations are analyzable, and the ever/latest status is
+`high_risk`. The evidence fragment contains generic “All required artifacts
+satisfied” pass coverage without source or artifact evidence; the calculation
+fragment contains an explicit placeholder with a zero, unitless result and no
+formula/method. Those flags align with the worker's own ledger-generation
+output (36 evidence entries / 9 placeholder calculations), while the scanner
+conservatively claims only what the truncated fragments prove. Corpus tests:
+**26 passing**; PLE-focused suite: **142 passing**, including generic/repeated
+coverage, placeholder/zero/unitless calculation, concrete-citation,
+truncated-fragment, ever-versus-latest, same-conversation verdict correction,
+uncorrectable-verdict, ledger hash/dedupe, bounded-excerpt,
+serialized-line-limit, and watcher final-cost reconciliation controls. No new
+model calls or task executions were performed for this scan, v2.9, or v2.10.
 
 The budget watcher now also performs post-exit final reconciliation: once the
 evaluator PID disappears, it recomputes authoritative cost from completed-trial

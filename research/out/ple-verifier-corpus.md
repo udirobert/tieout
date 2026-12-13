@@ -1,13 +1,14 @@
 # PLE verifier corpus report
 
-Generated: `2026-12-13T14:46:13+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
 - Harness role outputs in pre-v2.8 legacy `plan-verify.txt` logs are truncated at about 1000 characters. This corpus therefore classifies protocol state reliably when the verdict starts with PASS, but often cannot audit the full reasoning or criterion matrix. v2.8+ `ple_trace` events are preferred when present.
 - Cancelled evaluator outcomes and manual deterministic replays are diagnostic, not official completed measurements.
 - Legacy runs predate the v2.5 numbered criterion contract; absence of `C###` rows is expected and is reported as legacy evidence rather than a v2.5 failure.
-- `/tmp/ple_work/evidence.json` and `calc_report.json` contents are ephemeral in these captures. The corpus records observability mentions/sizes, not full ledger content.
+- `/tmp/ple_work/evidence.json` and `calc_report.json` contents are ephemeral in most legacy captures. When a worker explicitly cat'ed one into the preserved log, this corpus analyzes that partial repr fragment; fragments are useful for detecting concrete gaming patterns but are not complete ledger capture. v2.10 structured `evidence_ledger` events are preferred when present.
+- Ledger-quality statuses are deterministic risk flags, not engineering correctness verdicts: `low_risk` means only that the captured pass rows contain concrete-looking citations/artifacts/formulas, not that those citations or calculations are true.
 
 ## Corpus summary
 
@@ -18,7 +19,9 @@ Generated: `2026-12-13T14:46:13+00:00` — offline scan only; no model calls.
 - Trials where evidence.json was observed missing: **3**
 - Trials with structured v2.8+ trace events: **0** (0 events)
 - Structured verifier format-retry events: **0**
-- Structured evidence-ledger events: **0** across **0** trials with evidence content
+- Structured evidence-ledger events: **0**; trials with any captured ledger content: **1**
+- Legacy ledger cat fragments: **3**; deduped analyzable ledger observations: **2** across **1** trials
+- Trials with high-risk ledger-quality patterns: **1** ever / **1** latest
 - Trials where a protocol PASS later regressed to non-PASS/empty: **2**
 
 ### Trial classifications
@@ -62,6 +65,9 @@ Protocol PASS regression / instability:
 - `glm-v2.2-t1` / `fire-test-validation-memo`: 2 protocol PASS event(s), but final verdict was `inconclusive_text`.
 - `gptoss-budgeted-canary` / `wind-diaphragm-shear`: 1 protocol PASS event(s), but final verdict was `empty`.
 
+Ledger-quality high-risk patterns:
+- `gptoss-v2.6-wind-regression` / `wind-diaphragm-shear`: ever `high_risk`, latest `high_risk`; hard flags generic_pass_text, placeholder_calculation; first finding: generic_pass_text: 1 entry (C001).
+
 ## Instrumentation implication
 
-The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the remaining observability gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts; the scanner extracts those events and records whether ledger content was captured.
+The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the capture gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts. The corpus analyzer now audits both those structured events and partial legacy cat fragments for deterministic ledger-quality risks — generic pass text, placeholder calculations, thin citations/artifact evidence, missing formulas, and zero/unitless results — without treating a partial fragment as complete evidence.
