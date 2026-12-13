@@ -82,5 +82,8 @@ research/data/sft/tmp_outputs/
 agent/
 skills-lock.json
 
+# Candid local strategy/process notes; public writeups live under docs/submission/
+*.local.md
+
 # H-MEM sidecar (TypeScript engine vendored for the Open Agent Hackathon)
 harness/hmem/node_modules/
