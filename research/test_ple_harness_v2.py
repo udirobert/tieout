@@ -814,6 +814,35 @@ class TestEvidenceAndRegisterAudit(unittest.TestCase):
           )
       )
 
+  def test_zero_unitless_calculation_pass_entries_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "checks": [{
+              "criterion_id": f"C{idx:03d}",
+              "status": "pass",
+              "source_citation": f"doc{idx}.pdf section {idx}: requirement {idx}",
+              "artifact_evidence": "report.pdf",
+          } for idx in range(1, 4)],
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "calculations": [{
+              "description": f"calculation for criterion {idx}",
+              "value": 0,
+              "units": "",
+              "criterion_id": f"C{idx:03d}",
+              "status": "pass",
+          } for idx in range(1, 4)]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=3
+      )
+      self.assertTrue(
+          any("zero, unitless" in g["reason"] for g in gaps)
+      )
+
   def test_low_evidence_document_coverage_flagged(self):
     with tempfile.TemporaryDirectory() as tmp:
       entries = write_workspace_fixture(tmp, evidence=False, calc=True)
