@@ -1,6 +1,6 @@
 # PLE hidden-weighted scorecard
 
-Generated: `2026-12-13T20:26:17.837017Z`
+Generated: `2026-12-13T21:58:44.776780Z`
 
 Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 `full-dev lower` counts missing/unmeasured dev tasks as zero; `renorm` renormalizes over domains with measurements and is directional only.
@@ -12,6 +12,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | plan-verify | google-cloud/glm-5.2 | gpt-oss-120b | 2 | 1 | 0.3702 | 0.0217 | 0.3702 | 0.059 | $54.23 |
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 8 | 3 | 0.0876 | 0.0139 | 0.1216 | 0.121 | $0.99 |
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b-judge | 2 | 2 | 0.0096 | 0.0011 | 0.0153 | 0.085 | $0.58 |
+| plan-verify | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | openai/gpt-oss-120b | 1 | 0 | — | 0.0000 | — | 0.000 | — |
 
 ## Runs
 
@@ -29,6 +30,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | gptoss-v2.15-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T19:11:26Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.39 |
 | nebius-gptoss-v2.16-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T19:53:56Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.33 |
 | nebius-gptoss-v2.19-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T20:24:14Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.34 |
+| nebius-deepseek-v2.19-wind-control | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2026-12-13T20:31:56Z | 0 | — | 0.0000 | — | — | $3.74 |
 
 ## Domain detail by configuration group
 
@@ -58,6 +60,15 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | electrical | 0/9 | — | 0.0000 | 0.321 |
 | civil | 0/9 | — | 0.0000 | 0.161 |
 | structural | 1/4 | 0.0000 | 0.0000 | 0.107 |
+
+### plan-verify / openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+| domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
+|---|---:|---:|---:|---:|
+| mechanical | 0/7 | — | 0.0000 | 0.411 |
+| electrical | 0/9 | — | 0.0000 | 0.321 |
+| civil | 0/9 | — | 0.0000 | 0.161 |
+| structural | 0/4 | — | 0.0000 | 0.107 |
 
 ## Interpretation guardrails
 

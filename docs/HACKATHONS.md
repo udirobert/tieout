@@ -2397,3 +2397,57 @@ Total list-price probe cost was under **$0.001** across both models (about
 `research/out/ple-endpoint-probes/nebius-20261213/`. This validates endpoint
 compatibility only; it does not measure long-horizon engineering artifact
 quality.
+
+### DeepSeek direct-Nebius wind validation: strong partial artifact, budget/config autopsy — 2026-12-13
+
+The first direct-provenance artifact-generation validation used Harness v2.19
+(`3318cc65e377f169a9c2eb2ded55a5bf6bae6ef0`) with
+`model_api: openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017` and
+`model_base_url: https://api.tokenfactory.nebius.com/v1`, so the run record names
+the actual upstream model rather than a `google-cloud/*` proxy alias. The hard
+cache-aware cap was **$0.50** at Nebius list prices (**$0.30/M input,
+$0.006/M cached input, $1.20/M output**). Exact usage logging worked throughout.
+The watcher terminated the evaluator at **34.1 minutes** after
+**11.675M input / 10.883M cache-read / 172.5k output tokens**; the final trial
+record reconciled slightly higher at **11.760M / 10.967M / 174.0k**, or
+**$0.512743** at cache-rate list prices. There were 14 compactions, zero
+rate-limit events, zero verifier rounds, and no official evaluator grade because
+the cap cancelled the trial before the initial harness phase completed.
+
+Despite that cancellation, the run captured a real **56,404-byte**
+`submission.zip`. A manual deterministic replay in the frozen wind verifier
+image (`--network none`, diagnostic rather than official) scored
+**0.2095238**, already above the **0.138** prize floor and far above every
+`gpt-oss` wind control. The replay parsed seven held-out scenarios and reported:
+`mean_p` **0.5238**, register precision **0.9024** (41 filed, 4 wrong),
+`recall_hard` **0.6970**, installed cost **$288,812.15**, `O_raw` **0.5935**,
+maximum deflection **0.451 in**, and physically plausible maximum unit shear
+**660 plf**. Objective credit remained unpaid (`O_paid=0`) because
+`feasible_all_scenarios` was false; repeated failing families included embed
+spacing, overturning, and numeric shear/reaction/chord/drift agreement. This is
+diagnostic evidence of artifact quality, not an official completed eval result.
+
+The trace autopsy is just as important as the score. The direct run inherited a
+submission/env setup that did **not** set `PLE_HARNESS_BUDGET_SEC`, so Harness
+v2.19 allocated plan/work/verification shares of the full six-hour task limit
+rather than the intended one-hour dev budget. DeepSeek spent about 27 minutes in
+the planner phase and, despite the read-only planner instruction, used `bash` to
+build a complete deliverable early. The subsequent worker then began an
+independent audit/reproduction of that artifact instead of moving quickly into
+Gate B; the cap hit during that duplicated analysis. Thus the run validates
+DeepSeek's engineering capability but overstates the cost of a correctly bounded
+run and exposes a harness control-plane flaw: planner filesystem mutation is
+only prompt-constrained (`bash` remains capable of writes), and the worker needs
+explicit reuse/audit instructions when deliverables already exist. Do not
+interpret `$0.512743` as the minimum cost of a finished DeepSeek wind artifact;
+interpret it as the cost of an unbounded-configuration partial run that still
+produced a strong pre-verifier draft.
+
+This is currently the strongest artifact-generation model signal. DeepSeek V4.1
+Flash produced a parseable, physically plausible, high-precision-register
+artifact without any verifier repair; `gpt-oss` never exceeded 0.0 officially
+and its best control remained semantically non-credible. Before full export, the
+harness/submission must deliberately set the dev time budget, prevent or exploit
+planner-produced artifacts rather than duplicating them, and validate the judge
+path on at least one rubric task. GLM-5.3-Flash remains endpoint-compatible but
+is now the fallback comparison rather than the leading candidate.
