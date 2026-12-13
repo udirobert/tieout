@@ -747,17 +747,72 @@ class TestEvidenceAndRegisterAudit(unittest.TestCase):
       entries = write_workspace_fixture(tmp, evidence=False, calc=False)
       Path(tmp, "evidence.json").write_text(json.dumps({
           "checks": [
-              {"criterion_id": "C001", "status": "pass"},
-              {"criterion_id": "C002", "status": "pass"},
+              {
+                  "criterion_id": "C001",
+                  "status": "pass",
+                  "source_citation": "doc1.pdf section 2: wind speed 115 mph",
+                  "artifact_evidence": "report.pdf page 1",
+                  "scenario": "all wind azimuths",
+              },
+              {
+                  "criterion_id": "C002",
+                  "status": "pass",
+                  "source_citation": "doc2.pdf table 3: cost bound 171415 USD",
+                  "artifact_evidence": "report.pdf page 2",
+                  "scenario": "base design",
+              },
           ],
           "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
       }))
-      Path(tmp, "calc_report.json").write_text(json.dumps({"checks": []}))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "checks": [{
+              "criterion_id": "C001",
+              "status": "pass",
+              "description": "velocity pressure calculation",
+              "value": 31.4,
+              "units": "psf",
+              "formula": "q=0.00256*Kz*Kzt*Kd*V^2",
+          }]
+      }))
       sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
       gaps = run_lint(
           tmp, [sub], index_entries=entries, expected_criteria=2
       )
       self.assertEqual(gaps, [])
+
+  def test_placeholder_criterion_entries_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      coverage = [{
+          "criterion_id": f"C{idx:03d}",
+          "status": "pass",
+          "source": "submission.zip",
+          "details": "All required artifacts satisfied.",
+      } for idx in range(1, 4)]
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "criteria_coverage": coverage,
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "calculations": [{
+              "description": f"Placeholder calc for C{idx:03d}",
+              "value": 0,
+              "units": "",
+              "criterion_id": f"C{idx:03d}",
+              "status": "pass",
+          } for idx in range(1, 4)]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=3
+      )
+      self.assertTrue(
+          any(
+              "placeholder/generic text or lack concrete" in g["reason"]
+              and "C001" in g["reason"]
+              for g in gaps
+          )
+      )
 
   def test_low_evidence_document_coverage_flagged(self):
     with tempfile.TemporaryDirectory() as tmp:
