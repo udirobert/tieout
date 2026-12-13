@@ -60,7 +60,7 @@
     ],
     "version": "2026-12-13"
   },
-  "generated_at": "2026-12-13T08:08:50.518222Z",
+  "generated_at": "2026-12-13T14:33:00.138357Z",
   "groups": [
     {
       "attempt_cost_per_measured_task_usd": 54.227058,
@@ -143,21 +143,21 @@
       "unmeasured_tasks": 0
     },
     {
-      "attempt_cost_per_measured_task_usd": 0.351611,
-      "attempt_cost_total_cache_rate_usd": 0.703222,
-      "attempt_cost_total_usd": 0.703222,
+      "attempt_cost_per_measured_task_usd": 0.5381900000000001,
+      "attempt_cost_total_cache_rate_usd": 1.0763800000000001,
+      "attempt_cost_total_usd": 1.0763800000000001,
       "canary": {
-        "cost_total_cache_rate_usd": 0.447345,
-        "cost_total_usd": 0.447345,
+        "cost_total_cache_rate_usd": 0.680043,
+        "cost_total_usd": 0.680043,
         "mean": 0.0985575,
         "measured_tasks": 2,
         "total_tasks": 8
       },
       "catalog_tasks": 29,
-      "cost_per_measured_task_cache_rate_usd": 0.2236725,
-      "cost_per_measured_task_usd": 0.2236725,
-      "cost_total_cache_rate_usd": 0.447345,
-      "cost_total_usd": 0.447345,
+      "cost_per_measured_task_cache_rate_usd": 0.3400215,
+      "cost_per_measured_task_usd": 0.3400215,
+      "cost_total_cache_rate_usd": 0.680043,
+      "cost_total_usd": 0.680043,
       "domains": {
         "civil": {
           "dev_task_count": 9,
@@ -212,14 +212,15 @@
         "wind-diaphragm-shear"
       ],
       "measured_tasks": 2,
-      "minutes_per_measured_task": 18.708333333333332,
+      "minutes_per_measured_task": 36.24166666666667,
       "model": "google-cloud/gpt-oss-120b",
-      "run_count": 2,
+      "run_count": 3,
       "run_dirs": [
         "research/ple-runs/gptoss-v2-t0",
-        "research/ple-runs/gptoss-v2.1-t05b"
+        "research/ple-runs/gptoss-v2.1-t05b",
+        "research/ple-runs/gptoss-v2.6-wind-regression"
       ],
-      "seconds_total": 2245.0,
+      "seconds_total": 4349.0,
       "submission": "plan-verify",
       "unknown_tasks": [],
       "unmeasured_task_ids": [],
@@ -769,6 +770,78 @@
         "wind-diaphragm-shear"
       ],
       "unmeasured_tasks": 2
+    },
+    {
+      "canary": {
+        "cost_total_cache_rate_usd": 0.373158,
+        "cost_total_usd": 0.373158,
+        "mean": 0.0,
+        "measured_tasks": 1,
+        "total_tasks": 8
+      },
+      "catalog_tasks": 29,
+      "complete": true,
+      "cost_per_measured_task_cache_rate_usd": 0.373158,
+      "cost_per_measured_task_usd": 0.373158,
+      "cost_total_cache_rate_usd": 0.373158,
+      "cost_total_usd": 0.373158,
+      "date": "2026-12-13T13:34:48.670423Z",
+      "domains": {
+        "civil": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.16071428571428573,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "electrical": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.32142857142857145,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "mechanical": {
+          "dev_task_count": 7,
+          "hidden_weight": 0.4107142857142857,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "structural": {
+          "dev_task_count": 4,
+          "hidden_weight": 0.10714285714285714,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": 0.0,
+          "measured_task_count": 1,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      "hidden_weighted_coverage_renormalized": 0.0,
+      "hidden_weighted_domain_coverage": 0.10714285714285714,
+      "hidden_weighted_full_dev_lower_bound": 0.0,
+      "hidden_weighted_measured_contribution": 0.0,
+      "hidden_weighted_task_coverage": 0.026785714285714284,
+      "judge_model": "gpt-oss-120b",
+      "measured_mean": 0.0,
+      "measured_task_ids": [
+        "wind-diaphragm-shear"
+      ],
+      "measured_tasks": 1,
+      "minutes_per_measured_task": 46.266666666666666,
+      "model": "google-cloud/gpt-oss-120b",
+      "run_dir": "research/ple-runs/gptoss-v2.6-wind-regression",
+      "run_score_reported": 0.0,
+      "seconds_total": 2776.0,
+      "submission": "plan-verify",
+      "unknown_tasks": [],
+      "unmeasured_task_ids": [],
+      "unmeasured_tasks": 0
     }
   ]
 }

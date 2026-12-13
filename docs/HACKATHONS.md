@@ -1538,9 +1538,22 @@ verification. Within the first 15 minutes, `gpt-oss` produced real-format but
 very shallow wind artifacts while `/tmp/ple_work/evidence.json` marked every
 criterion pass with repeated text such as “All required artifacts satisfied”
 and `/tmp/ple_work/calc_report.json` contained explicit `Placeholder calc for
-C00x` entries with zero values and no units/formulas. This is not a score
-result — the trial is still useful primarily as a harness negative control —
-but it proves that C-numbered coverage alone is insufficient.
+C00x` entries with zero values and no units/formulas. This proves that
+C-numbered coverage alone is insufficient.
+
+That v2.6 wind regression later completed normally and is now an official
+measurement, not merely a live negative control: score **0.0** after a 46.3
+minute agent run, with exact usage accounting of **3,277,441 input**,
+**3,104,384 cache-read**, and **90,827 output** tokens — conservative Baseten
+cost **$0.373158**, cache share **94.7%**, zero compaction events, and six
+rate-limit events. The verifier did **not** false-PASS: its one captured
+verdict rejected the package for a concrete missing `tiedown` column. The
+worker final nevertheless overclaimed readiness, and deterministic checks were
+catastrophic (`rows_filed=0`, hard recall 0, infinite installed cost, all
+seven scenarios infeasible). This simultaneously validates exact-cost
+operability, confirms the gpt-oss engineering-capability ceiling on wind, and
+shows why v2.7 anti-placeholder validation was necessary: the v2.6 ledger
+still contained generic “all required artifacts satisfied” coverage rows.
 
 Harness v2.7 (`dd5da11`, including `08e6f22`/`3996130`) therefore adds
 deterministic anti-placeholder validation: pass coverage rows must carry
@@ -1559,3 +1572,84 @@ bounded `ple_trace ` JSON log events for the full planner output, deterministic
 artifact/evidence gaps, verifier verdicts, and initial/final worker summaries
 (16,000 characters per event, with explicit `truncated` metadata). A
 git-backed v2.8 checkout is prepared at `/root/ple-harness-git-7cf7eb4`.
+
+### Offline verifier corpus and verdict-format instability — 2026-12-13
+
+`tieout` commit `7c2b54a` adds `research/ple_verifier_corpus.py`, positive
+controls, and generated corpus outputs. The scanner is offline only: it aligns
+planner text, verifier verdict events, worker final claims, evidence-ledger
+observability, and deterministic/rubric outcomes across already-paid Harbor
+runs. It also understands v2.8 `ple_trace` events (including their real
+`harness: ple_trace ` log prefix) and preserves full captured role text for
+future replay/regression analysis.
+
+The current corpus scan covers **11 trials / 43 verifier events**, including
+the already-paid but unmeasured v2.4 backfeed cancellation and the completed
+v2.6 wind regression harvested from the runner without starting or altering
+any evaluation. Classifications:
+
+- `consistent_reject_or_repair_loop`: 6
+- `false_pass_deterministic`: 1 (`gptoss-v2.1-t05b` wind: final protocol PASS
+  despite deterministic score 0 / infeasible register outcome)
+- `false_pass_worker_claim`: 1 (`glm-v2.3-t1b` wind: worker final claimed
+  clean completion while diagnostic deterministic checks failed and no
+  protocol rejection was visible)
+- `inconclusive_empty_verifier`: 1
+- `inconclusive_text`: 1
+- `unmeasured_reject_or_repair_loop`: 1 (v2.4 backfeed; verifier found real
+  citation/authorization/checklist gaps before the false-cap cancellation)
+
+The v2.6 wind worker also overclaimed readiness, but the corpus correctly
+classifies that trial as a consistent rejection/repair loop rather than a
+false-pass claim because the verifier visibly rejected the package for the
+missing `tiedown` column.
+
+Two additional instability cases matter: a protocol PASS later regressed to a
+non-PASS or empty final verdict in **2 trials**. In the GLM fire memo, two
+protocol PASS events were followed by verbose audit text that did not satisfy
+the machine-visible PASS protocol; in the budgeted gpt-oss wind trial, PASS
+was followed by further repair and an empty final verifier event. Some of this
+may reflect genuine artifact regression, but it also exposed a distinct
+control-plane gap: the harness treated verbose positive/inconclusive verifier
+text as worker-facing gaps instead of first enforcing a strict verdict-format
+retry. That was separate from the v2.5 criterion-coverage contract.
+
+Harness v2.9 (`d9a70a3`) closes that format-control gap offline. A non-empty
+verdict is now machine-classified as either PASS-shaped or actionable
+gap-list-shaped. Verbose/non-protocol text triggers one correction request in
+the same verifier conversation, preserving the verifier's tool evidence while
+avoiding an unnecessary worker repair round. The correction prompt explicitly
+forbids upgrading to PASS unless every criterion was actually verified. If the
+verdict remains malformed, it is treated as inconclusive rather than sent to
+the worker; a fresh verifier is tried, and two consecutive format failures stop
+the loop. v2.8+ traces mark corrected verdicts with `format_retry=true`, and
+the corpus scanner now carries that field. This is positive-control harness
+validation only, not a task-score claim.
+
+The scan also quantifies why v2.8 was necessary: **24/43** verifier events in
+the already-paid corpus are truncated at roughly 1,000 characters, no planner
+criteria blocks are fully visible, and `/tmp/ple_work` evidence/calculation
+ledger contents were ephemeral in every captured run. v2.8 structured traces
+address durable planner/verifier/worker text capture, but they did not close
+the ledger-content gap.
+
+Harness v2.10 (`d6f51f4`) closes that observability gap offline. At each
+verification-loop round the harness now hashes the complete evidence and
+calculation ledgers in the task container, records byte counts and bounded
+12,000-byte excerpts as hash-deduped `evidence_ledger` trace events, and caps
+the **serialized** structured log line below the protocol limit so
+newline-heavy JSON cannot silently truncate the event. The corpus scanner
+extracts path, SHA256, byte/excerpt sizes, content truncation flags, and text
+from those events. This uses local container shell probes only — no model
+tokens — and is positive-control instrumentation, not a task-score claim.
+Corpus tests: **17 passing**; PLE-focused suite: **133 passing**, including
+same-conversation verdict correction, uncorrectable-verdict behavior, ledger
+hash/dedupe, bounded-excerpt, serialized-line-limit, and watcher final-cost
+reconciliation controls. No new model calls or task executions were performed
+for this scan, v2.9, or v2.10.
+
+The budget watcher now also performs post-exit final reconciliation: once the
+evaluator PID disappears, it recomputes authoritative cost from completed-trial
+`result.json` usage and falls back only to exported exact usage frames for
+cancelled/unmeasured trials. This prevents the last in-flight estimate — rather
+than the evaluator-attested token totals — from becoming the durable run cost.
