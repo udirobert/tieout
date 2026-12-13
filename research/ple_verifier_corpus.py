@@ -17,6 +17,7 @@ report. Stdlib only.
 import argparse
 import collections
 import json
+import math
 import re
 import sys
 from datetime import datetime, timezone
@@ -41,17 +42,17 @@ CONTROL_PREFIXES = (
     "{\"type\"",
 )
 CRITERIA_ROW_RE = re.compile(
-    r"^\s*C(\d{1,4})\s*\|\s*(pass|fail|unknown)\b", re.I | re.M
+    r"^\s*C(\d{1,4})\s*\|\s*(pass|fail|unknown)\b", re.IGNORECASE | re.MULTILINE
 )
-PASS_WORD_RE = re.compile(r"\bPASS\b", re.I)
-FAIL_WORD_RE = re.compile(r"\bFAIL(?:ED|URE)?\b", re.I)
+PASS_WORD_RE = re.compile(r"\bPASS\b", re.IGNORECASE)
+FAIL_WORD_RE = re.compile(r"\bFAIL(?:ED|URE)?\b", re.IGNORECASE)
 GAP_WORD_RE = re.compile(
     r"\b(?:gap|gaps|missing|non[- ]conformance|fatal|must be fixed|placeholder)\b",
-    re.I,
+    re.IGNORECASE,
 )
 NEGATED_GAP_RE = re.compile(
     r"\b(?:no|zero|without)\s+(?:gaps?|missing\s+\w+|(?:blank/)?placeholders?(?:\s+cells)?)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -82,8 +83,7 @@ def portable_path(path):
 
 
 def finite(value):
-  return isinstance(value, (int, float)) and value == value and value not in (
-      float("inf"), float("-inf"))
+  return isinstance(value, (int, float)) and math.isfinite(value)
 
 
 def numbered(value):
@@ -104,8 +104,7 @@ def event_blocks(log_text, prefix):
       if current is not None:
         blocks.append("\n".join(current))
       content = line[len(prefix):]
-      if content.startswith(" "):
-        content = content[1:]
+      content = content.removeprefix(" ")
       current = [content]
     elif current is not None and line.startswith(CONTROL_PREFIXES):
       blocks.append("\n".join(current))
@@ -156,7 +155,7 @@ def fenced_blocks(text, names):
     match = re.search(
         r"```" + re.escape(name) + r"\s*\n(.*?)```",
         text or "",
-        re.I | re.S,
+        re.IGNORECASE | re.DOTALL,
     )
     if match:
       return [
@@ -258,6 +257,7 @@ def verdict_event(
     source="legacy_log",
     source_truncated=False,
     round_index=None,
+    format_retry=False,
 ):
   stripped = (text or "").strip()
   protocol_pass = is_verifier_pass(stripped)
@@ -281,6 +281,7 @@ def verdict_event(
   return {
       "index": index,
       "round": round_index,
+      "format_retry": bool(format_retry),
       "source": source,
       "chars": len(stripped),
       "log_truncated": truncated,
@@ -300,10 +301,14 @@ def verdict_event(
 
 def evidence_observability(log_text):
   evidence_missing = bool(re.search(
-      r"/tmp/ple_work/evidence\.json\s+MISSING", log_text
+      r"/tmp/ple_work/evidence\.json\s+MISSING"
+      r"|evidence\.json: evidence ledger is missing or empty",
+      log_text,
   ))
   calc_missing = bool(re.search(
-      r"/tmp/ple_work/calc_report\.json\s+MISSING", log_text
+      r"/tmp/ple_work/calc_report\.json\s+MISSING"
+      r"|calc_report\.json: calculation report is missing or empty",
+      log_text,
   ))
   evidence_sizes = [
       int(value) for value in re.findall(
@@ -478,6 +483,7 @@ def extract_trial(trial_dir, run_name):
             source="ple_trace",
             source_truncated=bool(event.get("truncated")),
             round_index=event.get("round"),
+            format_retry=bool(event.get("format_retry")),
         )
         for index, event in enumerate(verdict_traces, start=1)
     ]
@@ -500,6 +506,20 @@ def extract_trial(trial_dir, run_name):
       for event in traces
       if event.get("event") == "deterministic_artifact_gaps"
   ]
+  evidence_ledger_events = [
+      {
+          "round": event.get("round"),
+          "path": event.get("path"),
+          "sha256": event.get("sha256"),
+          "ledger_bytes": event.get("ledger_bytes"),
+          "excerpt_bytes": event.get("excerpt_bytes"),
+          "truncated": bool(event.get("truncated")),
+          "content_truncated": bool(event.get("content_truncated")),
+          "text": str(event.get("text") or ""),
+      }
+      for event in traces
+      if event.get("event") == "evidence_ledger"
+  ]
 
   agent_info = result.get("agent_info") or {}
   model_info = agent_info.get("model_info") or {}
@@ -519,8 +539,17 @@ def extract_trial(trial_dir, run_name):
   trace_counts = collections.Counter(
       str(event.get("event") or "unknown") for event in traces
   )
+  evidence = evidence_observability(log_text)
+  evidence["trace_events"] = len(evidence_ledger_events)
+  evidence["evidence_content_captured"] = any(
+      event.get("path") == "/tmp/ple_work/evidence.json" and event.get("text")
+      for event in evidence_ledger_events
+  )
+  evidence["calc_content_captured"] = any(
+      event.get("path") == "/tmp/ple_work/calc_report.json" and event.get("text")
+      for event in evidence_ledger_events
+  )
 
-  final_verdict = verdicts[-1] if verdicts else None
   task_name = result.get("task_name") or trial_dir.name.split("__", 1)[0]
   task_id = str(task_name).removeprefix("ple/")
   record = {
@@ -550,7 +579,7 @@ def extract_trial(trial_dir, run_name):
           "output": agent_result.get("n_output_tokens"),
       },
       "plan": plan,
-      "evidence": evidence_observability(log_text),
+      "evidence": evidence,
       "control_events": {
           "artifact_format_gaps": log_text.count("harness: artifact format gaps"),
           "deliverables_missing": log_text.count("harness: deliverables missing"),
@@ -565,8 +594,12 @@ def extract_trial(trial_dir, run_name):
           "worker_events": worker_trace_count,
           "worker_trace_truncated": worker_trace_truncated,
           "verdict_events": len(verdict_traces),
+          "format_retry_events": sum(
+              1 for event in verdict_traces if event.get("format_retry")
+          ),
       },
       "deterministic_gap_events": deterministic_gap_events,
+      "evidence_ledger_events": evidence_ledger_events,
       "verdicts": verdicts,
       "verifier_sequence": {
           "protocol_pass_events": sum(
@@ -588,7 +621,7 @@ def extract_trial(trial_dir, run_name):
           "ple_trace" if worker_trace else "none"
       ),
       "worker_final_claims_pass": bool(
-          re.search(r"\b(?:PASS|no gaps|all critical gaps resolved)\b", worker_text, re.I)
+          re.search(r"\b(?:PASS|no gaps|all critical gaps resolved)\b", worker_text, re.IGNORECASE)
       ),
   }
   record["classification"], record["classification_reasons"] = classify_trial(record)
@@ -641,12 +674,6 @@ def classify_trial(record):
     reasons.append("verdict contains PASS language but not a protocol PASS")
     return "semantic_pass_not_protocol", reasons
 
-  if record.get("worker_final_claims_pass") and deterministic_pass is False:
-    reasons.append(
-        "final worker message claims PASS/no unresolved gaps, but no protocol PASS is visible and deterministic checks fail"
-    )
-    return "false_pass_worker_claim", reasons
-
   if final.get("disposition") == "reject_or_gap_list":
     if deterministic_pass is True:
       reasons.append("verifier rejection contradicts deterministic checks")
@@ -654,8 +681,17 @@ def classify_trial(record):
     if outcome.get("kind") == "none":
       reasons.append("final verifier reports gaps, but no evaluator outcome was captured")
       return "unmeasured_reject_or_repair_loop", reasons
-    reasons.append("final verifier still reports gaps or rejection")
+    if record.get("worker_final_claims_pass") and deterministic_pass is False:
+      reasons.append("worker final message overclaims completion, but verifier rejection is consistent with failed checks")
+    else:
+      reasons.append("final verifier still reports gaps or rejection")
     return "consistent_reject_or_repair_loop", reasons
+
+  if record.get("worker_final_claims_pass") and deterministic_pass is False:
+    reasons.append(
+        "final worker message claims PASS/no unresolved gaps, but no protocol PASS is visible and deterministic checks fail"
+    )
+    return "false_pass_worker_claim", reasons
 
   reasons.append("final verifier is neither protocol PASS nor explicit rejection")
   return "inconclusive_text", reasons
@@ -693,6 +729,7 @@ def flatten_events(trials):
           "trial_classification": trial.get("classification"),
           "verdict_index": verdict.get("index"),
           "round": verdict.get("round"),
+          "format_retry": verdict.get("format_retry"),
           "source": verdict.get("source"),
           "disposition": verdict.get("disposition"),
           "protocol_pass": verdict.get("protocol_pass"),
@@ -749,6 +786,18 @@ def corpus_summary(trials):
       "structured_trace_events": sum(
           (trial.get("trace") or {}).get("event_count", 0) for trial in trials
       ),
+      "format_retry_events": sum(
+          (trial.get("trace") or {}).get("format_retry_events", 0)
+          for trial in trials
+      ),
+      "evidence_ledger_events": sum(
+          len(trial.get("evidence_ledger_events") or []) for trial in trials
+      ),
+      "trials_with_evidence_ledger_content": sum(
+          1
+          for trial in trials
+          if (trial.get("evidence") or {}).get("evidence_content_captured")
+      ),
       "trials_pass_regressed_to_nonpass": sum(
           1
           for trial in trials
@@ -780,6 +829,8 @@ def markdown_report(corpus):
       f"- Trials with criteria blocks visible in captured planner output: **{summary.get('trials_with_criteria_blocks', 0)}**",
       f"- Trials where evidence.json was observed missing: **{summary.get('trials_with_evidence_missing_observed', 0)}**",
       f"- Trials with structured v2.8+ trace events: **{summary.get('trials_with_structured_trace', 0)}** ({summary.get('structured_trace_events', 0)} events)",
+      f"- Structured verifier format-retry events: **{summary.get('format_retry_events', 0)}**",
+      f"- Structured evidence-ledger events: **{summary.get('evidence_ledger_events', 0)}** across **{summary.get('trials_with_evidence_ledger_content', 0)}** trials with evidence content",
       f"- Trials where a protocol PASS later regressed to non-PASS/empty: **{summary.get('trials_pass_regressed_to_nonpass', 0)}**",
       "",
       "### Trial classifications",
@@ -868,7 +919,7 @@ def markdown_report(corpus):
       "",
       "## Instrumentation implication",
       "",
-      "The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner now prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. The remaining measurement gap for future runs is durable capture of evidence/calculation ledger content or hashes, not merely their byte sizes.",
+      "The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the remaining observability gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts; the scanner extracts those events and records whether ledger content was captured.",
       "",
   ]
   return "\n".join(lines)

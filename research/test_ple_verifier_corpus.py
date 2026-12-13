@@ -131,6 +131,16 @@ class TestLogExtraction(unittest.TestCase):
     self.assertFalse(corpus.affirmative_gap_language(text))
     self.assertTrue(corpus.affirmative_gap_language("2. Missing worksheet"))
 
+  def test_artifact_gap_missing_wording_counts_as_missing_ledgers(self):
+    evidence = corpus.evidence_observability(
+        "harness: artifact format gaps: ["
+        "'/tmp/ple_work/evidence.json: evidence ledger is missing or empty', "
+        "'/tmp/ple_work/calc_report.json: calculation report is missing or empty'"
+        "]"
+    )
+    self.assertTrue(evidence["evidence_missing_observed"])
+    self.assertTrue(evidence["calc_missing_observed"])
+
   def test_trace_events_accept_harness_prefixed_and_bare_lines(self):
     payload = json.dumps({"ple_trace": 1, "event": "verifier_verdict", "text": "PASS"})
     events = corpus.trace_events(
@@ -207,6 +217,19 @@ class TestCorpusScan(unittest.TestCase):
       trials = corpus.scan(tmp)
       self.assertEqual(trials[0]["classification"], "false_pass_worker_claim")
 
+  def test_worker_overclaim_caught_by_verifier_is_consistent_rejection(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      make_trial(
+          tmp,
+          verdicts=["1. Missing tiedown column"],
+          final_message="All checks pass and the package is ready.",
+          metrics=failing_wind_metrics(),
+          result_reward=0.0,
+      )
+      trials = corpus.scan(tmp)
+      self.assertEqual(trials[0]["classification"], "consistent_reject_or_repair_loop")
+      self.assertIn("overclaims", "; ".join(trials[0]["classification_reasons"]))
+
   def test_valid_protocol_pass_agrees_with_checks(self):
     with tempfile.TemporaryDirectory() as tmp:
       make_trial(
@@ -260,8 +283,23 @@ class TestCorpusScan(unittest.TestCase):
       log = trial / "agent" / "plan-verify.txt"
       with log.open("a") as handle:
         handle.write(trace_line("planner_final", plan) + "\n")
-        handle.write(trace_line("verifier_verdict", verdict, round=0) + "\n")
+        handle.write(
+            trace_line("verifier_verdict", verdict, round=0, format_retry=True)
+            + "\n"
+        )
         handle.write(trace_line("worker_final", "PASS: final worker summary", phase="final") + "\n")
+        handle.write(
+            trace_line(
+                "evidence_ledger",
+                '{"criteria_coverage":[{"criterion_id":"C001","status":"pass"}]}',
+                round=0,
+                path="/tmp/ple_work/evidence.json",
+                sha256="ledger-sha",
+                ledger_bytes=72,
+                excerpt_bytes=72,
+            )
+            + "\n"
+        )
         handle.write("ple_trace {malformed\n")
 
       trials = corpus.scan(tmp)
@@ -273,9 +311,16 @@ class TestCorpusScan(unittest.TestCase):
       self.assertIn("exact archive", trial_record["plan"]["text"])
       self.assertEqual(trial_record["verdicts"][0]["source"], "ple_trace")
       self.assertEqual(trial_record["verdicts"][0]["round"], 0)
+      self.assertTrue(trial_record["verdicts"][0]["format_retry"])
       self.assertEqual(trial_record["verdicts"][0]["text"], verdict)
       self.assertEqual(trial_record["worker_final_source"], "ple_trace")
-      self.assertEqual((trial_record["trace"] or {}).get("event_count"), 3)
+      self.assertEqual((trial_record["trace"] or {}).get("event_count"), 4)
+      self.assertEqual((trial_record["trace"] or {}).get("format_retry_events"), 1)
+      self.assertEqual(len(trial_record["evidence_ledger_events"]), 1)
+      self.assertEqual(
+          trial_record["evidence_ledger_events"][0]["sha256"], "ledger-sha"
+      )
+      self.assertTrue(trial_record["evidence"]["evidence_content_captured"])
 
   def test_rejection_without_outcome_is_unmeasured_not_consistent(self):
     with tempfile.TemporaryDirectory() as tmp:

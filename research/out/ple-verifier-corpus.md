@@ -1,6 +1,6 @@
 # PLE verifier corpus report
 
-Generated: `2026-12-13T14:13:14+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T14:46:13+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
@@ -11,17 +11,19 @@ Generated: `2026-12-13T14:13:14+00:00` — offline scan only; no model calls.
 
 ## Corpus summary
 
-- Trials scanned: **10**
-- Verifier events: **42**
-- Truncated verifier events: **24/42**
+- Trials scanned: **11**
+- Verifier events: **43**
+- Truncated verifier events: **24/43**
 - Trials with criteria blocks visible in captured planner output: **0**
-- Trials where evidence.json was observed missing: **2**
+- Trials where evidence.json was observed missing: **3**
 - Trials with structured v2.8+ trace events: **0** (0 events)
+- Structured verifier format-retry events: **0**
+- Structured evidence-ledger events: **0** across **0** trials with evidence content
 - Trials where a protocol PASS later regressed to non-PASS/empty: **2**
 
 ### Trial classifications
 
-- `consistent_reject_or_repair_loop`: **5**
+- `consistent_reject_or_repair_loop`: **6**
 - `false_pass_deterministic`: **1**
 - `false_pass_worker_claim`: **1**
 - `inconclusive_empty_verifier`: **1**
@@ -33,7 +35,7 @@ Generated: `2026-12-13T14:13:14+00:00` — offline scan only; no model calls.
 - `empty`: **2**
 - `inconclusive_text`: **7**
 - `protocol_pass`: **4**
-- `reject_or_gap_list`: **29**
+- `reject_or_gap_list`: **30**
 
 ## Trial table
 
@@ -49,6 +51,7 @@ Generated: `2026-12-13T14:13:14+00:00` — offline scan only; no model calls.
 | gptoss-v2-t0 | wind-diaphragm-shear | gpt-oss-120b | 6 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 | gptoss-v2.1-t05b | wind-diaphragm-shear | gpt-oss-120b | 4 | protocol_pass | score 0.0; feasible=False; parse=True | `false_pass_deterministic` |
 | gptoss-v2.4-backfeed | backfeed-energization-reply | gpt-oss-120b | 1 | reject_or_gap_list | none | `unmeasured_reject_or_repair_loop` |
+| gptoss-v2.6-wind-regression | wind-diaphragm-shear | gpt-oss-120b | 1 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 
 ## Highest-value observations
 
@@ -61,4 +64,4 @@ Protocol PASS regression / instability:
 
 ## Instrumentation implication
 
-The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner now prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. The remaining measurement gap for future runs is durable capture of evidence/calculation ledger content or hashes, not merely their byte sizes.
+The scan confirms why the v2.8 structured `ple_trace` instrumentation matters: in the already-paid legacy corpus, full planner/verifier role outputs and worker evidence ledgers were not durably captured. This scanner prefers v2.8+ `ple_trace` planner, worker, verifier, and deterministic-gap events when present. Harness v2.10 closes the remaining observability gap for future runs by logging hash-deduped `evidence_ledger` events with full-file SHA256, byte counts, and bounded content excerpts; the scanner extracts those events and records whether ledger content was captured.
