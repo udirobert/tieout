@@ -623,7 +623,35 @@ def make_multisheet_xlsx(path, sheets):
       )
 
 
-DXF = b"0\nSECTION\n2\nENTITIES\n0\nLINE\n0\nENDSEC\n0\nEOF\n"
+DXF = b"0\nSECTION\n2\nENTITIES\n0\nLINE\n0\nLINE\n0\nENDSEC\n0\nEOF\n"
+TEMPLATE_DXF = b"0\nSECTION\n2\nENTITIES\n0\nLINE\n0\nENDSEC\n0\nEOF\n"
+
+
+def make_pdf_text(text):
+  stream = f"BT /F1 12 Tf 72 720 Td ({text}) Tj ET"
+  return (
+      "%PDF-1.4\n"
+      "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
+      "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
+      "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+      "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n"
+      "4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n"
+      f"5 0 obj << /Length {len(stream)} >> stream\n"
+      f"{stream}\n"
+      "endstream\nendobj\ntrailer << /Root 1 0 R >>\n%%EOF\n"
+  ).encode()
+
+
+class TestSubstantiveArtifactPrompts(unittest.TestCase):
+
+  def test_prompts_require_grading_aware_substantive_deliverables(self):
+    self.assertIn("grading/scoring section", serve.PLANNER)
+    self.assertIn("copied blank templates", serve.PLANNER)
+    self.assertIn("zero-filled schedules", serve.PLANNER)
+    self.assertIn("DUMMY", serve.WORKER)
+    self.assertIn("copied-blank rows/drawings", serve.WORKER)
+    self.assertIn("Do not confuse required population", serve.VERIFIER)
+    self.assertIn("thin calculation PDFs", serve.VERIFIER)
 
 
 class TestFormatLint(unittest.TestCase):
@@ -788,8 +816,18 @@ class TestFormatLint(unittest.TestCase):
     self.assertEqual(
         specs["lateral_schedule.xlsx"]["sheets"],
         [
-            {"name": "DeckZones", "columns": ["zone_id", "deck_code", "cost_usd"]},
-            {"name": "Piers", "columns": ["pier_id", "line", "tiedown"]},
+            {
+                "name": "DeckZones",
+                "columns": ["zone_id", "deck_code", "cost_usd"],
+                "row_granularity": "deck zone",
+                "row_key_columns": ["zone_id"],
+            },
+            {
+                "name": "Piers",
+                "columns": ["pier_id", "line", "tiedown"],
+                "row_granularity": "pier",
+                "row_key_columns": ["pier_id"],
+            },
         ],
     )
     self.assertEqual(
@@ -803,6 +841,126 @@ class TestFormatLint(unittest.TestCase):
     self.assertIsNone(
         serve.exact_workbook_specs(partial)["lateral_schedule.xlsx"]["sheet_count"]
     )
+
+  def test_xlsx_substantive_stub_content_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "book.xlsx")
+      header = ["scenario", "line", "n1", "n2", "n3", "n4"]
+      rows = [header] + [["DUMMY", 0, 0, 0, 0, 0] for _ in range(4)]
+      make_multisheet_xlsx(book, {"ShearWalls": rows})
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("lateral_schedule.xlsx", fh.read())
+      spec = {
+          "lateral_schedule.xlsx": {
+              "sheet_count": None,
+              "sheets": [{
+                  "name": "ShearWalls",
+                  "columns": header,
+                  "row_key_columns": ["scenario", "line"],
+                  "expected_distinct_values": {"scenario": 2},
+              }],
+          }
+      }
+      gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("has 1 distinct `scenario` value(s)", reason)
+      self.assertIn("numeric cells are zero", reason)
+      self.assertIn("explicit placeholder/template text", reason)
+      self.assertIn("template-like cell values", reason)
+      self.assertIn("violates one-row-per-granularity", reason)
+
+  def test_xlsx_substantive_positive_control_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "book.xlsx")
+      header = ["scenario", "line", "n1", "n2", "n3", "n4"]
+      rows = [
+          header,
+          ["W01", "A", 10, 20, 30, 40],
+          ["W01", "B", 11, 21, 31, 41],
+          ["W02", "A", 12, 22, 32, 42],
+          ["W02", "B", 13, 23, 33, 43],
+      ]
+      make_multisheet_xlsx(book, {"ShearWalls": rows})
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("lateral_schedule.xlsx", fh.read())
+      spec = {
+          "lateral_schedule.xlsx": {
+              "sheet_count": None,
+              "sheets": [{
+                  "name": "ShearWalls",
+                  "columns": header,
+                  "row_key_columns": ["scenario", "line"],
+                  "expected_distinct_values": {"scenario": 2},
+              }],
+          }
+      }
+      gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
+      self.assertEqual(gaps, [])
+
+  def test_thin_calculation_markdown_and_template_dxf_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z:
+        z.writestr("calculations.pdf", make_pdf_text("stub"))
+        z.writestr("design_basis.md", "# Governing Documents\nshort")
+        z.writestr("diaphragm_plan.dxf", TEMPLATE_DXF)
+      gaps = run_lint(tmp, [sub])
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("substantive calculation narrative is missing", reason)
+      self.assertIn("narrative/design-basis Markdown", reason)
+      self.assertIn("copied blank/template geometry", reason)
+
+  def test_substantive_pdf_markdown_and_dxf_positive_control_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      sub = os.path.join(tmp, "submission.zip")
+      long_text = "calculation check value 123 with units and citations " * 8
+      long_md = "# Design basis\n" + ("Computed values, citations, conflicts, and resolutions are documented. " * 5)
+      with zipfile.ZipFile(sub, "w") as z:
+        z.writestr("calculations.pdf", make_pdf_text(long_text))
+        z.writestr("design_basis.md", long_md)
+        z.writestr("diaphragm_plan.dxf", DXF)
+      gaps = run_lint(tmp, [sub])
+      self.assertEqual(gaps, [])
+
+  def test_real_wind_artifacts_discriminate_stub_from_substantive(self):
+    v213 = (
+        RUNS / "gptoss-v2.13-wind-control" / "artifacts" /
+        "wind-diaphragm-shear" / "files" / "filesystem" /
+        "final_batch4__structural_task5_wind_diaphragm_shear__blind" /
+        "output" / "submission.zip"
+    )
+    glm = (
+        RUNS / "glm-v2.2-t1" / "attempt1" / "jobs" / "dev" /
+        "wind-diaphragm-shear__pEFEctq" / "deliverables" / "files" /
+        "filesystem" / "final_batch4__structural_task5_wind_diaphragm_shear__blind" /
+        "output" / "submission.zip"
+    )
+    trajectory = (
+        RUNS / "gptoss-v2.13-wind-control" / "attempt1" / "jobs" / "dev" /
+        "wind-diaphragm-shear__L4SSG7K" / "agent" / "trajectory.json"
+    )
+    if not (v213.exists() and glm.exists() and trajectory.exists()):
+      self.skipTest("harvested wind control artifacts are not present")
+    instruction = json.loads(trajectory.read_text())["steps"][0]["message"]
+    expected_zip = serve.exact_zip_members(instruction)
+    expected_xlsx = serve.exact_workbook_specs(instruction)
+    with tempfile.TemporaryDirectory() as tmp:
+      gaps = run_lint(
+          tmp, [str(v213)], expected_zip_members=expected_zip,
+          expected_xlsx_specs=expected_xlsx,
+      )
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("35/35 numeric cells are zero", reason)
+      self.assertIn("exact instruction contract requires 12", reason)
+      self.assertIn("copied blank/template geometry", reason)
+      self.assertIn("substantive calculation narrative is missing", reason)
+      glm_gaps = run_lint(
+          tmp, [str(glm)], expected_zip_members=expected_zip,
+          expected_xlsx_specs=expected_xlsx,
+      )
+      self.assertEqual(glm_gaps, [])
 
   def test_empty_zip(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -2042,7 +2200,11 @@ none
     ))
     self.assertTrue(all(
         call[3].get("book.xlsx", {}).get("sheets")
-        == [{"name": "Register", "columns": ["document", "clause"]}]
+        == [{
+            "name": "Register",
+            "columns": ["document", "clause"],
+            "row_granularity": "item",
+        }]
         for call in lint_calls
     ))
     self.assertTrue(

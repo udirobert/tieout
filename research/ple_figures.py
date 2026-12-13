@@ -120,7 +120,7 @@ def box(x, y, w, h, title, lines, fill=C_PANEL, title_fill=C_TEXT,
 
 def fig1():
   b = []
-  b.append(text(550, 30, "Harness Architecture v2.14 — plan · work · verify",
+  b.append(text(550, 30, "Harness Architecture v2.15 — plan · work · verify",
                 size=17, weight="bold", anchor="middle"))
   # input -> planner -> worker -> gates -> output
   b += box(20, 70, 190, 90, "Task Input", [

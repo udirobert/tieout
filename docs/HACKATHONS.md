@@ -1925,3 +1925,107 @@ the exported untracked `artifacts/` directory. Thus the warning does not imply
 a serve.py code mismatch, but final submission artifacts still require a clean
 run-specific commit/provenance procedure. This was a single-task control, not
 submission artifact progress.
+
+### Official rules re-read and zero-spend access preflight — 2026-12-13
+
+The Kaggle competition state and rules were re-verified without model generation.
+The authenticated Kaggle CLI now reports `userHasEntered=True`, 263 teams, one
+submission maximum, and final deadline **2027-01-05 23:59:59 UTC**. The Kaggle
+Evaluation page resolves the earlier model-list discrepancy in favor of the
+post-launch update: **11 sponsored models are supported**, including Gemini 4
+Carbon, Neon, and Hydrogen, even though some guide text still shows the original
+eight-model list.
+
+More importantly, the same Evaluation page materially changes the artifact
+critical path: local dev artifacts may be generated with any self-hosted
+open-weight model or personal LLM subscription/API key; paid frontier judge
+calls are not required; `model_api` may be switched to the Stage-2 target
+`google-cloud/<id>` before the final commit; and organizers re-score committed
+artifacts with the official judge. This is explicit permission for transparent
+open-model artifact generation, not permission to disguise one model as another.
+Consequently frontier access is still needed for target-model validation and
+cost/score evidence, but it is **not a hard prerequisite** for a valid 29-task
+artifact set. `docs/submission/ple-artifact-reproduction-checklist.md` was
+corrected accordingly.
+
+Zero-spend access audit:
+
+- SandBase balance remains **-$0.022847**; no frontier generation path there
+  unless the user funds it.
+- OpenRouter key usage is **$0** with `is_free_tier=true`; the $10 key cap is
+  a cap, not available credit. No frontier generation path unless funded.
+- The local `.env` Gemini and Anthropic keys are invalid for their native
+  metadata endpoints, so they are not usable direct paths.
+- Local `gcloud` is authenticated and several projects exist. Vertex AI is
+  enabled in `cognivern` and `gen-lang-client-0862617260`, but their linked
+  billing account `billingAccounts/013909-244828-1A5854` is **closed** and
+  billing is disabled. No Vertex generation path unless the user reopens or
+  replaces billing and completes ADC setup.
+- Baseten/Nebius remain open-model routes only. Baseten billing metadata is
+  accessible and shows recent Model API charges, confirming the account path is
+  live; it does not establish a remaining balance. Nebius has no documented
+  public balance endpoint.
+
+Remote runner preflight, still without generation:
+
+- Harness v2.14 **`ed90660`** is now staged read-only at
+  `/root/ple-harness-git-ed90660` (clean checkout, expected `serve.py` hash).
+- Docker 29.10.2, Harbor 0.20.0, and uv 0.13.14 are present; 168 GiB is free
+  on the runner root filesystem. Existing task images already consume substantial
+  space, so a full dev-set run may still require large image downloads and must
+  be approved explicitly.
+- Hugging Face metadata access works for the gated dataset. Current dataset SHA
+  is `cff3e546812e6528c2671ee3a513136254361d78`; only partial task caches exist,
+  so the first full run will download missing task content.
+- The systemd LiteLLM proxy is active from `/root/ple/kit/model_proxy` using
+  `config.combined.yaml`; it serves only `gpt-oss-120b`/`glm-5.2` aliases through
+  Baseten/Nebius, not frontier models. `/health/liveliness` is live; `/v1/models`
+  returns a proxy-side 500 and needs non-generating inspection before relying on
+  catalog endpoints. The existing provider-agnostic `ple_budget_watch.py` can
+  enforce a hard dollar cap from exact Harness v2.6+ usage frames.
+
+No model call, judge call, smoke test, task execution, or paid endpoint was used
+for this audit.
+
+### Harness v2.15 substantive-artifact stub validation — 2026-12-13
+
+Harness v2.15 is committed as **`b963253`** (`harness v2.15: reject substantive
+artifact stubs`). It is the direct zero-cost prevention slice motivated by the
+v2.13 wind control: the exact zip and workbook surface contracts had passed
+while the workbook remained a `DUMMY`/zero-filled stub, the calculation PDF was
+nearly empty, the Markdown basis was only 135 non-whitespace characters, and
+the DXF was effectively a copied blank template.
+
+The change has three layers. First, planner/worker/verifier prompts are now
+grading-aware and template-aware: a scoring section is the primary success
+contract; cost/performance objective credit must become the optimization
+objective even when the deliverable is a compliance package; blank templates
+are starting points rather than acceptable final content; and verifier template
+fidelity must not be confused with the requirement to populate real engineering
+content. Second, exact workbook-schema extraction now carries conservative
+row-contract metadata where the instruction itself states it: one-row-per
+granularity, row-identity columns, and explicit scenario distinct-count
+requirements (for example twelve wind scenarios). Third, container-side lint
+now rejects high-confidence substantive stubs before verifier spend:
+placeholder/template workbook cells, zero-dominant numeric workbook content,
+missing explicit scenario coverage, duplicate/blank row keys, thin extractable
+text in calculation/report PDFs, copied blank/template DXF geometry, and
+placeholder or narrative-thin design-basis Markdown.
+
+Positive and negative controls were added for workbook stub detection,
+substantive nonzero/scenario-complete workbook acceptance, thin versus
+substantive PDF/Markdown/DXF content, and prompt regression. Most importantly,
+the real harvested artifacts discriminate as intended: the v2.13 wind zip now
+fails in-loop lint with 35/35 zero numeric cells, missing 12-scenario coverage,
+thin calculation text, and blank-template geometry, while the older GLM wind
+zip — a low-scoring but substantive artifact — produces no deterministic lint
+gaps. That is the desired separation: deterministic lint stops placeholders
+without claiming engineering correctness.
+
+Harness-focused tests pass **122/122**; the full PLE-focused offline suite
+passes **180/180**. Python compilation, Ruff on the touched test file, and git
+diff whitespace checks pass. No smoke run, task execution, paid endpoint, or
+frontier probe was used. v2.14/v2.15 remain unmeasured on a real task; the next
+paid decision is whether one final cheap `gpt-oss` wind control is justified to
+validate the combined v2.14+v2.15 control plane end-to-end before frontier or
+full-dev spend.
