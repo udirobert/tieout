@@ -279,6 +279,34 @@ def active_egress_bytes(run_id=None):
   return up, down
 
 
+def final_usage_cost(
+    run_dir,
+    input_price,
+    output_price,
+    cached_price=None,
+):
+  """Computes authoritative post-exit usage/cost for watcher reconciliation.
+
+  Completed trial `result.json` usage is authoritative. Exported exact usage
+  frames are only a fallback for cancelled/unmeasured trials that never wrote
+  result usage.
+  """
+  in_tok, out_tok, cached_tok, n_trials = completed_usage(run_dir)
+  if n_trials:
+    cost = compute_cost_usd(
+        in_tok, out_tok, cached_tok,
+        input_price, output_price, cached_price,
+    )
+    return cost, in_tok, out_tok, cached_tok, n_trials, 0, "completed_trial_usage"
+  live_in, live_out, live_cached, live_events = live_usage(run_dir)
+  cost = compute_cost_usd(
+      live_in, live_out, live_cached,
+      input_price, output_price, cached_price,
+  )
+  source = "exact_usage_log" if live_events else "no_completed_usage"
+  return cost, live_in, live_out, live_cached, n_trials, live_events, source
+
+
 def _utcnow():
   return datetime.now(timezone.utc).isoformat()
 
@@ -370,6 +398,20 @@ def main(argv=None):
     try:
       os.kill(args.pid, 0)
     except ProcessLookupError:
+      cost, in_tok, out_tok, cached_tok, n_trials, usage_events, source = (
+          final_usage_cost(
+              args.run_dir,
+              args.input_price_per_million,
+              args.output_price_per_million,
+              args.cached_input_price_per_million,
+          )
+      )
+      _log(
+          args.log,
+          f"final_reconciliation total_usd={cost:.6f} completed_trials={n_trials} "
+          f"in={in_tok} cached={cached_tok} out={out_tok} "
+          f"usage_events={usage_events} cost_source={source}",
+      )
       _log(args.log, f"watched pid {args.pid} exited — watcher done")
       return 0
     in_tok, out_tok, cached_tok, n_trials = completed_usage(args.run_dir)

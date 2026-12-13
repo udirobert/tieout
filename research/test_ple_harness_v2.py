@@ -8,6 +8,7 @@ base) and the tests never hit the network.
 
 import asyncio
 import base64
+import hashlib
 import importlib.util
 import json
 import os
@@ -1172,6 +1173,112 @@ class TestEvidenceStatus(unittest.TestCase):
     self.assertIn("skipped structured", status)
 
 
+class LedgerTraceSession(FakeSession):
+  """Fake session returning scripted ledger snapshots and capturing logs."""
+
+  def __init__(self, rows):
+    super().__init__()
+    self.rows = rows
+    self.logs = []
+
+  async def exec(self, command, timeout_sec=120):
+    self.exec_calls.append((command, timeout_sec))
+    path = (
+        "/tmp/ple_work/evidence.json"
+        if "evidence.json" in command
+        else "/tmp/ple_work/calc_report.json"
+    )
+    row = self.rows[path]
+    return {
+        "exit_code": 0,
+        "output": "noise\nPLE_LEDGER_JSON " + json.dumps(row) + "\n",
+    }
+
+  async def log(self, text):
+    self.logs.append(text)
+
+
+class TestEvidenceLedgerTrace(unittest.TestCase):
+
+  def test_snapshot_command_hashes_full_file_and_bounds_excerpt(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      path = Path(tmp, "evidence.json")
+      raw = b'{"criteria_coverage":"' + b"a" * 13000 + b'"}'
+      path.write_bytes(raw)
+      command = serve.ledger_snapshot_command(str(path))
+      script = command.split("python3 - <<'PY'\n", 1)[1].rsplit("\nPY", 1)[0]
+      result = subprocess.run(
+          [sys.executable, "-c", script],
+          capture_output=True, text=True, check=False,
+      )
+      self.assertEqual(result.returncode, 0, result.stderr)
+      row = json.loads(
+          result.stdout.split("PLE_LEDGER_JSON ", 1)[1].strip()
+      )
+      self.assertEqual(row["bytes"], len(raw))
+      self.assertEqual(row["sha256"], hashlib.sha256(raw).hexdigest())
+      self.assertEqual(row["excerpt_bytes"], serve.LEDGER_TRACE_EXCERPT_BYTES)
+      self.assertEqual(len(row["text"]), serve.LEDGER_TRACE_EXCERPT_BYTES)
+
+  @staticmethod
+  def rows():
+    return {
+        "/tmp/ple_work/evidence.json": {
+            "path": "/tmp/ple_work/evidence.json",
+            "bytes": 20,
+            "sha256": "evidence-sha",
+            "excerpt_bytes": 20,
+            "text": '{"criteria_coverage":[]}',
+        },
+        "/tmp/ple_work/calc_report.json": {
+            "path": "/tmp/ple_work/calc_report.json",
+            "bytes": 13000,
+            "sha256": "calc-sha",
+            "excerpt_bytes": 12000,
+            "text": '{"calculations":[]}',
+        },
+    }
+
+  def test_trace_emits_hash_deduped_bounded_snapshots(self):
+    rows = self.rows()
+    session = LedgerTraceSession(rows)
+    seen = {}
+    count = asyncio.run(serve.trace_evidence_ledgers(session, 0, seen))
+    self.assertEqual(count, 2)
+    self.assertEqual(len(session.logs), 2)
+    payloads = [
+        json.loads(line.split("ple_trace ", 1)[1]) for line in session.logs
+    ]
+    self.assertEqual(payloads[0]["event"], "evidence_ledger")
+    self.assertEqual(payloads[0]["path"], "/tmp/ple_work/evidence.json")
+    self.assertEqual(payloads[0]["sha256"], "evidence-sha")
+    self.assertFalse(payloads[0]["truncated"])
+    self.assertEqual(payloads[1]["path"], "/tmp/ple_work/calc_report.json")
+    self.assertFalse(payloads[1]["truncated"])
+    self.assertTrue(payloads[1]["content_truncated"])
+    self.assertEqual(payloads[1]["ledger_bytes"], 13000)
+    self.assertEqual(seen["/tmp/ple_work/evidence.json"], "evidence-sha")
+
+    again = asyncio.run(serve.trace_evidence_ledgers(session, 1, seen))
+    self.assertEqual(again, 0)
+    self.assertEqual(len(session.logs), 2)
+
+    rows["/tmp/ple_work/calc_report.json"]["sha256"] = "calc-sha-new"
+    changed = asyncio.run(serve.trace_evidence_ledgers(session, 2, seen))
+    self.assertEqual(changed, 1)
+    self.assertEqual(len(session.logs), 3)
+
+  def test_missing_or_invalid_snapshot_is_skipped(self):
+    rows = self.rows()
+    rows["/tmp/ple_work/evidence.json"] = {
+        "path": "/tmp/ple_work/evidence.json",
+        "error": "missing",
+    }
+    session = LedgerTraceSession(rows)
+    count = asyncio.run(serve.trace_evidence_ledgers(session, 0, {}))
+    self.assertEqual(count, 1)
+
+
 class TestBudgetWatch(unittest.TestCase):
 
   def test_compute_cost_uncached(self):
@@ -1228,6 +1335,42 @@ class TestBudgetWatch(unittest.TestCase):
   def test_completed_usage_empty(self):
     with tempfile.TemporaryDirectory() as tmp:
       self.assertEqual(watch.completed_usage(tmp), (0, 0, 0, 0))
+
+  def test_final_usage_cost_prefers_completed_trial_results(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      trial = Path(tmp, "attempt1", "jobs", "dev", "task-a__x")
+      trial.mkdir(parents=True)
+      (trial / "result.json").write_text(json.dumps({
+          "agent_result": {
+              "n_input_tokens": 1000,
+              "n_output_tokens": 200,
+              "n_cache_tokens": 300,
+          }
+      }))
+      (trial / "agent").mkdir()
+      (trial / "agent" / "plan-verify.txt").write_text(
+          'usage {"model":"m","input_tokens":9999,"output_tokens":999,"cache_read_tokens":0}\n'
+      )
+      cost, in_tok, out_tok, cached, n, events, source = watch.final_usage_cost(
+          tmp, 0.10, 0.50
+      )
+      self.assertEqual((in_tok, out_tok, cached, n, events), (1000, 200, 300, 1, 0))
+      self.assertEqual(source, "completed_trial_usage")
+      self.assertAlmostEqual(cost, (700 * 0.10 + 300 * 0.10 + 200 * 0.50) / 1e6)
+
+  def test_final_usage_cost_falls_back_to_exported_exact_frames(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      trial = Path(tmp, "attempt1", "jobs", "dev", "task-a__x", "agent")
+      trial.mkdir(parents=True)
+      (trial / "plan-verify.txt").write_text(
+          'harness: usage {"model":"m","input_tokens":1000,"output_tokens":200,"cache_read_tokens":300}\n'
+      )
+      cost, in_tok, out_tok, cached, n, events, source = watch.final_usage_cost(
+          tmp, 0.10, 0.50
+      )
+      self.assertEqual((in_tok, out_tok, cached, n, events), (1000, 200, 300, 0, 1))
+      self.assertEqual(source, "exact_usage_log")
+      self.assertAlmostEqual(cost, (700 * 0.10 + 300 * 0.10 + 200 * 0.50) / 1e6)
 
   def test_eval_run_id_from_job_yaml(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -1574,6 +1717,199 @@ none
         any("incomplete coverage contract" in line for line in session.logs)
     )
 
+  def test_solve_format_retries_verbose_verdict_before_worker_repair(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      number = len(calls) + 1
+      calls.append({
+          "number": number,
+          "conversation_id": id(messages),
+          "snapshot": [dict(message) for message in messages],
+          "final": final,
+          "read_only": read_only,
+      })
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if number == 3:
+        return (
+            "## Audit Complete\n"
+            "I verified every claim independently and found the package sound."
+        )
+      if number == 4:
+        return (
+            "PASS\n"
+            "C001 | pass | submission.zip exists and parses\n"
+            "C002 | pass | independently recomputed cost is below cap\n"
+        )
+      raise AssertionError("solve should stop after the corrected PASS")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(session, paths, workdir, expected_criteria=0):
+      return []
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "worker summary")
+    self.assertEqual(len(calls), 4)
+    self.assertEqual(calls[2]["conversation_id"], calls[3]["conversation_id"])
+    self.assertTrue(calls[3]["read_only"])
+    self.assertFalse(calls[3]["final"])
+    self.assertEqual(
+        calls[3]["snapshot"][-1]["content"], serve.VERDICT_FORMAT_REPAIR
+    )
+    self.assertTrue(
+        any("requesting format correction" in line for line in session.logs)
+    )
+    self.assertTrue(
+        any('"format_retry":true' in line for line in session.logs)
+    )
+
+  def test_uncorrectable_verbose_verdict_is_inconclusive_not_worker_repair(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      number = len(calls) + 1
+      calls.append({
+          "number": number,
+          "conversation_id": id(messages),
+          "final": final,
+          "read_only": read_only,
+      })
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if number in (3, 4):
+        return "## Audit Complete\nA long narrative with no protocol verdict."
+      if number == 5:
+        return (
+            "PASS\n"
+            "C001 | pass | submission.zip exists and parses\n"
+            "C002 | pass | independently recomputed cost is below cap\n"
+        )
+      raise AssertionError("solve should stop after the fresh PASS")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(session, paths, workdir, expected_criteria=0):
+      return []
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "worker summary")
+    self.assertEqual(len(calls), 5)
+    self.assertEqual(calls[2]["conversation_id"], calls[3]["conversation_id"])
+    self.assertNotEqual(calls[3]["conversation_id"], calls[4]["conversation_id"])
+    self.assertTrue(calls[4]["read_only"])
+    self.assertFalse(calls[4]["final"])
+    self.assertTrue(
+        any("treating as inconclusive" in line for line in session.logs)
+    )
+
 
 class TestVerifierPass(unittest.TestCase):
 
@@ -1593,6 +1929,24 @@ class TestVerifierPass(unittest.TestCase):
     )
     self.assertFalse(serve.is_verifier_pass("1. failed to pass check"))
     self.assertFalse(serve.is_verifier_pass("## Gaps\n\nFAIL\n1. thing"))
+
+  def test_gap_verdict_shape(self):
+    self.assertTrue(serve.is_gap_verdict("1. Missing worksheet"))
+    self.assertTrue(
+        serve.is_gap_verdict(
+            "**FAIL – critical engineering gaps**\n\n1. Missing worksheet"
+        )
+    )
+    self.assertTrue(serve.is_gap_verdict("Gaps identified\n\n1. Bad cost total"))
+    self.assertTrue(serve.is_gap_verdict("- Missing worksheet"))
+    self.assertTrue(serve.is_gap_verdict("**1. Missing worksheet**"))
+    self.assertFalse(
+        serve.is_gap_verdict("## Audit Complete\nI verified every claim independently.")
+    )
+    self.assertFalse(
+        serve.is_gap_verdict("Based on my complete audit, the memo is sound.")
+    )
+    self.assertFalse(serve.is_gap_verdict(""))
 
 
 class _FakeAgentMsg:
@@ -1691,6 +2045,16 @@ class TestTraceLogging(unittest.TestCase):
     self.assertTrue(payload["truncated"])
     self.assertEqual(len(payload["text"]), serve.TRACE_TEXT_CHARS)
     self.assertLess(len(line), 20000)
+
+  def test_trace_frame_caps_newline_heavy_serialized_line(self):
+    line = serve.trace_frame(
+        "evidence_ledger", "\n" * (serve.TRACE_TEXT_CHARS + 50)
+    )
+    payload = json.loads(line[len("ple_trace "):])
+    self.assertLessEqual(len(line), serve.TRACE_LINE_CHARS)
+    self.assertLess(len(payload["text"]), serve.TRACE_TEXT_CHARS)
+    self.assertTrue(payload["truncated"])
+    self.assertEqual(payload["chars"], serve.TRACE_TEXT_CHARS + 50)
 
 
 class TestCompactCooldown(unittest.TestCase):
