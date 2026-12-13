@@ -2398,6 +2398,39 @@ Total list-price probe cost was under **$0.001** across both models (about
 compatibility only; it does not measure long-horizon engineering artifact
 quality.
 
+### DeepSeek V4.1 Flash wind validation — first cheap-model run above the floor — 2026-12-13
+
+The Nebius `deepseek-ai/DeepSeek-V4.1-Flash-1017` validation on
+`wind-diaphragm-shear` completed **officially** (`status ok`, `measured true`)
+after **2,911 s**, under a **$1.25** hard cap. It is the first cheap
+open-weight run to clear the **0.138** prize floor: **score 0.161905**,
+**21,262,699 input / 20,234,368 cache-read (95.2%) / 275,052 output** tokens,
+final reconciled cost **$0.759968** at Nebius list rates ($0.30 / $0.006 /
+$1.20 per million). The run is mirrored at
+`research/ple-runs/nebius-deepseek-v2.19-wind-validation/` and is now in the
+ledger and scorecard.
+
+The caveat is judge provenance, and it is material. The run env carried only
+`HF_TOKEN` and `MODEL_API_KEY`, so the kit's `judge_env` fell back to the
+submission's own endpoint and recorded `judge_model =
+deepseek-ai/DeepSeek-V4.1-Flash-1017`: **the model judged its own rubric**.
+The paper score shows `grader_reward 0.0656`, `O_raw 0.4175`,
+`feasible_all false`, `mean_h 0.3442`, so the reported 0.161905 is
+`0.4 × p` with the objective term zero — i.e. the entire reported score comes
+from the self-judged 40% rubric component. The deterministic grader component
+is independent and stays at 0.0656. Treat 0.1619 as an upward-caveated upper
+estimate until an independent-judge regrade exists.
+
+For context, T1's diagnostic paper score was 0.1556 and T1b's 0.1365, but
+those used different judges and harness versions, so this is not a clean
+head-to-head. The earlier `nebius-deepseek-v2.19-wind-control` was cancelled
+at 11.76M input and remains a 0.0 ledger record; this validation is the first
+completed DeepSeek measurement. Next decision: regrade the captured
+deliverables with an independent judge (e.g. `glm-5.2-judge` or
+`gpt-oss-120b-judge` on the Nebius proxy) before treating floor clearance as
+evidence, then decide whether DeepSeek V4.1 Flash is the artifact-generation
+model for the 29-task dev export.
+
 ### DeepSeek direct-Nebius wind validation: strong partial artifact, budget/config autopsy — 2026-12-13
 
 The first direct-provenance artifact-generation validation used Harness v2.19
@@ -2451,3 +2484,24 @@ harness/submission must deliberately set the dev time budget, prevent or exploit
 planner-produced artifacts rather than duplicating them, and validate the judge
 path on at least one rubric task. GLM-5.3-Flash remains endpoint-compatible but
 is now the fallback comparison rather than the leading candidate.
+
+### Harness v2.20-v2.21 evidence-quality hardening — 2026-12-13
+
+Two small deterministic-validation hardening commits landed while the DeepSeek
+autopsy was underway. Harness v2.20 (`c2c9029`) prevents negated requirements
+such as "no blank or placeholder cells" from being misclassified as explicit
+placeholder content. Harness v2.21 (`c52f607`) tightens evidence-ledger quality:
+pass rows now need traceable project-source citations plus artifact or
+quantitative payload rather than circular references to the deliverable being
+justified, and calculation rows that merely say "see report" without method,
+inputs, or computed results are rejected when they dominate the ledger.
+Harness v2.22 (`c4c20fe`) then addressed the DeepSeek duplication autopsy: if
+declared deliverables already exist before the worker phase, the worker is
+explicitly instructed to machine-parse and audit them, preserve valid content,
+and surgically repair defects rather than independently reproduce them. Harness
+v2.23 (`8ccb435`) adds `PLE_HARNESS_BUDGET_SEC=3600` to `submission.yaml`, so
+dev artifact generation now uses the intended one-hour planner/worker/verifier
+allocation instead of silently inheriting the full six-hour task limit. The
+PLE-focused offline suite passes **205/205** after these changes. The combined
+v2.23 control still needs a bounded paid validation before broader artifact
+export.

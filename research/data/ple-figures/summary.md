@@ -21,7 +21,7 @@
 | division-26-specifications | checks:submission.zip | dev_pool | — | unmeasured |
 | heat-rejection-life-cycle-cost | checks:submission.zip | hiddenmix8 | — | unmeasured |
 | cooling-water-flush-plan | checks:submission.zip | dev_pool | — | unmeasured |
-| wind-diaphragm-shear | checks:submission.zip | hiddenmix8 | 0.0000 | ok |
+| wind-diaphragm-shear | checks:submission.zip | hiddenmix8 | 0.1619 | ok |
 | seismic-diaphragm-shear | checks:submission.zip | holdout_5 | — | unmeasured |
 | roof-deck-design | checks:submission.zip | holdout_5 | — | unmeasured |
 | fill-compaction-acceptance | rubric:mcp+workspace | dev_pool | — | unmeasured |
@@ -32,10 +32,10 @@
 | backfeed-energization-reply | rubric:mcp+workspace | hiddenmix8 | 0.0656 | ok |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 13
+- ledger runs: 14
 - catalog tasks: 29
-- measured task outcomes: 13
-- conservative uncached attempt cost: $62.09
-- cache-rate attempt cost where known: $12.91
-- organizer-fixed Stage-2 projected attempt cost: $19.57
+- measured task outcomes: 14
+- conservative uncached attempt cost: $68.80
+- cache-rate attempt cost where known: $13.67
+- organizer-fixed Stage-2 projected attempt cost: $26.28
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg
