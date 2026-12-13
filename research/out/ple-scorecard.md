@@ -1,6 +1,6 @@
 # PLE hidden-weighted scorecard
 
-Generated: `2026-12-13T14:33:00.138357Z`
+Generated: `2026-12-13T16:16:20.479401Z`
 
 Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 `full-dev lower` counts missing/unmeasured dev tasks as zero; `renorm` renormalizes over domains with measurements and is directional only.
@@ -10,7 +10,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | submission | model | judge | runs | measured | mean meas. | full-dev lower | renorm | coverage | cost/meas. |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | plan-verify | google-cloud/glm-5.2 | gpt-oss-120b | 2 | 1 | 0.3702 | 0.0217 | 0.3702 | 0.059 | $54.23 |
-| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 3 | 2 | 0.0986 | 0.0116 | 0.1563 | 0.085 | $0.54 |
+| plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 4 | 3 | 0.0876 | 0.0139 | 0.1216 | 0.121 | $0.56 |
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b-judge | 2 | 2 | 0.0096 | 0.0011 | 0.0153 | 0.085 | $0.58 |
 
 ## Runs
@@ -24,6 +24,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | glm-v2.2-t1 | google-cloud/glm-5.2 | 2026-12-11T16:36:57Z | 1 | 0.3702 | 0.0217 | 0.3702 | 0.3702 | $22.27 |
 | glm-v2.3-t1b | google-cloud/glm-5.2 | 2026-12-11T18:33:19Z | 0 | — | 0.0000 | — | — | $31.95 |
 | gptoss-v2.6-wind-regression | google-cloud/gpt-oss-120b | 2026-12-13T13:34:48.670423Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.37 |
+| gptoss-v2.10-backfeed-retry | google-cloud/gpt-oss-120b | 2026-12-13T15:58:09Z | 1 | 0.0656 | 0.0023 | 0.0656 | 0.0656 | $0.60 |
 
 ## Domain detail by configuration group
 
@@ -41,7 +42,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
 |---|---:|---:|---:|---:|
 | mechanical | 1/7 | 0.1971 | 0.0282 | 0.411 |
-| electrical | 0/9 | — | 0.0000 | 0.321 |
+| electrical | 1/9 | 0.0656 | 0.0073 | 0.321 |
 | civil | 0/9 | — | 0.0000 | 0.161 |
 | structural | 1/4 | 0.0000 | 0.0000 | 0.107 |
 

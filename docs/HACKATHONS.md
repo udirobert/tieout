@@ -17,7 +17,7 @@ made for this table.
 
 | Opportunity | State | Key evidence | Next action |
 |---|---|---|---|
-| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.6 (`658a7bd`) adds live in-container exact usage accounting on top of v2.5 criterion/evidence coverage. `glm-5.2` fire officially `0.3702`; wind deterministic diagnostics `0.1556`/`0.1365`. The v2.4 backfeed retry produced a draft DOCX/evidence/calculation package but was cancelled by the `$1` watcher after egress fallback overestimated `$0.375` actual token cost as `$1.013`; no official measurement. A v2.6 `gpt-oss` wind regression is running under a `$1` cap. Frontier spend remains unapproved/unchanged. | Validate exact live accounting in the wind regression, inspect verifier/evidence behavior, then decide the next explicitly approved hiddenmix8 subset; create a final git-backed checkout at the chosen submission SHA. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.13 (`5c6eb7d`, hardened at `6f0a16b`) adds exact instruction-level zip-member and workbook-schema enforcement on top of v2.11 planner-contract parsing and wrong-shape evidence-ledger rejection. `glm-5.2` fire remains the best measured open-model result at `0.3702`; v2.10 `gpt-oss` backfeed is officially `0.065574` (3/17 rubric criteria); v2.6 `gpt-oss` wind is `0.0`. Offline autopsy now covers 13 trials with 7 harvested artifacts: all surface-valid, but v2.6 wind is content-high-risk (zero-dominant workbook/thin PDF), while low-risk concrete artifacts can still be engineering-wrong. Frontier spend remains unapproved/unchanged. | Use the v2.13 positive-control harness for the next explicitly approved validation; decide whether a cents-level open-model smoke is worth it before any frontier screen; create a final git-backed checkout at the chosen submission SHA. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
 | **Contextmaxxing** (SubQ Savant) | **Submitted — entry received (2026-12-12)** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Entry form submitted 2026-12-12 and confirmed; repo public; X post live. Winners announced the week of 21 Dec — record the outcome. |
 | **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
 | **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
@@ -1659,11 +1659,11 @@ pass rows, unitless numeric results, zero-unitless results, and unnumbered
 criteria. A `low_risk` status is not an engineering correctness verdict — it
 means only that the captured rows look concrete enough to audit.
 
-On the real already-paid corpus, the analyzer has no structured v2.10 events
-yet, but it independently rediscovers the documented v2.6 wind gaming pattern
-from the surviving legacy fragments: one trial has captured ledger content,
-two deduped observations are analyzable, and the ever/latest status is
-`high_risk`. The evidence fragment contains generic “All required artifacts
+On the real already-paid corpus available at that point, the analyzer had no
+structured v2.10 events yet, but it independently rediscovered the documented
+v2.6 wind gaming pattern from the surviving legacy fragments: one trial has
+captured ledger content, two deduped observations are analyzable, and the
+ever/latest status is `high_risk`. The evidence fragment contains generic “All required artifacts
 satisfied” pass coverage without source or artifact evidence; the calculation
 fragment contains an explicit placeholder with a zero, unitless result and no
 formula/method. Those flags align with the worker's own ledger-generation
@@ -1681,3 +1681,160 @@ evaluator PID disappears, it recomputes authoritative cost from completed-trial
 `result.json` usage and falls back only to exported exact usage frames for
 cancelled/unmeasured trials. This prevents the last in-flight estimate — rather
 than the evaluator-attested token totals — from becoming the durable run cost.
+
+### v2.10 backfeed harvest, artifact autopsy, and Harness v2.11 — 2026-12-13
+
+The already-launched `gpt-oss` v2.10 backfeed retry completed on the runner and
+was harvested read-only; no evaluator process was started, restarted, regraded,
+or altered for this analysis. It is now an official measurement in the ledger:
+`backfeed-energization-reply` scored **0.065574** (weighted **4/61**, **3/17**
+rubric criteria) after a **3,375 s** task measurement. Usage was **5,592,910
+input**, **5,352,512 cache-read**, and **78,583 output** tokens (95.7% cache
+share). Because the cheap-provider cache-read price is not published in the
+catalog data used here, the ledger records a conservative uncached estimate of
+**$0.598583** and an optimistic cached-input-free lower bound of **$0.063331**;
+neither is treated as exact billing.
+
+The run is a measurement of the v2.10 instrumentation, not evidence that v2.10
+improved task quality. It did validate the capture path: the corpus now has 11
+structured `ple_trace` events, including three hash-deduped `evidence_ledger`
+snapshots and one verifier format-retry marker. The evidence ledger SHA256 and
+byte count changed across rounds (79,307 → 23,997 → 37,522 bytes), while
+`calc_report.json` remained absent. The verifier ultimately rejected the work;
+there was no protocol PASS.
+
+The harvested trace also exposed why the deterministic coverage gate did not
+fire. The planner produced substantively useful contract content, but wrote
+`### criteria` / `### deliverables` headings followed by bare fenced blocks
+instead of the exact tagged fences the runtime parser expected. The runtime
+trace metadata therefore recorded **zero criteria, zero deliverables, and zero
+archetypes**, even though offline re-parsing recovers **13 criteria** and the
+correct `/filesystem/Halbray_Backfeed_Reply.docx` path. With zero parsed
+planner criteria, the criterion-ledger gate was inactive; the absence of
+`artifact_format_gap` events is not evidence that validation passed.
+
+The evidence-ledger content itself was also the wrong shape. The traced
+`/tmp/ple_work/evidence.json` was a workspace/file catalog (`files: [...]`),
+not a criterion-coverage audit ledger. The corpus analyzer now classifies this
+as `wrong_shape_workspace_index` rather than either low-risk evidence or a
+generic missing file. Separately, the corpus's verdict classifier was corrected
+offline: verbose gap lists containing phrases such as “pass/fail status” are
+reject/gap-list events, not semantic PASSes.
+
+Harness v2.11 (`13a201f`) addresses both control-plane defects without any new
+model call. Planner extraction now accepts the observed headed bare-fence form
+as well as the specified tagged-fence form, joins indented nested criteria to
+their parent requirement, and recovers the real harvested plan as 13 criteria,
+one deliverable, and `rubric_memo`. The worker prompt now explicitly requires
+`evidence.json` to be a criterion-audit ledger with top-level `documents` and
+`criteria_coverage` arrays rather than a copy of `workspace_index.json`, and
+requires `calc_report.json` to use a top-level `calculations` array with
+formula/input/value/unit/residual/status fields. Deterministic lint now emits a
+specific wrong-shape file-catalog ledger gap before verifier spend. These are
+positive-control corrections only; no v2.11 task measurement exists.
+
+The new offline deliverable/artifact autopsy scanner also matured
+(`research/ple_deliverable_autopsy.py`). It extracts exact zip contracts,
+output-directory contracts, single-file contracts, workbook sheet/column
+requirements, markdown table requirements, and file-type hints from captured
+instructions; verifies kit manifest git-blob hashes when present; distinguishes
+surface validity from content/auditability risk; and now falls back to trial
+`deliverables/files/` content when a pre-export run has no artifact export
+tree. Targeted read-only recovery added four small already-produced artifacts
+from the runner (two GLM wind zips, the GLM fire DOCX, and the cancelled v2.4
+backfeed DOCX); no database dumps or bulk app state were copied.
+
+The current autopsy covers **13 trials**, with artifact content available for
+**7**. All seven analyzed artifacts are surface-valid, but only six are
+content-low-risk in the narrow auditability sense. The v2.6 wind zip remains
+the one hard high-risk case: exact filenames, schemas, and hash provenance all
+pass while 28/28 numeric workbook cells are zero, 15 workbook values look
+template-like, the calculation PDF yields only 135 characters, and the DXF has
+only six drawable entities. Conversely, the v2.10 backfeed DOCX is a real
+parseable Word file with 4,948 text characters and verified hash provenance,
+yet scored only 3/17 rubric criteria because it missed the specific electrical
+code/content requirements. The GLM wind zips are likewise surface-valid and
+not placeholder-like by the current deterministic checks despite low
+engineering scores. This is exactly the needed measurement distinction:
+surface validity and concrete artifact content are necessary auditability
+signals, not engineering correctness verdicts.
+
+Current offline validation after the scanner, corpus, figure, and v2.11 parser
+changes: **162 PLE-focused tests passing**. No new model calls, paid endpoints,
+frontier probes, or PLE task executions were used for the harvest analysis,
+artifact recovery, scanner updates, documentation, or v2.11 implementation.
+
+### Harness v2.12 exact zip contract enforcement — 2026-12-13
+
+The next zero-cost control-plane slice is committed as `ple-harness` **`5db5cc3`**
+(`harness v2.12: enforce exact zip member contracts`). It closes one part of the
+gap found by the artifact autopsy: the lint gate previously validated that zip
+members were structurally parseable, but did not compare the member set against
+the exact archive contract in the original task instruction.
+
+v2.12 now extracts exact zip member names conservatively from instructions that
+name a single `output/*.zip` archive and use the observed numbered `**1.
+`member`**` contract form. It propagates those names through `solve()` into the
+container-side lint script, compares the complete zip inventory for missing and
+extra members, and records `exact_zip_member_count` in `planner_final` trace
+metadata so future corpus scans can distinguish “contract absent” from “contract
+extracted and enforced.” The implementation deliberately does nothing when no
+exact contract is extractable; it does not infer hidden-task filenames.
+
+Positive controls cover extraction, missing-member detection, extra-member
+detection, a valid exact archive, and runtime propagation from `solve()` into the
+lint call. The extractor was also checked offline against the real harvested wind
+instructions and recovered the same five required members in every harvested
+wind trial. Harness-focused tests now pass **111/111**, and the full PLE-focused
+offline suite passes **165/165**. This remains an offline control correction
+only: no v2.12 smoke, task run, paid endpoint, or frontier probe has been
+executed.
+
+### Public harness submission hygiene — 2026-12-13
+
+A zero-cost audit of `ple-harness` found the implementation sound but the public
+README materially stale: it still described the original three-role starter,
+claimed MCP servers were unused, and omitted the pre-indexer, criterion-ledger
+contract, deterministic lint, structured tracing, compaction, exact usage
+logging, multimodal support, and bounded repair/optimization controls. Commit
+**`a33ed82`** (`docs: describe the current criterion-ledgered harness`) rewrites
+the README and `serve.py` module docstring to describe the actual control plane
+and its scope limits.
+
+Current tracked-file hygiene is minimal and clean: `.gitignore`, `LICENSE`,
+`README.md`, `requirements.txt`, `serve.py`, `submission.yaml`, and
+`taskbridge.py`; no `artifacts/` directory yet; no obvious committed key material
+found by a tracked-file secret-pattern scan. `submission.yaml` still declares
+`google-cloud/claude-opus-5-5` pending the explicitly funded frontier/model
+decision; that is a valid sponsored model identifier, not a final Pareto choice.
+The largest remaining submission gap is therefore not documentation but the
+absence of official 29-task dev artifacts at a selected clean SHA.
+
+### Harness v2.13 workbook-schema contracts — 2026-12-13
+
+The next prevention slice is committed in `ple-harness` as **`5c6eb7d`**
+(`harness v2.13: enforce exact workbook schemas`), with a conservative
+partial-extraction guard in **`6f0a16b`**. v2.12 enforced exact archive member
+sets; v2.13 additionally extracts high-confidence workbook sheet/column schemas
+from exact zip instructions, parses workbook sheet relationships inside the
+container-side lint script using only the standard library, and rejects missing
+contracted worksheets or columns before verifier spend. Sheet-count enforcement
+activates only when the number of extracted sheet schemas exactly matches the
+stated count, because a partially parsed instruction must not become a false
+hidden-task contract.
+
+Positive controls cover minimal multi-sheet workbook parsing, a valid contracted
+workbook, wrong sheet count, missing worksheet, missing `tiedown` column,
+instruction-schema extraction, and runtime propagation through `solve()`. The
+same implementation was checked offline against the real harvested v2.6 wind
+instruction and artifact: it recovered all five archive members, the nine
+`lateral_schedule.xlsx` sheets including the `Piers.tiedown` column, and the
+`constraint_register.xlsx` `Register` schema; the actual final wind zip produced
+no member/schema gaps. That does not contradict the run's score-0 result — the
+final artifact's content was still placeholder-like and engineering-wrong. The
+new gate prevents surface/schema misses earlier; it does not claim to solve
+numeric correctness.
+
+Harness-focused tests now pass **114/114**, and the full PLE-focused offline
+suite passes **168/168**. No v2.13 smoke, task run, paid endpoint, or frontier
+probe has been executed.

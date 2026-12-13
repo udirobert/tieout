@@ -124,7 +124,7 @@ class TestPleFigures(unittest.TestCase):
       ])
       fig3 = (Path(tmp) / "fig3-dev-task-coverage.svg").read_text()
       self.assertIn(
-          "Measured: 2/29 | Hiddenmix8 measured: 2/8 |"
+          "Measured: 3/29 | Hiddenmix8 measured: 3/8 |"
           " Holdout-5 untouched: 5/5",
           fig3,
       )
@@ -254,6 +254,34 @@ class TestPlanExtraction(unittest.TestCase):
         serve.objective(self.PLAN), "minimize installed cost, USD"
     )
     self.assertEqual(serve.objective("none here"), "none")
+
+  def test_headed_bare_fences_are_accepted(self):
+    plan = """plan text
+### archetype
+```
+rubric_memo
+```
+### deliverables
+```
+/filesystem/reply.docx
+```
+### criteria
+```
+1. first requirement
+   a. nested evidence detail
+2. second requirement
+```
+### objective
+```
+none
+```
+"""
+    self.assertEqual(serve.archetypes(plan), ["rubric_memo"])
+    self.assertEqual(
+        serve.deliverable_paths(plan, "/filesystem"),
+        ["/filesystem/reply.docx"],
+    )
+    self.assertEqual(serve.objective(plan), "none")
 
   def test_deliverable_paths(self):
     self.assertEqual(
@@ -500,7 +528,10 @@ class TestReadOnlyMCPGuard(unittest.TestCase):
     self.assertIn("called", out)
 
 
-def run_lint(tmp, paths, index_total=None, index_entries=None, expected_criteria=0):
+def run_lint(
+    tmp, paths, index_total=None, index_entries=None, expected_criteria=0,
+    expected_zip_members=None, expected_xlsx_specs=None,
+):
   env = dict(os.environ)
   env["CHECK_PATHS_B64"] = base64.b64encode(
       json.dumps(paths).encode()
@@ -509,6 +540,12 @@ def run_lint(tmp, paths, index_total=None, index_entries=None, expected_criteria
       os.path.normpath(tmp).encode()
   ).decode()
   env["CHECK_EXPECTED_CRITERIA"] = str(expected_criteria)
+  env["CHECK_ZIP_MEMBERS_B64"] = base64.b64encode(
+      json.dumps(list(expected_zip_members or [])).encode()
+  ).decode()
+  env["CHECK_XLSX_SPECS_B64"] = base64.b64encode(
+      json.dumps(dict(expected_xlsx_specs or {})).encode()
+  ).decode()
   if index_total is not None or index_entries is not None:
     idx = Path(tmp) / "workspace_index.json"
     data = {"total_files": index_total or len(index_entries or [])}
@@ -541,6 +578,49 @@ def make_xlsx(path, rows=True):
         "<worksheet><sheetData><row><c><v>1</v></c></row></sheetData></worksheet>"
         if rows else "<worksheet><sheetData/></worksheet>",
     )
+
+
+def column_label(index):
+  label = ""
+  while index:
+    index, remainder = divmod(index - 1, 26)
+    label = chr(ord("A") + remainder) + label
+  return label
+
+
+def make_multisheet_xlsx(path, sheets):
+  """Creates a minimal valid workbook; sheets is {name: [header, rows...]}."""
+  with zipfile.ZipFile(path, "w") as z:
+    sheet_entries = []
+    rel_entries = []
+    for index, name in enumerate(sheets, 1):
+      sheet_entries.append(f'<sheet name="{name}" r:id="rId{index}"/>')
+      rel_entries.append(
+          f'<Relationship Id="rId{index}" Target="worksheets/sheet{index}.xml"/>'
+      )
+    z.writestr(
+        "xl/workbook.xml",
+        '<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        "<sheets>" + "".join(sheet_entries) + "</sheets></workbook>",
+    )
+    z.writestr(
+        "xl/_rels/workbook.xml.rels",
+        "<Relationships>" + "".join(rel_entries) + "</Relationships>",
+    )
+    for index, (_name, rows) in enumerate(sheets.items(), 1):
+      row_xml = []
+      for row_index, row in enumerate(rows, 1):
+        cells = []
+        for col_index, value in enumerate(row, 1):
+          ref = f"{column_label(col_index)}{row_index}"
+          cells.append(
+              f'<c r="{ref}" t="inlineStr"><is><t>{value}</t></is></c>'
+          )
+        row_xml.append("<row>" + "".join(cells) + "</row>")
+      z.writestr(
+          f"xl/worksheets/sheet{index}.xml",
+          "<worksheet><sheetData>" + "".join(row_xml) + "</sheetData></worksheet>",
+      )
 
 
 DXF = b"0\nSECTION\n2\nENTITIES\n0\nLINE\n0\nENDSEC\n0\nEOF\n"
@@ -596,6 +676,135 @@ class TestFormatLint(unittest.TestCase):
       self.assertIn("report.pdf", reasons)
       self.assertIn("plan.dxf", reasons)
       self.assertIn("logo.png", reasons)
+
+  def test_exact_zip_member_contract_is_enforced(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(p, "w") as z:
+        z.writestr("report.pdf", b"%PDF-1.7")
+        z.writestr("extra.txt", "extra")
+      gaps = run_lint(
+          tmp, [p], expected_zip_members=["report.pdf", "plan.dxf"]
+      )
+      reasons = [g["reason"] for g in gaps]
+      self.assertTrue(any("missing exact contract members" in r and "plan.dxf" in r for r in reasons))
+      self.assertTrue(any("extra members outside exact contract" in r and "extra.txt" in r for r in reasons))
+
+  def test_exact_zip_member_contract_positive_control_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(p, "w") as z:
+        z.writestr("report.pdf", b"%PDF-1.7")
+        z.writestr("plan.dxf", DXF)
+      gaps = run_lint(
+          tmp, [p], expected_zip_members=["report.pdf", "plan.dxf"]
+      )
+      self.assertEqual(gaps, [])
+
+  def test_exact_zip_members_extracted_from_instruction(self):
+    instruction = """Write **`output/submission.zip`** containing exactly these five files:
+
+**1. `lateral_schedule.xlsx`** — workbook.
+**2. `diaphragm_plan.dxf`** — drawing.
+**3. `constraint_register.xlsx`** — register.
+**4. `calculations.pdf`** — calculations.
+**5. `design_basis.md`** — basis.
+"""
+    self.assertEqual(
+        serve.exact_zip_members(instruction),
+        [
+            "lateral_schedule.xlsx", "diaphragm_plan.dxf",
+            "constraint_register.xlsx", "calculations.pdf", "design_basis.md",
+        ],
+    )
+    self.assertEqual(serve.exact_zip_members("write output/submission.zip"), [])
+
+  def test_xlsx_exact_schema_positive_control_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "book.xlsx")
+      make_multisheet_xlsx(book, {
+          "DeckZones": [
+              ["zone_id", "deck_code", "cost_usd"], ["z1", "d1", "10"]
+          ],
+          "Piers": [
+              ["pier_id", "line", "tiedown"], ["p1", "W", "yes"]
+          ],
+      })
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z:
+        with open(book, "rb") as fh:
+          z.writestr("lateral_schedule.xlsx", fh.read())
+      spec = {
+          "lateral_schedule.xlsx": {
+              "sheet_count": 2,
+              "sheets": [
+                  {"name": "DeckZones", "columns": ["zone_id", "deck_code", "cost_usd"]},
+                  {"name": "Piers", "columns": ["pier_id", "line", "tiedown"]},
+              ],
+          }
+      }
+      gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
+      self.assertEqual(gaps, [])
+
+  def test_xlsx_exact_schema_flags_missing_sheet_and_column(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "book.xlsx")
+      make_multisheet_xlsx(book, {
+          "Piers": [["pier_id", "line"], ["p1", "W"]],
+      })
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z:
+        with open(book, "rb") as fh:
+          z.writestr("lateral_schedule.xlsx", fh.read())
+      spec = {
+          "lateral_schedule.xlsx": {
+              "sheet_count": 2,
+              "sheets": [
+                  {"name": "DeckZones", "columns": ["zone_id"]},
+                  {"name": "Piers", "columns": ["pier_id", "line", "tiedown"]},
+              ],
+          }
+      }
+      gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("workbook has 1 sheets; exact contract expects 2", reason)
+      self.assertIn("missing contracted worksheet DeckZones", reason)
+      self.assertIn("missing contracted columns tiedown", reason)
+
+  def test_exact_workbook_specs_extracted_from_instruction(self):
+    instruction = """Write **`output/submission.zip`** containing exactly these three files:
+
+**1. `lateral_schedule.xlsx`** — two worksheets.
+
+* `DeckZones`: one row per deck zone —
+  `zone_id, deck_code, cost_usd`.
+* `Piers`: one row per pier — `pier_id, line, tiedown`.
+
+**2. `constraint_register.xlsx`** — sheet `Register`, columns
+`document, clause, requirement, value, units, items`.
+
+**3. `calculations.pdf`** — calculation package.
+"""
+    specs = serve.exact_workbook_specs(instruction)
+    self.assertEqual(specs["lateral_schedule.xlsx"]["sheet_count"], 2)
+    self.assertEqual(
+        specs["lateral_schedule.xlsx"]["sheets"],
+        [
+            {"name": "DeckZones", "columns": ["zone_id", "deck_code", "cost_usd"]},
+            {"name": "Piers", "columns": ["pier_id", "line", "tiedown"]},
+        ],
+    )
+    self.assertEqual(
+        specs["constraint_register.xlsx"]["sheets"],
+        [{
+            "name": "Register",
+            "columns": ["document", "clause", "requirement", "value", "units", "items"],
+        }],
+    )
+    partial = instruction.replace("two worksheets", "three worksheets")
+    self.assertIsNone(
+        serve.exact_workbook_specs(partial)["lateral_schedule.xlsx"]["sheet_count"]
+    )
 
   def test_empty_zip(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -720,6 +929,22 @@ class TestEvidenceAndRegisterAudit(unittest.TestCase):
       self.assertTrue(
           any("no criterion_id coverage entries" in g["reason"] for g in gaps)
       )
+
+  def test_workspace_index_shaped_evidence_ledger_is_explicitly_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "total_files": 10,
+          "files": [{"rel_path": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text("{}")
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=2
+      )
+      reasons = [g["reason"] for g in gaps]
+      self.assertTrue(any("workspace-index/file-catalog shape" in r for r in reasons))
+      self.assertTrue(any("no criterion_id coverage entries" in r for r in reasons))
 
   def test_criterion_coverage_fail_unknown_and_missing_flagged(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -1565,6 +1790,24 @@ none
         ],
     )
 
+  def test_plan_criteria_nested_continuation_lines_join_parent(self):
+    plan = """plan
+### criteria
+```
+1. first requirement
+   a. nested evidence detail
+   b. second nested detail
+2. second requirement
+```
+"""
+    self.assertEqual(
+        serve.plan_criteria(plan),
+        [
+            "first requirement a. nested evidence detail b. second nested detail",
+            "second requirement",
+        ],
+    )
+
   def test_valid_dispositions_satisfy_contract(self):
     verdict = """PASS — objective: $296,862 installed cost
 CRITERION_DISPOSITIONS
@@ -1672,8 +1915,11 @@ none
     async def fake_missing(session, paths, workdir):
       return []
 
-    async def fake_lint(session, paths, workdir, expected_criteria=0):
-      lint_calls.append((paths, expected_criteria))
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
+      lint_calls.append((paths, expected_criteria, list(expected_zip_members or []), dict(expected_xlsx_specs or {})))
       return []
 
     async def fake_evidence(session):
@@ -1694,6 +1940,15 @@ none
     serve.artifact_format_gaps = fake_lint
     serve.evidence_status = fake_evidence
     session = SolveSession()
+    session.instruction = """Write **`output/submission.zip`** containing exactly these three files:
+
+**1. `book.xlsx`** — one worksheet.
+
+* `Register`: one row per item — `document, clause`.
+
+**2. `report.pdf`** — calculation report.
+**3. `design_basis.md`** — design basis.
+"""
     try:
       result = asyncio.run(serve.solve(session))
     finally:
@@ -1713,6 +1968,15 @@ none
     self.assertIn("C002: cost must remain", review_prompts[0])
     self.assertTrue(lint_calls)
     self.assertTrue(all(call[1] == 2 for call in lint_calls))
+    self.assertTrue(all(
+        call[2] == ["book.xlsx", "report.pdf", "design_basis.md"]
+        for call in lint_calls
+    ))
+    self.assertTrue(all(
+        call[3].get("book.xlsx", {}).get("sheets")
+        == [{"name": "Register", "columns": ["document", "clause"]}]
+        for call in lint_calls
+    ))
     self.assertTrue(
         any("incomplete coverage contract" in line for line in session.logs)
     )
@@ -1770,7 +2034,10 @@ none
     async def fake_missing(session, paths, workdir):
       return []
 
-    async def fake_lint(session, paths, workdir, expected_criteria=0):
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
       return []
 
     async def fake_evidence(session):
@@ -1867,7 +2134,10 @@ none
     async def fake_missing(session, paths, workdir):
       return []
 
-    async def fake_lint(session, paths, workdir, expected_criteria=0):
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
       return []
 
     async def fake_evidence(session):

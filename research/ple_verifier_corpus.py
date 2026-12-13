@@ -186,21 +186,39 @@ def latest_trace_text(events, name):
 
 
 def fenced_blocks(text, names):
-  """Return lines inside the first matching fenced plan block."""
+  """Return logical lines inside a tagged or headed fenced plan block."""
   if isinstance(names, str):
     names = (names,)
   for name in names:
-    match = re.search(
-        r"```" + re.escape(name) + r"\s*\n(.*?)```",
+    block = None
+    direct = re.search(
+        r"```" + re.escape(name) + r"\s*\n(.*?)\n\s*```",
         text or "",
         re.IGNORECASE | re.DOTALL,
     )
-    if match:
-      return [
-          re.sub(r"^\s*(?:[-*]\s+|\d+[.)]\s+)", "", line).strip()
-          for line in match.group(1).splitlines()
-          if line.strip()
-      ]
+    if direct:
+      block = direct.group(1)
+    else:
+      headed = re.search(
+          r"(?:^|\n)\s*#{1,6}\s*" + re.escape(name) + r"\s*:?\s*\n+"
+          r"\s*```\s*\n(.*?)\n\s*```",
+          text or "",
+          re.IGNORECASE | re.DOTALL,
+      )
+      if headed:
+        block = headed.group(1)
+    if block is not None:
+      lines = []
+      for line in block.splitlines():
+        if not line.strip():
+          continue
+        item = re.sub(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)", "", line).strip()
+        indent = len(line) - len(line.lstrip())
+        if indent <= 2 or not lines:
+          lines.append(item)
+        else:
+          lines[-1] += " " + item
+      return lines
   return []
 
 
@@ -299,18 +317,19 @@ def verdict_event(
 ):
   stripped = (text or "").strip()
   protocol_pass = is_verifier_pass(stripped)
-  semantic_pass = bool(PASS_WORD_RE.search(stripped))
+  pass_vocabulary = bool(PASS_WORD_RE.search(stripped))
   explicit_fail = bool(FAIL_WORD_RE.search(stripped))
   gap_like = affirmative_gap_language(stripped)
+  semantic_pass = pass_vocabulary and not explicit_fail and not gap_like
   contract = contract_state(stripped, expected_criteria)
   if not stripped:
     disposition = "empty"
   elif protocol_pass:
     disposition = "protocol_pass"
-  elif semantic_pass:
-    disposition = "semantic_pass_not_protocol"
   elif explicit_fail or gap_like:
     disposition = "reject_or_gap_list"
+  elif semantic_pass:
+    disposition = "semantic_pass_not_protocol"
   else:
     disposition = "inconclusive_text"
   truncated = (
@@ -326,6 +345,7 @@ def verdict_event(
       "source_truncated": source_truncated,
       "empty": not stripped,
       "protocol_pass": protocol_pass,
+      "pass_vocabulary": pass_vocabulary,
       "semantic_pass_claim": semantic_pass,
       "explicit_fail_claim": explicit_fail,
       "gap_like": gap_like,
@@ -777,8 +797,12 @@ def analyze_ledger_text(text, kind, partial_input=False):
         )[:8]
 
   flags = set(counts)
+  workspace_index_shape = bool(re.search(r"[\"']files[\"']\s*:\s*\[", text[:3000]))
   if not entries:
-    status = "unauditable_no_criterion_entries"
+    status = (
+        "wrong_shape_workspace_index"
+        if workspace_index_shape else "unauditable_no_criterion_entries"
+    )
   elif status_counts.get("pass", 0) == 0:
     status = "no_pass_entries"
   elif flags & HARD_LEDGER_FLAGS:
@@ -849,6 +873,7 @@ def ledger_risk_rank(status):
       "high_risk": 4,
       "medium_risk": 3,
       "low_risk": 2,
+      "wrong_shape_workspace_index": 3,
       "no_pass_entries": 1,
       "unauditable_no_criterion_entries": 1,
       "no_content": 0,
@@ -1087,6 +1112,12 @@ def extract_trial(trial_dir, run_name):
     plan = plan_summary(
         plan_trace, source="ple_trace", source_truncated=plan_trace_truncated
     )
+    planner_event = [
+        event for event in traces if event.get("event") == "planner_final"
+    ][-1]
+    plan["runtime_criteria_count"] = planner_event.get("criteria_count")
+    plan["runtime_deliverable_count"] = planner_event.get("deliverable_count")
+    plan["runtime_archetypes"] = planner_event.get("archetypes")
   else:
     plans = event_blocks(log_text, "harness: plan:")
     plan = plan_summary(plans[-1] if plans else "")
@@ -1586,6 +1617,42 @@ def markdown_report(corpus):
           f"- `{trial.get('run')}` / `{trial.get('task_id')}`: "
           f"{sequence.get('protocol_pass_events', 0)} protocol PASS event(s), "
           f"but final verdict was `{((trial.get('verdicts') or [{}])[-1]).get('disposition', 'none')}`."
+      )
+  parser_gaps = []
+  for trial in trials:
+    plan = trial.get("plan") or {}
+    visible_contract = bool(
+        plan.get("criteria_count") or plan.get("deliverables")
+    )
+    runtime_missing = (
+        plan.get("runtime_criteria_count") == 0
+        and plan.get("runtime_deliverable_count") == 0
+    )
+    if visible_contract and runtime_missing:
+      parser_gaps.append(trial)
+  if parser_gaps:
+    lines.append("")
+    lines.append("Planner contract extraction gaps:")
+    for trial in parser_gaps:
+      plan = trial.get("plan") or {}
+      lines.append(
+          f"- `{trial.get('run')}` / `{trial.get('task_id')}`: scanner can recover "
+          f"{plan.get('criteria_count', 0)} criteria and "
+          f"{len(plan.get('deliverables') or [])} deliverable path(s), but the "
+          "runtime trace metadata recorded zero of both; deterministic gates were therefore inactive."
+      )
+  wrong_shape = [
+      trial for trial in trials
+      if (trial.get("ledger_quality") or {}).get("latest_status")
+      == "wrong_shape_workspace_index"
+  ]
+  if wrong_shape:
+    lines.append("")
+    lines.append("Wrong-shape evidence ledgers:")
+    for trial in wrong_shape:
+      lines.append(
+          f"- `{trial.get('run')}` / `{trial.get('task_id')}`: captured evidence.json "
+          "is a workspace/file catalog rather than a criterion-coverage audit ledger."
       )
   ledger_risks = [
       trial for trial in trials

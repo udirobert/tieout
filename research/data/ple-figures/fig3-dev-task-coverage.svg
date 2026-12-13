@@ -74,7 +74,8 @@
 <text x='417.0' y='259.0' font-size='8.5' fill='#7c3aed' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>H8</text>
 <text x='465.0' y='259.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Electrical</text>
 <rect x='640.0' y='249.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
-<text x='790.0' y='259.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
+<rect x='640.0' y='249.0' width='19.7' height='12.0' rx='3' fill='#d97706' stroke='none' stroke-width='1.2' />
+<text x='950.0' y='259.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.066</text>
 <text x='30.0' y='284.0' font-size='12' fill='#2563eb' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>checks:submission.zip [12]</text>
 <text x='60.0' y='304.0' font-size='10.5' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>eor-review-corrections</text>
 <rect x='380.0' y='292.0' width='74.0' height='14.0' rx='8' fill='#ffffff' stroke='#475569' stroke-width='1.2' />
@@ -182,5 +183,5 @@
 <text x='465.0' y='643.0' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Civil</text>
 <rect x='640.0' y='633.0' width='300.0' height='12.0' rx='3' fill='#f1f5f9' stroke='#e2e8f0' stroke-width='1.2' />
 <text x='790.0' y='643.0' font-size='9.5' fill='#94a3b8' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>unmeasured</text>
-<text x='550.0' y='720.0' font-size='12' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Measured: 2/29 | Hiddenmix8 measured: 2/8 | Holdout-5 untouched: 5/5</text>
+<text x='550.0' y='720.0' font-size='12' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Measured: 3/29 | Hiddenmix8 measured: 3/8 | Holdout-5 untouched: 5/5</text>
 </svg>

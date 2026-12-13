@@ -969,5 +969,63 @@
       }
     ],
     "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
+  },
+  {
+    "complete": true,
+    "date": "2026-12-13T15:58:09Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/gpt-oss-120b",
+    "run_dir": "research/ple-runs/gptoss-v2.10-backfeed-retry",
+    "score": 0.065574,
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 9413111,
+          "file_count": 107
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.559291,
+          "output_list_price": 0.039292,
+          "total_if_cached_input_at_cache_rate": null,
+          "total_if_cached_input_free": 0.063331,
+          "total_if_no_cache_discount": 0.598583
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 5
+        },
+        "judge": {
+          "criteria_passed": 3,
+          "criteria_total": 17,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "gpt-oss-120b-judge",
+          "possible_weighted_points": 61.0,
+          "weighted_points": 4.0
+        },
+        "kind": "ok",
+        "reward": 0.065574,
+        "score": 0.065574,
+        "seconds": 3375,
+        "status": "ok",
+        "task_id": "backfeed-energization-reply",
+        "tokens": {
+          "cache_share": 0.957017,
+          "cached_input": 5352512,
+          "input": 5592910,
+          "output": 78583
+        },
+        "trajectory_steps": 196,
+        "trial": "attempt1/jobs/dev/backfeed-energization-reply__UdaxwAw"
+      }
+    ],
+    "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
   }
 ]

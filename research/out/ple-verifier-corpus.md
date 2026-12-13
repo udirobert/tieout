@@ -1,6 +1,6 @@
 # PLE verifier corpus report
 
-Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T16:33:54+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
@@ -12,21 +12,21 @@ Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
 
 ## Corpus summary
 
-- Trials scanned: **11**
-- Verifier events: **43**
-- Truncated verifier events: **24/43**
-- Trials with criteria blocks visible in captured planner output: **0**
+- Trials scanned: **12**
+- Verifier events: **48**
+- Truncated verifier events: **24/48**
+- Trials with criteria blocks visible in captured planner output: **1**
 - Trials where evidence.json was observed missing: **3**
-- Trials with structured v2.8+ trace events: **0** (0 events)
-- Structured verifier format-retry events: **0**
-- Structured evidence-ledger events: **0**; trials with any captured ledger content: **1**
-- Legacy ledger cat fragments: **3**; deduped analyzable ledger observations: **2** across **1** trials
+- Trials with structured v2.8+ trace events: **1** (11 events)
+- Structured verifier format-retry events: **1**
+- Structured evidence-ledger events: **3**; trials with any captured ledger content: **2**
+- Legacy ledger cat fragments: **3**; deduped analyzable ledger observations: **5** across **2** trials
 - Trials with high-risk ledger-quality patterns: **1** ever / **1** latest
 - Trials where a protocol PASS later regressed to non-PASS/empty: **2**
 
 ### Trial classifications
 
-- `consistent_reject_or_repair_loop`: **6**
+- `consistent_reject_or_repair_loop`: **7**
 - `false_pass_deterministic`: **1**
 - `false_pass_worker_claim`: **1**
 - `inconclusive_empty_verifier`: **1**
@@ -38,7 +38,7 @@ Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
 - `empty`: **2**
 - `inconclusive_text`: **7**
 - `protocol_pass`: **4**
-- `reject_or_gap_list`: **30**
+- `reject_or_gap_list`: **35**
 
 ## Trial table
 
@@ -53,6 +53,7 @@ Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
 | gptoss-v2-t0 | fire-test-validation-memo | gpt-oss-120b | 6 | reject_or_gap_list | rubric 0.1971153846153846; 17/48 criteria | `consistent_reject_or_repair_loop` |
 | gptoss-v2-t0 | wind-diaphragm-shear | gpt-oss-120b | 6 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 | gptoss-v2.1-t05b | wind-diaphragm-shear | gpt-oss-120b | 4 | protocol_pass | score 0.0; feasible=False; parse=True | `false_pass_deterministic` |
+| gptoss-v2.10-backfeed-retry | backfeed-energization-reply | gpt-oss-120b | 5 | reject_or_gap_list | rubric 0.06557377049180328; 3/17 criteria | `consistent_reject_or_repair_loop` |
 | gptoss-v2.4-backfeed | backfeed-energization-reply | gpt-oss-120b | 1 | reject_or_gap_list | none | `unmeasured_reject_or_repair_loop` |
 | gptoss-v2.6-wind-regression | wind-diaphragm-shear | gpt-oss-120b | 1 | reject_or_gap_list | score 0.0; feasible=False; parse=True | `consistent_reject_or_repair_loop` |
 
@@ -64,6 +65,12 @@ Generated: `2026-12-13T15:18:10+00:00` — offline scan only; no model calls.
 Protocol PASS regression / instability:
 - `glm-v2.2-t1` / `fire-test-validation-memo`: 2 protocol PASS event(s), but final verdict was `inconclusive_text`.
 - `gptoss-budgeted-canary` / `wind-diaphragm-shear`: 1 protocol PASS event(s), but final verdict was `empty`.
+
+Planner contract extraction gaps:
+- `gptoss-v2.10-backfeed-retry` / `backfeed-energization-reply`: scanner can recover 13 criteria and 1 deliverable path(s), but the runtime trace metadata recorded zero of both; deterministic gates were therefore inactive.
+
+Wrong-shape evidence ledgers:
+- `gptoss-v2.10-backfeed-retry` / `backfeed-energization-reply`: captured evidence.json is a workspace/file catalog rather than a criterion-coverage audit ledger.
 
 Ledger-quality high-risk patterns:
 - `gptoss-v2.6-wind-regression` / `wind-diaphragm-shear`: ever `high_risk`, latest `high_risk`; hard flags generic_pass_text, placeholder_calculation; first finding: generic_pass_text: 1 entry (C001).

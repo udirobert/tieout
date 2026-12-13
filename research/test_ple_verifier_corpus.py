@@ -131,6 +131,39 @@ class TestLogExtraction(unittest.TestCase):
     self.assertFalse(corpus.affirmative_gap_language(text))
     self.assertTrue(corpus.affirmative_gap_language("2. Missing worksheet"))
 
+  def test_headed_bare_fenced_plan_blocks_are_visible_to_scanner(self):
+    plan = """plan
+### criteria
+```
+1. first requirement
+   a. nested detail
+2. second requirement
+```
+### deliverables
+```
+/filesystem/reply.docx
+```
+"""
+    self.assertEqual(
+        corpus.fenced_blocks(plan, "criteria"),
+        ["first requirement a. nested detail", "second requirement"],
+    )
+    self.assertEqual(
+        corpus.fenced_blocks(plan, "deliverables"), ["/filesystem/reply.docx"]
+    )
+
+  def test_gap_list_with_pass_fail_vocab_is_not_semantic_pass(self):
+    verdict = (
+        "**Engineering Gaps**\n"
+        "1. Missing permit evidence.\n"
+        "2. The checklist does not display the RTU pass/fail status."
+    )
+    event = corpus.verdict_event(verdict, 1, 0)
+    self.assertEqual(event["disposition"], "reject_or_gap_list")
+    self.assertTrue(event["pass_vocabulary"])
+    self.assertFalse(event["semantic_pass_claim"])
+    self.assertTrue(event["gap_like"])
+
   def test_artifact_gap_missing_wording_counts_as_missing_ledgers(self):
     evidence = corpus.evidence_observability(
         "harness: artifact format gaps: ["
@@ -306,6 +339,15 @@ class TestLedgerQuality(unittest.TestCase):
     self.assertEqual(analysis["extraction"], "fragment_fields")
     self.assertEqual(analysis["status"], "high_risk")
     self.assertEqual(analysis["risk_counts"]["generic_pass_text"], 1)
+
+  def test_workspace_index_shape_is_not_mistaken_for_criterion_ledger(self):
+    analysis = corpus.analyze_ledger_text(
+        '{"files":[{"rel_path":"source.pdf","content_snippet":"text"',
+        "evidence",
+        partial_input=True,
+    )
+    self.assertEqual(analysis["status"], "wrong_shape_workspace_index")
+    self.assertEqual(analysis["entry_count"], 0)
 
   def test_truncated_fragment_without_entries_is_unauditable_not_low_risk(self):
     analysis = corpus.analyze_ledger_text(

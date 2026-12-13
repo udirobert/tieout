@@ -29,12 +29,12 @@
 | emergency-spillway-check | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | pre-application-capacity-response | rubric:mcp+workspace | dev_pool | — | unmeasured |
 | permission-to-operate-memo | rubric:mcp+workspace | holdout_5 | — | unmeasured |
-| backfeed-energization-reply | rubric:mcp+workspace | hiddenmix8 | — | its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GI… |
+| backfeed-energization-reply | rubric:mcp+workspace | hiddenmix8 | 0.0656 | ok |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 7
+- ledger runs: 8
 - catalog tasks: 29
-- measured task outcomes: 8
-- conservative uncached attempt cost: $56.47
+- measured task outcomes: 9
+- conservative uncached attempt cost: $57.07
 - cache-rate attempt cost where known: $12.40
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg
