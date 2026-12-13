@@ -120,7 +120,7 @@ def box(x, y, w, h, title, lines, fill=C_PANEL, title_fill=C_TEXT,
 
 def fig1():
   b = []
-  b.append(text(550, 30, "Harness Architecture v2.5 — plan · work · verify",
+  b.append(text(550, 30, "Harness Architecture v2.10 — plan · work · verify",
                 size=17, weight="bold", anchor="middle"))
   # input -> planner -> worker -> gates -> output
   b += box(20, 70, 190, 90, "Task Input", [
@@ -201,12 +201,12 @@ def fig1():
                 "COMPACT_AT_TOKENS triggers image pruning (keep 1) then"
                 " shorten() once >=8 tool results; repair prompts compact at"
                 " 60% threshold.", size=11, fill=C_TEXT))
-  b.append(text(40, 465, "Coverage contract: planner criteria become stable C### IDs;"
-                " Gate A audits evidence coverage and Gate B must dispose every"
-                " criterion — missing/fail/unknown invalidates PASS.", size=11, fill=C_TEXT))
-  b.append(text(40, 485, "Anti-stall: 2 consecutive empty verdicts or an"
-                " identical repeated gap signature stops the verification"
-                " loop.", size=11, fill=C_TEXT))
+  b.append(text(40, 465, "Coverage contract: stable C### IDs; Gate A audits concrete,"
+                " non-placeholder coverage and Gate B must dispose every criterion —"
+                " missing/fail/unknown invalidates PASS.", size=11, fill=C_TEXT))
+  b.append(text(40, 485, "Verdict/trace control: malformed verdicts get one same-context"
+                " retry; structured ple_trace events capture roles plus hash-deduped"
+                " evidence-ledger SHA256/excerpts.", size=11, fill=C_TEXT))
   return svg(1100, 535, b)
 
 

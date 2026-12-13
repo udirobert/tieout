@@ -32,9 +32,9 @@
 | backfeed-energization-reply | rubric:mcp+workspace | hiddenmix8 | — | its image did not build: TOKEN" ]; then git config --global url."https://x-access-token:${UV_GI… |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 6
+- ledger runs: 7
 - catalog tasks: 29
-- measured task outcomes: 7
-- conservative uncached attempt cost: $56.10
+- measured task outcomes: 8
+- conservative uncached attempt cost: $56.47
 - cache-rate attempt cost where known: $12.40
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg

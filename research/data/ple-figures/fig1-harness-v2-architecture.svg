@@ -1,7 +1,7 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1100' height='535' viewBox='0 0 1100 535'>
 <defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#475569'/></marker><marker id='arrow-r' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#b45309'/></marker></defs>
 <rect width='1100' height='535' fill='#ffffff'/>
-<text x='550.0' y='30.0' font-size='17' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Harness Architecture v2.5 — plan · work · verify</text>
+<text x='550.0' y='30.0' font-size='17' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Harness Architecture v2.10 — plan · work · verify</text>
 <rect x='20.0' y='70.0' width='190.0' height='90.0' rx='8' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.2' />
 <text x='115.0' y='90.0' font-size='13' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Task Input</text>
 <text x='115.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>instruction</text>
@@ -62,6 +62,6 @@
 <rect x='20.0' y='400.0' width='1060.0' height='105.0' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
 <text x='40.0' y='425.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Read-only phases (planner, verifier) cannot invoke mutating MCP tools — the harness refuses names matching the mutating regex.</text>
 <text x='40.0' y='445.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Compaction: measured prompt_tokens &gt;= COMPACT_AT_TOKENS triggers image pruning (keep 1) then shorten() once &gt;=8 tool results; repair prompts compact at 60% threshold.</text>
-<text x='40.0' y='465.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Coverage contract: planner criteria become stable C### IDs; Gate A audits evidence coverage and Gate B must dispose every criterion — missing/fail/unknown invalidates PASS.</text>
-<text x='40.0' y='485.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Anti-stall: 2 consecutive empty verdicts or an identical repeated gap signature stops the verification loop.</text>
+<text x='40.0' y='465.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Coverage contract: stable C### IDs; Gate A audits concrete, non-placeholder coverage and Gate B must dispose every criterion — missing/fail/unknown invalidates PASS.</text>
+<text x='40.0' y='485.0' font-size='11' fill='#1a2332' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Verdict/trace control: malformed verdicts get one same-context retry; structured ple_trace events capture roles plus hash-deduped evidence-ledger SHA256/excerpts.</text>
 </svg>
