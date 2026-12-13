@@ -32,10 +32,10 @@
 | backfeed-energization-reply | rubric:mcp+workspace | hiddenmix8 | 0.0656 | ok |
 | lv-cable-sizing | checks:submission.zip | holdout_5 | — | unmeasured |
 
-- ledger runs: 9
+- ledger runs: 10
 - catalog tasks: 29
-- measured task outcomes: 10
-- conservative uncached attempt cost: $57.29
+- measured task outcomes: 11
+- conservative uncached attempt cost: $57.68
 - cache-rate attempt cost where known: $12.40
-- organizer-fixed Stage-2 projected attempt cost: $15.08
+- organizer-fixed Stage-2 projected attempt cost: $15.43
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg

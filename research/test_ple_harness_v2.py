@@ -819,6 +819,41 @@ class TestFormatLint(unittest.TestCase):
       self.assertIn("missing contracted worksheet DeckZones", reason)
       self.assertIn("missing contracted columns tiedown", reason)
 
+  def test_xlsx_contracted_sheet_requires_data_rows(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "book.xlsx")
+      make_multisheet_xlsx(book, {
+          "DeckZones": [["zone_id", "deck_code", "cost_usd"]],
+          "Piers": [["pier_id", "line", "tiedown"], ["p1", "W", "yes"]],
+      })
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("lateral_schedule.xlsx", fh.read())
+      spec = {
+          "lateral_schedule.xlsx": {
+              "sheet_count": 2,
+              "sheets": [
+                  {
+                      "name": "DeckZones",
+                      "columns": ["zone_id", "deck_code", "cost_usd"],
+                      "row_granularity": "deck zone",
+                      "row_key_columns": ["zone_id"],
+                  },
+                  {
+                      "name": "Piers",
+                      "columns": ["pier_id", "line", "tiedown"],
+                      "row_granularity": "pier",
+                      "row_key_columns": ["pier_id"],
+                  },
+              ],
+          }
+      }
+      gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("DeckZones: contracted worksheet has no data rows", reason)
+      self.assertIn("one-row-per-deck zone", reason)
+      self.assertNotIn("Piers: contracted worksheet has no data rows", reason)
+
   def test_exact_workbook_specs_extracted_from_instruction(self):
     instruction = """Write **`output/submission.zip`** containing exactly these three files:
 
@@ -2531,6 +2566,202 @@ none
     )
     self.assertTrue(
         any('"format_retry":true' in line for line in session.logs)
+    )
+
+  def test_split_artifact_gaps_distinguishes_ledger_audit_from_deliverables(self):
+    gaps = [
+        "/filesystem/task/output/submission.zip: missing exact contract members x.pdf",
+        "/tmp/ple_work/evidence.json: pass coverage entries use placeholder text",
+        "/tmp/ple_work/calc_report.json: calculation rows are zero",
+    ]
+    deliverable, ledger = serve.split_artifact_gaps(gaps)
+    self.assertEqual(deliverable, [gaps[0]])
+    self.assertEqual(ledger, gaps[1:])
+
+  def test_ledger_only_gaps_do_not_starve_verifier(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+    review_prompts = []
+    ledger_gap = (
+        serve.WORK_DIR
+        + "/evidence.json: pass coverage entries use placeholder/generic text"
+    )
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      number = len(calls) + 1
+      calls.append({
+          "number": number,
+          "final": final,
+          "read_only": read_only,
+          "snapshot": [dict(message) for message in messages],
+      })
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if 3 <= number <= 6:
+        return f"repair summary {number}"
+      if number == 7:
+        review_prompts.append(messages[-1]["content"])
+        return (
+            "PASS\n"
+            "C001 | pass | submission.zip exists and parses\n"
+            "C002 | pass | independently recomputed cost is below cap\n"
+        )
+      raise AssertionError("valid PASS should stop the control loop")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
+      return [ledger_gap]
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "repair summary 6")
+    self.assertEqual(len(calls), 7)
+    self.assertTrue(calls[-1]["read_only"])
+    self.assertEqual(len(review_prompts), 1)
+    self.assertIn("Unresolved Deterministic Ledger-Audit Gaps", review_prompts[0])
+    self.assertIn("Do not trust them", review_prompts[0])
+    self.assertIn(ledger_gap, review_prompts[0])
+    self.assertTrue(
+        any("verifier will audit deliverables independently" in line for line in session.logs)
+    )
+
+  def test_persistent_deliverable_gaps_stop_after_repair_cap(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+    hard_gap = "/filesystem/task/output/submission.zip: malformed zip member"
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      number = len(calls) + 1
+      calls.append({"number": number, "final": final, "read_only": read_only})
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if 3 <= number <= 6:
+        return f"repair summary {number}"
+      raise AssertionError("hard artifact gaps should stop before verifier")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
+      return [hard_gap]
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "repair summary 6")
+    self.assertEqual(len(calls), 6)
+    self.assertTrue(
+        any("stopping before verifier" in line for line in session.logs)
+    )
+    self.assertTrue(
+        any("deterministic_artifact_lockout" in line for line in session.logs)
     )
 
   def test_uncorrectable_verbose_verdict_is_inconclusive_not_worker_repair(self):

@@ -2158,3 +2158,71 @@ The full PLE-focused offline suite remains green at **180/180**. The remaining
 paid gate is therefore narrow and explicit: choose the artifact-generation
 model, approve a small compatibility validation cap, then approve the serial
 29-task artifact run with a hard dollar cap and disk monitor.
+
+### v2.15 wind-control autopsy and Harness v2.16 verifier-starvation fix — 2026-12-13
+
+The approved `$0.50` Harness v2.15 positive control on `wind-diaphragm-shear`
+completed normally rather than hitting its cap: **2,095 s**, exact live usage
+**3,455,303 input / 3,151,488 cache-read / 91,981 output tokens**, and final
+reconciled cost **$0.391521** under conservative uncached `gpt-oss` pricing.
+Exact accounting therefore worked end-to-end. The official score was still
+**0.0**: the deterministic grader reported `parse_ok=false` with the parse
+error `required schedule sheets are empty`.
+
+The artifact autopsy shows both progress and the fatal structural defect. The
+final zip contained exactly the five contracted members and grew to **69,890
+bytes** versus **54,536 bytes** in v2.13. Scenario-bearing sheets improved from
+v2.13's one token row per sheet to real multiplicity in v2.15: `ShearWalls`
+48 rows, `Diaphragm` 240 rows, `Chords` 48 rows, `Drift` 24 rows, and
+`Convergence` 3 rows across 12 scenarios. But the required non-scenario sheets
+`DeckZones`, `ChordSchedule`, `Piers`, and `Cost` still had headers and **zero
+data rows**. `constraint_register.xlsx` had only six data rows, the DXF had 51
+entities, and `design_basis.md` was 707 characters with a suspicious negative
+wind pressure (`-19.32 psf`). The final worker summary falsely claimed the
+empty sheets were populated, again demonstrating summary/artifact divergence.
+
+Control-plane autopsy isolated the primary harness bug. Deterministic lint
+fired at rounds 0–5. Rounds 0–3 contained deliverable-surface plus ledger
+gaps; rounds 4–5 were ledger-only gaps (`evidence.json` coverage/generic
+citation quality). Because every lint gap unconditionally `continue`d the
+repair loop, all six control rounds were consumed before the adversarial
+verifier ran even once: ledgered events are **6 artifact-format gaps, 0
+verifier rounds, 0 verifier passes**, plus 4 compactions. This was not an
+infinite loop — the task completed normally — but it was verifier starvation
+caused by treating internal audit-ledger quality as an endless hard gate. The
+v2.13 control had been the inverse shape: 4 lint events but 2 verifier rounds.
+Cost/quality comparison is therefore nuanced: v2.15 spent more
+(`$0.392` versus `$0.223`, 3.46M versus 1.88M input tokens) and produced a
+larger, more scenario-rich workbook, yet lost parseability because exact schema
+lint checked sheet/column names but not whether contracted one-row-per sheets
+contained any rows.
+
+Harness v2.16 is committed as **`ec36b1d`** (`harness v2.16: reserve verifier
+rounds from lint`). It makes three targeted changes:
+
+1. `MAX_ARTIFACT_REPAIR_ROUNDS` (default 4, environment-tunable) bounds how
+   many control rounds deterministic artifact/ledger repair may consume,
+   preserving rounds for adversarial verification.
+2. Deterministic gaps are split into deliverable-surface gaps and internal
+   ledger-audit gaps. After the repair cap, persistent deliverable-surface
+   failures stop before wasting verifier spend; ledger-only residue is instead
+   injected into the verifier prompt as explicit untrusted audit context so
+   the verifier independently inspects/recomputes the real deliverables.
+3. Exact workbook validation now treats a contracted one-row-per worksheet
+   with headers but zero data rows as a deterministic gap.
+
+Offline validation reproduced the exact v2.15 failure: running the v2.16 lint
+against the harvested v2.15 workbook flags all four empty contracted sheets
+(`DeckZones`, `ChordSchedule`, `Piers`, and `Cost`). New control-loop tests
+show that ledger-only gaps no longer starve the verifier and that persistent
+deliverable-surface gaps stop after the repair cap. The full PLE-focused
+offline suite passes **198/198**; Python compilation, Ruff on touched PLE
+files, and git whitespace checks pass. No additional paid run has been
+launched after this fix.
+
+The next positive control should be a small `gpt-oss` wind run on exact
+Harness v2.16 (`ec36b1d`) before any 29-task export. Its purpose is harness
+validation, not an expectation that `gpt-oss` will suddenly become a good
+structural engineer: verify that empty contracted sheets are repaired or stop
+cheaply, ledger-only gaps no longer consume every round, the verifier actually
+runs, and exact cost accounting still reconciles.
