@@ -56,7 +56,17 @@ PLACEHOLDER_WORDS_RE = re.compile(
     r"\b(?:placeholder|tbd|to be determined|dummy|lorem ipsum|not implemented)\b",
     re.I,
 )
+NEGATED_PLACEHOLDER_RE = re.compile(
+    r"(?:\b(?:no|without|avoid(?:ing)?|never|prohibit(?:ed|s)?|forbid(?:den|s)?|must\s+not|shall\s+not|do\s+not|does\s+not)\b[\w\s,/()\-]{0,60}\b(?:placeholder|dummy|tbd|to\s+be\s+determined)\b)"
+    r"|(?:\b(?:placeholder|dummy|tbd|to\s+be\s+determined)\b[\w\s,/()\-]{0,40}\b(?:prohibited|forbidden|not\s+allowed)\b)",
+    re.I,
+)
 TEMPLATE_VALUES = {"a1", "tbd", "placeholder", "dummy", "test", "example"}
+
+
+def explicit_placeholder_wording(text):
+  scrubbed = NEGATED_PLACEHOLDER_RE.sub(" ", text or "")
+  return bool(PLACEHOLDER_WORDS_RE.search(scrubbed))
 DXF_ENTITY_TYPES = {
     "ARC", "CIRCLE", "DIMENSION", "ELLIPSE", "HATCH", "INSERT", "LINE",
     "LWPOLYLINE", "MTEXT", "POINT", "POLYLINE", "SOLID", "SPLINE", "TEXT",
@@ -532,7 +542,7 @@ def analyze_xlsx_bytes(data, filename, workbook_spec=None):
           compact = value.strip().lower()
           if compact in TEMPLATE_VALUES:
             template_like_cells += 1
-          if PLACEHOLDER_WORDS_RE.search(value):
+          if explicit_placeholder_wording(value):
             placeholder_text_cells += 1
     sheet_metrics["data_rows"] = data_rows
     if distinct_values:
@@ -679,7 +689,7 @@ def analyze_markdown_bytes(data, filename, requirement=None):
     severity = "hard" if status == "fail" else "soft"
     add_check(checks, "content", severity, "markdown_required_tables", status,
               f"{filename} has {metrics['table_count']} markdown table(s); expected at least {required}")
-  if PLACEHOLDER_WORDS_RE.search(text):
+  if explicit_placeholder_wording(text):
     add_check(checks, "content", "hard", "placeholder_text_in_markdown", "fail",
               f"{filename} contains explicit placeholder wording")
   return checks, metrics
@@ -1103,6 +1113,7 @@ def render_markdown(corpus):
       "- Surface validity is not engineering correctness. Exact zip members and schemas can pass while the engineering content is still placeholder or wrong.",
       "- Most legacy artifacts were not durably harvested locally; `content_unavailable` is an observability limitation, not a model defect.",
       "- Deterministic content flags are auditability risk signals. They can prove visible placeholder/stub patterns, but absence of a flag is not proof of correct design.",
+      "- Placeholder wording is ignored when the text explicitly prohibits placeholder/dummy content (for example a quoted requirement such as `no blank or placeholder cells`); direct placeholder/TBD/dummy content outside that prohibition remains flagged.",
       "- Row checks are emitted only when the instruction gives both a one-row-per granularity and an explicit countable entity (for example twelve wind scenarios), or when duplicate/blank row keys directly violate the stated granularity.",
       "- The scanner reads harvested instructions, capture metadata, manifest hashes, artifact files, and verifier outcome JSON. It does not inspect live containers or graders.",
       "",

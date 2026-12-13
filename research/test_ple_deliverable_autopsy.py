@@ -214,6 +214,23 @@ def codes(checks, code):
   return [check for check in checks if check.get("code") == code]
 
 
+class TestPlaceholderWording(unittest.TestCase):
+
+  def test_negated_placeholder_requirement_is_not_a_stub(self):
+    requirement = (
+        "Schedules in one workbook, one worksheet per schedule, template "
+        "headings, no blank or placeholder cells"
+    )
+    self.assertFalse(autopsy.explicit_placeholder_wording(requirement))
+    self.assertFalse(autopsy.explicit_placeholder_wording("Placeholder values are prohibited."))
+    self.assertTrue(autopsy.explicit_placeholder_wording("placeholder"))
+    self.assertTrue(
+        autopsy.explicit_placeholder_wording(
+            "No blank or placeholder cells; TBD populate this row."
+        )
+    )
+
+
 class TestContractExtraction(unittest.TestCase):
 
   def test_wind_exact_archive_contract_extracts_member_and_workbook_schemas(self):

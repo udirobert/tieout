@@ -332,6 +332,8 @@ def task_record(
 # campaign ledger.
 MODEL_DEFAULT_PRICES = {
     "gpt-oss-120b": (0.10, 0.50),
+    "deepseek-v4.1-flash": (0.30, 1.20),
+    "glm-5.3-flash": (0.15, 0.50),
     "glm-5.2": (1.40, 4.40),
     "gemini-3.8-flash": (1.50, 7.50),
     "gemini-4-hydrogen": (1.50, 7.50),
@@ -340,11 +342,14 @@ MODEL_DEFAULT_PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
 }
 
-# Cache-read multipliers relative to uncached input price. Nebius GLM-5.2 is
-# $0.14/M cached versus $1.40/M uncached; SandBase frontier multipliers were
-# observed 2026-12-13. Cached tokens still cost money; treating them as free
-# is an optimistic lower bound only.
+# Cache-read multipliers relative to uncached input price. Nebius rates are
+# GLM-5.2 $0.14/$1.40, DeepSeek-V4.1-Flash $0.006/$0.30, and GLM-5.3-Flash
+# $0.03/$0.15 per million; SandBase frontier multipliers were observed
+# 2026-12-13. Cached tokens still cost money; treating them as free is an
+# optimistic lower bound only.
 MODEL_DEFAULT_CACHE_READ_MULTIPLIERS = {
+    "deepseek-v4.1-flash": 0.02,
+    "glm-5.3-flash": 0.20,
     "glm-5.2": 0.10,
     "gemini-3.8-flash": 0.10,
     "gemini-4-hydrogen": 0.05,

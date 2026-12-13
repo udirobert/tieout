@@ -966,6 +966,36 @@ class TestFormatLint(unittest.TestCase):
       gaps = run_lint(tmp, [sub], expected_xlsx_specs=spec)
       self.assertEqual(gaps, [])
 
+  def test_negated_placeholder_requirement_is_not_a_stub(self):
+    requirement = (
+        "Schedules in one workbook, one worksheet per schedule, template "
+        "headings, no blank or placeholder cells"
+    )
+    self.assertFalse(serve.explicit_placeholder_wording(requirement))
+    self.assertFalse(serve.explicit_placeholder_wording("Placeholder values are prohibited."))
+    self.assertTrue(serve.explicit_placeholder_wording("placeholder"))
+    self.assertTrue(serve.explicit_placeholder_wording("No blank or placeholder cells; TBD populate this row."))
+
+  def test_workbook_requirement_prohibition_does_not_trigger_placeholder_flag(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      book = os.path.join(tmp, "register.xlsx")
+      rows = [
+          ["document", "clause", "requirement", "value", "units", "items"],
+          [
+              "EOR", "43",
+              "Schedules in one workbook, one worksheet per schedule, template headings, no blank or placeholder cells",
+              "12", "scenarios", "all schedules",
+          ],
+          ["EOR", "44", "Wind speed", "127", "mph", "pressure table"],
+      ]
+      make_multisheet_xlsx(book, {"Register": rows})
+      sub = os.path.join(tmp, "submission.zip")
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("constraint_register.xlsx", fh.read())
+      gaps = run_lint(tmp, [sub])
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertNotIn("explicit placeholder/template text", reason)
+
   def test_thin_calculation_markdown_and_template_dxf_flagged(self):
     with tempfile.TemporaryDirectory() as tmp:
       sub = os.path.join(tmp, "submission.zip")
@@ -1328,6 +1358,69 @@ class TestEvidenceAndRegisterAudit(unittest.TestCase):
       self.assertTrue(
           any(
               "placeholder/generic text or lack concrete" in g["reason"]
+              and "C001" in g["reason"]
+              for g in gaps
+          )
+      )
+
+  def test_circular_criterion_coverage_entries_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      coverage = [{
+          "criterion_id": f"C{idx:03d}",
+          "scope": "all scenarios W01-W12 / deliverables",
+          "source": "see constraint_register.xlsx",
+          "deliverable_evidence": "output/submission.zip",
+          "status": "pass",
+      } for idx in range(1, 4)]
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "criteria_coverage": coverage,
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text("{}")
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=3
+      )
+      self.assertTrue(
+          any(
+              "lack concrete source-citation/artifact/quantitative evidence" in g["reason"]
+              and "C001" in g["reason"]
+              for g in gaps
+          )
+      )
+
+  def test_circular_calculation_pass_entries_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "criteria_coverage": [{
+              "criterion_id": f"C{idx:03d}",
+              "status": "pass",
+              "source_citation": f"doc{idx}.pdf section {idx}: requirement {idx}",
+              "artifact_evidence": "report.pdf",
+          } for idx in range(1, 4)],
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "calculations": [{
+              "criterion_id": f"C{idx:03d}",
+              "formula": "see calculations.pdf",
+              "inputs": [],
+              "computed_value": None,
+              "required": "per EOR",
+              "units": "-",
+              "residual": None,
+              "status": "pass",
+          } for idx in range(1, 4)]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=3
+      )
+      self.assertTrue(
+          any(
+              "circular or lack formula, input, and computed-result evidence" in g["reason"]
               and "C001" in g["reason"]
               for g in gaps
           )
@@ -2125,6 +2218,16 @@ class TestPerModelPricing(unittest.TestCase):
     self.assertEqual(
         probe.default_prices("google-cloud/glm-5.2"), (1.40, 4.40)
     )
+    self.assertEqual(
+        probe.default_prices(
+            "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        ),
+        (0.30, 1.20),
+    )
+    self.assertEqual(
+        probe.default_prices("openai-compatible/zai-org/GLM-5.3-Flash"),
+        (0.15, 0.50),
+    )
     self.assertEqual(probe.default_prices(None), (None, None))
     self.assertEqual(probe.default_prices("unknown-model"), (None, None))
 
@@ -2143,6 +2246,18 @@ class TestPerModelPricing(unittest.TestCase):
     )
     self.assertEqual(
         probe.default_cache_read_multiplier("google-cloud/glm-5.2"), 0.10
+    )
+    self.assertEqual(
+        probe.default_cache_read_multiplier(
+            "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        ),
+        0.02,
+    )
+    self.assertEqual(
+        probe.default_cache_read_multiplier(
+            "openai-compatible/zai-org/GLM-5.3-Flash"
+        ),
+        0.20,
     )
     self.assertEqual(
         probe.default_cache_read_multiplier("google-cloud/gpt-oss-120b"), None
