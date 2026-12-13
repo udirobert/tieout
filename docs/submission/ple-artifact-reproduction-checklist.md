@@ -36,7 +36,7 @@ Important SHA distinction: the artifact-producing harness commit and the final s
 
 From `/Users/udingethe/Dev/ple`:
 
-- [ ] Docker is running with enough CPU, memory, and disk. The full dev set sizes slots around 6 CPUs / 16.25 GB each; world images are large (about 17 GB). Given this Mac's disk constraints, use the remote runner. As of the v2.15 preflight it has 8 CPUs, about 16.75 GiB RAM, Docker 29.10.2, Harbor 0.20.0, and about 168 GiB free, but Docker already holds about 48 GiB of images and 104 GiB of build cache. Plan for serial `--trials 1`, monitor free disk continuously, and do not prune cache/images without explicit owner approval.
+- [ ] Docker is running with enough CPU, memory, and disk. The full dev set sizes slots around 6 CPUs / 16.25 GB each; world images are large (about 17 GB). Given this Mac's disk constraints, use the remote runner. As of the v2.15 preflight it has 8 CPUs, about 16.75 GiB RAM, Docker 29.10.2, Harbor 0.20.0, and about 168 GiB free, but Docker already holds about 48 GiB of images and 104 GiB of build cache. Plan for serial `--trials 1`, run `/root/ple/ple_disk_watch.py` with an explicit free-GiB floor, and do not prune cache/images without explicit owner approval.
 - [ ] Harbor is the required version:
   ```bash
   uv tool install harbor==0.20.0 --with websockets
