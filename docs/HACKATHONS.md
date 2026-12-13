@@ -1551,3 +1551,11 @@ than only rebuild binary files. PLE-focused tests: **106 passing**. A
 git-backed v2.7 checkout was prepared on the runner at
 `/root/ple-harness-git-dd5da11` using a local git bundle (no push required),
 removing the prior copied-snapshot kit warning for future validation.
+
+Harness v2.8 (`7cf7eb4`) adds durable structured role tracing after an offline
+verifier-corpus scan showed that legacy `plan-verify.txt` files usually contain
+only hand-truncated 1,000-character role snippets. The harness now emits
+bounded `ple_trace ` JSON log events for the full planner output, deterministic
+artifact/evidence gaps, verifier verdicts, and initial/final worker summaries
+(16,000 characters per event, with explicit `truncated` metadata). A
+git-backed v2.8 checkout is prepared at `/root/ple-harness-git-7cf7eb4`.
