@@ -120,7 +120,7 @@ def box(x, y, w, h, title, lines, fill=C_PANEL, title_fill=C_TEXT,
 
 def fig1():
   b = []
-  b.append(text(550, 30, "Harness Architecture v2.13 — plan · work · verify",
+  b.append(text(550, 30, "Harness Architecture v2.14 — plan · work · verify",
                 size=17, weight="bold", anchor="middle"))
   # input -> planner -> worker -> gates -> output
   b += box(20, 70, 190, 90, "Task Input", [
@@ -142,7 +142,7 @@ def fig1():
       "missing_files + /output alias",
       "exact ZIP/XLSX contracts + package checks",
       "scratch-tree detection",
-      "criterion_id evidence coverage"], fill="#ecfdf5", title_fill=C_OK)
+      "criterion coverage + cited-file existence"], fill="#ecfdf5", title_fill=C_OK)
   b += box(540, 70, 250, 112, "Gate B — Adversarial Verifier", [
       "read-only + MCP guard",
       "3-5 doc coverage sampling",

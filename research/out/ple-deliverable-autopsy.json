@@ -1,6 +1,6 @@
 {
-  "schema_version": "ple-deliverable-autopsy-v1",
-  "generated_at": "2026-12-13T16:24:45+00:00",
+  "schema_version": "ple-deliverable-autopsy-v2",
+  "generated_at": "2026-12-13T17:19:29+00:00",
   "source_root": "research/ple-runs",
   "summary": {
     "trials_scanned": 13,
@@ -54,6 +54,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": true,
         "instruction_chars": 2599
       },
@@ -184,7 +185,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -194,7 +198,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -211,7 +218,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -221,7 +231,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -231,7 +248,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -240,7 +265,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -249,7 +281,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -260,7 +299,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -270,7 +312,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -309,6 +354,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -380,11 +428,25 @@
             "details": "lateral_schedule.xlsx/DeckZones columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -394,11 +456,32 @@
             "details": "lateral_schedule.xlsx/Piers columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -408,11 +491,39 @@
             "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -422,6 +533,20 @@
             "details": "lateral_schedule.xlsx/Drift columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
@@ -429,11 +554,25 @@
             "details": "lateral_schedule.xlsx/Convergence columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -525,7 +664,15 @@
                     ],
                     "data_rows": 12,
                     "numeric_cells": 48,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ChordSchedule",
@@ -537,7 +684,15 @@
                     ],
                     "data_rows": 12,
                     "numeric_cells": 24,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Piers",
@@ -556,7 +711,15 @@
                     ],
                     "data_rows": 73,
                     "numeric_cells": 511,
-                    "zero_numeric_cells": 14
+                    "zero_numeric_cells": 14,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ShearWalls",
@@ -568,7 +731,35 @@
                     ],
                     "data_rows": 72,
                     "numeric_cells": 144,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Diaphragm",
@@ -580,7 +771,36 @@
                     ],
                     "data_rows": 216,
                     "numeric_cells": 432,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Chords",
@@ -591,7 +811,35 @@
                     ],
                     "data_rows": 144,
                     "numeric_cells": 144,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Drift",
@@ -602,7 +850,35 @@
                     ],
                     "data_rows": 24,
                     "numeric_cells": 24,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Convergence",
@@ -615,7 +891,15 @@
                     ],
                     "data_rows": 3,
                     "numeric_cells": 12,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Cost",
@@ -627,7 +911,15 @@
                     ],
                     "data_rows": 5,
                     "numeric_cells": 13,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   }
                 ],
                 "sheet_count": 9,
@@ -777,7 +1069,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -787,7 +1082,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -804,7 +1102,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -814,7 +1115,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -824,7 +1132,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -833,7 +1149,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -842,7 +1165,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -853,7 +1183,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -863,7 +1196,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -902,6 +1238,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -973,11 +1312,25 @@
             "details": "lateral_schedule.xlsx/DeckZones columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -987,11 +1340,32 @@
             "details": "lateral_schedule.xlsx/Piers columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -1001,11 +1375,39 @@
             "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -1015,6 +1417,20 @@
             "details": "lateral_schedule.xlsx/Drift columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
@@ -1022,11 +1438,25 @@
             "details": "lateral_schedule.xlsx/Convergence columns match contract"
           },
           {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
             "domain": "surface",
             "severity": "hard",
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
           },
           {
             "domain": "surface",
@@ -1118,7 +1548,15 @@
                     ],
                     "data_rows": 12,
                     "numeric_cells": 48,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ChordSchedule",
@@ -1130,7 +1568,15 @@
                     ],
                     "data_rows": 12,
                     "numeric_cells": 24,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Piers",
@@ -1149,7 +1595,15 @@
                     ],
                     "data_rows": 73,
                     "numeric_cells": 511,
-                    "zero_numeric_cells": 4
+                    "zero_numeric_cells": 4,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ShearWalls",
@@ -1161,7 +1615,35 @@
                     ],
                     "data_rows": 72,
                     "numeric_cells": 144,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Diaphragm",
@@ -1173,7 +1655,36 @@
                     ],
                     "data_rows": 216,
                     "numeric_cells": 432,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Chords",
@@ -1184,7 +1695,35 @@
                     ],
                     "data_rows": 144,
                     "numeric_cells": 144,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Drift",
@@ -1195,7 +1734,35 @@
                     ],
                     "data_rows": 24,
                     "numeric_cells": 24,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Convergence",
@@ -1208,7 +1775,15 @@
                     ],
                     "data_rows": 3,
                     "numeric_cells": 12,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Cost",
@@ -1220,7 +1795,15 @@
                     ],
                     "data_rows": 5,
                     "numeric_cells": 15,
-                    "zero_numeric_cells": 0
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   }
                 ],
                 "sheet_count": 9,
@@ -1333,6 +1916,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": true,
         "instruction_chars": 2599
       },
@@ -1466,7 +2050,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -1476,7 +2063,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -1493,7 +2083,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -1503,7 +2096,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -1513,7 +2113,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -1522,7 +2130,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -1531,7 +2146,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -1542,7 +2164,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -1552,7 +2177,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -1591,6 +2219,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -1673,6 +2304,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": true,
         "instruction_chars": 2599
       },
@@ -2601,6 +3233,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": true,
         "instruction_chars": 2599
       },
@@ -2776,7 +3409,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -2786,7 +3422,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -2803,7 +3442,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -2813,7 +3455,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -2823,7 +3472,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -2832,7 +3489,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -2841,7 +3505,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -2852,7 +3523,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -2862,7 +3536,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -2901,6 +3578,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -2981,6 +3661,7 @@
         "single_file_path": null,
         "output_directory": false,
         "file_type_hints": [],
+        "entity_counts": {},
         "final_message_reviewed": false,
         "instruction_chars": 0
       },
@@ -3083,7 +3764,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -3093,7 +3777,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -3110,7 +3797,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -3120,7 +3810,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -3130,7 +3827,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -3139,7 +3844,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -3148,7 +3860,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -3159,7 +3878,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -3169,7 +3891,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -3208,6 +3933,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -3290,6 +4018,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": false,
         "instruction_chars": 1687
       },
@@ -4902,6 +5631,7 @@
         "file_type_hints": [
           "docx"
         ],
+        "entity_counts": {},
         "final_message_reviewed": false,
         "instruction_chars": 1687
       },
@@ -6510,7 +7240,10 @@
                   "area_sf",
                   "cost_usd"
                 ],
-                "row_granularity": "deck zone"
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
               },
               {
                 "name": "ChordSchedule",
@@ -6520,7 +7253,10 @@
                   "length_ft",
                   "cost_usd"
                 ],
-                "row_granularity": "chord and collector line"
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
               },
               {
                 "name": "Piers",
@@ -6537,7 +7273,10 @@
                   "embeds",
                   "tiedown"
                 ],
-                "row_granularity": "pier"
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
               },
               {
                 "name": "ShearWalls",
@@ -6547,7 +7286,14 @@
                   "line_load_plf",
                   "reaction_kips"
                 ],
-                "row_granularity": "wind scenario per wall line"
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Diaphragm",
@@ -6557,7 +7303,15 @@
                   "station_frac",
                   "unit_shear_plf"
                 ],
-                "row_granularity": "wind scenario, wall line and report station"
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Chords",
@@ -6566,7 +7320,14 @@
                   "chord_id",
                   "force_kips"
                 ],
-                "row_granularity": "wind scenario per chord and collector line"
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Drift",
@@ -6575,7 +7336,14 @@
                   "direction",
                   "deflection_in"
                 ],
-                "row_granularity": "wind scenario per global axis"
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
               },
               {
                 "name": "Convergence",
@@ -6586,7 +7354,10 @@
                   "max_unit_shear_plf",
                   "key_reaction_kips"
                 ],
-                "row_granularity": "mesh refinement level"
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
               },
               {
                 "name": "Cost",
@@ -6596,7 +7367,10 @@
                   "unit_cost_usd",
                   "total_usd"
                 ],
-                "row_granularity": "cost item, summing to the installed cost of the package"
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
               }
             ],
             "extraction_notes": []
@@ -6635,6 +7409,9 @@
           "pdf",
           "xlsx"
         ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
         "final_message_reviewed": false,
         "instruction_chars": 7986
       },
@@ -6715,6 +7492,13 @@
           {
             "domain": "content",
             "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
             "code": "xlsx_sheet_thin_rows",
             "status": "fail",
             "details": "lateral_schedule.xlsx/DeckZones has only 1 data row(s)"
@@ -6725,6 +7509,13 @@
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
           },
           {
             "domain": "content",
@@ -6743,6 +7534,13 @@
           {
             "domain": "content",
             "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
             "code": "xlsx_sheet_thin_rows",
             "status": "fail",
             "details": "lateral_schedule.xlsx/Piers has only 1 data row(s)"
@@ -6753,6 +7551,20 @@
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/ShearWalls has 1 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
           },
           {
             "domain": "content",
@@ -6770,6 +7582,20 @@
           },
           {
             "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/Diaphragm has 1 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
+            "domain": "content",
             "severity": "soft",
             "code": "xlsx_sheet_thin_rows",
             "status": "fail",
@@ -6784,6 +7610,20 @@
           },
           {
             "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/Chords has 1 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
+          },
+          {
+            "domain": "content",
             "severity": "soft",
             "code": "xlsx_sheet_thin_rows",
             "status": "fail",
@@ -6795,6 +7635,20 @@
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Drift columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/Drift has 1 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
           },
           {
             "domain": "content",
@@ -6813,6 +7667,13 @@
           {
             "domain": "content",
             "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
             "code": "xlsx_sheet_thin_rows",
             "status": "fail",
             "details": "lateral_schedule.xlsx/Convergence has only 1 data row(s)"
@@ -6823,6 +7684,13 @@
             "code": "xlsx_columns_exact",
             "status": "pass",
             "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
           },
           {
             "domain": "content",
@@ -6935,7 +7803,15 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 4,
-                    "zero_numeric_cells": 4
+                    "zero_numeric_cells": 4,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ChordSchedule",
@@ -6947,7 +7823,15 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 2,
-                    "zero_numeric_cells": 2
+                    "zero_numeric_cells": 2,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Piers",
@@ -6966,7 +7850,15 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 8,
-                    "zero_numeric_cells": 8
+                    "zero_numeric_cells": 8,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "ShearWalls",
@@ -6978,7 +7870,24 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 2,
-                    "zero_numeric_cells": 2
+                    "zero_numeric_cells": 2,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 1,
+                        "sample": [
+                          "a1"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Diaphragm",
@@ -6990,7 +7899,25 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 2,
-                    "zero_numeric_cells": 2
+                    "zero_numeric_cells": 2,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 1,
+                        "sample": [
+                          "a1"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Chords",
@@ -7001,7 +7928,24 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 1,
-                    "zero_numeric_cells": 1
+                    "zero_numeric_cells": 1,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 1,
+                        "sample": [
+                          "a1"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Drift",
@@ -7012,7 +7956,24 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 1,
-                    "zero_numeric_cells": 1
+                    "zero_numeric_cells": 1,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 1,
+                        "sample": [
+                          "a1"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Convergence",
@@ -7025,7 +7986,15 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 5,
-                    "zero_numeric_cells": 5
+                    "zero_numeric_cells": 5,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   },
                   {
                     "name": "Cost",
@@ -7037,7 +8006,15 @@
                     ],
                     "data_rows": 1,
                     "numeric_cells": 3,
-                    "zero_numeric_cells": 3
+                    "zero_numeric_cells": 3,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
                   }
                 ],
                 "sheet_count": 9,

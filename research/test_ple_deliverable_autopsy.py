@@ -75,10 +75,19 @@ Write **`output/submission.zip`** containing exactly these five files:
 
 **5. `design_basis.md`** — the design basis narrative, carrying the two tables the
 submittal specification defines.
+
+The score is the mean over a held-out subset of the twelve wind scenarios.
 """
 
 
-def workbook_bytes(sheets, zero_rows=False, omit_column=None):
+def workbook_bytes(
+    sheets,
+    zero_rows=False,
+    omit_column=None,
+    scenario_complete=False,
+    duplicate_shearwall_key=False,
+    blank_pier_id=False,
+):
   workbook = Workbook()
   first = True
   for name, _granularity, columns in sheets:
@@ -87,17 +96,28 @@ def workbook_bytes(sheets, zero_rows=False, omit_column=None):
     worksheet.title = name
     use_columns = [column for column in columns if column != omit_column]
     worksheet.append(use_columns)
-    row = []
-    for column in use_columns:
-      if column in {"zone_id", "chord_id", "pier_id", "scenario", "line", "direction", "item", "panel"}:
-        row.append(f"{column}-1")
-      elif column in {"tiedown"}:
-        row.append("yes")
-      elif column in {"deck_code", "section_code"}:
-        row.append("CODE-1")
-      else:
-        row.append(0 if zero_rows else 12.5)
-    worksheet.append(row)
+    row_count = 12 if scenario_complete and "scenario" in use_columns else 1
+    first_row = None
+    for row_index in range(1, row_count + 1):
+      row = []
+      for column in use_columns:
+        if column == "scenario":
+          row.append(f"W{row_index:02d}")
+        elif column == "pier_id" and blank_pier_id and name == "Piers":
+          row.append(None)
+        elif column in {"zone_id", "chord_id", "pier_id", "line", "direction", "item", "panel"}:
+          row.append(f"{column}-1")
+        elif column in {"tiedown"}:
+          row.append("yes")
+        elif column in {"deck_code", "section_code"}:
+          row.append("CODE-1")
+        else:
+          row.append(0 if zero_rows else 12.5)
+      if first_row is None:
+        first_row = list(row)
+      worksheet.append(row)
+    if duplicate_shearwall_key and name == "ShearWalls" and first_row is not None:
+      worksheet.append(first_row)
   stream = io.BytesIO()
   workbook.save(stream)
   return stream.getvalue()
@@ -167,10 +187,11 @@ def zip_bytes(members):
   return stream.getvalue()
 
 
-def valid_wind_zip(zero_rows=False, omit_column=None, missing_member=None):
+def valid_wind_zip(zero_rows=False, omit_column=None, missing_member=None, **workbook_kwargs):
   members = {
       "lateral_schedule.xlsx": workbook_bytes(
-          WIND_SHEETS, zero_rows=zero_rows, omit_column=omit_column
+          WIND_SHEETS, zero_rows=zero_rows, omit_column=omit_column,
+          **workbook_kwargs
       ),
       "diaphragm_plan.dxf": simple_dxf(),
       "constraint_register.xlsx": workbook_bytes([
@@ -213,6 +234,11 @@ class TestContractExtraction(unittest.TestCase):
     self.assertEqual(len(lateral["sheets"]), 9)
     piers = next(sheet for sheet in lateral["sheets"] if sheet["name"] == "Piers")
     self.assertIn("tiedown", piers["columns"])
+    self.assertEqual(piers["row_key_columns"], ["pier_id"])
+    shear_walls = next(sheet for sheet in lateral["sheets"] if sheet["name"] == "ShearWalls")
+    self.assertEqual(shear_walls["row_key_columns"], ["scenario", "line"])
+    self.assertEqual(shear_walls["expected_distinct_values"], {"scenario": 12})
+    self.assertEqual(contract["entity_counts"], {"wind_scenarios": 12})
     register = contract["workbook_specs"][1]
     self.assertEqual(register["sheets"][0]["name"], "Register")
     self.assertEqual(register["sheets"][0]["columns"], REGISTER_COLUMNS)
@@ -286,6 +312,70 @@ class TestArtifactAnalysis(unittest.TestCase):
       self.assertTrue(missing)
       self.assertIn("tiedown", missing[0]["details"])
       self.assertEqual(autopsy.summarize_checks(checks, "surface"), "defects")
+
+  def test_scenario_count_deficiency_is_hard_content_failure(self):
+    contract = autopsy.extract_contract(wind_instruction())
+    payload = valid_wind_zip()
+    with tempfile.TemporaryDirectory() as tmp:
+      path = Path(tmp) / "submission.zip"
+      path.write_bytes(payload)
+      checks, metrics = autopsy.analyze_zip(path, contract)
+      count_checks = codes(checks, "xlsx_distinct_value_count")
+      failures = [check for check in count_checks if check["status"] == "fail"]
+      self.assertEqual(len(failures), 4)
+      self.assertTrue(all(check["severity"] == "hard" for check in failures))
+      self.assertIn("1 distinct `scenario`", failures[0]["details"])
+      shear = next(
+          sheet for sheet in metrics["members"]["lateral_schedule.xlsx"]["xlsx"]["sheets"]
+          if sheet["name"] == "ShearWalls"
+      )
+      self.assertEqual(shear["distinct_values"]["scenario"]["count"], 1)
+
+  def test_complete_scenario_coverage_passes_distinct_count_checks(self):
+    contract = autopsy.extract_contract(wind_instruction())
+    payload = valid_wind_zip(scenario_complete=True)
+    with tempfile.TemporaryDirectory() as tmp:
+      path = Path(tmp) / "submission.zip"
+      path.write_bytes(payload)
+      checks, metrics = autopsy.analyze_zip(path, contract)
+      count_checks = codes(checks, "xlsx_distinct_value_count")
+      self.assertEqual(len(count_checks), 4)
+      self.assertTrue(all(check["status"] == "pass" for check in count_checks))
+      shear = next(
+          sheet for sheet in metrics["members"]["lateral_schedule.xlsx"]["xlsx"]["sheets"]
+          if sheet["name"] == "ShearWalls"
+      )
+      self.assertEqual(shear["distinct_values"]["scenario"]["count"], 12)
+
+  def test_duplicate_row_key_violates_one_row_per_granularity(self):
+    contract = autopsy.extract_contract(wind_instruction())
+    payload = valid_wind_zip(scenario_complete=True, duplicate_shearwall_key=True)
+    with tempfile.TemporaryDirectory() as tmp:
+      path = Path(tmp) / "submission.zip"
+      path.write_bytes(payload)
+      checks, _metrics = autopsy.analyze_zip(path, contract)
+      violations = [
+          check for check in codes(checks, "xlsx_row_key_violation")
+          if "ShearWalls" in check["details"]
+      ]
+      self.assertTrue(violations)
+      self.assertEqual(violations[0]["severity"], "hard")
+      self.assertIn("duplicate row key", violations[0]["details"])
+
+  def test_blank_row_key_violates_one_row_per_granularity(self):
+    contract = autopsy.extract_contract(wind_instruction())
+    payload = valid_wind_zip(blank_pier_id=True)
+    with tempfile.TemporaryDirectory() as tmp:
+      path = Path(tmp) / "submission.zip"
+      path.write_bytes(payload)
+      checks, _metrics = autopsy.analyze_zip(path, contract)
+      violations = [
+          check for check in codes(checks, "xlsx_row_key_violation")
+          if "Piers" in check["details"]
+      ]
+      self.assertTrue(violations)
+      self.assertEqual(violations[0]["severity"], "hard")
+      self.assertIn("blank key", violations[0]["details"])
 
   def test_zero_dominant_workbook_is_hard_content_failure_even_when_surface_valid(self):
     contract = autopsy.extract_contract(wind_instruction())

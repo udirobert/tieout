@@ -1,12 +1,13 @@
 # PLE deliverable/artifact autopsy report
 
-Generated: `2026-12-13T16:24:45+00:00` — offline scan only; no model calls.
+Generated: `2026-12-13T17:19:29+00:00` — offline scan only; no model calls.
 
 ## Scope and caveats
 
 - Surface validity is not engineering correctness. Exact zip members and schemas can pass while the engineering content is still placeholder or wrong.
 - Most legacy artifacts were not durably harvested locally; `content_unavailable` is an observability limitation, not a model defect.
 - Deterministic content flags are auditability risk signals. They can prove visible placeholder/stub patterns, but absence of a flag is not proof of correct design.
+- Row checks are emitted only when the instruction gives both a one-row-per granularity and an explicit countable entity (for example twelve wind scenarios), or when duplicate/blank row keys directly violate the stated granularity.
 - The scanner reads harvested instructions, capture metadata, manifest hashes, artifact files, and verifier outcome JSON. It does not inspect live containers or graders.
 
 ## Summary
@@ -101,6 +102,7 @@ Generated: `2026-12-13T16:24:45+00:00` — offline scan only; no model calls.
 - outcome: reward 0.0
 - failures/warnings:
   - thin_pdf_text: calculations.pdf yielded only 135 text characters
+  - xlsx_distinct_value_count: lateral_schedule.xlsx/ShearWalls has 1 distinct `scenario` value(s); the instruction states 12
   - zero_dominant_numeric_content: lateral_schedule.xlsx: 28/28 numeric cells are zero
   - template_like_cell_values: lateral_schedule.xlsx: 15 template-like cell values
   - thin_dxf_entities: diaphragm_plan.dxf contains only 6 drawable entities

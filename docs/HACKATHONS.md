@@ -17,7 +17,7 @@ made for this table.
 
 | Opportunity | State | Key evidence | Next action |
 |---|---|---|---|
-| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.13 (`5c6eb7d`, hardened at `6f0a16b`) adds exact instruction-level zip-member and workbook-schema enforcement on top of v2.11 planner-contract parsing and wrong-shape evidence-ledger rejection. `glm-5.2` fire remains the best measured open-model result at `0.3702`; v2.10 `gpt-oss` backfeed is officially `0.065574` (3/17 rubric criteria); v2.6 `gpt-oss` wind is `0.0`. Offline autopsy now covers 13 trials with 7 harvested artifacts: all surface-valid, but v2.6 wind is content-high-risk (zero-dominant workbook/thin PDF), while low-risk concrete artifacts can still be engineering-wrong. Frontier spend remains unapproved/unchanged. | Use the v2.13 positive-control harness for the next explicitly approved validation; decide whether a cents-level open-model smoke is worth it before any frontier screen; create a final git-backed checkout at the chosen submission SHA. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.14 (`df1c8b9`, docs `ed90660`) adds conservative cited-file existence validation on top of v2.13 exact zip/workbook contracts. `glm-5.2` fire remains the best measured open-model result at `0.3702`; v2.10 `gpt-oss` backfeed is officially `0.065574`; v2.6 wind is `0.0`. Autopsy v2 now checks deterministic row granularity/counts: v2.6 wind represents only 1/12 wind scenarios in scenario-indexed sheets, while older GLM wind zips represent 12/12. Official artifact/reproduction checklist is drafted, but no official 29-task artifacts or funded frontier path exist. | Decide frontier access; then use v2.14 for the next explicitly approved validation and execute the official artifact checklist. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
 | **Contextmaxxing** (SubQ Savant) | **Submitted — entry received (2026-12-12)** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Entry form submitted 2026-12-12 and confirmed; repo public; X post live. Winners announced the week of 21 Dec — record the outcome. |
 | **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
 | **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
@@ -1838,3 +1838,37 @@ numeric correctness.
 Harness-focused tests now pass **114/114**, and the full PLE-focused offline
 suite passes **168/168**. No v2.13 smoke, task run, paid endpoint, or frontier
 probe has been executed.
+
+### Harness v2.14 citation validation and row-count autopsy — 2026-12-13
+
+Harness v2.14 is committed as **`df1c8b9`**, with public documentation in
+**`ed90660`**. The new deterministic lint slice validates explicit file
+references inside pass-level source/artifact citation fields against the
+workspace index and declared deliverables. It is intentionally conservative:
+ambiguous prose without a file-like reference is ignored; zip members count as
+existing artifact evidence; bare filenames are matched conservatively; and a
+positive control covers filenames containing spaces so valid citations are not
+rejected merely because naive tokenization would split them. Harness-focused
+positive controls pass **116/116**; the full PLE-focused offline suite passes **174/174**.
+
+The offline deliverable autopsy is now schema v2. In addition to surface and
+placeholder checks, it extracts high-confidence row-identity columns from
+one-row-per granularity language, flags duplicate or blank row keys, and uses
+explicit instruction-level entity counts where available. The harvested wind
+instruction states twelve wind scenarios, so scenario-indexed worksheets are
+checked for distinct scenario coverage. This is discriminative evidence rather
+than a generic alarm: the v2.6 `gpt-oss` wind zip has only one distinct
+scenario value (`a1`) across ShearWalls, Diaphragm, Chords, and Drift, while
+the older GLM wind zips contain all twelve (`w01`-`w12`) with populated,
+unique row keys. The scanner still does not claim engineering correctness;
+it measures contract coverage and auditability only.
+
+The official artifact-generation and reproduction checklist is drafted at
+`docs/submission/ple-artifact-reproduction-checklist.md`. It records the clean
+SHA/model/judge preflight, exact `eval/run.py` provenance rules, artifact
+validation commands, manifest/tree-digest checks, final `kit check` acceptance,
+and the distinction between the artifact-producing harness SHA and the final
+submission SHA. The central unresolved submission blocker is unchanged: no
+official 29-task dev artifact set exists, and the frontier model/access decision
+is unresolved. No smoke run, task execution, paid endpoint, or frontier probe
+was used for this slice.

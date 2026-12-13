@@ -48,6 +48,9 @@ ARCHIVE_MEMBER_RE = re.compile(
 NUMBER_WORDS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+    "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14,
+    "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18,
+    "nineteen": 19, "twenty": 20,
 }
 PLACEHOLDER_WORDS_RE = re.compile(
     r"\b(?:placeholder|tbd|to be determined|dummy|lorem ipsum|not implemented)\b",
@@ -175,6 +178,81 @@ def extract_workbook_spec(member_path, block):
   return spec
 
 
+def parse_count_token(token):
+  token = str(token or "").lower()
+  if token.isdigit():
+    return int(token)
+  return NUMBER_WORDS.get(token)
+
+
+def extract_entity_counts(text):
+  counts = {}
+  wind = re.search(
+      r"(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
+      r"thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|\d+)"
+      r"\s+wind\s+scenarios",
+      text,
+      re.I,
+  )
+  if wind:
+    counts["wind_scenarios"] = parse_count_token(wind.group(1))
+  return counts
+
+
+def infer_row_key_columns(sheet):
+  """Infer auditable row-identity columns only from explicit granularity text.
+
+  This deliberately uses simple high-confidence phrases rather than trying to
+  parse arbitrary prose. Absence of a key means "not deterministically
+  auditable", not that any key shape is acceptable.
+  """
+  granularity = str(sheet.get("row_granularity") or "").lower()
+  columns = [str(column) for column in sheet.get("columns") or []]
+  lower_columns = {column.lower(): column for column in columns}
+  keys = []
+
+  def add(column):
+    if column in lower_columns and lower_columns[column] not in keys:
+      keys.append(lower_columns[column])
+
+  if "wind scenario" in granularity:
+    add("scenario")
+  if "wall line" in granularity:
+    add("line")
+  if "report station" in granularity:
+    add("station_frac")
+  if "chord" in granularity:
+    add("chord_id")
+  if "pier" in granularity:
+    add("pier_id")
+  if "deck zone" in granularity:
+    add("zone_id")
+  if "global axis" in granularity:
+    add("direction")
+  if "mesh refinement level" in granularity:
+    add("level")
+  if "cost item" in granularity:
+    add("item")
+  return keys
+
+
+def annotate_workbook_row_contracts(workbook_specs, entity_counts):
+  scenario_count = entity_counts.get("wind_scenarios")
+  for spec in workbook_specs or []:
+    for sheet in spec.get("sheets") or []:
+      key_columns = infer_row_key_columns(sheet)
+      if key_columns:
+        sheet["row_key_columns"] = key_columns
+      granularity = str(sheet.get("row_granularity") or "").lower()
+      columns = {str(column).lower() for column in sheet.get("columns") or []}
+      if (
+          scenario_count
+          and "wind scenario" in granularity
+          and "scenario" in columns
+      ):
+        sheet["expected_distinct_values"] = {"scenario": scenario_count}
+
+
 def extract_contract(instruction):
   text = instruction or ""
   archive_paths = []
@@ -213,6 +291,8 @@ def extract_contract(instruction):
       and members
       and re.search(r"containing\s+exactly", text, re.I)
   )
+  entity_counts = extract_entity_counts(text)
+  annotate_workbook_row_contracts(workbook_specs, entity_counts)
 
   single_file = None
   save_match = re.search(
@@ -272,6 +352,7 @@ def extract_contract(instruction):
       "single_file_path": single_file,
       "output_directory": output_directory,
       "file_type_hints": sorted(type_hints),
+      "entity_counts": entity_counts,
       "final_message_reviewed": bool(re.search(r"\bfinal message\b", text, re.I)),
       "instruction_chars": len(text),
   }
@@ -292,6 +373,19 @@ def header_values(row):
   while values and values[-1] == "":
     values.pop()
   return values
+
+
+def cell_key(value):
+  if value is None:
+    return ""
+  if isinstance(value, bool):
+    return str(value).lower()
+  if isinstance(value, (int, float)) and math.isfinite(value):
+    number = float(value)
+    if number.is_integer():
+      return str(int(number))
+    return str(number)
+  return compact_space(value).lower()
 
 
 def analyze_xlsx_bytes(data, filename, workbook_spec=None):
@@ -348,6 +442,9 @@ def analyze_xlsx_bytes(data, filename, workbook_spec=None):
         "zero_numeric_cells": 0,
     }
     expected = specs_by_name.get(worksheet.title)
+    header_index = {
+        str(column).strip().lower(): index for index, column in enumerate(header)
+    }
     if expected and expected.get("columns"):
       expected_columns = expected["columns"]
       missing = [column for column in expected_columns if column not in header]
@@ -367,6 +464,27 @@ def analyze_xlsx_bytes(data, filename, workbook_spec=None):
         add_check(checks, "surface", "soft", "xlsx_columns_shape", "fail",
                   f"{filename}/{worksheet.title} " + "; ".join(details))
 
+    expected_distinct = (expected or {}).get("expected_distinct_values") or {}
+    distinct_indexes = {}
+    distinct_values = {}
+    for column in expected_distinct:
+      index = header_index.get(str(column).lower())
+      if index is not None:
+        distinct_indexes[column] = index
+        distinct_values[column] = set()
+    row_key_columns = (expected or {}).get("row_key_columns") or []
+    row_key_indexes = [
+        (column, header_index.get(str(column).lower()))
+        for column in row_key_columns
+    ]
+    row_key_indexes = [
+        (column, index) for column, index in row_key_indexes if index is not None
+    ]
+    row_keys_seen = set()
+    duplicate_row_keys = []
+    duplicate_row_key_count = 0
+    blank_row_key_rows = 0
+
     for row in rows_iter:
       if row is None:
         continue
@@ -377,6 +495,30 @@ def analyze_xlsx_bytes(data, filename, workbook_spec=None):
       metrics["nonempty_data_cells"] += sum(
           1 for value in values if value not in (None, "")
       )
+      for column, index in distinct_indexes.items():
+        value = values[index] if index < len(values) else None
+        key = cell_key(value)
+        if key:
+          distinct_values[column].add(key)
+      if row_key_indexes:
+        key_values = []
+        blank_key = False
+        for _column, index in row_key_indexes:
+          value = values[index] if index < len(values) else None
+          key = cell_key(value)
+          key_values.append(key)
+          if not key:
+            blank_key = True
+        if blank_key:
+          blank_row_key_rows += 1
+        else:
+          row_key = tuple(key_values)
+          if row_key in row_keys_seen:
+            duplicate_row_key_count += 1
+            if len(duplicate_row_keys) < 5:
+              duplicate_row_keys.append("|".join(key_values))
+          else:
+            row_keys_seen.add(row_key)
       for value in values:
         if isinstance(value, bool):
           continue
@@ -393,7 +535,55 @@ def analyze_xlsx_bytes(data, filename, workbook_spec=None):
           if PLACEHOLDER_WORDS_RE.search(value):
             placeholder_text_cells += 1
     sheet_metrics["data_rows"] = data_rows
+    if distinct_values:
+      sheet_metrics["distinct_values"] = {
+          column: {
+              "count": len(values),
+              "sample": sorted(values)[:12],
+          }
+          for column, values in distinct_values.items()
+      }
+    if row_key_columns:
+      sheet_metrics["row_key"] = {
+          "columns": row_key_columns,
+          "duplicate_rows": duplicate_row_key_count,
+          "duplicate_examples": duplicate_row_keys,
+          "blank_key_rows": blank_row_key_rows,
+      }
     metrics["data_rows_total"] += data_rows
+
+    for column, expected_number in expected_distinct.items():
+      if column not in distinct_values:
+        continue
+      actual = len(distinct_values[column])
+      status = "pass" if actual == expected_number else "fail"
+      add_check(
+          checks, "content", "hard", "xlsx_distinct_value_count", status,
+          f"{filename}/{worksheet.title} has {actual} distinct `{column}` value(s); "
+          f"the instruction states {expected_number}",
+      )
+
+    if row_key_columns and row_key_indexes:
+      if duplicate_row_key_count or blank_row_key_rows:
+        detail_bits = []
+        if duplicate_row_key_count:
+          detail_bits.append(
+              f"{duplicate_row_key_count} duplicate row key(s) "
+              f"{duplicate_row_keys}"
+          )
+        if blank_row_key_rows:
+          detail_bits.append(f"{blank_row_key_rows} row(s) with blank key values")
+        add_check(
+            checks, "content", "hard", "xlsx_row_key_violation", "fail",
+            f"{filename}/{worksheet.title} violates one-row-per-granularity: "
+            + "; ".join(detail_bits),
+        )
+      elif data_rows:
+        add_check(
+            checks, "content", "soft", "xlsx_row_key_unique", "pass",
+            f"{filename}/{worksheet.title} row keys {row_key_columns} are populated and unique",
+        )
+
     metrics["sheets"].append(sheet_metrics)
 
     if expected and data_rows <= 1:
@@ -913,6 +1103,7 @@ def render_markdown(corpus):
       "- Surface validity is not engineering correctness. Exact zip members and schemas can pass while the engineering content is still placeholder or wrong.",
       "- Most legacy artifacts were not durably harvested locally; `content_unavailable` is an observability limitation, not a model defect.",
       "- Deterministic content flags are auditability risk signals. They can prove visible placeholder/stub patterns, but absence of a flag is not proof of correct design.",
+      "- Row checks are emitted only when the instruction gives both a one-row-per granularity and an explicit countable entity (for example twelve wind scenarios), or when duplicate/blank row keys directly violate the stated granularity.",
       "- The scanner reads harvested instructions, capture metadata, manifest hashes, artifact files, and verifier outcome JSON. It does not inspect live containers or graders.",
       "",
       "## Summary",
@@ -1005,7 +1196,7 @@ def render_markdown(corpus):
 def build_corpus(root=DEFAULT_RUNS):
   trials = scan(root)
   return {
-      "schema_version": "ple-deliverable-autopsy-v1",
+      "schema_version": "ple-deliverable-autopsy-v2",
       "generated_at": utcnow(),
       "source_root": portable_path(root),
       "summary": corpus_summary(trials),
