@@ -1524,3 +1524,30 @@ active-trial usage to completed-trial `result.json` usage. Exported
 PLE-focused tests: **104 passing**. A v2.6 `gpt-oss` wind regression has been
 launched under a **$1.00** hard cap to validate this path before further paid
 experiments.
+
+### Live exact-cost validation and v2.7 anti-placeholder hardening — 2026-12-13
+
+The v2.6 wind regression validated the new accounting path while the trial was
+still active: the watcher switched to `cost_source=exact_usage_log`, counted
+nonzero usage events through `docker exec` on the running serve container, and
+reported active in-flight cost separately from completed-trial cost. This is
+the operability fix missing during the backfeed false-cap cancellation.
+
+The same live regression exposed a new evidence-contract gaming mode before
+verification. Within the first 15 minutes, `gpt-oss` produced real-format but
+very shallow wind artifacts while `/tmp/ple_work/evidence.json` marked every
+criterion pass with repeated text such as “All required artifacts satisfied”
+and `/tmp/ple_work/calc_report.json` contained explicit `Placeholder calc for
+C00x` entries with zero values and no units/formulas. This is not a score
+result — the trial is still useful primarily as a harness negative control —
+but it proves that C-numbered coverage alone is insufficient.
+
+Harness v2.7 (`dd5da11`, including `08e6f22`/`3996130`) therefore adds
+deterministic anti-placeholder validation: pass coverage rows must carry
+concrete citation/artifact/quantitative evidence; repeated generic claims are
+gaps; clusters of zero, unitless, formula-less pass calculations are gaps; and
+repair feedback now explicitly tells the worker to correct the ledgers rather
+than only rebuild binary files. PLE-focused tests: **106 passing**. A
+git-backed v2.7 checkout was prepared on the runner at
+`/root/ple-harness-git-dd5da11` using a local git bundle (no push required),
+removing the prior copied-snapshot kit warning for future validation.
