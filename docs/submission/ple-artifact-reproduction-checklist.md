@@ -4,10 +4,10 @@ This checklist is for the one official 29-task dev-set artifact set that can be 
 
 ## 1. Non-negotiable provenance rules
 
-- The committed `artifacts/` must be exported by `eval/run.py` from the submitted harness, using the exact `model_api` declared in `submission.yaml`.
+- The committed `artifacts/` must be exported by `eval/run.py` from the submitted harness. The current Kaggle Evaluation page explicitly allows local artifact generation with a self-hosted open-weight model or personal LLM subscription/API key, and allows switching `model_api` to the target sponsored model before the final commit; document the actual generation model and judge in the writeup.
 - Do not create, edit, or repair files inside `artifacts/` by hand.
-- Do not generate any part of the official artifacts with another harness or another model.
-- Re-running individual dev tasks is allowed, but only through `eval/run.py --tasks ...` using the same harness/model contract and allowing the official exporter to update those task folders.
+- Do not generate any part of the official artifacts with another harness. Do not misrepresent the actual generation model in the writeup or reproduction record; the Kaggle allowance is transparency, not license to disguise one model as another.
+- Re-running individual dev tasks is allowed, but only through `eval/run.py --tasks ...` and allowing the official exporter to update those task folders. Staff clarified that artifacts may span successive versions of the same harness if documented; keeping one harness/model contract remains the safer default, but mixed versions are not automatic disqualifiers.
 - Do not use a `--url` debugging run for submitted artifacts: it does not record the harness digest correctly.
 - The harness must never read `artifacts/` at build or runtime.
 - The submitted repository must contain no API keys, `.env` files, local absolute paths, test-task prompts/files, or machine-specific credentials.
@@ -42,17 +42,17 @@ From `/Users/udingethe/Dev/ple`:
   uv tool install harbor==0.20.0 --with websockets
   ```
 - [ ] Hugging Face dataset access is accepted and `HF_TOKEN` is available outside the harness repo.
-- [ ] Google Cloud access is configured before starting the sponsored-model proxy:
+- [ ] If any of the three Collabora-dependent task images hit the known keyring redirect/HTTP 500 failure, apply only the staff-approved one-word local workaround (`www.collaboraoffice.com` in the keyring URL) and document it in the writeup; do not otherwise edit task environments.
+- [ ] Model access is configured for the deliberate artifact-generation path. A frontier-matched proxy remains preferable when funded:
   ```bash
   gcloud auth application-default login
   export VERTEXAI_PROJECT=<your-gcp-project>
   export MODEL_PROXY_KEY=$(openssl rand -hex 24)
   kit/model_proxy/start.sh
   ```
-- [ ] `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in an env file outside the harness repository, for example `/Users/udingethe/Dev/ple/local.env`.
-- [ ] The judge configuration is deliberate and recorded:
-  - preferred: leaderboard-like Claude Opus 5.5 through `MODEL_PROXY_URL`;
-  - otherwise exact `JUDGE_BASE_URL`, `JUDGE_API_KEY`, and `JUDGE_MODEL` must be documented as a local approximation.
+  However, the current Kaggle Evaluation page does **not** require Google Cloud/Vertex billing for local dev artifact generation. A self-hosted open-weight model or personal API model is allowed if the actual model is documented. The existing remote combined proxy (`gpt-oss-120b` via Baseten and `glm-5.2` via Nebius) is therefore a valid low-cost artifact-generation path, even though it is not evidence of frontier target-model behavior.
+- [ ] `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in an env file outside the harness repository, for example `/Users/udingethe/Dev/ple/local.env` or the remote runner's `/root/.ple-env-gptjudge`.
+- [ ] The judge configuration is deliberate and recorded. Paid frontier judge calls are not required for local dev artifact generation; an open/local judge such as `gpt-oss-120b` is acceptable when documented. Organizers re-score committed artifacts with the official judge. If a frontier judge is used, record that too.
 - [ ] Secrets live only in the env file outside the submission repo.
 - [ ] No prior unfinished `.plebench-` export directories or stale containers are interfering with the run.
 
@@ -82,8 +82,8 @@ Run completion acceptance criteria:
 - [ ] Every one of the 29 dev tasks has a measurement status; investigate any `unmeasured` task before accepting the run.
 - [ ] `artifacts/manifest.json` exists.
 - [ ] `manifest.harness.dirty` is false.
-- [ ] The manifest harness file blob IDs match the harness files being submitted.
-- [ ] The manifest `model_api` exactly matches `submission.yaml`.
+- [ ] The manifest harness file blob IDs are understood and documented. Exact blob equality is preferred for a fresh coherent run, but staff clarified that mixed successive harness versions are acceptable when documented.
+- [ ] The manifest `model_api` and the run-time `submission.yaml` exactly match the actual artifact-generation model. If `submission.yaml` is later switched to the Stage-2 target model under the Kaggle allowance, record both values explicitly; do not silently rewrite the manifest or artifacts.
 - [ ] The run used the intended judge configuration.
 
 ## 5. Validate artifacts before committing them
@@ -98,7 +98,7 @@ uv run python eval/run.py --artifacts ../ple-harness --env-file local.env
 Acceptance criteria:
 
 - [ ] `kit artifacts` has zero refusals.
-- [ ] No actionable warnings remain unexplained. Missing task folders, manifest mismatches, raw Harbor trial folders, misplaced files, symlinks, Git LFS pointers, oversized files, or case-colliding paths must be resolved through valid reruns/exports, not manual artifact edits.
+- [ ] No actionable warnings remain unexplained. Staff clarified that `harness.tree = null` and documented model/harness-version provenance mismatches are warnings rather than automatic failures; missing task folders, raw Harbor trial folders, misplaced files, symlinks, Git LFS pointers, oversized files, or case-colliding paths must still be resolved through valid reruns/exports, not manual artifact edits.
 - [ ] All 29 task folders are present and named exactly as in `eval/dev_set.yaml`.
 - [ ] `eval/run.py --artifacts` completes and no artifact is unusable.
 - [ ] Regraded scores are recorded. Small LLM-judge variance is expected; large discrepancies require investigation.
@@ -140,7 +140,8 @@ Copy this table into the campaign log when the official run exists:
 | Final submission commit SHA | `TBD` |
 | Artifact-producing harness commit SHA | `TBD` |
 | Harness tree digest in manifest | `TBD` |
-| `model_api` | `TBD` |
+| Artifact-generation `model_api` / actual upstream | `TBD` |
+| Final Stage-2 target `model_api` | `TBD` |
 | Judge model/endpoint class | `TBD` |
 | Dev dataset commit in `results.json` | `TBD` |
 | Official run directory | `TBD` |
@@ -158,4 +159,4 @@ Copy this table into the campaign log when the official run exists:
 
 ## 8. Current blocker state
 
-As of Harness v2.14, no official 29-task artifact set exists. The immediate missing decisions are frontier access/model selection and explicit approval for the paid official run. Positive-control tests and offline autopsies are not substitutes for these artifacts.
+As of Harness v2.15, no official 29-task artifact set exists. Frontier access is still needed for target-model validation and cost/score evidence, but it is **not** a hard prerequisite for valid local dev artifacts under the current Kaggle Evaluation rules. The immediate missing decisions are: artifact-generation model (likely low-cost `gpt-oss-120b` unless a better funded open route is chosen), target Stage-2 `model_api`, exact budget cap, whether to use a coherent fresh run or documented mixed-version reruns, and explicit approval for the paid run. Positive-control tests and offline autopsies are not substitutes for these artifacts.

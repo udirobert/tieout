@@ -1968,8 +1968,9 @@ Zero-spend access audit:
 
 Remote runner preflight, still without generation:
 
-- Harness v2.14 **`ed90660`** is now staged read-only at
-  `/root/ple-harness-git-ed90660` (clean checkout, expected `serve.py` hash).
+- Harness v2.15 **`b963253`** is now staged read-only at
+  `/root/ple-harness-git-b963253` (clean checkout, expected `serve.py` hash);
+  v2.14 `ed90660` is also present as an intermediate snapshot.
 - Docker 29.10.2, Harbor 0.20.0, and uv 0.13.14 are present; 168 GiB is free
   on the runner root filesystem. Existing task images already consume substantial
   space, so a full dev-set run may still require large image downloads and must
@@ -1980,9 +1981,10 @@ Remote runner preflight, still without generation:
 - The systemd LiteLLM proxy is active from `/root/ple/kit/model_proxy` using
   `config.combined.yaml`; it serves only `gpt-oss-120b`/`glm-5.2` aliases through
   Baseten/Nebius, not frontier models. `/health/liveliness` is live; `/v1/models`
-  returns a proxy-side 500 and needs non-generating inspection before relying on
-  catalog endpoints. The existing provider-agnostic `ple_budget_watch.py` can
-  enforce a hard dollar cap from exact Harness v2.6+ usage frames.
+  initially returned 500 only when the env file was sourced without exporting
+  `MODEL_PROXY_KEY`; with the key exported it returns exactly the four open-model
+  aliases. The existing provider-agnostic `ple_budget_watch.py` can enforce a
+  hard dollar cap from exact Harness v2.6+ usage frames.
 
 No model call, judge call, smoke test, task execution, or paid endpoint was used
 for this audit.
@@ -2029,3 +2031,38 @@ frontier probe was used. v2.14/v2.15 remain unmeasured on a real task; the next
 paid decision is whether one final cheap `gpt-oss` wind control is justified to
 validate the combined v2.14+v2.15 control plane end-to-end before frontier or
 full-dev spend.
+
+### Official staff clarification: artifact provenance is not the frontier bottleneck — 2026-12-13
+
+The authenticated Kaggle discussion API confirms several decisive staff
+clarifications beyond the static Evaluation page:
+
+- In discussion `#761330`, staff explicitly accepted generating dev
+  `artifacts/` with a cheaper/local model and then switching
+  `submission.yaml` to a different sponsored `google-cloud/<id>` target before
+  committing. The manifest warning from that switch does not disqualify the
+  entry. The writeup must document the artifact-generation model, judge setup,
+  and Stage-2 target model; the harness must support the target model's API
+  format cleanly because organizers will not troubleshoot compatibility breaks
+  introduced by the switch.
+- In discussion `#766276`, staff stated that teams are not penalized for
+  mismatch between locally generated artifacts and the official host run as
+  long as provenance is explained. The final score comes from the host team's
+  Stage-2 execution/regeneration path, not from treating local artifact quality
+  as the hidden-test result.
+- In the later `#761330` follow-up, staff also accepted artifacts exported
+  across successive versions of the same harness if the writeup documents which
+  harness version/model produced each set. `harness.tree = null` in an exported
+  manifest is only a `kit artifacts` warning, not a failure, provided the final
+  submission repository itself is a clean Git repository.
+- Staff approved the one-word local Collabora `www.` keyring workaround for the
+  three currently broken dev-task image builds while the host team updates the
+  task environments.
+
+Strategic consequence: expensive frontier artifact generation is officially
+unnecessary, and even exact one-shot artifact provenance across all 29 tasks is
+not required. The critical path is now (1) task-capable harness behavior, (2)
+target-model API compatibility and Pareto choice, (3) a complete/documented
+29-task artifact set generated through `eval/run.py`, and (4) the writeup.
+Frontier validation is still useful for target selection, but it is no longer a
+hard prerequisite for Stage-1 eligibility or artifact validity.
