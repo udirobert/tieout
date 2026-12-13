@@ -1924,6 +1924,45 @@ class TestPerModelPricing(unittest.TestCase):
         probe.default_cache_read_multiplier("google-cloud/gpt-oss-120b"), None
     )
 
+  def test_stage2_price_table_covers_official_models(self):
+    self.assertEqual(len(probe.OFFICIAL_STAGE2_PRICES), 11)
+    self.assertEqual(
+        probe.OFFICIAL_STAGE2_PRICES["google-cloud/gemini-4-hydrogen"],
+        {"input": 1.50, "output": 7.50, "cached_input": 0.075},
+    )
+    self.assertIsNone(
+        probe.OFFICIAL_STAGE2_PRICES["google-cloud/gpt-oss-120b"]["cached_input"]
+    )
+
+  def test_stage2_projection_uses_cache_rate_when_available(self):
+    hydrogen = probe.OFFICIAL_STAGE2_PRICES["google-cloud/gemini-4-hydrogen"]
+    self.assertAlmostEqual(
+        probe.official_stage2_cost(1_000_000, 900_000, 100_000, hydrogen),
+        0.9675,
+    )
+    gptoss = probe.OFFICIAL_STAGE2_PRICES["google-cloud/gpt-oss-120b"]
+    self.assertAlmostEqual(
+        probe.official_stage2_cost(1_000_000, 900_000, 100_000, gptoss),
+        0.126,
+    )
+
+  def test_scan_includes_stage2_projection_for_every_official_model(self):
+    rec = probe.scan(RUNS / "gptoss-v2.13-wind-control", None, None)
+    task = rec["tasks"][0]
+    projections = task["stage2_cost_projection_usd"]
+    self.assertEqual(len(projections), 11)
+    self.assertIn("google-cloud/gemini-4-hydrogen", projections)
+    self.assertIn("organizer-fixed", rec["stage2_cost_projection_meta"]["source"])
+    tokens = task["tokens"]
+    expected_gptoss = round(
+        tokens["input"] * 0.09 / 1_000_000
+        + tokens["output"] * 0.36 / 1_000_000,
+        6,
+    )
+    self.assertAlmostEqual(
+        projections["google-cloud/gpt-oss-120b"], expected_gptoss
+    )
+
   def test_scan_uses_defaults_when_cli_omitted(self):
     gptoss = probe.scan(
         RUNS / "gptoss-budgeted-canary", None, None

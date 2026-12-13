@@ -22,6 +22,34 @@ def money(tokens, price_per_million):
   return round(tokens * price_per_million / 1_000_000, 6)
 
 
+def official_stage2_cost(input_tokens, cached_tokens, output_tokens, prices):
+  """Projects aggregate task tokens onto one organizer-fixed Stage-2 price.
+
+  `input_tokens` is the provider-reported total prompt/input count, which
+  includes cached input. Models whose official table marks cached input as N/A
+  are conservatively billed for all input at the uncached rate.
+  """
+  cached = max(0, min(cached_tokens, input_tokens))
+  uncached = max(0, input_tokens - cached)
+  cached_price = prices.get("cached_input")
+  input_cost = uncached * prices["input"] / 1_000_000
+  if cached_price is None:
+    input_cost += cached * prices["input"] / 1_000_000
+  else:
+    input_cost += cached * cached_price / 1_000_000
+  return round(input_cost + output_tokens * prices["output"] / 1_000_000, 6)
+
+
+def stage2_cost_projections(input_tokens, cached_tokens, output_tokens):
+  """Projects one token footprint across every official Stage-2 model."""
+  return {
+      model: official_stage2_cost(
+          input_tokens, cached_tokens, output_tokens, prices
+      )
+      for model, prices in OFFICIAL_STAGE2_PRICES.items()
+  }
+
+
 EVENT_KEYS = (
     "verifier_empty",
     "deliverable_missing_events",
@@ -32,6 +60,85 @@ EVENT_KEYS = (
     "compaction_events",
     "mcp_blocked_events",
 )
+
+
+# Organizer-fixed Stage-2 prices, USD per 1M tokens. Source: official Kaggle
+# discussion #761530 (2026-11-24), which says these prices remain fixed for the
+# competition even if promotional pricing changes. `cached_input=None` means
+# the table says cached input is not applicable; conservatively bill all input
+# at the uncached input rate.
+OFFICIAL_STAGE2_PRICES = {
+    "google-cloud/gemini-4-carbon": {
+        "input": 4.00,
+        "output": 20.00,
+        "cached_input": 0.20,
+    },
+    "google-cloud/gemini-4-neon": {
+        "input": 3.00,
+        "output": 15.00,
+        "cached_input": 0.15,
+    },
+    "google-cloud/gemini-4-hydrogen": {
+        "input": 1.50,
+        "output": 7.50,
+        "cached_input": 0.075,
+    },
+    "google-cloud/gemini-4-argon": {
+        "input": 4.00,
+        "output": 20.00,
+        "cached_input": 0.20,
+    },
+    "google-cloud/gemini-3.8-flash": {
+        "input": 1.50,
+        "output": 7.50,
+        "cached_input": 0.15,
+    },
+    "google-cloud/gemini-3.1-pro-preview": {
+        "input": 2.00,
+        "output": 12.00,
+        "cached_input": 0.20,
+    },
+    "google-cloud/gemma-4-26b": {
+        "input": 0.15,
+        "output": 0.60,
+        "cached_input": 0.015,
+    },
+    "google-cloud/claude-opus-5-5": {
+        "input": 4.00,
+        "output": 20.00,
+        "cached_input": 0.20,
+    },
+    "google-cloud/gpt-oss-120b": {
+        "input": 0.09,
+        "output": 0.36,
+        "cached_input": None,
+    },
+    "google-cloud/glm-5.2": {
+        "input": 1.40,
+        "output": 4.40,
+        "cached_input": 0.14,
+    },
+    "google-cloud/llama-4-maverick": {
+        "input": 0.35,
+        "output": 1.15,
+        "cached_input": None,
+    },
+}
+
+STAGE2_COST_PROJECTION_META = {
+    "source": "organizer-fixed pricing table in Kaggle discussion #761530",
+    "method": (
+        "total input tokens include cached input; cost is uncached input at "
+        "the input rate plus cached input at the cached-input rate plus output "
+        "at the output rate. Models marked N/A for cached input are billed "
+        "conservatively at the full input rate for every input token."
+    ),
+    "gemini_pro_tier_note": (
+        "gemini-3.1-pro-preview uses the <=200k base tier because the ledger "
+        "aggregates tokens across calls and cannot reconstruct per-call tier "
+        "crossing; Harness v2 proactive compaction makes >200k calls unlikely."
+    ),
+}
 
 
 def log_events(*paths):
@@ -166,6 +273,9 @@ def task_record(
           "input_if_no_cache_discount": money(input_tokens, input_price),
           "output_list_price": money(output_tokens, output_price),
       },
+      "stage2_cost_projection_usd": stage2_cost_projections(
+          input_tokens, cached_tokens, output_tokens
+      ),
       "judge": {
           "model": grade.get("judge_model"),
           "method": grade.get("grading_method"),
@@ -280,6 +390,7 @@ def scan(run_dir, input_price, output_price):
       "score": results.get("score"),
       "complete": results.get("complete"),
       "tasks_revision": results.get("tasks_revision"),
+      "stage2_cost_projection_meta": STAGE2_COST_PROJECTION_META,
       "tasks": [
           task_record(
               run_dir, task, input_price, output_price, cache_read_multiplier

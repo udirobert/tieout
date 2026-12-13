@@ -6,6 +6,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-truthfulness-canary3",
     "score": 0.069712,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -43,6 +48,19 @@
         "reward": 0.139423,
         "score": 0.139423,
         "seconds": 3021,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 5.232716,
+          "google-cloud/gemini-3.1-pro-preview": 3.4335,
+          "google-cloud/gemini-3.8-flash": 2.311361,
+          "google-cloud/gemini-4-argon": 5.232716,
+          "google-cloud/gemini-4-carbon": 5.232716,
+          "google-cloud/gemini-4-hydrogen": 1.962268,
+          "google-cloud/gemini-4-neon": 3.924537,
+          "google-cloud/gemma-4-26b": 0.20476,
+          "google-cloud/glm-5.2": 1.700078,
+          "google-cloud/gpt-oss-120b": 0.499875,
+          "google-cloud/llama-4-maverick": 1.899998
+        },
         "status": "ok",
         "task_id": "fire-test-validation-memo",
         "tokens": {
@@ -89,6 +107,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -110,6 +141,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-budgeted-canary",
     "score": 0.009615,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -147,6 +183,19 @@
         "reward": 0.019231,
         "score": 0.019231,
         "seconds": 1584,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 2.147754,
+          "google-cloud/gemini-3.1-pro-preview": 1.457694,
+          "google-cloud/gemini-3.8-flash": 0.993318,
+          "google-cloud/gemini-4-argon": 2.147754,
+          "google-cloud/gemini-4-carbon": 2.147754,
+          "google-cloud/gemini-4-hydrogen": 0.805408,
+          "google-cloud/gemini-4-neon": 1.610816,
+          "google-cloud/gemma-4-26b": 0.089337,
+          "google-cloud/glm-5.2": 0.753846,
+          "google-cloud/gpt-oss-120b": 0.256545,
+          "google-cloud/llama-4-maverick": 0.981017
+        },
         "status": "ok",
         "task_id": "fire-test-validation-memo",
         "tokens": {
@@ -214,6 +263,19 @@
         "reward": 0.0,
         "score": 0.0,
         "seconds": 1503,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 3.575089,
+          "google-cloud/gemini-3.1-pro-preview": 2.261007,
+          "google-cloud/gemini-3.8-flash": 1.507847,
+          "google-cloud/gemini-4-argon": 3.575089,
+          "google-cloud/gemini-4-carbon": 3.575089,
+          "google-cloud/gemini-4-hydrogen": 1.340658,
+          "google-cloud/gemini-4-neon": 2.681317,
+          "google-cloud/gemma-4-26b": 0.131994,
+          "google-cloud/glm-5.2": 1.081617,
+          "google-cloud/gpt-oss-120b": 0.25976,
+          "google-cloud/llama-4-maverick": 0.978861
+        },
         "status": "ok",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -235,6 +297,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-v2-t0",
     "score": 0.065705,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -272,6 +339,19 @@
         "reward": 0.197115,
         "score": 0.197115,
         "seconds": 1573,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 4.38187,
+          "google-cloud/gemini-3.1-pro-preview": 2.5957,
+          "google-cloud/gemini-3.8-flash": 1.798995,
+          "google-cloud/gemini-4-argon": 4.38187,
+          "google-cloud/gemini-4-carbon": 4.38187,
+          "google-cloud/gemini-4-hydrogen": 1.643201,
+          "google-cloud/gemini-4-neon": 3.286402,
+          "google-cloud/gemma-4-26b": 0.165121,
+          "google-cloud/glm-5.2": 1.42291,
+          "google-cloud/gpt-oss-120b": 0.26733,
+          "google-cloud/llama-4-maverick": 1.014987
+        },
         "status": "ok",
         "task_id": "fire-test-validation-memo",
         "tokens": {
@@ -339,6 +419,19 @@
         "reward": 0.0,
         "score": 0.0,
         "seconds": 1280,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 2.806642,
+          "google-cloud/gemini-3.1-pro-preview": 1.776022,
+          "google-cloud/gemini-3.8-flash": 1.199104,
+          "google-cloud/gemini-4-argon": 2.806642,
+          "google-cloud/gemini-4-carbon": 2.806642,
+          "google-cloud/gemini-4-hydrogen": 1.052491,
+          "google-cloud/gemini-4-neon": 2.104981,
+          "google-cloud/gemma-4-26b": 0.106619,
+          "google-cloud/glm-5.2": 0.888783,
+          "google-cloud/gpt-oss-120b": 0.222314,
+          "google-cloud/llama-4-maverick": 0.842403
+        },
         "status": "ok",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -385,6 +478,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "its image did not build: TOKEN\" ]; then git config --global url.\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\".insteadOf \"https://github.com/\"; fi \\\n 238 | >>>  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh ) \\\n 239 | >>>  && rm -f ~/.gitconfig\n 240 |     \n--------------------\nERROR: failed to build: failed to solve: process \"/bin/sh -c export UV_GITHUB_TOKEN=$(cat /run/secrets/github_token 2>/dev/null) && if [ -n \\\"$UV_GITHUB_TOKEN\\\" ]; then git config --global url.\\\"https://x-access-token:${UV_GITHUB_TOKEN}@github.com/\\\".insteadOf \\\"https://github.com/\\\"; fi  && ( cd /app/tools/mcp_servers/nextcloud_browser && export NEXTCLOUD_VERSION=31.0.10 && bash scripts/install.sh )  && rm -f ~/.gitconfig\" did not complete successfully: exit code: 8\n; rerun to build it again",
         "task_id": "backfeed-energization-reply",
         "tokens": {
@@ -406,6 +512,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-v2.1-t05b",
     "score": 0.0,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -464,6 +575,19 @@
         "reward": 0.0,
         "score": 0.0,
         "seconds": 672,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 1.675054,
+          "google-cloud/gemini-3.1-pro-preview": 1.046326,
+          "google-cloud/gemini-3.8-flash": 0.705975,
+          "google-cloud/gemini-4-argon": 1.675054,
+          "google-cloud/gemini-4-carbon": 1.675054,
+          "google-cloud/gemini-4-hydrogen": 0.628145,
+          "google-cloud/gemini-4-neon": 1.25629,
+          "google-cloud/gemma-4-26b": 0.062721,
+          "google-cloud/glm-5.2": 0.522376,
+          "google-cloud/gpt-oss-120b": 0.121688,
+          "google-cloud/llama-4-maverick": 0.460104
+        },
         "status": "ok",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -510,6 +634,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "engineers-estimate-check",
         "tokens": {
@@ -531,6 +668,11 @@
     "model": "google-cloud/glm-5.2",
     "run_dir": "research/ple-runs/glm-v2.2-t1",
     "score": 0.074038,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -568,6 +710,19 @@
         "reward": 0.370192,
         "score": 0.370192,
         "seconds": 2941,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 18.026954,
+          "google-cloud/gemini-3.1-pro-preview": 11.081384,
+          "google-cloud/gemini-3.8-flash": 7.718226,
+          "google-cloud/gemini-4-argon": 18.026954,
+          "google-cloud/gemini-4-carbon": 18.026954,
+          "google-cloud/gemini-4-hydrogen": 6.760108,
+          "google-cloud/gemini-4-neon": 13.520216,
+          "google-cloud/gemma-4-26b": 0.712541,
+          "google-cloud/glm-5.2": 6.176137,
+          "google-cloud/gpt-oss-120b": 1.462293,
+          "google-cloud/llama-4-maverick": 5.587892
+        },
         "status": "ok",
         "task_id": "fire-test-validation-memo",
         "tokens": {
@@ -614,6 +769,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -660,6 +828,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "data-hall-device-takeoff",
         "tokens": {
@@ -706,6 +887,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "mv-conveyance-study",
         "tokens": {
@@ -752,6 +946,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "engineers-estimate-check",
         "tokens": {
@@ -773,6 +980,11 @@
     "model": "google-cloud/glm-5.2",
     "run_dir": "research/ple-runs/glm-v2.3-t1b",
     "score": 0.0,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -831,6 +1043,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": 2779,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 16.773768,
+          "google-cloud/gemini-3.1-pro-preview": 11.2559,
+          "google-cloud/gemini-3.8-flash": 7.821675,
+          "google-cloud/gemini-4-argon": 16.773768,
+          "google-cloud/gemini-4-carbon": 16.773768,
+          "google-cloud/gemini-4-hydrogen": 6.290163,
+          "google-cloud/gemini-4-neon": 12.580326,
+          "google-cloud/gemma-4-26b": 0.720142,
+          "google-cloud/glm-5.2": 6.22513,
+          "google-cloud/gpt-oss-120b": 2.086118,
+          "google-cloud/llama-4-maverick": 8.009308
+        },
         "status": "evaluator: CancelledError",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -877,6 +1102,19 @@
         "reward": null,
         "score": 0.0,
         "seconds": null,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 0.0,
+          "google-cloud/gemini-3.1-pro-preview": 0.0,
+          "google-cloud/gemini-3.8-flash": 0.0,
+          "google-cloud/gemini-4-argon": 0.0,
+          "google-cloud/gemini-4-carbon": 0.0,
+          "google-cloud/gemini-4-hydrogen": 0.0,
+          "google-cloud/gemini-4-neon": 0.0,
+          "google-cloud/gemma-4-26b": 0.0,
+          "google-cloud/glm-5.2": 0.0,
+          "google-cloud/gpt-oss-120b": 0.0,
+          "google-cloud/llama-4-maverick": 0.0
+        },
         "status": "not run",
         "task_id": "engineers-estimate-check",
         "tokens": {
@@ -898,6 +1136,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-v2.6-wind-regression",
     "score": 0.0,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -956,6 +1199,19 @@
         "reward": 0.0,
         "score": 0.0,
         "seconds": 2776,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 3.129645,
+          "google-cloud/gemini-3.1-pro-preview": 2.056915,
+          "google-cloud/gemini-3.8-flash": 1.406446,
+          "google-cloud/gemini-4-argon": 3.129645,
+          "google-cloud/gemini-4-carbon": 3.129645,
+          "google-cloud/gemini-4-hydrogen": 1.173617,
+          "google-cloud/gemini-4-neon": 2.347234,
+          "google-cloud/gemma-4-26b": 0.127021,
+          "google-cloud/glm-5.2": 1.076532,
+          "google-cloud/gpt-oss-120b": 0.327667,
+          "google-cloud/llama-4-maverick": 1.251555
+        },
         "status": "ok",
         "task_id": "wind-diaphragm-shear",
         "tokens": {
@@ -977,6 +1233,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-v2.10-backfeed-retry",
     "score": 0.065574,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -1014,6 +1275,19 @@
         "reward": 0.065574,
         "score": 0.065574,
         "seconds": 3375,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 3.603754,
+          "google-cloud/gemini-3.1-pro-preview": 2.494294,
+          "google-cloud/gemini-3.8-flash": 1.752846,
+          "google-cloud/gemini-4-argon": 3.603754,
+          "google-cloud/gemini-4-carbon": 3.603754,
+          "google-cloud/gemini-4-hydrogen": 1.351408,
+          "google-cloud/gemini-4-neon": 2.702816,
+          "google-cloud/gemma-4-26b": 0.163497,
+          "google-cloud/glm-5.2": 1.431674,
+          "google-cloud/gpt-oss-120b": 0.531652,
+          "google-cloud/llama-4-maverick": 2.047889
+        },
         "status": "ok",
         "task_id": "backfeed-energization-reply",
         "tokens": {
@@ -1035,6 +1309,11 @@
     "model": "google-cloud/gpt-oss-120b",
     "run_dir": "research/ple-runs/gptoss-v2.13-wind-control",
     "score": 0.0,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
     "submission": "plan-verify",
     "tasks": [
       {
@@ -1093,6 +1372,19 @@
         "reward": 0.0,
         "score": 0.0,
         "seconds": 1133,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 2.359105,
+          "google-cloud/gemini-3.1-pro-preview": 1.493549,
+          "google-cloud/gemini-3.8-flash": 1.014425,
+          "google-cloud/gemini-4-argon": 2.359105,
+          "google-cloud/gemini-4-carbon": 2.359105,
+          "google-cloud/gemini-4-hydrogen": 0.884664,
+          "google-cloud/gemini-4-neon": 1.769329,
+          "google-cloud/gemma-4-26b": 0.090869,
+          "google-cloud/glm-5.2": 0.76352,
+          "google-cloud/gpt-oss-120b": 0.194663,
+          "google-cloud/llama-4-maverick": 0.7394
+        },
         "status": "ok",
         "task_id": "wind-diaphragm-shear",
         "tokens": {

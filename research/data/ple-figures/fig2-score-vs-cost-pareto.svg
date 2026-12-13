@@ -32,7 +32,7 @@
 <text x='70.0' y='130.7' font-size='10' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.50</text>
 <line x1='75.0' y1='50.0' x2='80.0' y2='50.0' stroke='#1a2332' stroke-width='1.4'/>
 <text x='70.0' y='54.0' font-size='10' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.60</text>
-<text x='525.0' y='558.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Cost per measured task outcome (USD, log scale — conservative uncached, includes failed/cancelled attempts)</text>
+<text x='525.0' y='558.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Cost per measured task outcome (USD, log scale — organizer-fixed Stage-2 price projection, includes failed/cancelled attempts)</text>
 <text x='22.0' y='280.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif' transform='rotate(-90 22 280.0)'>Mean task score</text>
 <line x1='80.0' y1='404.2' x2='970.0' y2='404.2' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='6,4'/>
 <text x='964.0' y='398.2' font-size='10.5' fill='#dc2626' text-anchor='end' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Stage 2 Prize Floor (0.138)</text>
@@ -53,22 +53,22 @@
 <text x='629.5' y='304.4' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 3.8 Flash (ref)</text>
 <text x='820.2' y='319.0' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>GLM 5.2 (ref)</text>
 <text x='231.3' y='467.7' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>gpt-oss 120B (ref)</text>
-<rect x='413.3' y='397.1' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
-<text x='429.3' y='415.1' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-truthfulness-canary3 (n=1 tasks)</text>
-<rect x='321.6' y='496.6' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
-<text x='337.6' y='514.6' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-budgeted-canary (n=2 tasks)</text>
-<rect x='314.4' y='428.4' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
-<text x='330.4' y='446.4' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2-t0 (n=2 tasks)</text>
-<rect x='217.7' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
-<text x='233.7' y='522.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.1-t05b (n=1 tasks)</text>
-<rect x='922.6' y='220.2' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
-<text x='938.6' y='238.2' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>glm-v2.2-t1 (n=1 tasks)</text>
-<rect x='353.6' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
-<text x='369.6' y='522.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.6-wind-regression (n=1 tasks)</text>
-<rect x='419.4' y='453.7' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
-<text x='435.4' y='471.7' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.10-backfeed-retry (n=1 tasks)</text>
-<rect x='282.2' y='504.0' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
-<text x='298.2' y='522.0' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.13-wind-control (n=1 tasks)</text>
+<rect x='394.3' y='397.1' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<text x='410.3' y='415.1' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-truthfulness-canary3 (n=1 tasks)</text>
+<rect x='302.4' y='496.6' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
+<text x='318.4' y='514.6' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-budgeted-canary (n=2 tasks)</text>
+<rect x='295.0' y='428.4' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<text x='311.0' y='446.4' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2-t0 (n=2 tasks)</text>
+<rect x='197.7' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
+<text x='213.7' y='522.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.1-t05b (n=1 tasks)</text>
+<rect x='744.1' y='220.2' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
+<text x='760.1' y='238.2' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>glm-v2.2-t1 (n=1 tasks)</text>
+<rect x='335.6' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<text x='351.6' y='522.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.6-wind-regression (n=1 tasks)</text>
+<rect x='402.9' y='453.7' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
+<text x='418.9' y='471.7' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.10-backfeed-retry (n=1 tasks)</text>
+<rect x='263.1' y='504.0' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<text x='279.1' y='522.0' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.13-wind-control (n=1 tasks)</text>
 <rect x='90.0' y='54.0' width='400.0' height='46.0' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
 <circle cx='105' cy='68' r='5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <text x='116.0' y='72.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>public reference harness baseline (docs/HACKATHONS.md)</text>

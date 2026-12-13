@@ -233,6 +233,18 @@ def effective_role(task, canary_ids):
   return task.get("canary_role") or "dev_pool"
 
 
+def official_stage2_task_cost(task, run):
+  """Returns the task's projected cost at its run model's fixed Stage-2 price."""
+  projections = task.get("stage2_cost_projection_usd") or {}
+  model = run.get("model")
+  cost = projections.get(model)
+  if isinstance(cost, (int, float)):
+    return cost
+  return (task.get("estimated_cost_usd") or {}).get(
+      "total_if_no_cache_discount"
+  )
+
+
 def run_points(ledger):
   """Derives cost per measured outcome and mean measured score per run."""
   points = []
@@ -246,10 +258,7 @@ def run_points(ledger):
     if not measured:
       continue
     mean_score = sum(t["score"] for t in measured) / len(measured)
-    costs = [
-        (t.get("estimated_cost_usd") or {}).get("total_if_no_cache_discount")
-        for t in tasks
-    ]
+    costs = [official_stage2_task_cost(t, run) for t in tasks]
     total_cost = sum(c for c in costs if isinstance(c, (int, float)))
     mean_cost = total_cost / len(measured)
     name = Path(run.get("run_dir") or f"run{i}").name
@@ -288,7 +297,7 @@ def fig2(ledger):
     b.append(text(L - 10, y + 4, f"{tick:.2f}", size=10, fill=C_MUTED,
                   anchor="end"))
   b.append(text(L + pw / 2, H - 22, "Cost per measured task outcome (USD, log scale —"
-                " conservative uncached, includes failed/cancelled attempts)", size=11, anchor="middle"))
+                " organizer-fixed Stage-2 price projection, includes failed/cancelled attempts)", size=11, anchor="middle"))
   b.append(text(22, T + ph / 2, "Mean task score", size=11, anchor="middle",
                 style=" transform='rotate(-90 22 " + str(T + ph / 2) + ")'"))
   # prize floor
@@ -504,6 +513,11 @@ def summary_md(catalog, ledger, out_dir, canary_ids=None):
       (task.get("estimated_cost_usd") or {}).get("total_if_cached_input_at_cache_rate") or 0
       for task in all_tasks
   )
+  stage2_cost = sum(
+      official_stage2_task_cost(task, run) or 0
+      for run in ledger
+      for task in run.get("tasks") or []
+  )
   measured_count = sum(
       1 for task in all_tasks
       if task.get("status") == "ok" and isinstance(task.get("score"), (int, float))
@@ -515,6 +529,7 @@ def summary_md(catalog, ledger, out_dir, canary_ids=None):
       f"- measured task outcomes: {measured_count}",
       f"- conservative uncached attempt cost: ${total_cost:.2f}",
       f"- cache-rate attempt cost where known: ${cache_cost:.2f}",
+      f"- organizer-fixed Stage-2 projected attempt cost: ${stage2_cost:.2f}",
       (
           "- figures: fig1-harness-v2-architecture.svg,"
           " fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg"

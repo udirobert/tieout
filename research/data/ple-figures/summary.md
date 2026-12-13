@@ -37,4 +37,5 @@
 - measured task outcomes: 10
 - conservative uncached attempt cost: $57.29
 - cache-rate attempt cost where known: $12.40
+- organizer-fixed Stage-2 projected attempt cost: $15.08
 - figures: fig1-harness-v2-architecture.svg, fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg
