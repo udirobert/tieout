@@ -1488,5 +1488,102 @@
       }
     ],
     "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
+  },
+  {
+    "complete": true,
+    "date": "2026-12-13T19:53:56Z",
+    "judge_model": "gpt-oss-120b",
+    "model": "google-cloud/gpt-oss-120b",
+    "run_dir": "research/ple-runs/nebius-gptoss-v2.16-wind-control",
+    "score": 0.0,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 25687,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": null,
+          "installed_cost_is_inf": true,
+          "mean_p": 0.0,
+          "measurement_source": "evaluator",
+          "objective_paid": 0.0,
+          "objective_raw": 0.0,
+          "officially_measured": true,
+          "paper_reward": 0.0,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": 4,
+            "precision": 0.125,
+            "recall_all": 0.019230769230769232,
+            "recall_hard": 0.030303030303030304,
+            "rows_filed": 8,
+            "wrong_rows": 7
+          },
+          "scenario_count": 7
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.298459,
+          "output_list_price": 0.03181,
+          "total_if_cached_input_at_cache_rate": null,
+          "total_if_cached_input_free": 0.042456,
+          "total_if_no_cache_discount": 0.330269
+        },
+        "events": {
+          "artifact_format_gap_events": 5,
+          "compaction_events": 0,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 257,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 1.727974,
+          "google-cloud/gemini-3.1-pro-preview": 1.161894,
+          "google-cloud/gemini-3.8-flash": 0.791897,
+          "google-cloud/gemini-4-argon": 1.727974,
+          "google-cloud/gemini-4-carbon": 1.727974,
+          "google-cloud/gemini-4-hydrogen": 0.64799,
+          "google-cloud/gemini-4-neon": 1.295981,
+          "google-cloud/gemma-4-26b": 0.071237,
+          "google-cloud/glm-5.2": 0.601262,
+          "google-cloud/gpt-oss-120b": 0.198161,
+          "google-cloud/llama-4-maverick": 0.757373
+        },
+        "status": "ok",
+        "task_id": "wind-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.964329,
+          "cached_input": 1918752,
+          "input": 1989728,
+          "output": 53016
+        },
+        "trajectory_steps": 64,
+        "trial": "attempt1/jobs/dev/wind-diaphragm-shear__3qZcAXU"
+      }
+    ],
+    "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
   }
 ]

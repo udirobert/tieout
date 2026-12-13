@@ -2214,6 +2214,20 @@ class TestPerModelPricing(unittest.TestCase):
         round(tok * 0.10 / 1_000_000, 6),
     )
 
+  def test_budget_watch_prices_override_model_defaults_for_nebius_route(self):
+    self.assertEqual(
+        probe.budget_watch_prices(RUNS / "nebius-gptoss-v2.16-wind-control"),
+        (0.15, 0.6, None),
+    )
+    rec = probe.scan(RUNS / "nebius-gptoss-v2.16-wind-control", None, None)
+    cost = rec["tasks"][0]["estimated_cost_usd"]
+    tokens = rec["tasks"][0]["tokens"]
+    self.assertAlmostEqual(
+        cost["input_if_no_cache_discount"],
+        round(tokens["input"] * 0.15 / 1_000_000, 6),
+    )
+    self.assertAlmostEqual(cost["total_if_no_cache_discount"], 0.330269)
+
 
 def _plan(archetype=None, objective="none"):
   parts = ["plan"]
@@ -2578,17 +2592,18 @@ none
         any('"format_retry":true' in line for line in session.logs)
     )
 
-  def test_split_artifact_gaps_distinguishes_ledger_audit_from_deliverables(self):
+  def test_split_artifact_gaps_distinguishes_structural_from_advisory(self):
     gaps = [
-        "/filesystem/task/output/submission.zip: missing exact contract members x.pdf",
+        "/filesystem/task/output/submission.zip: ZIP archive missing exact contract members: x.pdf",
+        "/filesystem/task/output/constraint_register.xlsx: numeric values in 7/10 auditable register rows do not appear in the cited source documents",
         "/tmp/ple_work/evidence.json: pass coverage entries use placeholder text",
         "/tmp/ple_work/calc_report.json: calculation rows are zero",
     ]
-    deliverable, ledger = serve.split_artifact_gaps(gaps)
-    self.assertEqual(deliverable, [gaps[0]])
-    self.assertEqual(ledger, gaps[1:])
+    structural, advisory = serve.split_artifact_gaps(gaps)
+    self.assertEqual(structural, [gaps[0]])
+    self.assertEqual(advisory, gaps[1:])
 
-  def test_ledger_only_gaps_do_not_starve_verifier(self):
+  def test_advisory_gaps_do_not_starve_verifier(self):
     plan = """plan text
 ```archetype
 checks_design_opt
@@ -2608,6 +2623,10 @@ none
     ledger_gap = (
         serve.WORK_DIR
         + "/evidence.json: pass coverage entries use placeholder/generic text"
+    )
+    semantic_gap = (
+        "/filesystem/task/output/constraint_register.xlsx: numeric values in "
+        "7/10 auditable register rows do not appear in the cited source documents"
     )
 
     async def fake_agent(session, messages, tools, until, final=False,
@@ -2647,7 +2666,7 @@ none
           session, paths, workdir, expected_criteria=0,
           expected_zip_members=None, expected_xlsx_specs=None,
       ):
-      return [ledger_gap]
+      return [ledger_gap, semantic_gap]
 
     async def fake_evidence(session):
       return ""
@@ -2683,14 +2702,15 @@ none
     self.assertEqual(len(calls), 7)
     self.assertTrue(calls[-1]["read_only"])
     self.assertEqual(len(review_prompts), 1)
-    self.assertIn("Unresolved Deterministic Ledger-Audit Gaps", review_prompts[0])
-    self.assertIn("Do not trust them", review_prompts[0])
+    self.assertIn("Unresolved Deterministic Audit/Quality Gaps", review_prompts[0])
+    self.assertIn("Do not trust the worker's ledgers", review_prompts[0])
     self.assertIn(ledger_gap, review_prompts[0])
+    self.assertIn(semantic_gap, review_prompts[0])
     self.assertTrue(
         any("verifier will audit deliverables independently" in line for line in session.logs)
     )
 
-  def test_persistent_deliverable_gaps_stop_after_repair_cap(self):
+  def test_persistent_structural_gaps_stop_after_repair_cap(self):
     plan = """plan text
 ```archetype
 checks_design_opt
@@ -2706,7 +2726,10 @@ cost must remain below the governing cap
 none
 ```"""
     calls = []
-    hard_gap = "/filesystem/task/output/submission.zip: malformed zip member"
+    hard_gap = (
+        "/filesystem/task/output/submission.zip: ZIP archive missing exact "
+        "contract members: calculations.pdf"
+    )
 
     async def fake_agent(session, messages, tools, until, final=False,
                          read_only=False, usage=None):

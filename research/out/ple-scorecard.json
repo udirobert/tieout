@@ -60,7 +60,7 @@
     ],
     "version": "2026-12-13"
   },
-  "generated_at": "2026-12-13T19:26:08.279877Z",
+  "generated_at": "2026-12-13T20:02:55.354466Z",
   "groups": [
     {
       "attempt_cost_per_measured_task_usd": 54.227058,
@@ -143,21 +143,21 @@
       "unmeasured_tasks": 0
     },
     {
-      "attempt_cost_per_measured_task_usd": 0.7632746666666667,
-      "attempt_cost_total_cache_rate_usd": 2.289824,
-      "attempt_cost_total_usd": 2.289824,
+      "attempt_cost_per_measured_task_usd": 0.8733643333333333,
+      "attempt_cost_total_cache_rate_usd": 2.620093,
+      "attempt_cost_total_usd": 2.620093,
       "canary": {
-        "cost_total_cache_rate_usd": 1.296988,
-        "cost_total_usd": 1.296988,
+        "cost_total_cache_rate_usd": 1.2357369999999999,
+        "cost_total_usd": 1.2357369999999999,
         "mean": 0.087563,
         "measured_tasks": 3,
         "total_tasks": 8
       },
       "catalog_tasks": 29,
-      "cost_per_measured_task_cache_rate_usd": 0.43232933333333334,
-      "cost_per_measured_task_usd": 0.43232933333333334,
-      "cost_total_cache_rate_usd": 1.296988,
-      "cost_total_usd": 1.296988,
+      "cost_per_measured_task_cache_rate_usd": 0.41191233333333327,
+      "cost_per_measured_task_usd": 0.41191233333333327,
+      "cost_total_cache_rate_usd": 1.2357369999999999,
+      "cost_total_usd": 1.2357369999999999,
       "domains": {
         "civil": {
           "dev_task_count": 9,
@@ -215,18 +215,19 @@
         "wind-diaphragm-shear"
       ],
       "measured_tasks": 3,
-      "minutes_per_measured_task": 39.12777777777777,
+      "minutes_per_measured_task": 28.916666666666668,
       "model": "google-cloud/gpt-oss-120b",
-      "run_count": 6,
+      "run_count": 7,
       "run_dirs": [
         "research/ple-runs/gptoss-v2-t0",
         "research/ple-runs/gptoss-v2.1-t05b",
         "research/ple-runs/gptoss-v2.6-wind-regression",
         "research/ple-runs/gptoss-v2.10-backfeed-retry",
         "research/ple-runs/gptoss-v2.13-wind-control",
-        "research/ple-runs/gptoss-v2.15-wind-control"
+        "research/ple-runs/gptoss-v2.15-wind-control",
+        "research/ple-runs/nebius-gptoss-v2.16-wind-control"
       ],
-      "seconds_total": 7043.0,
+      "seconds_total": 5205.0,
       "submission": "plan-verify",
       "unknown_tasks": [],
       "unmeasured_task_ids": [],
@@ -1060,6 +1061,78 @@
       "run_dir": "research/ple-runs/gptoss-v2.15-wind-control",
       "run_score_reported": 0.0,
       "seconds_total": 2095.0,
+      "submission": "plan-verify",
+      "unknown_tasks": [],
+      "unmeasured_task_ids": [],
+      "unmeasured_tasks": 0
+    },
+    {
+      "canary": {
+        "cost_total_cache_rate_usd": 0.330269,
+        "cost_total_usd": 0.330269,
+        "mean": 0.0,
+        "measured_tasks": 1,
+        "total_tasks": 8
+      },
+      "catalog_tasks": 29,
+      "complete": true,
+      "cost_per_measured_task_cache_rate_usd": 0.330269,
+      "cost_per_measured_task_usd": 0.330269,
+      "cost_total_cache_rate_usd": 0.330269,
+      "cost_total_usd": 0.330269,
+      "date": "2026-12-13T19:53:56Z",
+      "domains": {
+        "civil": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.16071428571428573,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "electrical": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.32142857142857145,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "mechanical": {
+          "dev_task_count": 7,
+          "hidden_weight": 0.4107142857142857,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "structural": {
+          "dev_task_count": 4,
+          "hidden_weight": 0.10714285714285714,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": 0.0,
+          "measured_task_count": 1,
+          "scores": [
+            0.0
+          ]
+        }
+      },
+      "hidden_weighted_coverage_renormalized": 0.0,
+      "hidden_weighted_domain_coverage": 0.10714285714285714,
+      "hidden_weighted_full_dev_lower_bound": 0.0,
+      "hidden_weighted_measured_contribution": 0.0,
+      "hidden_weighted_task_coverage": 0.026785714285714284,
+      "judge_model": "gpt-oss-120b",
+      "measured_mean": 0.0,
+      "measured_task_ids": [
+        "wind-diaphragm-shear"
+      ],
+      "measured_tasks": 1,
+      "minutes_per_measured_task": 4.283333333333333,
+      "model": "google-cloud/gpt-oss-120b",
+      "run_dir": "research/ple-runs/nebius-gptoss-v2.16-wind-control",
+      "run_score_reported": 0.0,
+      "seconds_total": 257.0,
       "submission": "plan-verify",
       "unknown_tasks": [],
       "unmeasured_task_ids": [],

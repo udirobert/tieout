@@ -372,15 +372,58 @@ def default_cache_read_multiplier(model):
   return None
 
 
+def budget_watch_prices(run_dir):
+  """Reads watcher-configured prices for provider-specific local spend.
+
+  The same model alias can be routed to different upstreams (for example
+  Baseten versus Nebius `gpt-oss-120b`) with different prices. Budget watcher
+  logs are therefore stronger provenance than model-name defaults when they
+  are pulled with a run. Returns `(input_price, output_price,
+  cache_read_multiplier)`, with missing values as None.
+  """
+  name = run_dir.name + ".budget.log"
+  candidates = (run_dir / name, run_dir.parent / name)
+  first = ""
+  for candidate in candidates:
+    try:
+      with candidate.open(encoding="utf-8") as handle:
+        first = handle.readline()
+    except OSError:
+      continue
+    if first:
+      break
+  if not first:
+    return None, None, None
+
+  def number(field):
+    match = re.search(rf"\b{field}=([0-9.]+)", first)
+    return float(match.group(1)) if match else None
+
+  input_price = number("in_price")
+  output_price = number("out_price")
+  cached = re.search(r"\bcached_price=([0-9.]+|None)", first)
+  multiplier = None
+  if cached and cached.group(1) != "None" and input_price:
+    multiplier = float(cached.group(1)) / input_price
+  return input_price, output_price, multiplier
+
+
 def scan(run_dir, input_price, output_price):
   results = read_json(run_dir / "results.json")
+  watch_in, watch_out, watch_cache_multiplier = budget_watch_prices(run_dir)
+  if input_price is None:
+    input_price = watch_in
+  if output_price is None:
+    output_price = watch_out
   if input_price is None or output_price is None:
     in_def, out_def = default_prices(results.get("model"))
     if input_price is None:
       input_price = in_def
     if output_price is None:
       output_price = out_def
-  cache_read_multiplier = default_cache_read_multiplier(results.get("model"))
+  cache_read_multiplier = watch_cache_multiplier
+  if cache_read_multiplier is None:
+    cache_read_multiplier = default_cache_read_multiplier(results.get("model"))
   return {
       "run_dir": str(run_dir),
       "submission": results.get("submission"),

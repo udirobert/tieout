@@ -1,7 +1,7 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='1100' height='535' viewBox='0 0 1100 535'>
 <defs><marker id='arrow' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#475569'/></marker><marker id='arrow-r' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#b45309'/></marker></defs>
 <rect width='1100' height='535' fill='#ffffff'/>
-<text x='550.0' y='30.0' font-size='17' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Harness Architecture v2.16 — plan · work · verify</text>
+<text x='550.0' y='30.0' font-size='17' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Harness Architecture v2.18 — plan · work · verify</text>
 <rect x='20.0' y='70.0' width='190.0' height='90.0' rx='8' fill='#eef2ff' stroke='#cbd5e1' stroke-width='1.2' />
 <text x='115.0' y='90.0' font-size='13' fill='#1a2332' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Task Input</text>
 <text x='115.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>instruction</text>
@@ -25,13 +25,14 @@
 <text x='365.0' y='286.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>gated view_image</text>
 <text x='365.0' y='300.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>proactive compaction</text>
 <text x='365.0' y='314.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>COMPACT_AT_TOKENS · prune&lt;=2</text>
-<rect x='540.0' y='220.0' width='250.0' height='106.0' rx='8' fill='#ecfdf5' stroke='#cbd5e1' stroke-width='1.2' />
+<rect x='540.0' y='220.0' width='250.0' height='120.0' rx='8' fill='#ecfdf5' stroke='#cbd5e1' stroke-width='1.2' />
 <text x='665.0' y='240.0' font-size='13' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Gate A — Tier-1 Lint ($0)</text>
 <text x='665.0' y='258.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>missing_files + /output alias</text>
 <text x='665.0' y='272.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>exact ZIP/XLSX contracts + package checks</text>
 <text x='665.0' y='286.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>scratch-tree detection</text>
-<text x='665.0' y='300.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>bounded repairs · ledger gaps advisory</text>
-<text x='665.0' y='314.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>criterion coverage + cited-file existence</text>
+<text x='665.0' y='300.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>bounded repairs · structural lockout</text>
+<text x='665.0' y='314.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>semantic/ledger gaps advisory</text>
+<text x='665.0' y='328.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>criterion coverage + cited-file existence</text>
 <rect x='540.0' y='70.0' width='250.0' height='112.0' rx='8' fill='#ecfdf5' stroke='#cbd5e1' stroke-width='1.2' />
 <text x='665.0' y='90.0' font-size='13' fill='#059669' text-anchor='middle' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Gate B — Adversarial Verifier</text>
 <text x='665.0' y='108.0' font-size='10.5' fill='#64748b' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>read-only + MCP guard</text>

@@ -2134,7 +2134,7 @@ candidates:
 
 | candidate | input $/M | cache-read $/M | output $/M | modalities | preflight interpretation |
 |---|---:|---:|---:|---|---|
-| `deepseek-ai/DeepSeek-V4.1-Flash` | 0.30 | 0.007 | 1.20 | text+image | best cost/capability candidate; harness already recognizes `deepseek` as text-only conservatively |
+| `deepseek-ai/DeepSeek-V4.1-Flash` | 0.30 | 0.007 | 1.20 | text+image | best cost/capability candidate; Harness v2.17 recognizes this family as vision-capable, but endpoint image compatibility is unproven |
 | `deepseek-ai/DeepSeek-V4-Flash-0731` | 0.13 | 0.028 | 0.26 | text | cheaper list price, older generation |
 | `zai-org/GLM-5.3-Flash` | 0.15 | 0.03 | 0.50 | text+image | cheap vision-capable GLM alternative |
 | `openai/gpt-oss-120b` | 0.10 | 0.10 | 0.50 | text | proven harness compatibility but measured stub/placeholder behavior |
@@ -2250,3 +2250,67 @@ uses the same open model as the v2.15 control, only billed through Nebius at
 the conservative rate of **$0.15/M input + $0.60/M output**. The run is
 `nebius-gptoss-v2.16-wind-control`; exact usage accounting was live from the
 first model calls.
+
+### v2.16 wind-control result and Harness v2.18 advisory-quality split — 2026-12-13
+
+The Nebius `gpt-oss-120b` Harness v2.16 positive control completed officially
+(status `ok`) in only **257 s**. Exact per-call accounting reconciled perfectly
+with the evaluator: **1,989,728 input / 1,918,752 cache-read / 53,016 output
+tokens**, conservative Nebius cost **$0.330269** under the `$0.75` cap, 96.4%
+cache share, and zero compactions. Compared with the v2.15 wind control, the
+run was about **8.2× faster**, used **42% fewer input tokens**, and cost **16%
+less** despite the more expensive Nebius route.
+
+Artifact structure improved materially. The final zip had exactly the five
+contracted members; all nine workbook sheets had data rows; scenario-bearing
+sheets covered 12 scenarios; and the official deterministic grader changed
+from v2.15's `parse_ok=false` / zero scenarios to **`parse_ok=true` / seven
+simulated scenarios**. The workbook was still semantically non-credible:
+`Piers` had only two invented panel rows, `Cost` had malformed/fictitious
+quantity rows, installed cost was infinite, maximum deflection was 146,038 in,
+hard compliance was zero in every scenario, and the register precision was
+**0.125** (7 wrong of 8 judged rows). Score therefore remained **0.0**. This
+is evidence that the schema gates now force parseable shape, not evidence of
+engineering quality from `gpt-oss`.
+
+The control also exposed a v2.16 taxonomy error. Deterministic repair did stop
+at its cap, exactly as designed, but the persistent residual was not an
+objective deliverable-format failure: it was semantic citation agreement
+(`numeric values in 7/10 auditable register rows do not appear in the cited
+source documents`) plus internal criterion-coverage gaps. Treating that
+semantic/heuristic register audit as a hard deliverable-surface defect caused
+a deterministic lockout before the verifier, so verifier rounds remained zero.
+v2.16 therefore validated the bounded-repair cost control and the empty-sheet
+schema gate, but not the intended verifier-unblocking behavior.
+
+Harness v2.18 is committed as **`ab72b0a`** (`harness v2.18: separate
+structural lint from advisory quality`). It replaces the crude ledger-vs-
+deliverable split with an explicit allowlist of objective structural failures
+(exact ZIP membership, malformed Office/ZIP/XML/PDF/DXF containers, missing
+contracted sheets/columns, empty contracted one-row-per sheets, exact scenario
+multiplicity/key contracts, scratch trees, and syntax/container corruption).
+Those failures still hard-lock after the bounded deterministic repair budget.
+Semantic/heuristic quality concerns — citation-number agreement, placeholder-
+like content, sparse extraction, thin narratives, and internal ledger quality —
+now become advisory verifier context after the cap rather than starving Gate B.
+The verifier is instructed to treat them as unconfirmed deterministic evidence,
+independently inspect/recompute source documents and deliverables, and confirm
+or reject each material concern. Offline control-loop tests cover semantic
+citation gaps proceeding to verification and true exact-contract structural
+gaps hard-locking.
+
+The v2.16 token envelope also sharpens artifact-generation model projections.
+Using observed cache shares, the same envelope would cost roughly **$0.098**
+on DeepSeek V4.1 Flash, **$0.077** on DeepSeek V4-Flash-0731, **$0.095** on
+GLM-5.3-Flash, **$0.226** on Baseten `gpt-oss-120b`, and **$0.330** on Nebius
+`gpt-oss-120b`. Token counts are model/tokenizer-dependent, so these are
+price-model projections only; DeepSeek/GLM behavior, tool calling, and image
+compatibility still require the explicit tiny paid endpoint probe before a
+29-task export. The PLE-focused offline suite passes **199/199**; Python
+compilation, Ruff on touched PLE files, and git whitespace checks pass. The
+broader repository-wide unittest discovery still has four unrelated pre-existing
+`strands` import errors in `close_keeper` tests because that optional dependency
+is not installed. A clean git-backed Harness v2.18 checkout is prepared on
+`ple-runner` at `/root/ple-harness-git-ab72b0a` (HEAD
+`ab72b0a2dbbdd6bb252d51106ba4cdf7762e03ef`, zero dirty files), but no further
+paid run has been launched after v2.18.
