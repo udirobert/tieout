@@ -2314,3 +2314,25 @@ is not installed. A clean git-backed Harness v2.18 checkout is prepared on
 `ple-runner` at `/root/ple-harness-git-ab72b0a` (HEAD
 `ab72b0a2dbbdd6bb252d51106ba4cdf7762e03ef`, zero dirty files), but no further
 paid run has been launched after v2.18.
+
+### Harness v2.19 repeated deterministic-repair anti-stall — 2026-12-13
+
+The pulled v2.16 trace gave an even sharper control signal: rounds 1–4 emitted
+the exact same three deterministic gaps byte-for-byte. The worker was therefore
+not merely failing to solve a hard semantic problem; it was burning repeated
+repair rounds without changing the deterministic state at all. Harness v2.19 is
+committed as **`3318cc6`** (`harness v2.19: stop repeated artifact repair
+stalls`). When the normalized deterministic gap signature repeats exactly, the
+harness stops lint-driven repair immediately instead of waiting for the full
+four-round repair budget. If the repeated residual is structural, it hard-locks
+with `stalled=true`; if it is semantic/ledger advisory, Gate B runs immediately
+with those gaps as untrusted context. The signature resets whenever lint is
+clean, so a later reintroduced gap is not mistaken for a continuous stall. New
+integration tests cover both repeated advisory gaps proceeding to the verifier
+after one failed repair and changing structural gaps still receiving the full
+bounded repair budget. The PLE-focused offline suite passes **200/200**; Python
+compilation, Ruff on the touched test file, and git whitespace checks pass. A
+clean git-backed Harness v2.19 checkout is prepared on `ple-runner` at
+`/root/ple-harness-git-3318cc6` (HEAD
+`3318cc65e377f169a9c2eb2ded55a5bf6bae6ef0`, zero dirty files). No further paid
+run has been launched.

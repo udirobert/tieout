@@ -2620,6 +2620,7 @@ none
 ```"""
     calls = []
     review_prompts = []
+    lint_rounds = []
     ledger_gap = (
         serve.WORK_DIR
         + "/evidence.json: pass coverage entries use placeholder/generic text"
@@ -2666,7 +2667,8 @@ none
           session, paths, workdir, expected_criteria=0,
           expected_zip_members=None, expected_xlsx_specs=None,
       ):
-      return [ledger_gap, semantic_gap]
+      lint_rounds.append(len(lint_rounds) + 1)
+      return [f"{ledger_gap} (round {len(lint_rounds)})", semantic_gap]
 
     async def fake_evidence(session):
       return ""
@@ -2710,6 +2712,104 @@ none
         any("verifier will audit deliverables independently" in line for line in session.logs)
     )
 
+  def test_repeated_advisory_gaps_stall_then_verify(self):
+    plan = """plan text
+```archetype
+checks_design_opt
+```
+```deliverables
+/output/submission.zip
+```
+```criteria
+exact deliverable path and strict ZIP parseability
+cost must remain below the governing cap
+```
+```objective
+none
+```"""
+    calls = []
+    review_prompts = []
+    semantic_gap = (
+        "/filesystem/task/output/constraint_register.xlsx: numeric values in "
+        "7/10 auditable register rows do not appear in the cited source documents"
+    )
+
+    async def fake_agent(session, messages, tools, until, final=False,
+                         read_only=False, usage=None):
+      number = len(calls) + 1
+      calls.append({"number": number, "final": final, "read_only": read_only})
+      if number == 1:
+        return plan
+      if number == 2:
+        return "worker summary"
+      if number == 3:
+        return "repair summary 3"
+      if number == 4:
+        review_prompts.append(messages[-1]["content"])
+        return (
+            "PASS\n"
+            "C001 | pass | submission.zip exists and parses\n"
+            "C002 | pass | independently recomputed cost is below cap\n"
+        )
+      raise AssertionError("valid PASS should stop the control loop")
+
+    async def fake_connect(session):
+      return ""
+
+    async def fake_preindex(session):
+      return ""
+
+    async def fake_missing(session, paths, workdir):
+      return []
+
+    async def fake_lint(
+          session, paths, workdir, expected_criteria=0,
+          expected_zip_members=None, expected_xlsx_specs=None,
+      ):
+      return [semantic_gap]
+
+    async def fake_evidence(session):
+      return ""
+
+    saved = (
+        serve.agent,
+        serve.connect_mcp,
+        serve.preindex_workspace,
+        serve.missing_files,
+        serve.artifact_format_gaps,
+        serve.evidence_status,
+    )
+    serve.agent = fake_agent
+    serve.connect_mcp = fake_connect
+    serve.preindex_workspace = fake_preindex
+    serve.missing_files = fake_missing
+    serve.artifact_format_gaps = fake_lint
+    serve.evidence_status = fake_evidence
+    session = SolveSession()
+    try:
+      result = asyncio.run(serve.solve(session))
+    finally:
+      (
+          serve.agent,
+          serve.connect_mcp,
+          serve.preindex_workspace,
+          serve.missing_files,
+          serve.artifact_format_gaps,
+          serve.evidence_status,
+      ) = saved
+
+    self.assertEqual(result, "repair summary 3")
+    self.assertEqual(len(calls), 4)
+    self.assertTrue(calls[-1]["read_only"])
+    self.assertEqual(len(review_prompts), 1)
+    self.assertIn(semantic_gap, review_prompts[0])
+    self.assertTrue(
+        any("deterministic artifact gaps repeated identically" in line for line in session.logs)
+    )
+    self.assertTrue(
+        any("deterministic_artifact_stall" in line for line in session.logs)
+    )
+
   def test_persistent_structural_gaps_stop_after_repair_cap(self):
     plan = """plan text
 ```archetype
@@ -2726,6 +2826,7 @@ cost must remain below the governing cap
 none
 ```"""
     calls = []
+    lint_rounds = []
     hard_gap = (
         "/filesystem/task/output/submission.zip: ZIP archive missing exact "
         "contract members: calculations.pdf"
@@ -2756,7 +2857,8 @@ none
           session, paths, workdir, expected_criteria=0,
           expected_zip_members=None, expected_xlsx_specs=None,
       ):
-      return [hard_gap]
+      lint_rounds.append(len(lint_rounds) + 1)
+      return [f"{hard_gap} (round {len(lint_rounds)})"]
 
     async def fake_evidence(session):
       return ""
