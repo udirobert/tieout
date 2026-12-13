@@ -731,9 +731,8 @@ class TestFormatLint(unittest.TestCase):
           ],
       })
       sub = os.path.join(tmp, "submission.zip")
-      with zipfile.ZipFile(sub, "w") as z:
-        with open(book, "rb") as fh:
-          z.writestr("lateral_schedule.xlsx", fh.read())
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("lateral_schedule.xlsx", fh.read())
       spec = {
           "lateral_schedule.xlsx": {
               "sheet_count": 2,
@@ -753,9 +752,8 @@ class TestFormatLint(unittest.TestCase):
           "Piers": [["pier_id", "line"], ["p1", "W"]],
       })
       sub = os.path.join(tmp, "submission.zip")
-      with zipfile.ZipFile(sub, "w") as z:
-        with open(book, "rb") as fh:
-          z.writestr("lateral_schedule.xlsx", fh.read())
+      with zipfile.ZipFile(sub, "w") as z, open(book, "rb") as fh:
+        z.writestr("lateral_schedule.xlsx", fh.read())
       spec = {
           "lateral_schedule.xlsx": {
               "sheet_count": 2,
@@ -1005,6 +1003,76 @@ class TestEvidenceAndRegisterAudit(unittest.TestCase):
           tmp, [sub], index_entries=entries, expected_criteria=2
       )
       self.assertEqual(gaps, [])
+
+  def test_spaced_source_filename_is_not_false_positive(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      spaced = Path(tmp) / "extracted" / "spaced.txt"
+      spaced.write_text("design value 42")
+      entries.append({
+          "rel_path": "My Document.pdf",
+          "extracted_path": str(spaced),
+      })
+      docs = [f"doc{i}.pdf" for i in range(1, 11)] + ["My Document.pdf"]
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "criteria_coverage": [{
+              "criterion_id": "C001",
+              "status": "pass",
+              "source_citation": "My Document.pdf page 2: design value 42",
+              "artifact_evidence": "report.pdf page 1",
+              "scenario": "base",
+          }],
+          "items": [{"document": name} for name in docs],
+      }))
+      Path(tmp, "calc_report.json").write_text("{}")
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=1
+      )
+      self.assertEqual(gaps, [])
+
+  def test_criterion_coverage_missing_cited_files_flagged(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      entries = write_workspace_fixture(tmp, evidence=False, calc=False)
+      Path(tmp, "evidence.json").write_text(json.dumps({
+          "criteria_coverage": [
+              {
+                  "criterion_id": "C001",
+                  "status": "pass",
+                  "source_citation": "ghost-input.pdf section 2",
+                  "artifact_evidence": "report.pdf page 1",
+                  "scenario": "base",
+              },
+              {
+                  "criterion_id": "C002",
+                  "status": "pass",
+                  "source_citation": "doc2.pdf table 3",
+                  "artifact_evidence": "missing-schedule.xlsx sheet Piers",
+                  "scenario": "base",
+              },
+          ],
+          "items": [{"document": f"doc{i}.pdf"} for i in range(1, 11)],
+      }))
+      Path(tmp, "calc_report.json").write_text(json.dumps({
+          "calculations": [{
+              "criterion_id": "C001",
+              "status": "pass",
+              "value": 31.4,
+              "units": "psf",
+              "formula": "q=0.00256*V^2",
+          }]
+      }))
+      sub = self._zip_with(tmp, "report.pdf", b"%PDF-1.7")
+      gaps = run_lint(
+          tmp, [sub], index_entries=entries, expected_criteria=2
+      )
+      reasons = [g["reason"] for g in gaps]
+      path_reasons = [r for r in reasons if "cite files/artifacts not present" in r]
+      self.assertTrue(path_reasons)
+      self.assertIn("ghost-input.pdf", path_reasons[0])
+      self.assertIn("missing-schedule.xlsx", path_reasons[0])
+      self.assertNotIn("report.pdf", path_reasons[0])
+      self.assertNotIn("doc2.pdf", path_reasons[0])
 
   def test_placeholder_criterion_entries_flagged(self):
     with tempfile.TemporaryDirectory() as tmp:
