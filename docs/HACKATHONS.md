@@ -2421,8 +2421,12 @@ only `HF_TOKEN` and `MODEL_API_KEY`, so the kit metadata records the fallback
 `metrics.json`, and the register/grader code is local Python with no model API
 path. The reported `0.161905` is exactly `0.4 × mean_p` (`mean_p = 0.404762`)
 with the objective term zero. No independent-judge regrade is needed for this
-wind score. Judge independence remains material for the separate rubric/MCP
-tasks in the broader export.
+wind score. That claim was tested anyway: re-grading the exported wind
+artifacts through `eval/run.py --artifacts` with an independent
+`JUDGE_MODEL=zai-org/GLM-5.2` reproduced **0.161905 exactly in 3 s**, with the
+same `mean_p 0.404762` and `combined_score 0.065608`, confirming that the wind
+grading path never consults an LLM judge. Judge independence remains material
+for the separate rubric/MCP tasks in the broader export.
 
 For context, T1's diagnostic paper score was 0.1556 and T1b's 0.1365, but
 those used different harness versions, so this is not a clean head-to-head. The
@@ -2541,3 +2545,26 @@ still in the Hugging Face task-download phase (about 69% of 30,164 files, with
 429 retries), had **zero model tokens and zero model cost**, and the runner had
 about **164 GiB free**. No artifact quality or completion result should be
 inferred yet.
+
+### 28-task export attempt died in task download — 2026-12-13
+
+The export did not reach a model call. The run log is dominated by Hugging Face
+**HTTP 429** retries against the `cff3e546812e…` task revision; the evaluator
+exited at **23:22 UTC** without writing `results.json`. The budget watcher's
+final reconciliation is **`total_usd=0.000000`, 0 completed trials**, so the
+attempt cost nothing in model spend. The run directory retains a partially
+populated `tasks/` tree, and `~/.cache/plebench/tasks` now holds most of the
+30,164 files; a retry should resume from that cache rather than redownload
+everything. The failure is download pacing/rate limiting, not a harness or
+model result. The owner approved a retry, which relaunched at **23:38 UTC** as
+`/root/ple/runs/nebius-deepseek-v222-dev28-retry` (eval `PID 963091`) with the
+same 28-task set, Harness commit `60346b9`, independent `openai/gpt-oss-120b`
+judge, **$35** cap and a **15 GiB** disk floor. It reuses the partial task
+cache; no model spend occurred during the retry's download/image-build phase.
+
+By **2026-12-14 00:25 UTC**, the retry had entered actual model execution on
+the first serial task, `data-hall-mep-routing`: Harbor reported **1 running /
+27 pending / 0 completed**. Exact harness usage was still small —
+**464,100 input / 378,624 cache-read / 35,116 output tokens**, or about
+**$0.0701** inflight at cache-rate list prices — and the runner had about
+**60 GiB free**. No task artifact, score, or completion result exists yet.
