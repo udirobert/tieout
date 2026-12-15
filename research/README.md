@@ -379,8 +379,23 @@ Fireworks export SHA-256 is
 tokenizer preflight with the cached GLM 5.3 Flash tokenizer rendered a maximum
 sequence of 11,272 tokens, mean 5,469 tokens, aggregate 125,790 tokens, and no
 rows over the configured 32,768-token sequence budget. The trainer gate
-accepts this dataset in dry-run mode. No codegen training run has been
-launched yet.
+accepted this dataset in dry-run mode.
+
+Codegen training result (2026-12-15): the owner approved the exact one-epoch
+free-tier Serverless Training API plan. The run completed 3/3 optimizer steps
+in 256.9 seconds and promoted
+`accounts/papajams/models/tieout-sb-codegen-300100-20261215` successfully.
+Step losses were 0.3841, 0.3618, and 0.2833; final gradient norm was 2.1202.
+The trainer consumed 125,790 sequence tokens, matching the offline preflight.
+The recipe's final `cost` field was null, but the run was accepted with
+`training_tier=free`; expected training cost is $0. The training session was
+deleted after promotion to release the free-tier slot, the promoted model
+remained `READY`, checkpoint metadata remained listable, and no deployment,
+inference, serving resource, or holdout evaluation was created. Local evidence
+is under `research/data/sft/fireworks_logs/sb-codegen-values-excluded-v1/` and
+`fireworks-training-runs/sb-codegen-values-excluded-v1/run.md` (both
+gitignored). This training loss is only fit to the 23 train-only scripts; it
+is not evidence of holdout generalization.
 
 After sampling, build and inspect the dataset before any training approval:
 
