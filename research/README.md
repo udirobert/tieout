@@ -819,21 +819,76 @@ did not solve the visible-output/execution failure on `80-42`. The remaining
 errors are semantic and operational rather than simple JSON/script-format
 failures.
 
-Proposed train-only high-reasoning cap probe (**dry-run costed, not yet approved
-or executed**): run tuned codegen on exactly the same three tasks
-`194-19,408-5,80-42` at temperature 0, `max_completion_tokens=12000`,
-`reasoning_effort=high`, standard/default tier, 3 API workers and 2 local
-script-execution workers. The prompt hash is unchanged:
+Train-only high-reasoning cap probe (executed 2026-12-15 under the approved
+**$0.05 additional hard ceiling**): exactly three tuned-codegen requests were
+run for `194-19,408-5,80-42` at temperature 0, `max_completion_tokens=12000`,
+`reasoning_effort=high`, standard/default tier. Prompt hash:
 `48a17afd9257d8ad9ff80657f23d1d13bf2dfbd85b0fccc42e408ff0bbc1abcc`.
-Conservative upper bound **$0.026**, or **$0.032** with 20% contingency;
-proposed additional hard ceiling **$0.05**. Artifact directory:
-`data/eval/fireworks_codegen_reasoning_high_cap_v1/`. It requires loading only
-the codegen adapter as a session-created SMI copy and unloading it afterward.
-Primary endpoint: strict pass and scorer-readable output count compared with
-the fixed max arm (0/3 pass, 0/3 scorer-readable) and low arm (0/3 pass, 2/3
-scorer-readable). Secondary endpoints: cell accuracy, reasoning/visible token
-split, script size, execution failure, latency, and cost. This is the missing
-dose-response point between max and low.
+Artifact-recorded cost was **$0.01071525**, below the $0.032 contingency bound.
+Session-created SMI copy `tieout-sb-codegen-300100-20261215-h1f10cf2` was
+unloaded afterward; final verification again showed zero deployments and only
+the unrelated pre-existing `jev-intent` copy deployed.
+
+The dose-response result was materially positive for high reasoning:
+
+| arm | scorer-readable outputs | strict pass | correct / graded cells | cost | reasoning / visible tokens |
+|---|---:|---:|---:|---:|---:|
+| max | 0/3 | 0/3 | 0/97,413 | $0.02212875 | 24,000 / 12,000 |
+| low | 2/3 | 0/3 | 1,272/97,413 | $0.00533975 | 517 / 1,905 |
+| high | **3/3** | **1/3** | **49,435/97,413** | $0.01071525 | 9,968 / 3,205 |
+
+High reasoning passed `194-19` exactly (**740/740**), produced **682/685** on
+`408-5`, and recovered **48,013/95,988** correct cells on `80-42` with no
+finish-length truncation. The relation is not strictly monotone at task level:
+low reasoning was slightly closer on `408-5` (**684/685**) than high. But high
+was clearly the best aggregate decode arm in this three-task cap-failure probe.
+
+A deterministic zero-spend recombination is implemented in
+`analyze_codegen_decode_fallback.py` and written to
+`data/validation/cascade_values_excluded_train_v1/decode_fallback_high_analysis.json`.
+It treats high reasoning as a fallback only when the base max-reasoning codegen
+response has `finish_reason=length` and no usable output, then validates exact
+artifact coverage before combining scorer outputs:
+
+| rule | strict pass | cell accuracy | total artifact-recorded cost |
+|---|---:|---:|---:|
+| broad trigger, max codegen only | 4/19 | 58.24% | $0.09728485 |
+| broad trigger, max→high decode fallback | **5/19** | **79.19%** | $0.1080001 |
+| missing-output-only trigger, max→high decode fallback | 4/19 | 78.52% | **$0.09275765** |
+
+The pass composition exposes the remaining trigger tradeoff. Broad+high passes
+`194-19,24-23,290-27,455-35,9569`; narrow+high passes
+`170-13,24-23,290-27,455-35`. The narrow rule never reaches `194-19` because
+values produced a partial workbook rather than no workbook. Across the four
+positive missing-cell trigger tasks, values passed 1/4 (`170-13`), max codegen
+passed 1/4 (`9569`), and max→high codegen passed 2/4 (`9569` plus `194-19`).
+This is still post hoc, four-task mechanism evidence rather than validation of
+the broad trigger, but it means the positive missing-cell route should not yet
+be discarded if high-reasoning decode fallback is part of the system.
+
+The next controlled question is whether high reasoning should be the **initial
+codegen decode effort** or only a fallback after max cap failure. The three
+cap-task high outputs are already purchased. What is missing is high-reasoning
+behavior on the 10 triggered tasks where max already produced scorer-readable
+outputs.
+
+Proposed train-only high-reasoning control cohort (**dry-run costed, not yet
+approved or executed**): run tuned codegen on exactly
+`118-50,170-13,24-23,247-24,290-27,341-40,41-47,455-35,45738,9569` at
+temperature 0, `max_completion_tokens=12000`, `reasoning_effort=high`,
+standard/default tier, 8 API workers and 2 local script-execution workers.
+Prompt hash:
+`00765d125f26b81cf3f7537f4705c4fa6de6855329a2905449c2d38569c64483`.
+Conservative upper bound **$0.080**, or **$0.096** with 20% contingency;
+proposed additional hard ceiling **$0.12**. Artifact directory:
+`data/eval/fireworks_codegen_reasoning_high_controls_v1/`. It requires loading
+only the codegen adapter as a session-created SMI copy and unloading it
+afterward. Primary endpoint: strict pass and cell accuracy on the 10 control
+tasks compared with the existing max-reasoning arm. Secondary endpoint: combine
+these controls with the already purchased high cap-task outputs to compare
+high-first versus max-first versus max→high fallback across all 13 triggered
+tasks, including output-contract success, cap exhaustion, token usage, latency,
+execution failure, and cost.
 
 
 Fireworks is offering free serverless LoRA training for
