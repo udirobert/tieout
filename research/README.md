@@ -780,22 +780,60 @@ script. A compact controlled decoding probe can compare those existing
 `reasoning_effort=max` outcomes at zero additional baseline cost against one
 low-reasoning arm.
 
-Proposed train-only low-reasoning cap probe (**dry-run costed, not yet approved
-or executed**): run tuned codegen on exactly `194-19,408-5,80-42` at
-temperature 0, `max_completion_tokens=12000`, `reasoning_effort=low`,
-standard/default tier, 3 API workers and 2 local script-execution workers.
-Prompt hash:
+Train-only low-reasoning cap probe (executed 2026-12-15 under the approved
+**$0.05 additional hard ceiling**): exactly three tuned-codegen requests were
+run for `194-19,408-5,80-42` at temperature 0, `max_completion_tokens=12000`,
+`reasoning_effort=low`, standard/default tier. Prompt hash:
+`48a17afd9257d8ad9ff80657f23d1d13bf2dfbd85b0fccc42e408ff0bbc1abcc`.
+Artifact-recorded cost was **$0.00533975**, below the $0.032 contingency bound.
+Session-created SMI copy `tieout-sb-codegen-300100-20261215-qwq893fm` was
+unloaded afterward; final verification again showed zero deployments and only
+the unrelated pre-existing `jev-intent` copy deployed.
+
+The primary output-contract endpoint improved: low reasoning produced statically
+valid canonical scripts for **3/3** tasks and scorer-readable workbooks for
+**2/3**, versus 0/3 scorer-readable outputs under the existing max-reasoning
+arm. Strict pass remained **0/3**:
+
+| task | max-reasoning outcome | low-reasoning outcome | low correct / graded |
+|---|---|---|---:|
+| `194-19` | 12k hidden reasoning; no visible script | output written | 588/740 |
+| `408-5` | 12k hidden reasoning; no visible script | output written | **684/685** |
+| `80-42` | no hidden reasoning; long invalid/unsafe script | statically valid script, runtime failure | 0/95,988 |
+
+Low reasoning used only 517 reasoning tokens and 1,905 visible output tokens,
+compared with 24,000 reasoning and 12,000 visible output tokens in the three
+max-reasoning failures. Cost for the same three tasks fell from $0.02212875
+under max to **$0.00533975** under low. Weighted cell accuracy across all three
+tasks is only 1.31% because `80-42` contributes 95,988 missing cells, but the
+two recovered smaller tasks together reached **1,272/1,425 = 89.26%** graded
+cells. `408-5` missed exactly one graded cell: `Sheet1!D4` was expected to
+contain the computed subtotal but was left empty.
+
+Interpretation: low reasoning is a promising **decode fallback after max
+reasoning exhausts the contract budget**, not evidence that low reasoning is a
+generally superior semantic policy. It converts some no-output failures into
+high-partial-coverage outputs and cannot reduce strict pass or cell accuracy
+when used only after a no-output failure, but it does add inference cost and it
+did not solve the visible-output/execution failure on `80-42`. The remaining
+errors are semantic and operational rather than simple JSON/script-format
+failures.
+
+Proposed train-only high-reasoning cap probe (**dry-run costed, not yet approved
+or executed**): run tuned codegen on exactly the same three tasks
+`194-19,408-5,80-42` at temperature 0, `max_completion_tokens=12000`,
+`reasoning_effort=high`, standard/default tier, 3 API workers and 2 local
+script-execution workers. The prompt hash is unchanged:
 `48a17afd9257d8ad9ff80657f23d1d13bf2dfbd85b0fccc42e408ff0bbc1abcc`.
 Conservative upper bound **$0.026**, or **$0.032** with 20% contingency;
 proposed additional hard ceiling **$0.05**. Artifact directory:
-`data/eval/fireworks_codegen_reasoning_low_cap_v1/`. It requires loading only
+`data/eval/fireworks_codegen_reasoning_high_cap_v1/`. It requires loading only
 the codegen adapter as a session-created SMI copy and unloading it afterward.
-Primary endpoint: output-contract success versus the existing max-reasoning
-baseline of 0/3 scorer-readable scripts. Secondary endpoints: strict pass, cell
-accuracy, reasoning/visible token split, script size, execution failure,
-latency, and cost. `80-42` is deliberately included as a control where the
-max-reasoning run already used zero hidden reasoning, so low reasoning cannot
-help through reasoning compression alone.
+Primary endpoint: strict pass and scorer-readable output count compared with
+the fixed max arm (0/3 pass, 0/3 scorer-readable) and low arm (0/3 pass, 2/3
+scorer-readable). Secondary endpoints: cell accuracy, reasoning/visible token
+split, script size, execution failure, latency, and cost. This is the missing
+dose-response point between max and low.
 
 
 Fireworks is offering free serverless LoRA training for
