@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -426,10 +427,21 @@ def generation_summary(tasks: list[dict], records: list[dict]) -> dict:
     }
 
 
+def exact_sign_test_p(count_a: int, count_b: int) -> float | None:
+    """Two-sided exact sign-test/McNemar p-value for paired discordance."""
+    n = count_a + count_b
+    if n == 0:
+        return None
+    k = min(count_a, count_b)
+    tail = sum(math.comb(n, i) for i in range(k + 1)) / (2**n)
+    return min(1.0, 2 * tail)
+
+
 def score_all(tasks: list[dict], arms: list[dict], out_dir) -> dict:
     out_dir = Path(out_dir)
     result = {"arms": {}, "comparison": {}}
     items_by_arm = {}
+    records_by_arm = {}
     for arm in arms:
         arm_dir = out_dir / arm["key"]
         records = shared.read_jsonl(arm_dir / "responses.jsonl")
@@ -448,43 +460,107 @@ def score_all(tasks: list[dict], arms: list[dict], out_dir) -> dict:
             "generation": generation,
         }
         (arm_dir / "summary.json").write_text(json.dumps(arm_summary, indent=2, default=str))
+        (arm_dir / "scored_items.json").write_text(
+            json.dumps({"summary": benchmark, "items": items}, indent=2, default=str)
+        )
         result["arms"][arm["key"]] = arm_summary
         items_by_arm[arm["key"]] = {item["id"]: item for item in items}
+        records_by_arm[arm["key"]] = {record["id"]: record for record in records}
 
     if "base" in items_by_arm and "tuned" in items_by_arm:
         paired = {"both_pass": 0, "base_only": 0, "tuned_only": 0, "neither": 0, "incomplete": 0}
+        strict_paired = {"both_pass": 0, "base_only": 0, "tuned_only": 0, "neither": 0}
+        completion_paired = {"both_output": 0, "base_only": 0, "tuned_only": 0, "neither": 0}
         per_task = []
+        both_graded_rows = []
         for task in tasks:
             base = items_by_arm["base"].get(task["id"], {})
             tuned = items_by_arm["tuned"].get(task["id"], {})
+            base_record = records_by_arm["base"].get(task["id"], {})
+            tuned_record = records_by_arm["tuned"].get(task["id"], {})
+            base_pass = base.get("status") == "graded" and bool(base.get("pass"))
+            tuned_pass = tuned.get("status") == "graded" and bool(tuned.get("pass"))
+            base_output = base_record.get("execution_status") == "output_written"
+            tuned_output = tuned_record.get("execution_status") == "output_written"
+
             if base.get("status") != "graded" or tuned.get("status") != "graded":
                 paired["incomplete"] += 1
                 category = "incomplete"
-            elif base.get("pass") and tuned.get("pass"):
+            elif base_pass and tuned_pass:
                 paired["both_pass"] += 1
                 category = "both_pass"
-            elif base.get("pass"):
+            elif base_pass:
                 paired["base_only"] += 1
                 category = "base_only"
-            elif tuned.get("pass"):
+            elif tuned_pass:
                 paired["tuned_only"] += 1
                 category = "tuned_only"
             else:
                 paired["neither"] += 1
                 category = "neither"
-            per_task.append({
+
+            if base_pass and tuned_pass:
+                strict_category = "both_pass"
+            elif base_pass:
+                strict_category = "base_only"
+            elif tuned_pass:
+                strict_category = "tuned_only"
+            else:
+                strict_category = "neither"
+            strict_paired[strict_category] += 1
+
+            if base_output and tuned_output:
+                completion_paired["both_output"] += 1
+            elif base_output:
+                completion_paired["base_only"] += 1
+            elif tuned_output:
+                completion_paired["tuned_only"] += 1
+            else:
+                completion_paired["neither"] += 1
+
+            row = {
                 "id": task["id"],
                 "type": task["instruction_type"],
                 "category": category,
+                "strict_category": strict_category,
+                "base_pass": base_pass,
+                "tuned_pass": tuned_pass,
+                "base_output_written": base_output,
+                "tuned_output_written": tuned_output,
+                "base_execution_status": base_record.get("execution_status"),
+                "tuned_execution_status": tuned_record.get("execution_status"),
                 "base_correct": base.get("correct"),
                 "base_cells": base.get("cells"),
                 "tuned_correct": tuned.get("correct"),
                 "tuned_cells": tuned.get("cells"),
-            })
+            }
+            per_task.append(row)
+            if base.get("status") == "graded" and tuned.get("status") == "graded":
+                both_graded_rows.append(row)
+
+        def micro(rows: list[dict], prefix: str) -> float | None:
+            correct = sum(row.get(f"{prefix}_correct") or 0 for row in rows)
+            cells = sum(row.get(f"{prefix}_cells") or 0 for row in rows)
+            return round(correct / cells, 4) if cells else None
+
         base_summary = result["arms"]["base"]["benchmark"]
         tuned_summary = result["arms"]["tuned"]["benchmark"]
         result["comparison"] = {
             "paired": paired,
+            "paired_meaning": "conditional on both arms producing scorer-readable outputs; incomplete means at least one output was missing",
+            "paired_strict_missing_as_failure": strict_paired,
+            "paired_strict_mcnemar_p": exact_sign_test_p(
+                strict_paired["base_only"], strict_paired["tuned_only"]
+            ),
+            "output_completion_paired": completion_paired,
+            "output_completion_mcnemar_p": exact_sign_test_p(
+                completion_paired["base_only"], completion_paired["tuned_only"]
+            ),
+            "both_graded_count": len(both_graded_rows),
+            "both_graded_micro_cell_accuracy": {
+                "base": micro(both_graded_rows, "base"),
+                "tuned": micro(both_graded_rows, "tuned"),
+            },
             "pass_rate_delta_tuned_minus_base": (
                 tuned_summary.get("pass_rate") - base_summary.get("pass_rate")
                 if tuned_summary.get("pass_rate") is not None and base_summary.get("pass_rate") is not None

@@ -204,8 +204,16 @@ class FireworksCodegenEvalTests(unittest.TestCase):
         self.assertEqual(result["arms"]["base"]["benchmark"]["pass_rate"], 1.0)
         self.assertEqual(result["arms"]["tuned"]["benchmark"]["pass_rate"], 0.0)
         self.assertEqual(result["comparison"]["paired"]["base_only"], 1)
+        self.assertEqual(
+            result["comparison"]["paired_strict_missing_as_failure"]["base_only"], 1
+        )
+        self.assertEqual(
+            result["comparison"]["output_completion_paired"]["both_output"], 1
+        )
+        self.assertEqual(result["comparison"]["paired_strict_mcnemar_p"], 1.0)
         self.assertEqual(result["comparison"]["pass_rate_delta_tuned_minus_base"], -1.0)
         self.assertTrue((out_dir / "comparison.json").exists())
+        self.assertTrue((base_dir / "scored_items.json").exists())
 
     def test_dry_run_prints_plan_without_writing_config(self):
         train_sheet = next(tid for tid in self.split["train_ids"] if tid.startswith("sheet"))
