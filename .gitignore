@@ -74,6 +74,7 @@ research/data/sft/tmp_outputs/
 research/data/sft/clean_*/
 research/data/sft/golden_*/
 research/data/sft/postfreeze-*/
+research/data/sft/codegen_*/
 research/data/sft/fireworks_logs/
 research/data/eval/fireworks_values*/
 fireworks-training-runs/

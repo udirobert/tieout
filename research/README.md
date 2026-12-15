@@ -154,8 +154,8 @@ uv run python train_lora_fireworks.py \
 ```
 
 The Fireworks launcher remains network-free unless `--execute` is passed.
-Generated `data/sft/clean_*`, `golden_*`, `postfreeze-*`, and Fireworks log
-directories are local artifacts and gitignored; rebuild them rather than
+Generated `data/sft/clean_*`, `golden_*`, `postfreeze-*`, `codegen_*`, and
+Fireworks log directories are local artifacts and gitignored; rebuild them rather than
 committing derived benchmark data. Post-freeze rejection sampling is now
 optional rather than required for values-only SFT. It remains useful only if
 the experiment explicitly needs model-elicitation/acceptance-rate evidence or
@@ -233,17 +233,131 @@ smoke ID `105-24` only, then all 100 holdout inputs):
   (95.22% versus 95.33%). Discordance was 8 base-only versus 5 tuned-only
   (exploratory exact McNemar p≈0.581). Thus the adapter reliably learned the
   direct-output contract, but this evaluation does not show a meaningful
-  semantic improvement once both models produce complete outputs.
+  semantic improvement once both models produce complete outputs. A full-cell
+  re-read of the common-completed failures found similar total wrong-cell
+  counts (42 base versus 41 tuned) but a shifted mixture: base wrong cells
+  were predominantly missing values (32 missing, 5 numeric, 5 string), while
+  tuned wrong cells were concrete but wrong substitutions (19 numeric, 21
+  string, 1 spurious value, no missing values). In other words, values-SFT
+  removed conservative blanks/omissions without improving the underlying
+  lookup/arithmetic fidelity. This is aggregate evaluation analysis only; it
+  must not be used for task-specific holdout repair or training.
 - Size skew: the six tuned-truncated tasks contain 10,156 of 13,974 graded
   cells (72.7%), so the headline cell-accuracy metric is dominated by very
   large answer ranges that cannot fit the values-only contract within the
   frozen cap. Large structural rewrites still need a codegen or hybrid arm;
   values-only SFT is best interpreted as a compact-output mechanism arm.
-- Remaining tuned errors are mostly wrong numeric values, blanks/missing
-  values, spurious values for blank targets, and date/string-format mistakes.
+- Across all completed tuned failures, remaining errors are mostly wrong
+  numeric values, blanks/missing values, spurious values for blank targets,
+  and date/string-format mistakes.
   Local artifacts include `analysis.json`, per-arm `scored_items.json`,
   responses, output workbooks, cost records, and SMI load/unload/resource
   verification under the gitignored evaluation directory.
+
+### Train-only codegen arm
+
+Status: **sampler, dataset builder, trainer gate, and unit tests implemented;
+no paid codegen sampling or training has been launched**. The generation
+artifacts (including train-only raw candidate scripts for audit/re-verification,
+but not raw hidden reasoning) are local-only and gitignored.
+
+The target population is defined entirely from the frozen train split. The
+values-only arm excludes 37 train tasks because their canonical golden JSON is
+too large or uses a scalar outside the values contract. One of those tasks has
+no graded-cell value change between init and train golden, so execution
+correctness cannot distinguish a transformation from a no-op; the codegen
+target therefore contains 36 train tasks: 26 sheet-level and 10 cell-level,
+totaling 277,208 graded cells. Of the original exclusions, 36 are `too_long`
+and one is `unsupported_golden_scalar`. These tasks are exactly where
+enumerating every output cell is the wrong interface. The held-out evaluation
+motivated the need for this arm at the aggregate level, but no holdout ID,
+instruction, golden, verifier result, or task-specific failure example is used
+to select or filter codegen training data.
+
+Canonical contracts:
+
+- Input: `codegen-openpyxl-script-v1`, rendered by
+  `codegen_sft.canonical_codegen_input`. Mutable category-skill fragments are
+  excluded from both the system and user messages: the system is the static
+  `CODEGEN_SYSTEM`, and `build_codegen_prompt(..., include_skill=False)`
+  suppresses the user-prompt copy, so overlay edits cannot silently alter
+  frozen training inputs.
+- Output: `python-fence-openpyxl-script-v1`, exactly one fenced Python block
+  and no prose. The script must pass the harness executor's static import and
+  builtin checks, contain exactly one `SUMMARY_JSON` marker, reference both
+  `INIT_XLSX` and `OUT_XLSX`, and be at most 24,000 visible completion characters.
+- Acceptance: every candidate is executed against a copy of the train task's
+  init workbook. The output workbook must pass the golden-independent harness
+  sanity/post-checks and then agree with the train golden on every graded cell
+  under the same scalar-equality rules used by the local scorer. Scripts that
+  leave formulas without calculated values therefore do not pass this values
+  comparison; accepted targets must materialize the final graded values.
+- Dedup/coverage: `build_codegen_sft.py` canonicalizes whitespace inside the
+  single fenced block, dedupes identical scripts, keeps at most two accepted
+  scripts per task, and records overall and per-kind target-group
+  coverage/readiness in `manifest.json`. It hard-fails if any held-out ID appears rather than
+  silently filtering it.
+- Trainer gate: `train_codegen_lora_fireworks.py` is dry-run-first. It
+  revalidates the frozen split, file hashes, exact re-rendered canonical input,
+  canonical script output, target-group readiness, and the hash of the codegen
+  verification module recorded by the builder. It does not re-execute scripts;
+  execution correctness is established when the dataset is built.
+
+Network-free dry-run command:
+
+```bash
+uv run python sample_codegen_sft.py \
+  --target-group values-excluded \
+  --out-dir data/sft/codegen_values_excluded_v1 \
+  --n 3 \
+  --max-completion-tokens 8000
+```
+
+The current dry-run plan for all 36 train-only values-excluded tasks is:
+GLM 5.3 Flash serverless chat completions, temperature 0.7,
+`max_completion_tokens=8000`, `reasoning_effort=max`, standard/default service
+tier, three samples per task (108 requests), API concurrency 4, and at most
+two concurrent local verification subprocesses. The conservative
+standard-rate bound treats characters as input tokens and assumes every
+response reaches the output cap: at most 1,262,832 input tokens and 864,000
+output tokens, or $0.746 including a 20% contingency. Local verification uses
+the harness's 120-second per-script timeout, so wall-clock time can be
+substantial even though the dollar bound is small. The hard ceiling remains
+$1.00. `--execute` additionally requires an explicit `--approval-quote` in the
+same invocation; no network call has been made.
+
+After sampling, build and inspect the dataset before any training approval:
+
+```bash
+uv run python build_codegen_sft.py \
+  --trajectories data/sft/codegen_values_excluded_v1/trajectories.jsonl \
+  --out-dir data/sft/codegen_values_excluded_v1/built
+uv run python train_codegen_lora_fireworks.py \
+  --sft data/sft/codegen_values_excluded_v1/built/sft_train.jsonl \
+  --fireworks-data data/sft/codegen_values_excluded_v1/built/fireworks_sft.jsonl \
+  --manifest data/sft/codegen_values_excluded_v1/built/manifest.json  # dry run
+```
+
+A key interpretation risk is direct-script distillation: accepted targets
+contain the final script, not the teacher's hidden reasoning. The values arm
+showed that this kind of SFT can suppress reported reasoning tokens. That is
+less damaging here than in values-only output because the script itself encodes
+the transformation procedure, but it is still an explicit experimental
+question. The evaluation must therefore report reasoning tokens/visible script
+tokens separately; a semantic failure with collapsed reasoning would motivate
+a reasoning-preserving or verifier-guided arm rather than more of the same SFT.
+
+Next evaluation protocol, not yet frozen or executed: compare base GLM and the
+codegen adapter on the frozen holdout using identical canonical codegen inputs,
+execute scripts in the harness sandbox, score the resulting workbooks, and
+report completion, static-rejection, execution failure, pass rate, cell
+accuracy, output/script tokens, latency, and cost. If a hybrid values/codegen
+system is evaluated, its routing rule must be frozen before the holdout run
+and derivable at inference time from task metadata/workbook inputs only (for
+example instruction type or declared answer-range size), never from holdout
+goldens or verifier feedback. Aggregate holdout evidence may motivate the next
+mechanism, but task-specific holdout failures must not be repaired into
+training data or prompts.
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and

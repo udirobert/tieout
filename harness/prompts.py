@@ -124,7 +124,12 @@ def build_repair_prompt(
 
 
 def build_codegen_prompt(
-    task: dict, workbook_text: str, graded_cells: list[str], graph_context: str = ""
+    task: dict,
+    workbook_text: str,
+    graded_cells: list[str],
+    graph_context: str = "",
+    *,
+    include_skill: bool = True,
 ) -> str:
     shown = ", ".join(graded_cells[:80])
     more = " ..." if len(graded_cells) > 80 else ""
@@ -134,7 +139,7 @@ def build_codegen_prompt(
         + _range_block(task)
         + f"Graded cells: {shown}{more}\n"
         + _graph_fragment(graph_context)
-        + _skill_fragment(task)
+        + (_skill_fragment(task) if include_skill else "")
         + CODEGEN_FORMAT
     )
 
