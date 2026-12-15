@@ -872,23 +872,66 @@ cap-task high outputs are already purchased. What is missing is high-reasoning
 behavior on the 10 triggered tasks where max already produced scorer-readable
 outputs.
 
-Proposed train-only high-reasoning control cohort (**dry-run costed, not yet
-approved or executed**): run tuned codegen on exactly
-`118-50,170-13,24-23,247-24,290-27,341-40,41-47,455-35,45738,9569` at
-temperature 0, `max_completion_tokens=12000`, `reasoning_effort=high`,
-standard/default tier, 8 API workers and 2 local script-execution workers.
-Prompt hash:
+Train-only high-reasoning control cohort (executed 2026-12-15 under the
+approved **$0.12 additional hard ceiling**): exactly ten tuned-codegen requests
+were run for `118-50,170-13,24-23,247-24,290-27,341-40,41-47,455-35,45738,9569`
+at temperature 0, `max_completion_tokens=12000`, `reasoning_effort=high`,
+standard/default tier. Prompt hash:
 `00765d125f26b81cf3f7537f4705c4fa6de6855329a2905449c2d38569c64483`.
-Conservative upper bound **$0.080**, or **$0.096** with 20% contingency;
-proposed additional hard ceiling **$0.12**. Artifact directory:
-`data/eval/fireworks_codegen_reasoning_high_controls_v1/`. It requires loading
-only the codegen adapter as a session-created SMI copy and unloading it
-afterward. Primary endpoint: strict pass and cell accuracy on the 10 control
-tasks compared with the existing max-reasoning arm. Secondary endpoint: combine
-these controls with the already purchased high cap-task outputs to compare
-high-first versus max-first versus max→high fallback across all 13 triggered
-tasks, including output-contract success, cap exhaustion, token usage, latency,
-execution failure, and cost.
+Artifact-recorded cost was **$0.0308147**, below the $0.096 contingency bound.
+Session-created SMI copy `tieout-sb-codegen-300100-20261215-betnid0k` was
+unloaded afterward; final verification again showed zero deployments and only
+the unrelated pre-existing `jev-intent` copy deployed.
+
+On the 10 control tasks, high reasoning passed **5/10** versus max reasoning's
+4/10 because it fixed `170-13`. However, high reasoning also exhausted the 12k
+cap on `41-47` and `45738`, so its weighted control-cell accuracy was lower
+(94.84% versus 99.44% for max). This means neither effort dominates by itself:
+max fails to emit on `194-19,408-5,80-42`, while high fails to emit on
+`41-47,45738`.
+
+A second deterministic zero-spend combiner,
+`analyze_codegen_decode_strategies.py`, validates exact artifact coverage and
+compares four deployable decode policies. It writes
+`data/validation/cascade_values_excluded_train_v1/decode_strategy_analysis.json`.
+Sequential fallback costs include both decode attempts when triggered:
+
+| decode strategy on 13 triggered tasks | codegen strict pass | codegen cell accuracy | output written | codegen cost |
+|---|---:|---:|---:|---:|
+| max only | 4/13 | 58.16% | 10/13 | $0.03563445 |
+| high first | **6/13** | 76.53% | 11/13 | $0.04152995 |
+| max→high on cap failure | 5/13 | 79.22% | **13/13** | $0.04634970 |
+| high→max on cap failure | **6/13** | **79.26%** | **13/13** | $0.04519410 |
+
+Combined with the fixed values-first stage on all 19 validation tasks:
+
+| broad-trigger cascade | strict pass | cell accuracy | total artifact-recorded cost |
+|---|---:|---:|---:|
+| values→max codegen | 4/19 | 58.24% | $0.09728485 |
+| values→high-first codegen | **6/19** | 76.52% | **$0.10318035** |
+| values→max→high fallback | 5/19 | 79.19% | $0.10800010 |
+| values→high→max fallback | **6/19** | **79.23%** | $0.10684450 |
+
+High→max is therefore the best current train-only decode policy: it ties
+high-first for strict pass, restores the two high-effort cap failures using the
+already direct max-effort behavior, produces scorer-readable output for all 13
+triggered tasks, and costs slightly less than max→high. Its gain is not just
+contract recovery: high reasoning fixes `170-13` and `194-19` semantically.
+The remaining positive missing-cell trigger caveat still applies—narrow
+missing-output-only high→max passes 4/19 rather than 6/19—but the broad rule is
+now the explicit candidate to test rather than a silently assumed rule.
+
+Most importantly, the output-contract problem is solved on this train cohort
+under high→max: **13/13 triggered tasks produce scorer-readable workbooks**.
+The remaining failures are semantic, not decode/format failures. Near misses
+include `341-40` (3/11,917 cells wrong), `41-47` (8/6,403 wrong), `408-5`
+(3/685 wrong), and `118-50` (24/9,998 wrong); larger unresolved semantic gaps
+remain on `247-24`, `45738`, and `80-42`. Further decoding-only probes are
+therefore deprioritized. The next mechanism question is how to improve or
+select semantic correctness—preferably through verifier-guided train-only
+optimization with exact train-golden rewards—while preserving the high→max
+contract behavior. Any such design should be costed and approved separately
+before paid sampling or training.
 
 
 Fireworks is offering free serverless LoRA training for
