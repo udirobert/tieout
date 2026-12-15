@@ -90,14 +90,17 @@ Reference numbers for one-shot prompting, values not formulas, on all 400: DeepS
 ## Fireworks clean-split training arm
 
 Status: **zero-spend train-golden dataset built; free-tier Fireworks SFT
-completed and promoted**. The local values-SFT export has 263 rows covering
-196/206 cell-level and 67/94 sheet-level train tasks, with zero held-out rows.
-The approved GLM 5.3 Flash LoRA run completed 33/33 steps and promoted
-`accounts/papajams/models/tieout-sb-values-300100-20261215`; no evaluation,
-inference, serving, or deployment was launched. Run evidence is local and
-gitignored under `data/sft/fireworks_logs/sb-golden-300-100-v1/` and
-`fireworks-training-runs/sb-golden-300-100-v1/`. No Fireworks key should be
-committed.
+completed and promoted; paired direct-values holdout evaluation completed**.
+The local values-SFT export has 263 rows covering 196/206 cell-level and 67/94
+sheet-level train tasks, with zero held-out rows. The approved GLM 5.3 Flash
+LoRA run completed 33/33 steps and promoted
+`accounts/papajams/models/tieout-sb-values-300100-20261215`. Training evidence
+is local and gitignored under `data/sft/fireworks_logs/sb-golden-300-100-v1/`
+and `fireworks-training-runs/sb-golden-300-100-v1/`; evaluation evidence is
+gitignored under `data/eval/fireworks_values_holdout_v1/`. The temporary SMI
+copy used for evaluation was unloaded after scoring, no dedicated deployment
+was created, and the unrelated pre-existing `jev-intent` SMI copy was not
+modified. No Fireworks key should be committed.
 
 Staged with zero spend:
 
@@ -206,6 +209,41 @@ Example dry run:
 uv run python evaluate_fireworks_values.py \
   --out-dir data/eval/fireworks_values_holdout_v1
 ```
+
+First paired holdout result (2026-12-15, exact frozen protocol above; train
+smoke ID `105-24` only, then all 100 holdout inputs):
+
+- Strict benchmark outcome: base 46/100 pass versus tuned 61/100 pass
+  (+15 points); cell accuracy 5.98% versus 22.66%. Treating truncation as a
+  frozen-budget failure, an exploratory exact McNemar comparison gives 23
+  tuned-only passes, 8 base-only passes, and p≈0.011. This headline is mainly
+  a completion/contract result, not evidence of a semantic reasoning gain.
+- Completion and format: base produced parseable workbooks for 56/100 tasks
+  and hit the 6,000-completion-token cap on 44; tuned produced parseable
+  workbooks for 94/100 and hit the cap on 6. Exact canonical text was 51/100
+  versus 92/100, and exact graded-cell coverage was 55/100 versus 90/100.
+- Reasoning/efficiency: base used 346,153 reasoning tokens (94.2% of its
+  completion tokens); tuned used zero reported reasoning tokens. Tuned output
+  tokens fell 74.9%, usage-derived cost per arm fell 64.2%, and mean latency
+  fell 73.9% (17.2s to 4.5s). Full paired evaluation cost was $0.2911 by
+  returned token usage; including the two train-smoke calls, total spend was
+  $0.2928 versus the approved conservative bound of $0.9057 and $1 ceiling.
+- Semantic comparison on the 56 tasks both arms completed: base passed 46/56
+  versus tuned 43/56, while micro cell accuracy was essentially tied
+  (95.22% versus 95.33%). Discordance was 8 base-only versus 5 tuned-only
+  (exploratory exact McNemar p≈0.581). Thus the adapter reliably learned the
+  direct-output contract, but this evaluation does not show a meaningful
+  semantic improvement once both models produce complete outputs.
+- Size skew: the six tuned-truncated tasks contain 10,156 of 13,974 graded
+  cells (72.7%), so the headline cell-accuracy metric is dominated by very
+  large answer ranges that cannot fit the values-only contract within the
+  frozen cap. Large structural rewrites still need a codegen or hybrid arm;
+  values-only SFT is best interpreted as a compact-output mechanism arm.
+- Remaining tuned errors are mostly wrong numeric values, blanks/missing
+  values, spurious values for blank targets, and date/string-format mistakes.
+  Local artifacts include `analysis.json`, per-arm `scored_items.json`,
+  responses, output workbooks, cost records, and SMI load/unload/resource
+  verification under the gitignored evaluation directory.
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
