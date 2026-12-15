@@ -16,6 +16,17 @@ import executor
 
 
 class ExecutorTimeoutTests(unittest.TestCase):
+    def test_re_compile_is_allowed_but_builtin_compile_is_not(self):
+        self.assertIsNone(executor._check_code("import re\npattern = re.compile('x')"))
+        self.assertEqual(
+            executor._check_code("compile('print(1)', '<x>', 'exec')"),
+            "disallowed name: compile",
+        )
+        self.assertEqual(
+            executor._check_code("import json\njson.compile('x')"),
+            "disallowed name: compile",
+        )
+
     def test_timeout_output_bytes_are_decoded(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -43,6 +54,8 @@ class ExecutorTimeoutTests(unittest.TestCase):
         self.assertIn("SUMMARY_JSON=", result["stdout"])
         self.assertEqual(result["stderr"], "timeout stderr")
         self.assertEqual(result["summary"], {"status": "ok"})
+        self.assertIsInstance(result["duration_ms"], int)
+        self.assertGreaterEqual(result["duration_ms"], 0)
 
 
 if __name__ == "__main__":

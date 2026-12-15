@@ -51,6 +51,72 @@ FIREWORKS_BASE_URL = shared.FIREWORKS_BASE_URL
 INPUT_USD_PER_MTOK = shared.INPUT_USD_PER_MTOK
 CACHED_INPUT_USD_PER_MTOK = shared.CACHED_INPUT_USD_PER_MTOK
 OUTPUT_USD_PER_MTOK = shared.OUTPUT_USD_PER_MTOK
+GENERATION_RECORDS_FILENAME = "generation_records.jsonl"
+DIAGNOSTIC_TAIL_CHARS = 1000
+
+
+def diagnostic_tail(text: str, cap: int = DIAGNOSTIC_TAIL_CHARS) -> str:
+    return text if len(text) <= cap else text[-cap:]
+
+
+def reusable_generation_records(
+    generation_rows: list[dict],
+    completed_ids: set[str],
+    prompts: dict[str, dict],
+    arm: dict,
+    args,
+) -> dict[str, dict]:
+    """Validate and index generated-but-not-yet-executed responses for resume.
+
+    A generation row is reused only when every input-affecting field matches the
+    current frozen plan. Ambiguous or stale rows fail closed before any new
+    billed request rather than being silently regenerated or mixed into a run.
+    """
+    reusable: dict[str, dict] = {}
+    problems = []
+    for index, row in enumerate(generation_rows, start=1):
+        tid = str(row.get("id") or "")
+        label = f"row {index} ({tid or 'missing id'})"
+        if not tid:
+            problems.append(f"{label}: missing task id")
+            continue
+        if tid in completed_ids:
+            continue
+        if tid not in prompts:
+            problems.append(f"{label}: task is outside the current selection")
+            continue
+        prompt_row = prompts[tid]
+        expected = {
+            "model": arm["model"],
+            "prompt_sha256": prompt_row["sha256"],
+            "input_contract": CODEGEN_INPUT_CONTRACT,
+            "output_contract": CODEGEN_OUTPUT_CONTRACT,
+            "temperature": args.temperature,
+            "max_completion_tokens": args.max_completion_tokens,
+            "reasoning_effort": args.reasoning_effort,
+            "service_tier": args.service_tier,
+        }
+        mismatches = [
+            f"{key}={row.get(key)!r} (expected {value!r})"
+            for key, value in expected.items()
+            if row.get(key) != value
+        ]
+        if row.get("status") != "completed":
+            mismatches.append(f"status={row.get('status')!r} (expected 'completed')")
+        if mismatches:
+            problems.append(f"{label}: " + ", ".join(mismatches))
+        elif tid in reusable:
+            problems.append(f"{label}: duplicate unreconciled generation for task {tid}")
+        else:
+            reusable[tid] = row
+    if problems:
+        shown = "; ".join(problems[:5])
+        extra = f"; and {len(problems) - 5} more" if len(problems) > 5 else ""
+        raise RuntimeError(
+            "unreconciled pre-execution generation records; use a fresh output directory "
+            f"or inspect the artifact before spending more: {shown}{extra}"
+        )
+    return reusable
 
 
 def arm_specs(args) -> list[dict]:
@@ -194,6 +260,11 @@ def build_plan(tasks, prompts, arms, split, selection: dict, args) -> dict:
             "recalc": False,
             "outputs_scored": "only scripts satisfying the execution contract; sanity/postcheck failures remain scored workbooks",
         },
+        "artifact_policy": {
+            "pre_execution_generation_records": GENERATION_RECORDS_FILENAME,
+            "diagnostic_tail_chars": DIAGNOSTIC_TAIL_CHARS,
+            "execution_duration_recorded": True,
+        },
         "rates_usd_per_mtok": {
             "input": INPUT_USD_PER_MTOK,
             "cached_input": CACHED_INPUT_USD_PER_MTOK,
@@ -257,10 +328,13 @@ def process_response_record(record: dict, task: dict, arm_dir: Path, *, max_scri
     stderr = str(result.get("stderr") or "")
     record["executor_ok"] = bool(result.get("ok"))
     record["executor_error"] = result.get("error")
+    record["execution_duration_ms"] = result.get("duration_ms")
     record["stdout_chars"] = len(stdout)
     record["stdout_sha256"] = shared.sha256_text(stdout) if stdout else None
+    record["stdout_tail"] = diagnostic_tail(stdout)
     record["stderr_chars"] = len(stderr)
     record["stderr_sha256"] = shared.sha256_text(stderr) if stderr else None
+    record["stderr_tail"] = diagnostic_tail(stderr)
     summary_lines = [line for line in stdout.splitlines() if "SUMMARY_JSON=" in line]
     record["summary_line_count"] = len(summary_lines)
     summary = result.get("summary")
@@ -299,8 +373,11 @@ async def generate_arm(tasks: list[dict], prompts: dict[str, dict], arm: dict, a
     arm_dir = Path(args.out_dir) / arm["key"]
     (arm_dir / "outputs").mkdir(parents=True, exist_ok=True)
     responses_path = arm_dir / "responses.jsonl"
+    generation_path = arm_dir / GENERATION_RECORDS_FILENAME
     existing = shared.read_jsonl(responses_path)
     done = {row["id"] for row in existing if row.get("status") == "completed"}
+    generation_rows = shared.read_jsonl(generation_path)
+    reusable = reusable_generation_records(generation_rows, done, prompts, arm, args)
     remaining = [task for task in tasks if task["id"] not in done]
     if not remaining:
         print(f"{arm['key']}: all {len(tasks)} responses already present")
@@ -315,25 +392,33 @@ async def generate_arm(tasks: list[dict], prompts: dict[str, dict], arm: dict, a
         nonlocal completed
         async with api_sem:
             prompt_row = prompts[task["id"]]
-            response, latency_ms = await shared.complete_with_retries(
-                client,
-                model=arm["model"],
-                system=prompt_row["system"],
-                prompt=prompt_row["prompt"],
-                args=args,
-            )
-            record = shared.response_record(response, task, arm, latency_ms)
-            record.update(
-                {
-                    "prompt_sha256": prompt_row["sha256"],
-                    "input_contract": CODEGEN_INPUT_CONTRACT,
-                    "output_contract": CODEGEN_OUTPUT_CONTRACT,
-                    "temperature": args.temperature,
-                    "max_completion_tokens": args.max_completion_tokens,
-                    "reasoning_effort": args.reasoning_effort,
-                    "service_tier": args.service_tier,
-                }
-            )
+            generated = reusable.get(task["id"])
+            if generated is None:
+                response, latency_ms = await shared.complete_with_retries(
+                    client,
+                    model=arm["model"],
+                    system=prompt_row["system"],
+                    prompt=prompt_row["prompt"],
+                    args=args,
+                )
+                record = shared.response_record(response, task, arm, latency_ms)
+                record.update(
+                    {
+                        "prompt_sha256": prompt_row["sha256"],
+                        "input_contract": CODEGEN_INPUT_CONTRACT,
+                        "output_contract": CODEGEN_OUTPUT_CONTRACT,
+                        "temperature": args.temperature,
+                        "max_completion_tokens": args.max_completion_tokens,
+                        "reasoning_effort": args.reasoning_effort,
+                        "service_tier": args.service_tier,
+                    }
+                )
+                async with write_lock:
+                    shared.append_jsonl(generation_path, record)
+                record["generation_reused"] = False
+            else:
+                record = dict(generated)
+                record["generation_reused"] = True
             async with exec_sem:
                 record = await asyncio.to_thread(
                     process_response_record,
@@ -391,6 +476,11 @@ def generation_summary(tasks: list[dict], records: list[dict]) -> dict:
     cached_tokens = sum(shared.cached_prompt_tokens(row.get("usage") or {}) for row in present)
     costs = [row.get("cost_usd") for row in present if row.get("cost_usd") is not None]
     latencies = [row.get("latency_ms") for row in present if isinstance(row.get("latency_ms"), int)]
+    execution_durations = [
+        row.get("execution_duration_ms")
+        for row in present
+        if isinstance(row.get("execution_duration_ms"), int)
+    ]
     rejection_counts = {}
     execution_counts = {}
     for row in present:
@@ -424,6 +514,15 @@ def generation_summary(tasks: list[dict], records: list[dict]) -> dict:
         "script_chars": sum(row.get("script_chars") or 0 for row in present),
         "cost_usd": sum(costs) if len(costs) == len(present) else None,
         "mean_latency_s": round(sum(latencies) / len(latencies) / 1000, 3) if latencies else None,
+        "generation_reused": count(lambda row: row.get("generation_reused") is True),
+        "mean_execution_duration_s": (
+            round(sum(execution_durations) / len(execution_durations) / 1000, 3)
+            if execution_durations
+            else None
+        ),
+        "total_execution_duration_s": (
+            round(sum(execution_durations) / 1000, 3) if execution_durations else None
+        ),
     }
 
 

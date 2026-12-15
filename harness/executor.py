@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 TIMEOUT_S = 120
@@ -83,6 +84,12 @@ def _check_code(code: str) -> str | None:
         elif isinstance(node, ast.Name) and node.id in _BANNED_NAMES:
             return f"disallowed name: {node.id}"
         elif isinstance(node, ast.Attribute) and node.attr in _BANNED_NAMES:
+            if (
+                node.attr == "compile"
+                and isinstance(node.value, ast.Name)
+                and node.value.id == "re"
+            ):
+                continue
             return f"disallowed name: {node.attr}"
     return None
 
@@ -107,12 +114,17 @@ def _sandbox_env() -> dict[str, str]:
     return env
 
 
+def _duration_ms(started: float) -> int:
+    return int((time.monotonic() - started) * 1000)
+
+
 def run_snippet(code: str, init_xlsx: str, out_xlsx: str) -> dict:
     """Run model-written snippet. Returns {ok, stdout, stderr, error, summary}.
 
     INIT_XLSX / OUT_XLSX are injected as string literals. The real dataset path
     never enters the sandbox, so golden files are not reachable.
     """
+    started = time.monotonic()
     blocked = _check_code(code)
     if blocked:
         return {
@@ -121,6 +133,7 @@ def run_snippet(code: str, init_xlsx: str, out_xlsx: str) -> dict:
             "stderr": "",
             "error": blocked,
             "summary": None,
+            "duration_ms": _duration_ms(started),
         }
 
     Path(out_xlsx).parent.mkdir(parents=True, exist_ok=True)
@@ -151,6 +164,7 @@ def run_snippet(code: str, init_xlsx: str, out_xlsx: str) -> dict:
                 "stderr": stderr,
                 "error": f"timeout after {TIMEOUT_S}s",
                 "summary": _summary(stdout),
+                "duration_ms": _duration_ms(started),
             }
         stdout = _tail(proc.stdout or "")
         stderr = _tail(proc.stderr or "")
@@ -180,4 +194,5 @@ def run_snippet(code: str, init_xlsx: str, out_xlsx: str) -> dict:
             "stderr": stderr,
             "error": error,
             "summary": summary,
+            "duration_ms": _duration_ms(started),
         }

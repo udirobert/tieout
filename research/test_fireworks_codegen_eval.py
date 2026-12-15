@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import io
 import json
@@ -9,6 +10,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
@@ -140,6 +143,147 @@ class FireworksCodegenEvalTests(unittest.TestCase):
             predictions_path=arm_dir / "predictions.jsonl",
         )
         self.assertEqual(summary["pass_rate"], 1.0)
+
+    def test_process_response_allows_re_compile_and_records_bounded_diagnostics(self):
+        task = next(task for task in self.items if task["id"] == "smallcell")
+        arm_dir = self.tmp / "arm"
+        (arm_dir / "outputs").mkdir(parents=True)
+        content = script_for_value(1)
+        content = content.replace("import openpyxl", "import openpyxl\nimport re")
+        content = content.replace(
+            "wb = openpyxl.load_workbook(INIT_XLSX)",
+            "pattern = re.compile('x')\nprint('x' * 1200)\nwb = openpyxl.load_workbook(INIT_XLSX)",
+        )
+        record = {"id": task["id"], "status": "completed", "content": content}
+        result = cg.process_response_record(record, task, arm_dir, max_script_chars=24000)
+        self.assertEqual(result["execution_status"], "output_written")
+        self.assertTrue(result["script_static_valid"])
+        self.assertIsInstance(result["execution_duration_ms"], int)
+        self.assertEqual(len(result["stdout_tail"]), cg.DIAGNOSTIC_TAIL_CHARS)
+        self.assertIn("SUMMARY_JSON=", result["stdout_tail"])
+        self.assertEqual(result["stderr_tail"], "")
+
+    def test_reusable_generation_records_fail_closed_on_stale_or_duplicate_rows(self):
+        task = next(task for task in self.items if task["id"] == "smallcell")
+        prompts = {task["id"]: {"sha256": "prompt-hash"}}
+        args = SimpleNamespace(
+            temperature=0.0,
+            max_completion_tokens=12000,
+            reasoning_effort="max",
+            service_tier="default",
+        )
+        arm = {"key": "tuned", "model": "model-x"}
+        row = {
+            "id": task["id"],
+            "status": "completed",
+            "model": "model-x",
+            "prompt_sha256": "prompt-hash",
+            "input_contract": cg.CODEGEN_INPUT_CONTRACT,
+            "output_contract": cg.CODEGEN_OUTPUT_CONTRACT,
+            "temperature": 0.0,
+            "max_completion_tokens": 12000,
+            "reasoning_effort": "max",
+            "service_tier": "default",
+        }
+        reusable = cg.reusable_generation_records([row], set(), prompts, arm, args)
+        self.assertEqual(reusable[task["id"]], row)
+        self.assertEqual(
+            cg.reusable_generation_records([row], {task["id"]}, prompts, arm, args),
+            {},
+        )
+        stale = dict(row, max_completion_tokens=8000)
+        with self.assertRaisesRegex(RuntimeError, "unreconciled pre-execution"):
+            cg.reusable_generation_records([stale], set(), prompts, arm, args)
+        with self.assertRaisesRegex(RuntimeError, "duplicate unreconciled"):
+            cg.reusable_generation_records([row, dict(row)], set(), prompts, arm, args)
+
+    def test_generate_arm_persists_generation_before_execution(self):
+        task = next(task for task in self.items if task["id"] == "smallcell")
+        prompts = cg.render_prompts([task])
+        args = SimpleNamespace(
+            out_dir=self.tmp / "eval-generate",
+            concurrency=1,
+            execution_concurrency=1,
+            temperature=0.0,
+            max_completion_tokens=12000,
+            reasoning_effort="max",
+            service_tier="default",
+            max_script_chars=24000,
+        )
+        arm = {"key": "tuned", "model": "model-x"}
+        message = SimpleNamespace(content=script_for_value(1), reasoning_content="")
+        choice = SimpleNamespace(message=message, finish_reason="stop")
+        usage = SimpleNamespace(prompt_tokens=1, completion_tokens=1, total_tokens=2)
+        response = SimpleNamespace(choices=[choice], usage=usage)
+
+        class Completions:
+            async def create(self, **_kwargs):
+                return response
+
+        client = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))
+        generation_path = args.out_dir / "tuned" / cg.GENERATION_RECORDS_FILENAME
+        original_process = cg.process_response_record
+
+        def checking_process(record, task_, arm_dir, *, max_script_chars):
+            rows = cg.shared.read_jsonl(generation_path)
+            self.assertEqual([row["id"] for row in rows], [task["id"]])
+            self.assertNotIn("execution_status", rows[0])
+            return original_process(record, task_, arm_dir, max_script_chars=max_script_chars)
+
+        with mock.patch.object(cg, "process_response_record", checking_process):
+            asyncio.run(cg.generate_arm([task], prompts, arm, args, client))
+        records = cg.shared.read_jsonl(args.out_dir / "tuned" / "responses.jsonl")
+        self.assertEqual(len(records), 1)
+        self.assertFalse(records[0]["generation_reused"])
+        self.assertEqual(records[0]["execution_status"], "output_written")
+
+    def test_generate_arm_reuses_persisted_generation_without_calling_api(self):
+        task = next(task for task in self.items if task["id"] == "smallcell")
+        prompts = cg.render_prompts([task])
+        args = SimpleNamespace(
+            out_dir=self.tmp / "eval",
+            concurrency=1,
+            execution_concurrency=1,
+            temperature=0.0,
+            max_completion_tokens=12000,
+            reasoning_effort="max",
+            service_tier="default",
+            max_script_chars=24000,
+        )
+        arm = {"key": "tuned", "model": "model-x"}
+        arm_dir = args.out_dir / "tuned"
+        (arm_dir / "outputs").mkdir(parents=True)
+        row = {
+            "id": task["id"],
+            "arm": "tuned",
+            "model": "model-x",
+            "status": "completed",
+            "latency_ms": 1,
+            "finish_reason": "stop",
+            "content": script_for_value(1),
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+            "cost_usd": 0.0,
+            "prompt_sha256": prompts[task["id"]]["sha256"],
+            "input_contract": cg.CODEGEN_INPUT_CONTRACT,
+            "output_contract": cg.CODEGEN_OUTPUT_CONTRACT,
+            "temperature": 0.0,
+            "max_completion_tokens": 12000,
+            "reasoning_effort": "max",
+            "service_tier": "default",
+        }
+        cg.shared.append_jsonl(arm_dir / cg.GENERATION_RECORDS_FILENAME, row)
+
+        class FailingCompletions:
+            async def create(self, **_kwargs):
+                raise AssertionError("API must not be called for a reusable generation")
+
+        client = SimpleNamespace(chat=SimpleNamespace(completions=FailingCompletions()))
+        asyncio.run(cg.generate_arm([task], prompts, arm, args, client))
+        records = cg.shared.read_jsonl(arm_dir / "responses.jsonl")
+        self.assertEqual(len(records), 1)
+        self.assertTrue(records[0]["generation_reused"])
+        self.assertEqual(records[0]["execution_status"], "output_written")
+        self.assertTrue((arm_dir / "outputs" / f"{task['id']}.xlsx").exists())
 
     def test_process_response_rejects_non_script_contract(self):
         task = self.items[0]
