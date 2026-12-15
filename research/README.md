@@ -256,17 +256,17 @@ smoke ID `105-24` only, then all 100 holdout inputs):
 
 ### Train-only codegen arm
 
-Status: **sampler, dataset builder, trainer gate, and unit tests implemented;
-approved sampling is partially complete and paused for a validator correction**.
-The generation artifacts (including train-only raw candidate scripts for
+Status: **approved train-only sampling and dataset construction completed;
+the dataset is currently blocked by the cell-coverage readiness gate**. The
+generation artifacts (including train-only raw candidate scripts for
 audit/re-verification, but not raw hidden reasoning) are local-only and
-gitignored. After the first 8 purchased candidates, a static validation bug was
-found: the gate counted `SUMMARY_JSON` source occurrences and wrongly rejected
-valid try/except scripts with separate success/error print branches. The run
-was stopped before further spend; local re-verification of the saved raw
-candidates recovered 4 exact accepted scripts on 2 train tasks. Usage-derived
-cost at that pause was $0.0312. No additional requests have been made since
-the correction.
+gitignored. A static validation bug was found after the first 8 purchased
+candidates: the gate counted `SUMMARY_JSON` source occurrences and wrongly
+rejected valid try/except scripts with separate success/error print branches.
+The run was stopped before further spend, the validator was fixed in commit
+`c28f196`, and local re-verification of saved raw candidates recovered 4 exact
+accepted scripts without another API call. All final counts below use the
+corrected validator.
 
 The target population is defined entirely from the frozen train split. The
 values-only arm excludes 37 train tasks because their canonical golden JSON is
@@ -332,7 +332,33 @@ output tokens, or $0.746 including a 20% contingency. Local verification uses
 the harness's 120-second per-script timeout, so wall-clock time can be
 substantial even though the dollar bound is small. The hard ceiling remains
 $1.00. `--execute` additionally requires an explicit `--approval-quote` in the
-same invocation; no network call has been made.
+same invocation.
+
+First train-only sampling result (2026-12-15, exact approved plan above):
+
+- Coverage/integrity: exactly 108 request rows, 3 for each of the 36 selected
+  train tasks; zero holdout or outside-train IDs; usage fields present on all
+  rows; no raw reasoning text stored. Usage-derived cost was **$0.43979969**,
+  below the $0.746 conservative bound and $1 ceiling. Prompt tokens were
+  587,307, of which 384,928 were cached; output tokens were 795,790, of which
+  776,711 (97.6%) were reasoning tokens.
+- Outcome: 25 candidates exact-passed execution and train-golden verification
+  across 15 unique tasks. `build_codegen_sft.py` re-verified all of them and
+  kept 21 rows after the two-per-task cap: 18 sheet-level and 3 cell-level rows.
+  Target coverage is 15/36 tasks overall (41.7%), 13/26 sheet-level (50.0%),
+  and 2/10 cell-level (20.0%). The trainer gate therefore currently refuses
+  the dataset solely because cell-level coverage is below 30%.
+- Failure mode: 72 responses were empty visible scripts because all 8,000
+  completion tokens were consumed as reasoning tokens; 8 more were unsafe or
+  syntactically invalid/truncated scripts, and only 3 reached execution but
+  mismatched the train golden. Thus the dominant sampling failure is output
+  budget/reasoning allocation at `reasoning_effort=max`, not verified semantic
+  incorrectness. This evidence motivates testing lower GLM effort (`high` or
+  `low`) on the remaining train-only cell-level tasks before abandoning the
+  arm or overriding the readiness gate.
+- Local artifact size is about 2.2 MB under
+  `data/sft/codegen_values_excluded_v1/`; the built Fireworks export is 21
+  rows with maximum combined message length about 25.3k characters.
 
 After sampling, build and inspect the dataset before any training approval:
 
