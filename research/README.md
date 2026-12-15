@@ -422,16 +422,47 @@ question. The evaluation must therefore report reasoning tokens/visible script
 tokens separately; a semantic failure with collapsed reasoning would motivate
 a reasoning-preserving or verifier-guided arm rather than more of the same SFT.
 
-Next evaluation protocol, not yet frozen or executed: compare base GLM and the
-codegen adapter on the frozen holdout using identical canonical codegen inputs,
-execute scripts in the harness sandbox, score the resulting workbooks, and
-report completion, static-rejection, execution failure, pass rate, cell
-accuracy, output/script tokens, latency, and cost. If a hybrid values/codegen
-system is evaluated, its routing rule must be frozen before the holdout run
-and derivable at inference time from task metadata/workbook inputs only (for
-example instruction type or declared answer-range size), never from holdout
-goldens or verifier feedback. Aggregate holdout evidence may motivate the next
-mechanism, but task-specific holdout failures must not be repaired into
+Next evaluation protocol, implemented offline but **not yet executed**:
+`evaluate_fireworks_codegen.py` compares base GLM 5.3 Flash with
+`accounts/papajams/models/tieout-sb-codegen-300100-20261215` using identical
+canonical codegen inputs, executes at most one statically validated script per
+response in the harness sandbox, and scores the resulting workbooks with
+`recalc=False`. Scripts must satisfy the execution contract (safe script,
+exactly one successful summary line, readable output workbook) to be scored;
+sanity/postcheck failures are recorded but the produced workbook is still
+scored, since missing or erroneous cells are already wrong under the scorer.
+Consistent with the values evaluation, script extraction is harness-lenient;
+strict exact canonical fenced-output compliance is reported separately rather
+than silently treated as the same metric. The runner reports completion,
+static-rejection, execution failure, pass rate, cell accuracy, output/script
+tokens, reasoning size, latency, and cost.
+
+The proposed target population is the frozen holdout subset selected by the
+inference-time hybrid routing rule `sheet-or-large`: every sheet-level task,
+plus cell-level tasks whose declared answer range contains more than 100 graded
+cells. This uses instruction type and answer-range metadata only, never holdout
+golden workbook contents or verifier feedback. In the frozen holdout it selects
+36 tasks: 31 sheet-level and 5 cell-level. The network-free dry-run prompt hash
+is `8f61f4b4d36646db162612b1065807b3d52394ff8d80d0978018f2aebb55050b`.
+Tokenizer preflight measured approximately 106,927 input tokens per arm before
+chat-template overhead; the conservative character-based upper bound remains
+500,482 input tokens across both arms.
+
+The proposed paid plan is: load only the codegen adapter onto serverless SMI
+(no deployment), smoke-test base and tuned on train task `433-47` (upper bound
+about $0.016), then run the 36-task paired holdout evaluation with temperature
+0.0, `max_completion_tokens=12000`, `reasoning_effort=max`, standard/default
+tier, API concurrency 8, and at most 2 concurrent local script executions.
+Each candidate script retains the harness's 120-second execution timeout, so
+wall-clock time can be substantial even though execution itself adds no API
+cost. The full-eval conservative upper bound is $0.507, or $0.608 with 20%
+contingency;
+the proposed ceiling is $0.75 including smoke. `fireworks_smi.py` records SMI
+status/load/unload evidence and refuses to unload any copy whose backing model
+does not match the codegen adapter. The pre-existing unrelated SMI copy must
+not be touched. No response-format constraint, repair, content retry, or
+holdout pilot is part of the plan. Aggregate holdout evidence may motivate the
+next mechanism, but task-specific holdout failures must not be repaired into
 training data or prompts.
 
 Fireworks is offering free serverless LoRA training for
