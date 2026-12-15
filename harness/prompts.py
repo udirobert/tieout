@@ -16,8 +16,8 @@ SYSTEM_VALUES = (
 
 FORMAT_HINT = (
     "\n\nReply with JSON only, no prose, in this shape: "
-    '{"cells": [{"cell": "B6", "value": 42}, {"cell": "Sheet2!A1", "value": null}]} '
-    "Use Sheet!A1 when the answer spans more than one sheet."
+    '{"cells":[{"cell":"B6","value":42},{"cell":"A1","value":null,"sheet":"Sheet2"}]} '
+    "Use the optional sheet field when the answer spans more than one sheet."
 )
 
 # v1: when the instruction asks for a formula, write the formula string instead.
@@ -55,7 +55,7 @@ def _skill_fragment(task: dict) -> str:
     """C-owned fragments from harness/skills.py (lookup / agg / sheet-reorg / date)."""
     try:
         text = (get_skill_fragment(task.get("instruction") or "") or "").strip()
-    except Exception:
+    except (AttributeError, TypeError):
         return ""
     return f"\n\n## Skill\n{text}\n" if text else ""
 
@@ -89,9 +89,7 @@ def _range_block(task: dict) -> str:
     )
 
 
-def build_values_prompt(
-    task: dict, workbook_text: str, graph_context: str = ""
-) -> str:
+def build_values_prompt(task: dict, workbook_text: str, graph_context: str = "") -> str:
     return (
         f"## Instruction\n{task['instruction']}\n\n"
         f"## Workbook\n{workbook_text}\n\n"
@@ -120,8 +118,8 @@ def build_repair_prompt(
         "Fix the smallest possible thing: keep every cell/value that is correct, change "
         "only what the failure describes. Return the complete corrected answer — one "
         "entry per cell in the answer range (unchanged cells included), null for cells "
-        "that must be empty, plain values not formulas. Use Sheet!A1 when the answer "
-        "spans more than one sheet." + FORMAT_HINT
+        "that must be empty, plain values not formulas. Use the optional sheet field "
+        "when the answer spans more than one sheet." + FORMAT_HINT
     )
 
 

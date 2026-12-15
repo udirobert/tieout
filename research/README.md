@@ -87,6 +87,167 @@ uv run evaluate.py --predictions submissions/my-llm/predictions.jsonl --no-recal
 
 Reference numbers for one-shot prompting, values not formulas, on all 400: DeepSeek-V3.2 55.8% pass, Qwen3.8-27B 59.0% pass, Gemini 3.7 Flash 68.3% pass.
 
+## Fireworks clean-split training arm
+
+Status: **zero-spend train-golden dataset built; free-tier Fireworks SFT
+completed and promoted**. The local values-SFT export has 263 rows covering
+196/206 cell-level and 67/94 sheet-level train tasks, with zero held-out rows.
+The approved GLM 5.3 Flash LoRA run completed 33/33 steps and promoted
+`accounts/papajams/models/tieout-sb-values-300100-20261215`; no evaluation,
+inference, serving, or deployment was launched. Run evidence is local and
+gitignored under `data/sft/fireworks_logs/sb-golden-300-100-v1/` and
+`fireworks-training-runs/sb-golden-300-100-v1/`. No Fireworks key should be
+committed.
+
+Staged with zero spend:
+
+- Frozen split `data/splits/sb_verified_300_100_v1.json`: 300 train / 100
+  holdout, stratified by instruction type (206 cell + 94 sheet train; 69 cell
+  + 31 sheet holdout), seed `20261214`, `split_hash`
+  `sha256:67712364a651d2f59a6a07e23da33ff07d893d39f380879ec50a69c7fc00bde4`.
+  Verify with `uv run python sb_split.py --check`.
+- `sample_data.py --split-file data/splits/sb_verified_300_100_v1.json`
+  restricts new sampling to train ids, refuses held-out or unknown `--ids`, and
+  fails the SFT build if any trajectory id is outside the train split. Use a
+  fresh `--out-dir` for post-freeze sampling. The legacy
+  `data/sft/trajectories.jsonl` is a mixed pre-freeze archive: it may be fed to
+  `build_sft_clean.py` for filtering, but it is not a clean sampling resume
+  state.
+- `build_sft_clean.py` filters to train ids, rejects held-out,
+  parse-broken / schema-invalid / oversized completions, missing graded cells,
+  extra output cells, and any value mismatch against the train task's golden
+  workbook. Valid completions are normalized to sorted minified JSON. It
+  re-renders every training input under the canonical values contract
+  (`values-all-graded-cells-v1`): even sheet-level rows verified via
+  codegen are trained as workbook/instruction → all-graded-cell JSON, not as
+  codegen prompt → values JSON. Outputs are `sft_train.jsonl`,
+  `fireworks_sft.jsonl`, and `manifest.json` with split, serializer, input/output
+  contract, coverage-readiness, provenance, and output hashes. The explicit
+  `--from-train-goldens` mode builds the same export zero-spend directly from
+  train-split golden workbooks; pair it with `--no-balance` when the intent is
+  to keep every valid extracted row rather than downsample to a class ratio.
+- `train_lora_fireworks.py` is dry-run by default: it validates the manifest
+  and dataset against the frozen split, verifies the canonical input contract
+  and exact train-golden agreement, and refuses datasets that do not cover at
+  least 20% of the frozen train tasks for each instruction kind unless
+  `--allow-unbalanced` is explicit. `--execute` requires `FIREWORKS_API_KEY`,
+  a checkout of `fw-ai-external/cookbook`, and a simple lowercase
+  `--output-model-id` so the final checkpoint is promoted. Install the cookbook
+  in `<cookbook>/training/.venv`; for cookbook `2026.12.7.2`, pin
+  `fireworks-ai==1.2.44` because `1.2.45` removed concurrency exports the
+  cookbook still imports. Post-training evaluation/inference is billed.
+
+Operator sequence for the zero-spend train-golden values-SFT arm:
+
+```bash
+uv run python build_sft_clean.py \
+  --from-train-goldens \
+  --no-balance \
+  --out-dir data/sft/golden_300_100_v1
+uv run python train_lora_fireworks.py \
+  --sft data/sft/golden_300_100_v1/sft_train.jsonl \
+  --fireworks-data data/sft/golden_300_100_v1/fireworks_sft.jsonl \
+  --manifest data/sft/golden_300_100_v1/manifest.json  # dry run
+```
+
+The Fireworks launcher remains network-free unless `--execute` is passed.
+Generated `data/sft/clean_*`, `golden_*`, `postfreeze-*`, and Fireworks log
+directories are local artifacts and gitignored; rebuild them rather than
+committing derived benchmark data. Post-freeze rejection sampling is now
+optional rather than required for values-only SFT. It remains useful only if
+the experiment explicitly needs model-elicitation/acceptance-rate evidence or
+a future richer target such as reasoning or codegen. If used, run it only with
+an explicit model, budget, and owner approval:
+
+```bash
+uv run python sample_data.py \
+  --dataset-dir data/spreadsheetbench_verified_400 \
+  --out-dir data/sft/postfreeze-pilot \
+  --split-file data/splits/sb_verified_300_100_v1.json \
+  --n 8
+uv run python build_sft_clean.py \
+  --trajectories data/sft/postfreeze-pilot/trajectories.jsonl \
+  --out-dir data/sft/clean_300_100_v1
+```
+
+Fireworks is offering free serverless LoRA training for
+`accounts/fireworks/models/glm-5p3-flash` and
+`accounts/fireworks/models/inkling-2-small` through 2027-01-07. Trainer tokens
+and rollout sampling from active run checkpoints are free, one active free run
+per model per account is allowed, and post-training evaluation/serving is
+billed. SpreadsheetBench is a strong candidate because the scorer is exact,
+the task mix covers Office manipulation, and the repository already has a
+failed LoRA baseline to learn from. It is also a contamination risk: training
+on all 400 benchmark tasks and then reporting the same 400 is not evidence of
+generalization.
+
+Non-negotiable protocol:
+
+1. Freeze a task-level split before any new sampling — frozen at
+   `data/splits/sb_verified_300_100_v1.json`: 300 train / 100 heldout,
+   stratified across the 275 cell-level and 125 sheet-level tasks. Record the
+   IDs and the split hash in the run manifest. Be precise about provenance:
+   pre-freeze archives may contain holdout attempts and must be filtered, not
+   described as clean post-freeze sampling.
+2. Do not use held-out instructions, golden workbooks, accepted trajectories,
+   verifier feedback, or repair traces in training data or prompt search.
+   Post-freeze rejection sampling and execution feedback are restricted to
+   train IDs. Train-split golden workbooks may be used as an offline
+   correctness filter and, as an explicit owner-approved train-only arm
+   (2026-12-15), as direct canonical SFT targets. Both uses remain forbidden
+   for holdout IDs.
+3. Freeze the workbook serializer and input/output contract, then hash them.
+   The prior LoRA failure showed that malformed or concatenated completions are
+   learned behavior, not noise; only canonical parse-clean outputs covering
+   exactly the graded cells and matching train goldens may enter SFT.
+4. Compare like with like on the same held-out IDs: GLM base one-shot, GLM
+   base plus the harness, and the tuned adapter with the same inference
+   budget. Inkling is an optional second arm, not a substitute for a clean
+   GLM comparison.
+
+Scope limitation: the all-graded-cell values contract is size-limited. In the
+frozen train split the median graded-cell count is 7 for cell-level tasks and
+56 for sheet-level tasks; 24/94 sheet-level train tasks have more than 200
+graded cells and the largest expands to 104,110. The 8,000-character completion
+cap therefore selects compact answer ranges and must not be interpreted as
+coverage of large structural rewrites. This arm tests values-output behavior;
+a future codegen-output arm would need to preserve the accepted script as the
+assistant target rather than only the graded-value read-back.
+
+Training arms, in order:
+
+- **SFT first.** The primary values arm is direct extraction from train-split
+  golden workbooks into canonical brief/input → all-graded-cell JSON pairs.
+  The owner explicitly approved this train-only supervision arm on 2026-12-15:
+  because the canonical output has no reasoning or style diversity, a correct
+  rejection sample is semantically identical to the extracted golden target,
+  so paid values-only rejection sampling adds cost without adding target
+  information. A zero-spend audit found 196/206 cell-level and 67/94
+  sheet-level train tasks whose exact golden values fit the 8,000-character
+  cap (one additional cell-level task uses an unsupported `timedelta` scalar;
+  the rest exceed the cap). Post-freeze rejection sampling remains optional
+  evidence about model elicitation, not the default data source.
+- **RL second, if SFT is stable.** Use GRPO/REINFORCE with reward derived
+  from exact task pass, partial graded-cell credit, and explicit penalties
+  for parse failure, execution failure, and malformed diffs. Do not reward
+  partial code that merely runs if the graded cells are wrong.
+
+Primary metrics remain `pass_rate`, `cell_accuracy`,
+`pass_rate_cell_level`, and `pass_rate_sheet_level`; add parse-error rate,
+execution-error rate, output tokens, and cost per solved task.
+
+Promotion gate: pre-register the frozen 100-task holdout and require an
+absolute pass-rate improvement over the same-base harness without a
+sheet-level collapse. If the adapter only memorizes train tasks or improves by
+emitting conservative empty or incomplete answers, treat it as a negative result.
+
+The lesson from `data/eval/lora_v1/DIAGNOSIS.md` is that data validity gates
+come before scale. Fireworks removes the compute excuse; it does not make a
+leaky split or corrupted trajectory set informative.
+
+References: [Fireworks promotion](https://fireworks.ai/blog/train-inkling-2-small-and-glm-5.3-flash-for-free)
+and [free Serverless Training constraints](https://docs.fireworks.ai/fine-tuning/training-api/free-training).
+
 ## Docker
 
 If your pipeline is an agent or executes model-written code, it runs inside a Docker container you write. The judges mount a dataset dir read-only at `/data` and take `/out`. See [submission.md](../docs/_archive/encode/submission.md) (archived).
