@@ -629,6 +629,36 @@ holdout artifacts or their frozen interpretation:
   This affects future evaluations only and is not a rescoring of the completed
   codegen holdout comparison.
 
+`analyze_cascade_validation.py` is the deterministic zero-spend combiner for
+the proposed train-only validation. It validates the cohort hash, requires the
+values arm to cover exactly the 19 cohort tasks, reconstructs the trigger using
+only response-contract fields (missing output or a positive
+`coverage_missing_cells`), requires the codegen arm to cover exactly that
+triggered ID set, verifies consistent arm/model metadata, and fails closed on
+incomplete or inconsistent artifacts. It then combines already scored items
+into values-only, triggered-codegen, cascade, kind-breakdown, cost,
+API-latency, and codegen-execution-latency metrics without reading golden
+workbooks or calling a model.
+
+Proposed train-only cascade validation (dry-run costed, **not yet approved or
+executed**): use the 19-task cohort above. Stage 1 is exactly 19 tuned-values
+requests at temperature 0, `max_completion_tokens=6000`,
+`reasoning_effort=max`, standard/default tier; prompt hash
+`3692eb4d760e5bb8b57cf82d6ef3c41f53527cf4019308de59fe021ba55d18e8`, conservative
+upper bound $0.094, or $0.113 with 20% contingency. Stage 2 runs tuned codegen
+only for triggered tasks, at most 19 requests at temperature 0,
+`max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier;
+worst-case prompt hash
+`ac5433db7b8409ad717fd664fc5fe9a1f4950014206a869f616182dfb0763ec0`, conservative
+upper bound $0.152, or $0.182 with 20% contingency if every task triggers. The
+combined worst-case contingency bound is therefore **$0.295** for 19-38 total
+requests. The evaluator dry-run uses `--target-rule all` only because the
+explicit cohort includes long-output tasks outside the simpler `sheet-or-large`
+metadata rule; task selection is the fixed cohort ID set, not a new rule search.
+Proposed artifact directories are `data/eval/fireworks_values_cascade_validation_v1/`
+and `data/eval/fireworks_codegen_cascade_validation_v1/`; both match existing
+gitignore rules. No paid inference or SMI mutation has been run for this plan.
+
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
 `accounts/fireworks/models/inkling-2-small` through 2027-01-07. Trainer tokens
