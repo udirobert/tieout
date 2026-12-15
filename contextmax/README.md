@@ -118,7 +118,7 @@ judge notes: `contextmax/evidence/`, `contextmax/JUDGES.md`.
 ## Reproduce
 
 ```bash
-cd /Users/udingethe/Dev/tieout
+cd /path/to/tieout
 
 # 1. Generate a package (pilot | small | main | scale)
 research/.venv/bin/python -m contextmax generate --scale pilot --out /tmp/contextmax-pilot

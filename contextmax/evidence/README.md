@@ -49,7 +49,7 @@ system prompt stated the benchmark context. Historical record; not scored.
 ## Verify the bundle
 
 ```bash
-cd /Users/udingethe/Dev/tieout
+cd /path/to/tieout
 shasum -a 256 -c contextmax/evidence/SHA256SUMS
 ```
 

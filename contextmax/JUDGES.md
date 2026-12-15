@@ -136,7 +136,7 @@ Ground-truth replay (the benchmark's own answer key through the verifier):
 See `contextmax/README.md`. The short form:
 
 ```bash
-cd /Users/udingethe/Dev/tieout
+cd /path/to/tieout
 research/.venv/bin/python -m contextmax generate --scale main --out /tmp/ctx-main
 research/.venv/bin/python -m contextmax baselines --package /tmp/ctx-main --out /tmp/ctx-main
 research/.venv/bin/python -m contextmax analyze --package /tmp/ctx-main \

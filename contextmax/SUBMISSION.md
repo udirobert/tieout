@@ -1,22 +1,24 @@
-# Contextmaxxing submission pack (pre-flight, nothing posted)
+# Contextmaxxing submission pack (submitted 2026-12-12)
 
 Deadline **2026-12-15 11:59pm PT**. Requires a **public repo**, an **X post**
 tagging `@subquadratic` with `#BuiltWithSavant #contest`, and the **entry form**.
-This file prepares every field; do not post or submit until the owner says go.
+The form was submitted on 2026-12-12 and the page confirmed **"Entry received."**
+Winners are contacted the week of 21 Dec. Only non-secret identity facts are
+recorded here; last name and email are not.
 
 ## Entry form fields (exact labels from subq.ai/contextmax)
 
 | Field | Value |
 |---|---|
-| First name | Quincy |
-| Last name | _(owner)_ |
-| Email | _(owner)_ |
-| Country of residence | _(owner)_ |
+| First name | Udi |
+| Last name | owner-supplied at submission |
+| Email | owner-supplied at submission (kept out of this public repo) |
+| Country of residence | United Kingdom |
 | Project name | tieout — whole-package close review |
 | Short description (≤500 chars) | `tieout gives SubQ Savant an entire synthetic fund close — 15,416 documents, 754 bank lines, ~1.2M prompt tokens — in one context, then accepts a disposition only if every quoted span resolves in the cited row and the signed amounts tie. On a seeded benchmark, whole-package review tied 21/21 cross-document exceptions (rules 0/21, per-document 0/21, retrieval top-10 10/21) with 0/24 benign controls flagged and 0 verifier rejections. Savant proposes; deterministic code and a human decide.` (490 chars, fits) |
 | Public repo link | `https://github.com/udirobert/tieout` — **must be public before submitting** |
 | Link to X post | https://x.com/persidiandotcom/status/2131520632177197487 |
-| 18+ / rules checkbox | owner confirms |
+| 18+ / rules checkbox | confirmed by owner at submission |
 
 ## X post (main, ≤280 chars)
 
@@ -75,7 +77,7 @@ Published 2026-12-11 (owner-authorized):
 
 - YouTube Shorts — https://www.youtube.com/shorts/FB6BSFQH1FU
 - TikTok (@papajimjam) — https://www.tiktok.com/@papajimjam/video/7718167641239604498
-- Entry page — https://udirobert.github.io/tieout/contextmax.html
+- Entry page — https://udirobert.github.io/tieout/evidence.html
 
 `contextmax/demo/tieout-launch-vertical.mp4` (local; gitignored) — 42.0s,
 1080×1920 (9:16), 30 fps, H.264 + AAC 48 kHz, −14.3 LUFS master. Music-led at
@@ -187,8 +189,9 @@ numbers (self-contained, no server).
       `.env` ignored) — https://github.com/udirobert/tieout
 - [x] X post posted 2026-12-11 from @persidiandotcom with repo link + 42s demo,
       tagging `@subquadratic`, `#BuiltWithSavant`, `#contest`
-- [ ] form short description ≤500 chars
-- [ ] owner confirms identity fields, eligibility, and posting time
+- [x] form short description ≤500 chars (490 submitted)
+- [x] owner confirmed identity fields, eligibility, and posting time
+- [x] entry form submitted 2026-12-12; confirmation: "Entry received."
 
 ## Fees
 
