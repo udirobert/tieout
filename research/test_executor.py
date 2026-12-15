@@ -1,0 +1,49 @@
+"""Regression tests for the local snippet executor."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "harness"))
+
+import executor
+
+
+class ExecutorTimeoutTests(unittest.TestCase):
+    def test_timeout_output_bytes_are_decoded(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            init = root / "init.xlsx"
+            out = root / "out.xlsx"
+            init.write_bytes(b"placeholder")
+            with mock.patch.object(
+                executor.subprocess,
+                "run",
+                side_effect=subprocess.TimeoutExpired(
+                    cmd=["python", "snippet.py"],
+                    timeout=executor.TIMEOUT_S,
+                    output=b'before\nSUMMARY_JSON={"status": "ok"}\n',
+                    stderr=b"timeout stderr",
+                ),
+            ):
+                result = executor.run_snippet(
+                    "import json\nprint('hello')",
+                    str(init),
+                    str(out),
+                )
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["error"], f"timeout after {executor.TIMEOUT_S}s")
+        self.assertIsInstance(result["stdout"], str)
+        self.assertIn("SUMMARY_JSON=", result["stdout"])
+        self.assertEqual(result["stderr"], "timeout stderr")
+        self.assertEqual(result["summary"], {"status": "ok"})
+
+
+if __name__ == "__main__":
+    unittest.main()

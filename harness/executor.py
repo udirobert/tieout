@@ -57,6 +57,14 @@ def _tail(text: str, n: int = STDOUT_CAP) -> str:
     return text if len(text) <= n else text[-n:]
 
 
+def _as_text(value: str | bytes | None) -> str:
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return value
+
+
 def _check_code(code: str) -> str | None:
     try:
         tree = ast.parse(code)
@@ -132,10 +140,11 @@ def run_snippet(code: str, init_xlsx: str, out_xlsx: str) -> dict:
                 timeout=TIMEOUT_S,
                 cwd=td,
                 env=_sandbox_env(),
+                check=False,
             )
         except subprocess.TimeoutExpired as e:
-            stdout = _tail(e.stdout or "")
-            stderr = _tail(e.stderr or "")
+            stdout = _tail(_as_text(e.stdout))
+            stderr = _tail(_as_text(e.stderr))
             return {
                 "ok": False,
                 "stdout": stdout,
