@@ -628,9 +628,12 @@ holdout artifacts or their frozen interpretation:
   builtin `compile`; builtin or other-attribute `compile` remains rejected.
   This affects future evaluations only and is not a rescoring of the completed
   codegen holdout comparison.
+- The values evaluator now persists per-item scorer output in
+  `scored_items.json`, matching the codegen evaluator. This is an artifact
+  persistence fix; it does not change scoring logic or prior reported results.
 
 `analyze_cascade_validation.py` is the deterministic zero-spend combiner for
-the proposed train-only validation. It validates the cohort hash, requires the
+the train-only validation. It validates the cohort hash, requires the
 values arm to cover exactly the 19 cohort tasks, reconstructs the trigger using
 only response-contract fields (missing output or a positive
 `coverage_missing_cells`), requires the codegen arm to cover exactly that
@@ -640,24 +643,78 @@ into values-only, triggered-codegen, cascade, kind-breakdown, cost,
 API-latency, and codegen-execution-latency metrics without reading golden
 workbooks or calling a model.
 
-Proposed train-only cascade validation (dry-run costed, **not yet approved or
-executed**): use the 19-task cohort above. Stage 1 is exactly 19 tuned-values
-requests at temperature 0, `max_completion_tokens=6000`,
-`reasoning_effort=max`, standard/default tier; prompt hash
-`3692eb4d760e5bb8b57cf82d6ef3c41f53527cf4019308de59fe021ba55d18e8`, conservative
-upper bound $0.094, or $0.113 with 20% contingency. Stage 2 runs tuned codegen
-only for triggered tasks, at most 19 requests at temperature 0,
+Train-only cascade validation (executed 2026-12-15 under the approved **$0.35
+hard ceiling**): stage 1 was exactly 19 tuned-values requests at temperature 0,
+`max_completion_tokens=6000`, `reasoning_effort=max`, standard/default tier;
+prompt hash
+`3692eb4d760e5bb8b57cf82d6ef3c41f53527cf4019308de59fe021ba55d18e8`.
+Artifact-recorded stage-1 cost was **$0.0616504**, below the $0.113 contingency
+bound and $0.12 evaluator ceiling. The deterministic inference-time trigger
+fired for **13/19** tasks:
+`118-50,170-13,194-19,24-23,247-24,290-27,341-40,408-5,41-47,455-35,45738,80-42,9569`.
+Stage 2 was exactly 13 tuned-codegen requests at temperature 0,
 `max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier;
-worst-case prompt hash
-`ac5433db7b8409ad717fd664fc5fe9a1f4950014206a869f616182dfb0763ec0`, conservative
-upper bound $0.152, or $0.182 with 20% contingency if every task triggers. The
-combined worst-case contingency bound is therefore **$0.295** for 19-38 total
-requests. The evaluator dry-run uses `--target-rule all` only because the
-explicit cohort includes long-output tasks outside the simpler `sheet-or-large`
-metadata rule; task selection is the fixed cohort ID set, not a new rule search.
-Proposed artifact directories are `data/eval/fireworks_values_cascade_validation_v1/`
-and `data/eval/fireworks_codegen_cascade_validation_v1/`; both match existing
-gitignore rules. No paid inference or SMI mutation has been run for this plan.
+triggered-subset prompt hash
+`3529fd9aaab52c68e1cc628e0ee6ba71ffea96a846a898e98659e35d0f0a019d`.
+Artifact-recorded stage-2 cost was **$0.03563445**, below the adaptive $0.127
+contingency bound and $0.19 evaluator ceiling. The run therefore used **32 of
+at most 38 approved requests** and cost **$0.09728485**, below the conservative
+$0.295 plan bound and the $0.35 hard ceiling. No content repair or content retry
+was used. Session-created SMI copies
+`tieout-sb-values-300100-20261215-w4yr67xl` and
+`tieout-sb-codegen-300100-20261215-oc15hlyv` were unloaded afterward; final
+verification showed zero deployments and only the unrelated pre-existing
+`jev-intent` copy still deployed.
+
+| strategy | scored tasks | strict pass | cell accuracy | artifact-recorded cost |
+|---|---:|---:|---:|---:|
+| values only on cohort | 19 | 1/19 = 5.26% | 4.88% | $0.0616504 |
+| tuned codegen on triggered tasks | 13 | 4/13 = 30.77% | 58.16% | $0.03563445 |
+| values-first cascade on cohort | 19 | **4/19 = 21.05%** | **58.24%** | **$0.09728485 total** |
+
+The cascade adds 3 strict passes and 53.36 points of cell accuracy over values
+only; marginal codegen cost per added pass is about **$0.011878**. Mean values
+API latency is 24.325s. Amortized serial API latency across the cohort is
+38.198s per task. Codegen local execution is small in this run: 4.115s total
+across the 10 executed scripts, or 0.217s amortized per cohort task; API latency
+excludes local values workbook writing.
+
+The trigger decomposition is the important mechanism result:
+
+- **No-output trigger, 9 tasks:** values passed 0/9 and had zero correct graded
+  cells because the responses truncated before producing workbooks. Codegen
+  passed **3/9** and reached 56.24% cell accuracy on those tasks. All net strict
+  pass gains came from this catastrophic missing-output group.
+- **Positive missing-cell-coverage trigger, 4 tasks:** values passed 1/4 with
+  86.13% cell accuracy; the cascade also passed 1/4 but reached 93.07% cell
+  accuracy. The pass count did not improve because `170-13` regressed while
+  `9569` improved. A positive `coverage_missing_cells` count is therefore not
+  a reliable pass-failure trigger: an incomplete values response can still pass
+  when omitted cells already contain correct values in the init workbook.
+- **No trigger, 6 tasks:** all six complete-contract values outputs failed
+  strictly. This confirms the known cascade blind spot: inference-time contract
+  evidence cannot detect complete-but-wrong semantic outputs.
+
+Codegen produced exact canonical/static-valid scripts and scorer-readable
+workbooks for **10/13** triggered tasks. The other three hit the 12k completion
+cap and were contract-rejected; two consumed all 12k tokens as hidden reasoning
+and emitted no visible script, while the third produced a long invalid/unsafe
+script with no hidden reasoning. Codegen generation cost is dominated by those
+three cap-exhaustion cases.
+
+Interpretation: this train-only validation supports the narrow fallback from
+values to codegen when values catastrophically fails to produce a workbook. It
+does **not** validate the broader positive-missing-cell trigger as a strict
+pass-rate improvement, even though that broader trigger improved aggregate cell
+accuracy in this cohort. It also does not validate compact-task trigger rates
+or representative target-population performance: the cohort is a hard,
+nonrandom remainder enriched for tasks the codegen teacher failed to solve. No
+holdout inputs, outputs, or outcomes were used. This is mechanism-selection
+evidence, not a fresh holdout confirmation.
+
+Artifacts are `data/eval/fireworks_values_cascade_validation_v1/`,
+`data/eval/fireworks_codegen_cascade_validation_v1/`, and
+`data/validation/cascade_values_excluded_train_v1/cascade_analysis.json`.
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
