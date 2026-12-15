@@ -543,6 +543,54 @@ above):
   supervision, train-only verifier-guided optimization, or a controlled decoding
   baseline — before any further paid holdout evaluation.
 
+Zero-spend hybrid reanalysis (2026-12-15): `analyze_fireworks_hybrid.py`
+combines only the already-generated and already-scored values/codegen holdout
+artifacts. It performs no inference and reads no additional golden workbooks;
+it validates matching split hashes, arm task-ID sets, the frozen `sheet-or-large`
+selection recorded in the codegen config, and per-task graded-cell counts.
+The gitignored artifact is `data/eval/fireworks_hybrid_reanalysis_v1/analysis.json`.
+
+- Upfront `sheet-or-large` routing is not a pass-rate win. Routing those 36
+  tasks to codegen and the remaining 64 to the tuned values adapter gives
+  57/100 pass with tuned codegen (versus 61/100 for tuned values alone) or
+  60/100 with base codegen. Cell accuracy rises sharply (74.52% and 59.36%
+  versus 22.66%), but replacing values outputs wholesale discards many tasks
+  the values adapter already solves.
+- A narrow values-first fallback is more promising. If codegen is called only
+  when the tuned values arm produces no workbook, the recombined system passes
+  **63/100** with **77.86%** cell accuracy; only 6 codegen calls are needed,
+  raising usage-derived cost from $0.07673545 to $0.08530655. If the trigger
+  also includes outputs that omit required graded cells — inference-time
+  contract evidence, not golden feedback — the recombined system passes
+  **64/100** with **77.55%** cell accuracy; 8 codegen calls cost $0.01373365
+  extra, for $0.0904691 total before the small unrecorded duplicate-request
+  uncertainty documented above. Mean measured API latency rises only from 4.5s
+  to about 5.6s per task because fallback triggers are rare; local script
+  execution time is additional and was not included in either arm's latency
+  field.
+- These fallback gains cannot overwrite a passing primary answer under the
+  same deterministic outputs: missing output or omitted required graded cells
+  already guarantee primary failure, so fallback can only add passes on those
+  triggered tasks while adding cost. In the recomputed artifacts the refined
+  trigger adds 3 passes and loses none. Nevertheless, the refined rule was
+  selected after inspecting aggregate results, so this is hypothesis-generating
+  rather than confirmatory holdout evidence. It needs train-only validation or
+  a fresh pre-registered confirmation before promotion.
+- The improvement is concentrated in sheet-level tasks: the refined fallback
+  reaches 23/31 sheet-level passes, while large cell-level pass remains 0/5.
+  Large cell-level manipulation therefore remains an unresolved population.
+- Tuned values and tuned codegen are highly complementary on the 36-task
+  codegen population: 9 both-pass, 11 values-only, 7 codegen-only, 9 neither,
+  for a union of 27/36. Much of that union is not reachable by the simple
+  contract fallback because values often emits a complete-looking but wrong
+  answer. This motivates future verifier/selection work, but oracle-style
+  per-task cherry-picking would be leakage and is not a valid mechanism.
+- Practical implication: the first useful hybrid design is not `codegen instead
+  of values` for large/sheet tasks. It is `values first; codegen only on
+  inference-time contract failure`, possibly followed by a validated quality
+  selector for complete-but-suspect outputs. The next experiment should validate
+  that cascade on untouched train tasks before any further holdout evaluation.
+
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
 `accounts/fireworks/models/inkling-2-small` through 2027-01-07. Trainer tokens
