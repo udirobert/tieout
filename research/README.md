@@ -716,6 +716,45 @@ Artifacts are `data/eval/fireworks_values_cascade_validation_v1/`,
 `data/eval/fireworks_codegen_cascade_validation_v1/`, and
 `data/validation/cascade_values_excluded_train_v1/cascade_analysis.json`.
 
+Zero-spend counterfactual recombination supports narrowing the candidate rule
+to missing-output-only fallback. Using the same already-generated outputs but
+calling codegen only for the 9 tasks where values produced no workbook gives
+the same **4/19** strict pass rate, 57.89% cell accuracy, and a lower total
+artifact-recorded cost of **$0.08534355**. Compared with the broader cascade,
+that is equal strict pass, 0.35 points lower cell accuracy, and $0.0119413 less
+codegen spend. This counterfactual is recorded in
+`cascade_analysis.json` as `missing_output_only_counterfactual`; it is not a
+separate inference run.
+
+Failure classification motivates a small semantic-complementarity probe before
+a decoding study. Three triggered codegen responses exhausted the 12k cap, but
+six untriggered values outputs were complete-contract yet all failed strictly,
+and several executed codegen scripts were semantic near misses or partial
+misses rather than format failures: `341-40` missed 3 of 11,917 graded cells,
+`41-47` missed 8 of 6,403, `118-50` missed 22 of 9,998, while `247-24`,
+`170-13`, and `45738` had larger semantic gaps. The first question is therefore
+whether codegen has any complementary correctness signal on tasks where values
+produces complete-but-wrong output. If it does not, a semantic trigger or
+selector has little headroom; if it does, trigger/quality-selection work is
+justified before spending on decoding variants.
+
+Proposed train-only untriggered-codegen probe (**dry-run costed, not yet
+approved or executed**): run tuned codegen on exactly the six cohort tasks
+where values produced a complete-contract workbook and did not trigger:
+`208-20,37462,395-36,42216,53161,54667`. Use temperature 0,
+`max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier,
+6 API workers and 2 local script-execution workers. Prompt hash:
+`2a8a85dab5111db18e4694fb243b0fdd7fb33ed463b8b4766d668a30fe6977e0`.
+Conservative upper bound **$0.046**, or **$0.055** with 20% contingency;
+proposed additional hard ceiling **$0.10**. The probe would use artifact
+directory `data/eval/fireworks_codegen_cascade_untriggered_v1/`, score only
+after generation against train goldens, and reuse the already purchased values
+outputs for zero additional values cost. It requires loading only the codegen
+adapter as a session-created SMI copy and unloading it afterward. Primary
+endpoint: strict pass count on the six tasks versus the existing values outputs
+(currently 0/6). Secondary endpoints: cell accuracy, output-contract success,
+cap exhaustion, execution time, latency, and cost.
+
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
 `accounts/fireworks/models/inkling-2-small` through 2027-01-07. Trainer tokens
