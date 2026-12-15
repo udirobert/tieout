@@ -28,8 +28,10 @@ exceptions_mod = importlib.import_module("exceptions")
 ledger_mod = importlib.import_module("ledger")
 
 TENANT = "acme"
+STRANDS_AVAILABLE = importlib.util.find_spec("strands") is not None
 
 
+@unittest.skipUnless(STRANDS_AVAILABLE, "optional strands dependency is not installed")
 class AgentWritePathTests(unittest.TestCase):
     """The agent's tools, exercised the way the agent calls them."""
 

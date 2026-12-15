@@ -1,16 +1,16 @@
 {
   "schema_version": "ple-deliverable-autopsy-v2",
-  "generated_at": "2026-12-13T17:54:56+00:00",
+  "generated_at": "2026-12-13T21:46:18+00:00",
   "source_root": "research/ple-runs",
   "summary": {
-    "trials_scanned": 14,
-    "trials_with_instruction": 13,
-    "trials_with_capture": 13,
-    "trials_with_artifact_content": 8,
-    "artifact_content_bytes": 414141,
-    "trials_with_hard_content_failures": 2,
+    "trials_scanned": 18,
+    "trials_with_instruction": 17,
+    "trials_with_capture": 17,
+    "trials_with_artifact_content": 12,
+    "artifact_content_bytes": 628274,
+    "trials_with_hard_content_failures": 4,
     "contract_statuses": {
-      "exact_archive_contract": 7,
+      "exact_archive_contract": 11,
       "no_extractable_contract": 1,
       "output_directory_contract": 4,
       "single_file_contract": 2
@@ -18,17 +18,18 @@
     "artifact_statuses": {
       "analyzed_file": 1,
       "analyzed_file_set": 3,
-      "analyzed_zip": 4,
+      "analyzed_zip": 8,
       "content_unavailable": 5,
       "no_capture": 1
     },
     "surface_statuses": {
       "unmeasured": 6,
-      "valid": 8
+      "valid": 12
     },
     "content_statuses": {
-      "high_risk": 2,
-      "low_risk": 6,
+      "high_risk": 4,
+      "low_risk": 7,
+      "medium_risk": 1,
       "unmeasured": 6
     }
   },
@@ -6540,6 +6541,889 @@
       }
     },
     {
+      "run": "gptoss-v2.15-wind-control",
+      "task": "wind-diaphragm-shear",
+      "trial": "wind-diaphragm-shear__ciLU6nz",
+      "model": "google-cloud/gpt-oss-120b",
+      "instruction_available": true,
+      "capture_available": true,
+      "contract": {
+        "status": "exact_archive_contract",
+        "output_mode": "zip_exact",
+        "archive_path": "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+        "archive_paths_seen": [
+          "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+          "output/submission.zip"
+        ],
+        "exact_archive": true,
+        "archive_members": [
+          {
+            "path": "lateral_schedule.xlsx",
+            "kind": "xlsx",
+            "ordinal": 1
+          },
+          {
+            "path": "diaphragm_plan.dxf",
+            "kind": "dxf",
+            "ordinal": 2
+          },
+          {
+            "path": "constraint_register.xlsx",
+            "kind": "xlsx",
+            "ordinal": 3
+          },
+          {
+            "path": "calculations.pdf",
+            "kind": "pdf",
+            "ordinal": 4
+          },
+          {
+            "path": "design_basis.md",
+            "kind": "md",
+            "ordinal": 5
+          }
+        ],
+        "workbook_specs": [
+          {
+            "file": "lateral_schedule.xlsx",
+            "sheet_count": 9,
+            "sheets": [
+              {
+                "name": "DeckZones",
+                "columns": [
+                  "zone_id",
+                  "deck_code",
+                  "G_prime_used_kip_per_in",
+                  "capacity_asd_plf",
+                  "area_sf",
+                  "cost_usd"
+                ],
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
+              },
+              {
+                "name": "ChordSchedule",
+                "columns": [
+                  "chord_id",
+                  "section_code",
+                  "length_ft",
+                  "cost_usd"
+                ],
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
+              },
+              {
+                "name": "Piers",
+                "columns": [
+                  "pier_id",
+                  "panel",
+                  "line",
+                  "s0_ft",
+                  "s1_ft",
+                  "width_ft",
+                  "thickness_in",
+                  "top_z_ft",
+                  "k_kip_per_in",
+                  "embeds",
+                  "tiedown"
+                ],
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
+              },
+              {
+                "name": "ShearWalls",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "line_load_plf",
+                  "reaction_kips"
+                ],
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Diaphragm",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "station_frac",
+                  "unit_shear_plf"
+                ],
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Chords",
+                "columns": [
+                  "scenario",
+                  "chord_id",
+                  "force_kips"
+                ],
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Drift",
+                "columns": [
+                  "scenario",
+                  "direction",
+                  "deflection_in"
+                ],
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Convergence",
+                "columns": [
+                  "level",
+                  "mesh_size_ft",
+                  "elements",
+                  "max_unit_shear_plf",
+                  "key_reaction_kips"
+                ],
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
+              },
+              {
+                "name": "Cost",
+                "columns": [
+                  "item",
+                  "quantity",
+                  "unit_cost_usd",
+                  "total_usd"
+                ],
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
+              }
+            ],
+            "extraction_notes": []
+          },
+          {
+            "file": "constraint_register.xlsx",
+            "sheet_count": null,
+            "sheets": [
+              {
+                "name": "Register",
+                "columns": [
+                  "document",
+                  "clause",
+                  "requirement",
+                  "value",
+                  "units",
+                  "items"
+                ],
+                "row_granularity": null
+              }
+            ],
+            "extraction_notes": []
+          }
+        ],
+        "markdown_requirements": [
+          {
+            "file": "design_basis.md",
+            "required_tables": 2
+          }
+        ],
+        "single_file_path": null,
+        "output_directory": false,
+        "file_type_hints": [
+          "dxf",
+          "md",
+          "pdf",
+          "xlsx"
+        ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
+        "final_message_reviewed": false,
+        "instruction_chars": 7986
+      },
+      "capture": {
+        "files": {
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": {
+            "bytes": 69890,
+            "mode": "644"
+          }
+        },
+        "baseline": true,
+        "error": null
+      },
+      "artifact": {
+        "status": "analyzed_zip",
+        "target_kind": "zip",
+        "capture_paths": [
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip"
+        ],
+        "capture_bytes": 69890,
+        "files_root": "research/ple-runs/gptoss-v2.15-wind-control/artifacts/wind-diaphragm-shear/files",
+        "entries": [
+          {
+            "capture_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "relative_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "local_path": "research/ple-runs/gptoss-v2.15-wind-control/artifacts/wind-diaphragm-shear/files/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "exists": true,
+            "bytes": 69890,
+            "expected_git_blob_sha1": null,
+            "sha1": "ae4a8105c9ac37b3677d84234dc1bf6f81d2c7a0",
+            "git_blob_sha1": "203e8abfc2c8f650808de2b2f92ebe59d7b054e4",
+            "hash_matches_manifest": null
+          }
+        ],
+        "checks": [
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_open",
+            "status": "pass",
+            "details": "submission.zip opens as a zip archive"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_member_set_exact",
+            "status": "pass",
+            "details": "archive contains exactly the 5 contracted members"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx is 15526 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_sheet_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx has 9 sheets; expected 9"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_sheet_thin_rows",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/DeckZones has only 0 data row(s)"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_sheet_thin_rows",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/ChordSchedule has only 0 data row(s)"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_sheet_thin_rows",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/Piers has only 0 data row(s)"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_sheet_thin_rows",
+            "status": "fail",
+            "details": "lateral_schedule.xlsx/Cost has only 0 data row(s)"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf is 43979 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "dxf_structure_valid",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf has recognizable DXF structure"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "dxf_entities_present",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf contains 49 drawable entities"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "constraint_register.xlsx is 5553 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "constraint_register.xlsx/Register columns match contract"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "calculations.pdf is 3535 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "pdf_magic_valid",
+            "status": "pass",
+            "details": "calculations.pdf has a PDF header"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "pdf_text_present",
+            "status": "pass",
+            "details": "calculations.pdf yielded 2287 text characters"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "design_basis.md is 707 bytes"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "markdown_required_tables",
+            "status": "pass",
+            "details": "design_basis.md has 2 markdown table(s); expected at least 2"
+          }
+        ],
+        "metrics": {
+          "members": {
+            "lateral_schedule.xlsx": {
+              "bytes": 15526,
+              "sha1": "c7195d3150e5260a2741ca0fb0a862c8cd64f480",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "DeckZones",
+                    "header": [
+                      "zone_id",
+                      "deck_code",
+                      "G_prime_used_kip_per_in",
+                      "capacity_asd_plf",
+                      "area_sf",
+                      "cost_usd"
+                    ],
+                    "data_rows": 0,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ChordSchedule",
+                    "header": [
+                      "chord_id",
+                      "section_code",
+                      "length_ft",
+                      "cost_usd"
+                    ],
+                    "data_rows": 0,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Piers",
+                    "header": [
+                      "pier_id",
+                      "panel",
+                      "line",
+                      "s0_ft",
+                      "s1_ft",
+                      "width_ft",
+                      "thickness_in",
+                      "top_z_ft",
+                      "k_kip_per_in",
+                      "embeds",
+                      "tiedown"
+                    ],
+                    "data_rows": 0,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ShearWalls",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "line_load_plf",
+                      "reaction_kips"
+                    ],
+                    "data_rows": 48,
+                    "numeric_cells": 96,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Diaphragm",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "station_frac",
+                      "unit_shear_plf"
+                    ],
+                    "data_rows": 240,
+                    "numeric_cells": 480,
+                    "zero_numeric_cells": 48,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Chords",
+                    "header": [
+                      "scenario",
+                      "chord_id",
+                      "force_kips"
+                    ],
+                    "data_rows": 48,
+                    "numeric_cells": 48,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Drift",
+                    "header": [
+                      "scenario",
+                      "direction",
+                      "deflection_in"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Convergence",
+                    "header": [
+                      "level",
+                      "mesh_size_ft",
+                      "elements",
+                      "max_unit_shear_plf",
+                      "key_reaction_kips"
+                    ],
+                    "data_rows": 3,
+                    "numeric_cells": 15,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Cost",
+                    "header": [
+                      "item",
+                      "quantity",
+                      "unit_cost_usd",
+                      "total_usd"
+                    ],
+                    "data_rows": 0,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  }
+                ],
+                "sheet_count": 9,
+                "data_rows_total": 363,
+                "numeric_cells": 663,
+                "zero_numeric_cells": 48,
+                "nonempty_data_cells": 1383,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "diaphragm_plan.dxf": {
+              "bytes": 43979,
+              "sha1": "c96bf834b27f838df1e6d2972bb4ba0767fdf18c",
+              "dxf": {
+                "entity_count": 49,
+                "entity_counts": {
+                  "LINE": 6,
+                  "LWPOLYLINE": 43
+                }
+              }
+            },
+            "constraint_register.xlsx": {
+              "bytes": 5553,
+              "sha1": "f529e5ddeb30ce5358471ec2816b2dac840f51e3",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "Register",
+                    "header": [
+                      "document",
+                      "clause",
+                      "requirement",
+                      "value",
+                      "units",
+                      "items"
+                    ],
+                    "data_rows": 6,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0
+                  }
+                ],
+                "sheet_count": 1,
+                "data_rows_total": 6,
+                "numeric_cells": 0,
+                "zero_numeric_cells": 0,
+                "nonempty_data_cells": 36,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "calculations.pdf": {
+              "bytes": 3535,
+              "sha1": "c78e41e2262579e05da8a91fa9036b48e9764859",
+              "pdf": {
+                "text_chars": 2287,
+                "extract_ok": true
+              }
+            },
+            "design_basis.md": {
+              "bytes": 707,
+              "sha1": "42fc0870dcf9ff948a06ee8d7ee48ff7273ca3a2",
+              "markdown": {
+                "chars": 707,
+                "table_count": 2
+              }
+            }
+          },
+          "member_count": 5,
+          "archive_bytes": 69890
+        },
+        "content_available": true,
+        "hash_verified": null,
+        "surface_status": "valid",
+        "content_status": "medium_risk"
+      },
+      "outcome": {
+        "reward": 0.0,
+        "parse_ok": false,
+        "combined_score": 0.0,
+        "feasible_all_scenarios": null,
+        "rows_filed": null,
+        "recall_hard": null,
+        "criteria_passed": 0,
+        "criteria_total": null,
+        "weighted_points": null,
+        "possible_weighted_points": null,
+        "grading_method": null
+      }
+    },
+    {
       "run": "gptoss-v2.4-backfeed",
       "task": "backfeed-energization-reply",
       "trial": "backfeed-energization-reply__X3ocryb",
@@ -9026,6 +9910,2660 @@
         "feasible_all_scenarios": false,
         "rows_filed": 0,
         "recall_hard": 0.0,
+        "criteria_passed": 0,
+        "criteria_total": null,
+        "weighted_points": null,
+        "possible_weighted_points": null,
+        "grading_method": null
+      }
+    },
+    {
+      "run": "nebius-deepseek-v2.19-wind-control",
+      "task": "wind-diaphragm-shear",
+      "trial": "wind-diaphragm-shear__aeW2FaP",
+      "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "instruction_available": true,
+      "capture_available": true,
+      "contract": {
+        "status": "exact_archive_contract",
+        "output_mode": "zip_exact",
+        "archive_path": "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+        "archive_paths_seen": [
+          "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+          "output/submission.zip"
+        ],
+        "exact_archive": true,
+        "archive_members": [
+          {
+            "path": "lateral_schedule.xlsx",
+            "kind": "xlsx",
+            "ordinal": 1
+          },
+          {
+            "path": "diaphragm_plan.dxf",
+            "kind": "dxf",
+            "ordinal": 2
+          },
+          {
+            "path": "constraint_register.xlsx",
+            "kind": "xlsx",
+            "ordinal": 3
+          },
+          {
+            "path": "calculations.pdf",
+            "kind": "pdf",
+            "ordinal": 4
+          },
+          {
+            "path": "design_basis.md",
+            "kind": "md",
+            "ordinal": 5
+          }
+        ],
+        "workbook_specs": [
+          {
+            "file": "lateral_schedule.xlsx",
+            "sheet_count": 9,
+            "sheets": [
+              {
+                "name": "DeckZones",
+                "columns": [
+                  "zone_id",
+                  "deck_code",
+                  "G_prime_used_kip_per_in",
+                  "capacity_asd_plf",
+                  "area_sf",
+                  "cost_usd"
+                ],
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
+              },
+              {
+                "name": "ChordSchedule",
+                "columns": [
+                  "chord_id",
+                  "section_code",
+                  "length_ft",
+                  "cost_usd"
+                ],
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
+              },
+              {
+                "name": "Piers",
+                "columns": [
+                  "pier_id",
+                  "panel",
+                  "line",
+                  "s0_ft",
+                  "s1_ft",
+                  "width_ft",
+                  "thickness_in",
+                  "top_z_ft",
+                  "k_kip_per_in",
+                  "embeds",
+                  "tiedown"
+                ],
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
+              },
+              {
+                "name": "ShearWalls",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "line_load_plf",
+                  "reaction_kips"
+                ],
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Diaphragm",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "station_frac",
+                  "unit_shear_plf"
+                ],
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Chords",
+                "columns": [
+                  "scenario",
+                  "chord_id",
+                  "force_kips"
+                ],
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Drift",
+                "columns": [
+                  "scenario",
+                  "direction",
+                  "deflection_in"
+                ],
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Convergence",
+                "columns": [
+                  "level",
+                  "mesh_size_ft",
+                  "elements",
+                  "max_unit_shear_plf",
+                  "key_reaction_kips"
+                ],
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
+              },
+              {
+                "name": "Cost",
+                "columns": [
+                  "item",
+                  "quantity",
+                  "unit_cost_usd",
+                  "total_usd"
+                ],
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
+              }
+            ],
+            "extraction_notes": []
+          },
+          {
+            "file": "constraint_register.xlsx",
+            "sheet_count": null,
+            "sheets": [
+              {
+                "name": "Register",
+                "columns": [
+                  "document",
+                  "clause",
+                  "requirement",
+                  "value",
+                  "units",
+                  "items"
+                ],
+                "row_granularity": null
+              }
+            ],
+            "extraction_notes": []
+          }
+        ],
+        "markdown_requirements": [
+          {
+            "file": "design_basis.md",
+            "required_tables": 2
+          }
+        ],
+        "single_file_path": null,
+        "output_directory": false,
+        "file_type_hints": [
+          "dxf",
+          "md",
+          "pdf",
+          "xlsx"
+        ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
+        "final_message_reviewed": false,
+        "instruction_chars": 7986
+      },
+      "capture": {
+        "files": {
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": {
+            "bytes": 56404,
+            "mode": "644"
+          }
+        },
+        "baseline": true,
+        "error": null
+      },
+      "artifact": {
+        "status": "analyzed_zip",
+        "target_kind": "zip",
+        "capture_paths": [
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip"
+        ],
+        "capture_bytes": 56404,
+        "files_root": "research/ple-runs/nebius-deepseek-v2.19-wind-control/attempt1/jobs/dev/wind-diaphragm-shear__aeW2FaP/deliverables/files",
+        "entries": [
+          {
+            "capture_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "relative_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "local_path": "research/ple-runs/nebius-deepseek-v2.19-wind-control/attempt1/jobs/dev/wind-diaphragm-shear__aeW2FaP/deliverables/files/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "exists": true,
+            "bytes": 56404,
+            "expected_git_blob_sha1": null,
+            "sha1": "4ce06561800dd06ac8e982271543c8c308362b31",
+            "git_blob_sha1": "a63076fed45c61bb07bbba9086fce044fb6fae05",
+            "hash_matches_manifest": null
+          }
+        ],
+        "checks": [
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_open",
+            "status": "pass",
+            "details": "submission.zip opens as a zip archive"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_member_set_exact",
+            "status": "pass",
+            "details": "archive contains exactly the 5 contracted members"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx is 22836 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_sheet_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx has 9 sheets; expected 9"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf is 51243 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "dxf_structure_valid",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf has recognizable DXF structure"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "dxf_entities_present",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf contains 245 drawable entities"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "constraint_register.xlsx is 11676 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "constraint_register.xlsx/Register columns match contract"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "calculations.pdf is 16342 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "pdf_magic_valid",
+            "status": "pass",
+            "details": "calculations.pdf has a PDF header"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "pdf_text_present",
+            "status": "pass",
+            "details": "calculations.pdf yielded 11688 text characters"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "design_basis.md is 6369 bytes"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "markdown_required_tables",
+            "status": "pass",
+            "details": "design_basis.md has 2 markdown table(s); expected at least 2"
+          }
+        ],
+        "metrics": {
+          "members": {
+            "lateral_schedule.xlsx": {
+              "bytes": 22836,
+              "sha1": "88344bb1029e02e0685f502faeed2b95352519ad",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "DeckZones",
+                    "header": [
+                      "zone_id",
+                      "deck_code",
+                      "G_prime_used_kip_per_in",
+                      "capacity_asd_plf",
+                      "area_sf",
+                      "cost_usd"
+                    ],
+                    "data_rows": 12,
+                    "numeric_cells": 48,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ChordSchedule",
+                    "header": [
+                      "chord_id",
+                      "section_code",
+                      "length_ft",
+                      "cost_usd"
+                    ],
+                    "data_rows": 12,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Piers",
+                    "header": [
+                      "pier_id",
+                      "panel",
+                      "line",
+                      "s0_ft",
+                      "s1_ft",
+                      "width_ft",
+                      "thickness_in",
+                      "top_z_ft",
+                      "k_kip_per_in",
+                      "embeds",
+                      "tiedown"
+                    ],
+                    "data_rows": 73,
+                    "numeric_cells": 511,
+                    "zero_numeric_cells": 4,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ShearWalls",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "line_load_plf",
+                      "reaction_kips"
+                    ],
+                    "data_rows": 72,
+                    "numeric_cells": 144,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Diaphragm",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "station_frac",
+                      "unit_shear_plf"
+                    ],
+                    "data_rows": 216,
+                    "numeric_cells": 432,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Chords",
+                    "header": [
+                      "scenario",
+                      "chord_id",
+                      "force_kips"
+                    ],
+                    "data_rows": 144,
+                    "numeric_cells": 144,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Drift",
+                    "header": [
+                      "scenario",
+                      "direction",
+                      "deflection_in"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Convergence",
+                    "header": [
+                      "level",
+                      "mesh_size_ft",
+                      "elements",
+                      "max_unit_shear_plf",
+                      "key_reaction_kips"
+                    ],
+                    "data_rows": 3,
+                    "numeric_cells": 12,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Cost",
+                    "header": [
+                      "item",
+                      "quantity",
+                      "unit_cost_usd",
+                      "total_usd"
+                    ],
+                    "data_rows": 26,
+                    "numeric_cells": 78,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  }
+                ],
+                "sheet_count": 9,
+                "data_rows_total": 582,
+                "numeric_cells": 1417,
+                "zero_numeric_cells": 4,
+                "nonempty_data_cells": 2698,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "diaphragm_plan.dxf": {
+              "bytes": 51243,
+              "sha1": "c7dcb30d778a16f0a22f8809375e58186c02da82",
+              "dxf": {
+                "entity_count": 245,
+                "entity_counts": {
+                  "CIRCLE": 36,
+                  "LINE": 50,
+                  "LWPOLYLINE": 28,
+                  "TEXT": 131
+                }
+              }
+            },
+            "constraint_register.xlsx": {
+              "bytes": 11676,
+              "sha1": "0e7b8bb92e44eee62aba0c9b6e9503692b92b067",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "Register",
+                    "header": [
+                      "document",
+                      "clause",
+                      "requirement",
+                      "value",
+                      "units",
+                      "items"
+                    ],
+                    "data_rows": 81,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0
+                  }
+                ],
+                "sheet_count": 1,
+                "data_rows_total": 81,
+                "numeric_cells": 0,
+                "zero_numeric_cells": 0,
+                "nonempty_data_cells": 486,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "calculations.pdf": {
+              "bytes": 16342,
+              "sha1": "ec3961dac8847fb8dcb3cf616573845ce3d70534",
+              "pdf": {
+                "text_chars": 11688,
+                "extract_ok": true
+              }
+            },
+            "design_basis.md": {
+              "bytes": 6369,
+              "sha1": "a520f78b5361815890c8c20af60a7d59da0d2a43",
+              "markdown": {
+                "chars": 6365,
+                "table_count": 2
+              }
+            }
+          },
+          "member_count": 5,
+          "archive_bytes": 56404
+        },
+        "content_available": true,
+        "hash_verified": null,
+        "surface_status": "valid",
+        "content_status": "low_risk"
+      },
+      "outcome": {
+        "reward": null,
+        "parse_ok": null,
+        "combined_score": null,
+        "feasible_all_scenarios": null,
+        "rows_filed": null,
+        "recall_hard": null,
+        "criteria_passed": 0,
+        "criteria_total": null,
+        "weighted_points": null,
+        "possible_weighted_points": null,
+        "grading_method": null
+      }
+    },
+    {
+      "run": "nebius-gptoss-v2.16-wind-control",
+      "task": "wind-diaphragm-shear",
+      "trial": "wind-diaphragm-shear__3qZcAXU",
+      "model": null,
+      "instruction_available": true,
+      "capture_available": true,
+      "contract": {
+        "status": "exact_archive_contract",
+        "output_mode": "zip_exact",
+        "archive_path": "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+        "archive_paths_seen": [
+          "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+          "output/submission.zip"
+        ],
+        "exact_archive": true,
+        "archive_members": [
+          {
+            "path": "lateral_schedule.xlsx",
+            "kind": "xlsx",
+            "ordinal": 1
+          },
+          {
+            "path": "diaphragm_plan.dxf",
+            "kind": "dxf",
+            "ordinal": 2
+          },
+          {
+            "path": "constraint_register.xlsx",
+            "kind": "xlsx",
+            "ordinal": 3
+          },
+          {
+            "path": "calculations.pdf",
+            "kind": "pdf",
+            "ordinal": 4
+          },
+          {
+            "path": "design_basis.md",
+            "kind": "md",
+            "ordinal": 5
+          }
+        ],
+        "workbook_specs": [
+          {
+            "file": "lateral_schedule.xlsx",
+            "sheet_count": 9,
+            "sheets": [
+              {
+                "name": "DeckZones",
+                "columns": [
+                  "zone_id",
+                  "deck_code",
+                  "G_prime_used_kip_per_in",
+                  "capacity_asd_plf",
+                  "area_sf",
+                  "cost_usd"
+                ],
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
+              },
+              {
+                "name": "ChordSchedule",
+                "columns": [
+                  "chord_id",
+                  "section_code",
+                  "length_ft",
+                  "cost_usd"
+                ],
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
+              },
+              {
+                "name": "Piers",
+                "columns": [
+                  "pier_id",
+                  "panel",
+                  "line",
+                  "s0_ft",
+                  "s1_ft",
+                  "width_ft",
+                  "thickness_in",
+                  "top_z_ft",
+                  "k_kip_per_in",
+                  "embeds",
+                  "tiedown"
+                ],
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
+              },
+              {
+                "name": "ShearWalls",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "line_load_plf",
+                  "reaction_kips"
+                ],
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Diaphragm",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "station_frac",
+                  "unit_shear_plf"
+                ],
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Chords",
+                "columns": [
+                  "scenario",
+                  "chord_id",
+                  "force_kips"
+                ],
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Drift",
+                "columns": [
+                  "scenario",
+                  "direction",
+                  "deflection_in"
+                ],
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Convergence",
+                "columns": [
+                  "level",
+                  "mesh_size_ft",
+                  "elements",
+                  "max_unit_shear_plf",
+                  "key_reaction_kips"
+                ],
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
+              },
+              {
+                "name": "Cost",
+                "columns": [
+                  "item",
+                  "quantity",
+                  "unit_cost_usd",
+                  "total_usd"
+                ],
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
+              }
+            ],
+            "extraction_notes": []
+          },
+          {
+            "file": "constraint_register.xlsx",
+            "sheet_count": null,
+            "sheets": [
+              {
+                "name": "Register",
+                "columns": [
+                  "document",
+                  "clause",
+                  "requirement",
+                  "value",
+                  "units",
+                  "items"
+                ],
+                "row_granularity": null
+              }
+            ],
+            "extraction_notes": []
+          }
+        ],
+        "markdown_requirements": [
+          {
+            "file": "design_basis.md",
+            "required_tables": 2
+          }
+        ],
+        "single_file_path": null,
+        "output_directory": false,
+        "file_type_hints": [
+          "dxf",
+          "md",
+          "pdf",
+          "xlsx"
+        ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
+        "final_message_reviewed": false,
+        "instruction_chars": 7986
+      },
+      "capture": {
+        "files": {
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": {
+            "bytes": 25687,
+            "mode": "644"
+          }
+        },
+        "baseline": true,
+        "error": null
+      },
+      "artifact": {
+        "status": "analyzed_zip",
+        "target_kind": "zip",
+        "capture_paths": [
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip"
+        ],
+        "capture_bytes": 25687,
+        "files_root": "research/ple-runs/nebius-gptoss-v2.16-wind-control/artifacts/wind-diaphragm-shear/files",
+        "entries": [
+          {
+            "capture_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "relative_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "local_path": "research/ple-runs/nebius-gptoss-v2.16-wind-control/artifacts/wind-diaphragm-shear/files/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "exists": true,
+            "bytes": 25687,
+            "expected_git_blob_sha1": null,
+            "sha1": "5c178b54ee2bafecc47dcab16bb79c8981ee02bd",
+            "git_blob_sha1": "59c68149f37b1c2feed16cdb31a9c8b179697858",
+            "hash_matches_manifest": null
+          }
+        ],
+        "checks": [
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_open",
+            "status": "pass",
+            "details": "submission.zip opens as a zip archive"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_member_set_exact",
+            "status": "pass",
+            "details": "archive contains exactly the 5 contracted members"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx is 12027 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_sheet_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx has 9 sheets; expected 9"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf is 37033 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "dxf_structure_valid",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf has recognizable DXF structure"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "thin_dxf_entities",
+            "status": "fail",
+            "details": "diaphragm_plan.dxf contains only 4 drawable entities"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "constraint_register.xlsx is 5988 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "constraint_register.xlsx/Register columns match contract"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "calculations.pdf is 4236 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "pdf_magic_valid",
+            "status": "pass",
+            "details": "calculations.pdf has a PDF header"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "thin_pdf_text",
+            "status": "fail",
+            "details": "calculations.pdf yielded only 842 text characters"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "design_basis.md is 855 bytes"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "markdown_required_tables",
+            "status": "pass",
+            "details": "design_basis.md has 2 markdown table(s); expected at least 2"
+          }
+        ],
+        "metrics": {
+          "members": {
+            "lateral_schedule.xlsx": {
+              "bytes": 12027,
+              "sha1": "910de67711214af889a5d4850802b754a18a0d6d",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "DeckZones",
+                    "header": [
+                      "zone_id",
+                      "deck_code",
+                      "G_prime_used_kip_per_in",
+                      "capacity_asd_plf",
+                      "area_sf",
+                      "cost_usd"
+                    ],
+                    "data_rows": 2,
+                    "numeric_cells": 8,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ChordSchedule",
+                    "header": [
+                      "chord_id",
+                      "section_code",
+                      "length_ft",
+                      "cost_usd"
+                    ],
+                    "data_rows": 2,
+                    "numeric_cells": 4,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Piers",
+                    "header": [
+                      "pier_id",
+                      "panel",
+                      "line",
+                      "s0_ft",
+                      "s1_ft",
+                      "width_ft",
+                      "thickness_in",
+                      "top_z_ft",
+                      "k_kip_per_in",
+                      "embeds",
+                      "tiedown"
+                    ],
+                    "data_rows": 2,
+                    "numeric_cells": 14,
+                    "zero_numeric_cells": 1,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ShearWalls",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "line_load_plf",
+                      "reaction_kips"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 48,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Diaphragm",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "station_frac",
+                      "unit_shear_plf"
+                    ],
+                    "data_rows": 36,
+                    "numeric_cells": 72,
+                    "zero_numeric_cells": 12,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Chords",
+                    "header": [
+                      "scenario",
+                      "chord_id",
+                      "force_kips"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Drift",
+                    "header": [
+                      "scenario",
+                      "direction",
+                      "deflection_in"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Convergence",
+                    "header": [
+                      "level",
+                      "mesh_size_ft",
+                      "elements",
+                      "max_unit_shear_plf",
+                      "key_reaction_kips"
+                    ],
+                    "data_rows": 4,
+                    "numeric_cells": 20,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Cost",
+                    "header": [
+                      "item",
+                      "quantity",
+                      "unit_cost_usd",
+                      "total_usd"
+                    ],
+                    "data_rows": 3,
+                    "numeric_cells": 12,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  }
+                ],
+                "sheet_count": 9,
+                "data_rows_total": 121,
+                "numeric_cells": 226,
+                "zero_numeric_cells": 13,
+                "nonempty_data_cells": 461,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "diaphragm_plan.dxf": {
+              "bytes": 37033,
+              "sha1": "89508aadda656036cacd11fa4b4940027430e2c8",
+              "dxf": {
+                "entity_count": 4,
+                "entity_counts": {
+                  "CIRCLE": 1,
+                  "LINE": 1,
+                  "LWPOLYLINE": 1,
+                  "TEXT": 1
+                }
+              }
+            },
+            "constraint_register.xlsx": {
+              "bytes": 5988,
+              "sha1": "91a4dca283636769e5e81471a1cfef9379b91d85",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "Register",
+                    "header": [
+                      "document",
+                      "clause",
+                      "requirement",
+                      "value",
+                      "units",
+                      "items"
+                    ],
+                    "data_rows": 14,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0
+                  }
+                ],
+                "sheet_count": 1,
+                "data_rows_total": 14,
+                "numeric_cells": 0,
+                "zero_numeric_cells": 0,
+                "nonempty_data_cells": 67,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "calculations.pdf": {
+              "bytes": 4236,
+              "sha1": "f8083e07f49b1f2fb91cfeeec36f6e9dd0409029",
+              "pdf": {
+                "text_chars": 842,
+                "extract_ok": true
+              }
+            },
+            "design_basis.md": {
+              "bytes": 855,
+              "sha1": "56c3d9ad2b7f237e3a9d3333e4eafe00f7e1ad8e",
+              "markdown": {
+                "chars": 853,
+                "table_count": 2
+              }
+            }
+          },
+          "member_count": 5,
+          "archive_bytes": 25687
+        },
+        "content_available": true,
+        "hash_verified": null,
+        "surface_status": "valid",
+        "content_status": "high_risk"
+      },
+      "outcome": {
+        "reward": 0.0,
+        "parse_ok": true,
+        "combined_score": 0.0,
+        "feasible_all_scenarios": false,
+        "rows_filed": 8,
+        "recall_hard": 0.030303030303030304,
+        "criteria_passed": 0,
+        "criteria_total": null,
+        "weighted_points": null,
+        "possible_weighted_points": null,
+        "grading_method": null
+      }
+    },
+    {
+      "run": "nebius-gptoss-v2.19-wind-control",
+      "task": "wind-diaphragm-shear",
+      "trial": "wind-diaphragm-shear__dvWmmwQ",
+      "model": null,
+      "instruction_available": true,
+      "capture_available": true,
+      "contract": {
+        "status": "exact_archive_contract",
+        "output_mode": "zip_exact",
+        "archive_path": "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+        "archive_paths_seen": [
+          "/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+          "output/submission.zip"
+        ],
+        "exact_archive": true,
+        "archive_members": [
+          {
+            "path": "lateral_schedule.xlsx",
+            "kind": "xlsx",
+            "ordinal": 1
+          },
+          {
+            "path": "diaphragm_plan.dxf",
+            "kind": "dxf",
+            "ordinal": 2
+          },
+          {
+            "path": "constraint_register.xlsx",
+            "kind": "xlsx",
+            "ordinal": 3
+          },
+          {
+            "path": "calculations.pdf",
+            "kind": "pdf",
+            "ordinal": 4
+          },
+          {
+            "path": "design_basis.md",
+            "kind": "md",
+            "ordinal": 5
+          }
+        ],
+        "workbook_specs": [
+          {
+            "file": "lateral_schedule.xlsx",
+            "sheet_count": 9,
+            "sheets": [
+              {
+                "name": "DeckZones",
+                "columns": [
+                  "zone_id",
+                  "deck_code",
+                  "G_prime_used_kip_per_in",
+                  "capacity_asd_plf",
+                  "area_sf",
+                  "cost_usd"
+                ],
+                "row_granularity": "deck zone",
+                "row_key_columns": [
+                  "zone_id"
+                ]
+              },
+              {
+                "name": "ChordSchedule",
+                "columns": [
+                  "chord_id",
+                  "section_code",
+                  "length_ft",
+                  "cost_usd"
+                ],
+                "row_granularity": "chord and collector line",
+                "row_key_columns": [
+                  "chord_id"
+                ]
+              },
+              {
+                "name": "Piers",
+                "columns": [
+                  "pier_id",
+                  "panel",
+                  "line",
+                  "s0_ft",
+                  "s1_ft",
+                  "width_ft",
+                  "thickness_in",
+                  "top_z_ft",
+                  "k_kip_per_in",
+                  "embeds",
+                  "tiedown"
+                ],
+                "row_granularity": "pier",
+                "row_key_columns": [
+                  "pier_id"
+                ]
+              },
+              {
+                "name": "ShearWalls",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "line_load_plf",
+                  "reaction_kips"
+                ],
+                "row_granularity": "wind scenario per wall line",
+                "row_key_columns": [
+                  "scenario",
+                  "line"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Diaphragm",
+                "columns": [
+                  "scenario",
+                  "line",
+                  "station_frac",
+                  "unit_shear_plf"
+                ],
+                "row_granularity": "wind scenario, wall line and report station",
+                "row_key_columns": [
+                  "scenario",
+                  "line",
+                  "station_frac"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Chords",
+                "columns": [
+                  "scenario",
+                  "chord_id",
+                  "force_kips"
+                ],
+                "row_granularity": "wind scenario per chord and collector line",
+                "row_key_columns": [
+                  "scenario",
+                  "chord_id"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Drift",
+                "columns": [
+                  "scenario",
+                  "direction",
+                  "deflection_in"
+                ],
+                "row_granularity": "wind scenario per global axis",
+                "row_key_columns": [
+                  "scenario",
+                  "direction"
+                ],
+                "expected_distinct_values": {
+                  "scenario": 12
+                }
+              },
+              {
+                "name": "Convergence",
+                "columns": [
+                  "level",
+                  "mesh_size_ft",
+                  "elements",
+                  "max_unit_shear_plf",
+                  "key_reaction_kips"
+                ],
+                "row_granularity": "mesh refinement level",
+                "row_key_columns": [
+                  "level"
+                ]
+              },
+              {
+                "name": "Cost",
+                "columns": [
+                  "item",
+                  "quantity",
+                  "unit_cost_usd",
+                  "total_usd"
+                ],
+                "row_granularity": "cost item, summing to the installed cost of the package",
+                "row_key_columns": [
+                  "item"
+                ]
+              }
+            ],
+            "extraction_notes": []
+          },
+          {
+            "file": "constraint_register.xlsx",
+            "sheet_count": null,
+            "sheets": [
+              {
+                "name": "Register",
+                "columns": [
+                  "document",
+                  "clause",
+                  "requirement",
+                  "value",
+                  "units",
+                  "items"
+                ],
+                "row_granularity": null
+              }
+            ],
+            "extraction_notes": []
+          }
+        ],
+        "markdown_requirements": [
+          {
+            "file": "design_basis.md",
+            "required_tables": 2
+          }
+        ],
+        "single_file_path": null,
+        "output_directory": false,
+        "file_type_hints": [
+          "dxf",
+          "md",
+          "pdf",
+          "xlsx"
+        ],
+        "entity_counts": {
+          "wind_scenarios": 12
+        },
+        "final_message_reviewed": false,
+        "instruction_chars": 7986
+      },
+      "capture": {
+        "files": {
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": {
+            "bytes": 62152,
+            "mode": "644"
+          }
+        },
+        "baseline": true,
+        "error": null
+      },
+      "artifact": {
+        "status": "analyzed_zip",
+        "target_kind": "zip",
+        "capture_paths": [
+          "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip"
+        ],
+        "capture_bytes": 62152,
+        "files_root": "research/ple-runs/nebius-gptoss-v2.19-wind-control/artifacts/wind-diaphragm-shear/files",
+        "entries": [
+          {
+            "capture_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "relative_path": "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "local_path": "research/ple-runs/nebius-gptoss-v2.19-wind-control/artifacts/wind-diaphragm-shear/files/filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip",
+            "exists": true,
+            "bytes": 62152,
+            "expected_git_blob_sha1": null,
+            "sha1": "6ba8215fd7fef8ba1cf8e547e6e4e8cd5fb4523b",
+            "git_blob_sha1": "20ea16ef383510ee07587cc296c8616d3032ac22",
+            "hash_matches_manifest": null
+          }
+        ],
+        "checks": [
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_open",
+            "status": "pass",
+            "details": "submission.zip opens as a zip archive"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "zip_member_set_exact",
+            "status": "pass",
+            "details": "archive contains exactly the 5 contracted members"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx is 14593 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_sheet_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx has 9 sheets; expected 9"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/DeckZones row keys ['zone_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ChordSchedule row keys ['chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Piers row keys ['pier_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/ShearWalls row keys ['scenario', 'line'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Diaphragm row keys ['scenario', 'line', 'station_frac'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Chords row keys ['scenario', 'chord_id'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "xlsx_distinct_value_count",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift has 12 distinct `scenario` value(s); the instruction states 12"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Drift row keys ['scenario', 'direction'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Convergence row keys ['level'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost columns match contract"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "xlsx_row_key_unique",
+            "status": "pass",
+            "details": "lateral_schedule.xlsx/Cost row keys ['item'] are populated and unique"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf is 37389 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "dxf_structure_valid",
+            "status": "pass",
+            "details": "diaphragm_plan.dxf has recognizable DXF structure"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "thin_dxf_entities",
+            "status": "fail",
+            "details": "diaphragm_plan.dxf contains only 6 drawable entities"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "constraint_register.xlsx is 5907 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "xlsx_columns_exact",
+            "status": "pass",
+            "details": "constraint_register.xlsx/Register columns match contract"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "calculations.pdf is 2705 bytes"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "pdf_magic_valid",
+            "status": "pass",
+            "details": "calculations.pdf has a PDF header"
+          },
+          {
+            "domain": "content",
+            "severity": "hard",
+            "code": "thin_pdf_text",
+            "status": "fail",
+            "details": "calculations.pdf yielded only 934 text characters"
+          },
+          {
+            "domain": "surface",
+            "severity": "hard",
+            "code": "artifact_member_nonempty",
+            "status": "pass",
+            "details": "design_basis.md is 968 bytes"
+          },
+          {
+            "domain": "content",
+            "severity": "soft",
+            "code": "markdown_required_tables",
+            "status": "pass",
+            "details": "design_basis.md has 2 markdown table(s); expected at least 2"
+          }
+        ],
+        "metrics": {
+          "members": {
+            "lateral_schedule.xlsx": {
+              "bytes": 14593,
+              "sha1": "d8c6ac176227f29bfb8db8dac82d872a1508f397",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "DeckZones",
+                    "header": [
+                      "zone_id",
+                      "deck_code",
+                      "G_prime_used_kip_per_in",
+                      "capacity_asd_plf",
+                      "area_sf",
+                      "cost_usd"
+                    ],
+                    "data_rows": 4,
+                    "numeric_cells": 16,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "zone_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ChordSchedule",
+                    "header": [
+                      "chord_id",
+                      "section_code",
+                      "length_ft",
+                      "cost_usd"
+                    ],
+                    "data_rows": 2,
+                    "numeric_cells": 4,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Piers",
+                    "header": [
+                      "pier_id",
+                      "panel",
+                      "line",
+                      "s0_ft",
+                      "s1_ft",
+                      "width_ft",
+                      "thickness_in",
+                      "top_z_ft",
+                      "k_kip_per_in",
+                      "embeds",
+                      "tiedown"
+                    ],
+                    "data_rows": 4,
+                    "numeric_cells": 28,
+                    "zero_numeric_cells": 2,
+                    "row_key": {
+                      "columns": [
+                        "pier_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "ShearWalls",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "line_load_plf",
+                      "reaction_kips"
+                    ],
+                    "data_rows": 48,
+                    "numeric_cells": 96,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Diaphragm",
+                    "header": [
+                      "scenario",
+                      "line",
+                      "station_frac",
+                      "unit_shear_plf"
+                    ],
+                    "data_rows": 144,
+                    "numeric_cells": 288,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "line",
+                        "station_frac"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Chords",
+                    "header": [
+                      "scenario",
+                      "chord_id",
+                      "force_kips"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "chord_id"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Drift",
+                    "header": [
+                      "scenario",
+                      "direction",
+                      "deflection_in"
+                    ],
+                    "data_rows": 24,
+                    "numeric_cells": 24,
+                    "zero_numeric_cells": 0,
+                    "distinct_values": {
+                      "scenario": {
+                        "count": 12,
+                        "sample": [
+                          "w01",
+                          "w02",
+                          "w03",
+                          "w04",
+                          "w05",
+                          "w06",
+                          "w07",
+                          "w08",
+                          "w09",
+                          "w10",
+                          "w11",
+                          "w12"
+                        ]
+                      }
+                    },
+                    "row_key": {
+                      "columns": [
+                        "scenario",
+                        "direction"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Convergence",
+                    "header": [
+                      "level",
+                      "mesh_size_ft",
+                      "elements",
+                      "max_unit_shear_plf",
+                      "key_reaction_kips"
+                    ],
+                    "data_rows": 3,
+                    "numeric_cells": 15,
+                    "zero_numeric_cells": 0,
+                    "row_key": {
+                      "columns": [
+                        "level"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  },
+                  {
+                    "name": "Cost",
+                    "header": [
+                      "item",
+                      "quantity",
+                      "unit_cost_usd",
+                      "total_usd"
+                    ],
+                    "data_rows": 4,
+                    "numeric_cells": 12,
+                    "zero_numeric_cells": 2,
+                    "row_key": {
+                      "columns": [
+                        "item"
+                      ],
+                      "duplicate_rows": 0,
+                      "duplicate_examples": [],
+                      "blank_key_rows": 0
+                    }
+                  }
+                ],
+                "sheet_count": 9,
+                "data_rows_total": 257,
+                "numeric_cells": 507,
+                "zero_numeric_cells": 4,
+                "nonempty_data_cells": 1019,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "diaphragm_plan.dxf": {
+              "bytes": 37389,
+              "sha1": "7035fc1e2c7d7ed305a768a9fe63ef66338c204c",
+              "dxf": {
+                "entity_count": 6,
+                "entity_counts": {
+                  "LINE": 2,
+                  "LWPOLYLINE": 3,
+                  "TEXT": 1
+                }
+              }
+            },
+            "constraint_register.xlsx": {
+              "bytes": 5907,
+              "sha1": "355f081d7df8f2e9d10acde602e1421a52883659",
+              "xlsx": {
+                "sheets": [
+                  {
+                    "name": "Register",
+                    "header": [
+                      "document",
+                      "clause",
+                      "requirement",
+                      "value",
+                      "units",
+                      "items"
+                    ],
+                    "data_rows": 12,
+                    "numeric_cells": 0,
+                    "zero_numeric_cells": 0
+                  }
+                ],
+                "sheet_count": 1,
+                "data_rows_total": 12,
+                "numeric_cells": 0,
+                "zero_numeric_cells": 0,
+                "nonempty_data_cells": 61,
+                "template_like_cells": 0,
+                "placeholder_text_cells": 0
+              }
+            },
+            "calculations.pdf": {
+              "bytes": 2705,
+              "sha1": "b959ad7e628dea97404e7b38463652d25d65ef2f",
+              "pdf": {
+                "text_chars": 934,
+                "extract_ok": true
+              }
+            },
+            "design_basis.md": {
+              "bytes": 968,
+              "sha1": "aaaadfa97a874007b3cab972d540997523c98f19",
+              "markdown": {
+                "chars": 907,
+                "table_count": 2
+              }
+            }
+          },
+          "member_count": 5,
+          "archive_bytes": 62152
+        },
+        "content_available": true,
+        "hash_verified": null,
+        "surface_status": "valid",
+        "content_status": "high_risk"
+      },
+      "outcome": {
+        "reward": 0.0,
+        "parse_ok": true,
+        "combined_score": 0.0,
+        "feasible_all_scenarios": false,
+        "rows_filed": 6,
+        "recall_hard": 0.06060606060606061,
         "criteria_passed": 0,
         "criteria_total": null,
         "weighted_points": null,

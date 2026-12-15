@@ -354,7 +354,7 @@ cutoff. All receipts/scripts live in this repo; nothing was kept on the box.
   explicitly does NOT support a remote `DOCKER_HOST`, so dev runs happen
   where a daemon lives (the aghcloud rental, a Codespace, or a small VPS;
   this laptop stays Docker-free). `uv tool install harbor==0.20.0 --with
-  websockets`; HF read token in `~/Dev/tieout/.env` (gate verified: dataset
+  websockets`; HF read token in `~/Dev/products/tieout/.env` (gate verified: dataset
   `google/physical-engineerings-last-exam` accessible as user Papajams).
 - **Model access (no GCP):** `kit/model_proxy/config.sandbase.yaml` +
   `start_sandbase.sh` in the ple clone replicate the official LiteLLM proxy
@@ -699,7 +699,7 @@ harvest fired cleanly at 01:50 UTC.
 - The dev-task dataset `google/physical-engineerings-last-exam` is GATED:
   eval/run.py needs HF_TOKEN (in env or --env-file) of an account with
   access. Batch 1's token lived only on the terminated box; it also lives
-  in ~/Dev/tieout/.env locally.
+  in ~/Dev/products/tieout/.env locally.
 - dpkg conffile prompts: the correct force flags are `--force-confdef` /
   `--force-confold` (hyphenated!). `--forceconfold` silently fails and the
   nvidia-driver-595 install dies on `nvidia-graphics-drivers-kms.conf`.
@@ -725,9 +725,12 @@ gate (PASS was arriving at ~90% of task time, optimization never fired).
 at `tasks/<task>/tests/corrino/*/grading/verification/run_grade.py` —
 `python run_grade.py candidate.zip --metrics-out m.json --artifacts-out a.json`.
 Reproduces grader verdicts byte-exact (venv at /tmp/grader-venv, recreate with
-`uv venv && uv pip install ezdxf openpyxl`; artifacts harvested at
-~/Dev/ple-harness-runs/agh-l40-batch2/). Grader itself runs only in the
-sealed verifier container during scored runs — oracle is offline-only.
+`uv venv && uv pip install ezdxf openpyxl`; the harvested task trees were
+deleted with the Nov 2026 scratch archive — re-fetch them from HF dataset
+`google/physical-engineerings-last-exam` commit `9ca4de831267`, which ships
+the same `tasks/<task>/tests/corrino/` and `grading/data/` files). Grader
+itself runs only in the sealed verifier container during scored runs — oracle
+is offline-only.
 
 **Heat-rejection x-ray** (with hallucinated model patched out):
 score = 0.30p² + 0.45G·O + 0.25A·O per plant; hard families gate everything.
@@ -750,7 +753,7 @@ as iteration signal; treat takeoff-class scores as floor, not signal.
 **Batch 2 infra lessons** (cost ~15min of meter): submission.yaml with
 openai-compatible requires model_base_url as an https placeholder IN THE
 YAML (CLI --model-base-url overrides at runtime); task dataset is gated —
-HF_TOKEN required (lives in ~/Dev/tieout/.env); dpkg force flags are
+HF_TOKEN required (lives in ~/Dev/products/tieout/.env); dpkg force flags are
 --force-confdef/--force-confold hyphenated or nvidia-driver-595 install
 silently dies; harbor must be exactly 0.20.0 --with websockets.
 
@@ -2491,6 +2494,14 @@ harness/submission must deliberately set the dev time budget, prevent or exploit
 planner-produced artifacts rather than duplicating them, and validate the judge
 path on at least one rubric task. GLM-5.3-Flash remains endpoint-compatible but
 is now the fallback comparison rather than the leading candidate.
+
+At **21:46 UTC** the offline deliverable/artifact autopsy artifact was refreshed
+in place at `research/out/ple-deliverable-autopsy.json` alongside its markdown
+companion. The canonical evidence artifact now covers **18 trials**, **17**
+with captured instructions, and **12** with locally analyzable artifact content;
+the older 14-trial/8-artifact count earlier in this log is historical context,
+not the current artifact state. This refresh was offline evidence organization
+only — no model calls or spend.
 
 ### Harness v2.20-v2.21 evidence-quality hardening — 2026-12-13
 

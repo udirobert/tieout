@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SCORECARD_PATH = "/Users/udingethe/Dev/tieout/research/ple_scorecard.py"
+SCORECARD_PATH = str(Path(__file__).resolve().with_name("ple_scorecard.py"))
 spec = importlib.util.spec_from_file_location("ple_scorecard", SCORECARD_PATH)
 scorecard = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(scorecard)

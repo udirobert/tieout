@@ -43,7 +43,7 @@
 
 AO supervises coding agents building the repo. Tinker runs the spreadsheet agent at demo time.
 
-**Install:** [agent-orchestrator DMG](https://github.com/Untrivial-ai/agent-orchestrator/releases/latest/download/agent-orchestrator-darwin-arm64.dmg) → open Agent Orchestrator → add project `/Users/udingethe/Dev/tieout`
+**Install:** [agent-orchestrator DMG](https://github.com/Untrivial-ai/agent-orchestrator/releases/latest/download/agent-orchestrator-darwin-arm64.dmg) → open Agent Orchestrator → add project `/Users/udingethe/Dev/products/tieout`
 
 ```bash
 ao doctor && ao status && ao session ls   # session count for video

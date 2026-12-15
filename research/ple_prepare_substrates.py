@@ -8,13 +8,36 @@ starts no evaluator and spends no model credit. Stdlib only.
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
-PLE = Path("/Users/udingethe/Dev/ple")
-CAMPAIGN = Path("/Users/udingethe/Dev/ple-harness")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+EXTERNAL_ROOT = REPO_ROOT.parent
+
+
+def external_path(env_var, *candidates):
+  if os.environ.get(env_var):
+    return Path(os.environ[env_var])
+  for candidate in candidates:
+    if candidate.exists():
+      return candidate
+  return candidates[0]
+
+
+PLE = external_path(
+    "PLE_REPO",
+    EXTERNAL_ROOT / "ple",
+    Path.home() / "Dev" / "ple",
+)
+CAMPAIGN = external_path(
+    "PLE_HARNESS_REPO",
+    EXTERNAL_ROOT / "ple-harness",
+    Path.home() / "Dev" / "ple-harness",
+    Path.home() / "Dev" / "products" / "ple-harness",
+)
 DEFAULT_OUT = Path(__file__).resolve().parent / "ple-substrates"
 
 SOURCES = {

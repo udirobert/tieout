@@ -9,7 +9,7 @@ import types
 import unittest
 from pathlib import Path
 
-CANARY_PATH = "/Users/udingethe/Dev/tieout/research/ple_canary.py"
+CANARY_PATH = str(Path(__file__).resolve().with_name("ple_canary.py"))
 spec = importlib.util.spec_from_file_location("ple_canary", CANARY_PATH)
 canary = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(canary)

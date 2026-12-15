@@ -22,9 +22,21 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-SERVE_PATH = "/Users/udingethe/Dev/ple-harness/serve.py"
-PROBE_PATH = "/Users/udingethe/Dev/tieout/research/ple_probe_report.py"
-RUNS = Path("/Users/udingethe/Dev/tieout/research/ple-runs")
+RESEARCH_DIR = Path(__file__).resolve().parent
+REPO_ROOT = RESEARCH_DIR.parent
+SERVE_CANDIDATES = [
+    Path(os.environ["PLE_HARNESS_SERVE"]) if os.environ.get("PLE_HARNESS_SERVE") else None,
+    REPO_ROOT.parent / "ple-harness" / "serve.py",
+    Path.home() / "Dev" / "ple-harness" / "serve.py",
+    Path.home() / "Dev" / "products" / "ple-harness" / "serve.py",
+]
+SERVE_CANDIDATES = [p for p in SERVE_CANDIDATES if p is not None]
+SERVE_PATH = next((p for p in SERVE_CANDIDATES if p.exists()), SERVE_CANDIDATES[0])
+PROBE_PATH = str(RESEARCH_DIR / "ple_probe_report.py")
+RUNS = RESEARCH_DIR / "ple-runs"
+
+SERVE_AVAILABLE = SERVE_PATH.exists()
+SERVE_SKIP_REASON = "ple-harness checkout not available; set PLE_HARNESS_SERVE to its serve.py"
 
 os.environ.setdefault("MODEL_NAME", "gemini-3-pro")
 os.environ.setdefault("OPENAI_API_KEY", "test")
@@ -76,39 +88,42 @@ def _stub_modules():
 
 
 _stub_modules()
-spec = importlib.util.spec_from_file_location("ple_serve", SERVE_PATH)
-serve = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(serve)
+if SERVE_AVAILABLE:
+  spec = importlib.util.spec_from_file_location("ple_serve", str(SERVE_PATH))
+  serve = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(serve)
+else:
+  serve = None
 
 probe_spec = importlib.util.spec_from_file_location("ple_probe", PROBE_PATH)
 probe = importlib.util.module_from_spec(probe_spec)
 probe_spec.loader.exec_module(probe)
 
-FIG_PATH = "/Users/udingethe/Dev/tieout/research/ple_figures.py"
+FIG_PATH = str(RESEARCH_DIR / "ple_figures.py")
 fig_spec = importlib.util.spec_from_file_location("ple_figures", FIG_PATH)
 figures = importlib.util.module_from_spec(fig_spec)
 fig_spec.loader.exec_module(figures)
 
-WATCH_PATH = "/Users/udingethe/Dev/tieout/research/ple_budget_watch.py"
+WATCH_PATH = str(RESEARCH_DIR / "ple_budget_watch.py")
 watch_spec = importlib.util.spec_from_file_location("ple_budget_watch", WATCH_PATH)
 watch = importlib.util.module_from_spec(watch_spec)
 watch_spec.loader.exec_module(watch)
 
-DISK_WATCH_PATH = "/Users/udingethe/Dev/tieout/research/ple_disk_watch.py"
+DISK_WATCH_PATH = str(RESEARCH_DIR / "ple_disk_watch.py")
 disk_watch_spec = importlib.util.spec_from_file_location(
     "ple_disk_watch", DISK_WATCH_PATH
 )
 disk_watch = importlib.util.module_from_spec(disk_watch_spec)
 disk_watch_spec.loader.exec_module(disk_watch)
 
-ENDPOINT_PROBE_PATH = "/Users/udingethe/Dev/tieout/research/ple_endpoint_probe.py"
+ENDPOINT_PROBE_PATH = str(RESEARCH_DIR / "ple_endpoint_probe.py")
 endpoint_probe_spec = importlib.util.spec_from_file_location(
     "ple_endpoint_probe", ENDPOINT_PROBE_PATH
 )
 endpoint_probe = importlib.util.module_from_spec(endpoint_probe_spec)
 endpoint_probe_spec.loader.exec_module(endpoint_probe)
 
-PROXY_USAGE_PATH = "/Users/udingethe/Dev/tieout/research/ple_proxy_usage_logger.py"
+PROXY_USAGE_PATH = str(RESEARCH_DIR / "ple_proxy_usage_logger.py")
 proxy_usage_spec = importlib.util.spec_from_file_location(
     "ple_proxy_usage_logger", PROXY_USAGE_PATH
 )
@@ -118,7 +133,7 @@ proxy_usage_spec.loader.exec_module(proxy_usage)
 
 class TestPleFigures(unittest.TestCase):
 
-  DATA = Path("/Users/udingethe/Dev/tieout/research/data")
+  DATA = RESEARCH_DIR / "data"
 
   def test_valid_svg_generation(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -3318,6 +3333,26 @@ class TestCompactCooldown(unittest.TestCase):
     # prompt stays >= COMPACT_AT_TOKENS every turn, yet shorten() fires at
     # most once inside the 12-turn cooldown window
     self.assertEqual(len(calls["shorten"]), 1)
+
+
+SERVE_INDEPENDENT_TESTS = {
+    "TestPleFigures",
+    "TestProbeReport",
+    "TestBudgetWatch",
+    "TestDiskWatch",
+    "TestEndpointProbe",
+    "TestProxyUsageLogger",
+    "TestPerModelPricing",
+}
+
+if not SERVE_AVAILABLE:
+  for _name, _obj in list(globals().items()):
+    if (
+        isinstance(_obj, type)
+        and issubclass(_obj, unittest.TestCase)
+        and _name not in SERVE_INDEPENDENT_TESTS
+    ):
+      globals()[_name] = unittest.skip(SERVE_SKIP_REASON)(_obj)
 
 
 if __name__ == "__main__":

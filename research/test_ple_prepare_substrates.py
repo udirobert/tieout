@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-PREP_PATH = "/Users/udingethe/Dev/tieout/research/ple_prepare_substrates.py"
+PREP_PATH = str(Path(__file__).resolve().with_name("ple_prepare_substrates.py"))
 spec = importlib.util.spec_from_file_location("ple_prepare_substrates", PREP_PATH)
 prep = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prep)
@@ -45,6 +45,10 @@ class PrepareSubstratesTest(unittest.TestCase):
       self.assertIn("model_api: google-cloud/gemini-4-neon\n", yaml)
       self.assertIn("serve: x\n", yaml)
 
+  @unittest.skipUnless(
+      all((prep.SOURCES[s] / "submission.yaml").exists() for s, _m in prep.STAGE_A),
+      "external PLE/ple-harness checkouts are not available",
+  )
   def test_real_stage_a_materializes_and_manifests(self):
     with tempfile.TemporaryDirectory() as td:
       manifest, path = prep.materialize_many(prep.STAGE_A, Path(td))

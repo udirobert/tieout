@@ -25,7 +25,7 @@ Complete these checks in `/Users/udingethe/Dev/ple-harness` before any official 
   git status --porcelain
   git log -5 --oneline
   ```
-- [ ] Positive-control offline suite is green in `/Users/udingethe/Dev/tieout`.
+- [ ] Positive-control offline suite is green in `/Users/udingethe/Dev/products/tieout`.
 - [ ] Public `README.md` accurately describes the committed harness version and its scope limits.
 - [ ] Confirm there is no harness code in a top-level folder named `artifacts`, `artifact`, `dev_artifacts`, or similar reserved names.
 - [ ] Confirm `requirements.txt` is complete and pinned enough for a clean container install.
