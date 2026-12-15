@@ -322,6 +322,33 @@ def analyze(
     cascade_summary = summarize_selection(cascade_rows)
     added_passes = cascade_summary["passes"] - values_summary["passes"]
 
+    missing_output_ids = [
+        tid for tid in validation_ids if not bool(values_responses[tid].get("output"))
+    ]
+    missing_output_set = set(missing_output_ids)
+    missing_output_rows = []
+    for row in rows:
+        use_codegen = row["id"] in missing_output_set
+        missing_output_rows.append(
+            {
+                "graded_cells": row["graded_cells"],
+                "correct": row["codegen_correct"] if use_codegen else row["values_correct"],
+                "pass": row["codegen_pass"] if use_codegen else row["values_pass"],
+            }
+        )
+    missing_output_codegen_rows = [
+        codegen_responses[tid] for tid in missing_output_ids
+    ]
+    missing_output_codegen_cost = numeric_sum_empty_zero(
+        missing_output_codegen_rows, "cost_usd"
+    )
+    missing_output_total_cost = (
+        values_cost + missing_output_codegen_cost
+        if values_cost is not None and missing_output_codegen_cost is not None
+        else None
+    )
+    missing_output_summary = summarize_selection(missing_output_rows)
+
     result = {
         "schema": SCHEMA,
         "trigger": TRIGGER,
@@ -360,6 +387,17 @@ def analyze(
             ]
         ),
         "cascade": cascade_summary,
+        "missing_output_only_counterfactual": {
+            **missing_output_summary,
+            "triggered_count": len(missing_output_ids),
+            "triggered_ids": missing_output_ids,
+            "codegen_cost_usd": missing_output_codegen_cost,
+            "total_cost_usd": missing_output_total_cost,
+            "note": (
+                "Counterfactual recombination of the same generated outputs using "
+                "codegen only when values produced no workbook; not a separate run."
+            ),
+        },
         "kind_breakdown": {
             "values_only": kind_breakdown(values_rows),
             "cascade": kind_breakdown(cascade_rows),

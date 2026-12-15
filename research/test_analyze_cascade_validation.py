@@ -138,6 +138,13 @@ class CascadeValidationAnalysisTests(unittest.TestCase):
             result["cost_and_latency"]["mean_codegen_execution_latency_per_cohort_task_s"],
             0.133,
         )
+        narrow = result["missing_output_only_counterfactual"]
+        self.assertEqual(narrow["triggered_ids"], ["c"])
+        self.assertEqual(narrow["passes"], 1)
+        self.assertEqual(narrow["correct_cells"], 4)
+        self.assertEqual(narrow["cell_accuracy"], round(4 / 6, 4))
+        self.assertAlmostEqual(narrow["codegen_cost_usd"], 0.02)
+        self.assertAlmostEqual(narrow["total_cost_usd"], 0.05)
         by_id = {row["id"]: row for row in result["tasks"]}
         self.assertEqual(by_id["a"]["chosen_arm"], "tuned")
         self.assertEqual(by_id["b"]["chosen_arm"], "tuned")
