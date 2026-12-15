@@ -170,6 +170,43 @@ uv run python build_sft_clean.py \
   --out-dir data/sft/clean_300_100_v1
 ```
 
+Frozen direct-values evaluation protocol (pre-registered before paid
+inference):
+
+- `evaluate_fireworks_values.py` is dry-run by default and requires
+  `--execute` before any inference request. The full run selects exactly the
+  frozen 100-task holdout; smoke tests must use train IDs or synthetic inputs,
+  never a holdout subset.
+- Base and tuned arms render the same canonical `values-all-graded-cells-v1`
+  input. Frozen decoding is temperature `0`, `max_completion_tokens=6000`,
+  `reasoning_effort=max` (matching the `glm53_flash` training renderer's
+  default Max-effort prefix), standard/default service tier, no JSON-mode or
+  schema constraint, and no content repair or fallback. Transport retries are
+  allowed; a final unrecovered API failure aborts the arm so partial successful
+  responses can be resumed rather than silently scored as model failures.
+- Responses are parsed with the harness-compatible lenient parser and written
+  into output workbooks. Parse/write failures leave the output missing and
+  score as failure. Strict canonical-schema, exact-canonical-text, graded-cell
+  coverage, truncation, reasoning-size, token-usage, latency, and cost metrics
+  are recorded separately. Local scoring uses `recalc=False` because this arm
+  writes values directly and LibreOffice is not part of the frozen comparison.
+- Generation must not inspect holdout golden workbooks. Goldens are read only
+  by the local scorer after generation. Artifacts under
+  `data/eval/fireworks_values*/` are gitignored.
+- The preflight cost bound treats input characters as tokens, uses the hard
+  output-token cap, and adds a 20% contingency; `--execute` refuses to run if
+  that conservative bound exceeds `--cost-ceiling`.
+- This is a paired direct-values mechanism evaluation. It is evidence about
+  the SFT contract, but it is not by itself the final promotion-gate comparison
+  against the full base-plus-harness pipeline.
+
+Example dry run:
+
+```bash
+uv run python evaluate_fireworks_values.py \
+  --out-dir data/eval/fireworks_values_holdout_v1
+```
+
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
 `accounts/fireworks/models/inkling-2-small` through 2027-01-07. Trainer tokens
