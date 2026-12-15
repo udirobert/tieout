@@ -589,7 +589,45 @@ The gitignored artifact is `data/eval/fireworks_hybrid_reanalysis_v1/analysis.js
   of values` for large/sheet tasks. It is `values first; codegen only on
   inference-time contract failure`, possibly followed by a validated quality
   selector for complete-but-suspect outputs. The next experiment should validate
-  that cascade on untouched train tasks before any further holdout evaluation.
+  that cascade on train tasks absent from the relevant SFT exports before any
+  further holdout evaluation.
+
+Train-validation cohort and evaluator hardening (2026-12-15):
+`build_cascade_validation_cohort.py` performs a zero-spend provenance analysis
+of the frozen train split and the two SFT manifests. It independently recomputes
+the 36-task `values-excluded` codegen target population, verifies both export
+hashes and identity-bearing row task IDs, verifies the values-SFT training
+complement against canonical-values extraction exclusions, removes the 17 tasks
+represented in codegen-SFT, and writes the gitignored artifact
+`data/validation/cascade_values_excluded_train_v1/cohort.json`. The resulting
+train-only validation cohort has **19 tasks absent from both SFT exports**:
+13 sheet-level and 6 cell-level, totaling 235,985 graded cells, with cohort hash
+`ef304b59777c59d298f413a17f7dcbaa443b75ebac554dc23acdcbaa50e4d8b3`.
+"Absent" means absent from these SFT exports, not a guarantee about base-model
+pretraining exposure. This cohort is suitable for validating the cascade on the
+large-output-interface population, but it does **not** provide uncontaminated
+compact-task validation because values-SFT included most compact train tasks.
+It is also a hard, nonrandom slice: because codegen-SFT coverage arose from
+rejection-sampling acceptance, the validation remainder is enriched for tasks
+the teacher failed to solve.
+
+The future codegen evaluator is hardened without changing the already reported
+holdout artifacts or their frozen interpretation:
+
+- Generation records are now appended to `generation_records.jsonl` immediately
+  after each response and before local script execution. On resume, an
+  unexecuted generation is reused only when task, model, prompt hash, contract,
+  and decoding fields exactly match the current plan; stale, duplicate, or
+  ambiguous rows fail closed before any new billed request. Reused generations
+  are marked in the final records.
+- Executor records now include wall-clock `execution_duration_ms`, and response
+  records retain bounded 1,000-character stdout/stderr diagnostic tails in
+  addition to their lengths and hashes. Aggregate generation summaries report
+  mean/total execution duration separately from API latency.
+- The static executor no longer treats direct `re.compile(...)` as the banned
+  builtin `compile`; builtin or other-attribute `compile` remains rejected.
+  This affects future evaluations only and is not a rescoring of the completed
+  codegen holdout comparison.
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and

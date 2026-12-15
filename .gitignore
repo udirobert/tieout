@@ -79,6 +79,7 @@ research/data/sft/fireworks_logs/
 research/data/eval/fireworks_values*/
 research/data/eval/fireworks_codegen*/
 research/data/eval/fireworks_hybrid*/
+research/data/validation/
 fireworks-training-runs/
 *.sqlite3
 *.sqlite3-journal
