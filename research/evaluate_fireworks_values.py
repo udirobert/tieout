@@ -524,6 +524,9 @@ def score_all(tasks: list[dict], arms: list[dict], out_dir) -> dict:
             "generation": generation,
         }
         (arm_dir / "summary.json").write_text(json.dumps(arm_summary, indent=2, default=str))
+        (arm_dir / "scored_items.json").write_text(
+            json.dumps({"summary": benchmark, "items": items}, indent=2, default=str)
+        )
         result["arms"][arm["key"]] = arm_summary
         items_by_arm[arm["key"]] = {item["id"]: item for item in items}
 

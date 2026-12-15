@@ -103,6 +103,8 @@ class CascadeValidationAnalysisTests(unittest.TestCase):
             self._response("b", output=True, missing=0, cost=0.02, latency=2000, duration=100),
             self._response("c", output=True, missing=0, cost=0.02, latency=2000, duration=300),
         ]
+        for row in codegen_responses:
+            row["execution_status"] = "output_written"
         codegen_items = [
             self._item("b", "Sheet-Level Manipulation", status="graded", correct=2, passed=True),
             self._item("c", "Cell-Level Manipulation", status="graded", correct=1, passed=False),

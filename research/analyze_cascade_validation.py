@@ -183,6 +183,28 @@ def numeric_sum_empty_zero(rows: list[dict], key: str) -> float | None:
     return numeric_sum(rows, key)
 
 
+def codegen_execution_sum_ms(rows: list[dict]) -> float:
+    """Sum actual script runtime, treating never-executed scripts as zero.
+
+    Contract-rejected responses never enter the executor and therefore have no
+    duration. A missing duration on any other execution status is malformed and
+    fails closed.
+    """
+    total = 0.0
+    for row in rows:
+        value = row.get("execution_duration_ms")
+        if isinstance(value, (int, float)):
+            total += float(value)
+            continue
+        status = row.get("execution_status")
+        if status != "rejected_contract":
+            raise ValueError(
+                f"codegen response {row.get('id')} has execution status {status!r} "
+                "but no execution_duration_ms"
+            )
+    return total
+
+
 def analyze(
     *,
     cohort_path=DEFAULT_COHORT,
@@ -290,7 +312,7 @@ def analyze(
     )
     values_api_ms = numeric_sum(values_response_rows, "latency_ms")
     codegen_api_ms = numeric_sum_empty_zero(codegen_response_rows, "latency_ms")
-    codegen_execution_ms = numeric_sum_empty_zero(codegen_response_rows, "execution_duration_ms")
+    codegen_execution_ms = codegen_execution_sum_ms(codegen_response_rows)
     serial_api_ms = (
         values_api_ms + codegen_api_ms
         if values_api_ms is not None and codegen_api_ms is not None

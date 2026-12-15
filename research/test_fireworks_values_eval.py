@@ -173,6 +173,12 @@ class FireworksValuesEvalTests(unittest.TestCase):
         self.assertEqual(result["comparison"]["paired"]["base_only"], 1)
         self.assertEqual(result["comparison"]["pass_rate_delta_tuned_minus_base"], -1.0)
         self.assertTrue((out_dir / "comparison.json").exists())
+        for arm in ("base", "tuned"):
+            scored_path = out_dir / arm / "scored_items.json"
+            self.assertTrue(scored_path.exists())
+            scored = json.loads(scored_path.read_text())
+            self.assertEqual([item["id"] for item in scored["items"]], [tasks[0]["id"]])
+            self.assertIn("pass", scored["items"][0])
 
     def test_usage_cost_uses_cached_input_rate(self):
         cost = ev.usage_cost_usd({
