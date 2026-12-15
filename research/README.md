@@ -256,17 +256,16 @@ smoke ID `105-24` only, then all 100 holdout inputs):
 
 ### Train-only codegen arm
 
-Status: **approved train-only sampling and dataset construction completed;
-the dataset is currently blocked by the cell-coverage readiness gate**. The
-generation artifacts (including train-only raw candidate scripts for
-audit/re-verification, but not raw hidden reasoning) are local-only and
-gitignored. A static validation bug was found after the first 8 purchased
-candidates: the gate counted `SUMMARY_JSON` source occurrences and wrongly
-rejected valid try/except scripts with separate success/error print branches.
-The run was stopped before further spend, the validator was fixed in commit
-`c28f196`, and local re-verification of saved raw candidates recovered 4 exact
-accepted scripts without another API call. All final counts below use the
-corrected validator.
+Status: **train-only sampling and dataset construction completed; the
+combined codegen dataset passes the readiness gate**. The generation artifacts
+(including train-only raw candidate scripts for audit/re-verification, but not
+raw hidden reasoning) are local-only and gitignored. A static validation bug
+was found after the first 8 purchased candidates: the gate counted
+`SUMMARY_JSON` source occurrences and wrongly rejected valid try/except scripts
+with separate success/error print branches. The run was stopped before further
+spend, the validator was fixed in commit `c28f196`, and local re-verification
+of saved raw candidates recovered 4 exact accepted scripts without another API
+call. All counts below use the corrected validator.
 
 The target population is defined entirely from the frozen train split. The
 values-only arm excludes 37 train tasks because their canonical golden JSON is
@@ -345,31 +344,58 @@ First train-only sampling result (2026-12-15, exact approved plan above):
 - Outcome: 25 candidates exact-passed execution and train-golden verification
   across 15 unique tasks. `build_codegen_sft.py` re-verified all of them and
   kept 21 rows after the two-per-task cap: 18 sheet-level and 3 cell-level rows.
-  Target coverage is 15/36 tasks overall (41.7%), 13/26 sheet-level (50.0%),
-  and 2/10 cell-level (20.0%). The trainer gate therefore currently refuses
-  the dataset solely because cell-level coverage is below 30%.
+  Initial target coverage was 15/36 tasks overall (41.7%), 13/26 sheet-level
+  (50.0%), and 2/10 cell-level (20.0%), so the cell-coverage gate initially
+  blocked training.
 - Failure mode: 72 responses were empty visible scripts because all 8,000
   completion tokens were consumed as reasoning tokens; 8 more were unsafe or
   syntactically invalid/truncated scripts, and only 3 reached execution but
   mismatched the train golden. Thus the dominant sampling failure is output
   budget/reasoning allocation at `reasoning_effort=max`, not verified semantic
-  incorrectness. This evidence motivates testing lower GLM effort (`high` or
-  `low`) on the remaining train-only cell-level tasks before abandoning the
-  arm or overriding the readiness gate.
+  incorrectness.
 - Local artifact size is about 2.2 MB under
-  `data/sft/codegen_values_excluded_v1/`; the built Fireworks export is 21
-  rows with maximum combined message length about 25.3k characters.
+  `data/sft/codegen_values_excluded_v1/`; the initially built Fireworks export
+  was 21 rows with maximum combined message length about 25.3k characters.
+
+Supplementary cell-level sampling result (2026-12-15): after the initial
+coverage shortfall, the owner approved exactly 16 additional requests: two
+samples for each of the 8 remaining cell-level train tasks
+(`37462,42216,45738,53161,54196,54667,57232,9569`), temperature 0.7,
+`max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier,
+and a $0.25 ceiling. The run completed exactly 16/16 requests with zero
+holdout/outside-train IDs and cost **$0.09826896**. It produced exact accepted
+scripts for 2 tasks (`54196` and `57232`); 12 responses were empty after
+consuming the cap as reasoning tokens, and 2 visible scripts mismatched the
+train golden. Combined train-only sampling spend is therefore
+**$0.53806865**. The combined builder input contains 27 verified candidates
+(25 initial + 2 supplementary).
+
+Final combined dataset: `data/sft/codegen_values_excluded_combined_v1/built/`
+contains **23 rows across 17 train tasks**: 18 sheet-level rows and 5
+cell-level rows. Coverage is 17/36 tasks overall (47.2%), 13/26 sheet-level
+(50.0%), and 4/10 cell-level (40.0%); readiness is true with no reasons. The
+Fireworks export SHA-256 is
+`7a2a9b08c1118ab5d578fa6e01a4b4c527df8f21d78b2705f5295841decb37e6`. Offline
+tokenizer preflight with the cached GLM 5.3 Flash tokenizer rendered a maximum
+sequence of 11,272 tokens, mean 5,469 tokens, aggregate 125,790 tokens, and no
+rows over the configured 32,768-token sequence budget. The trainer gate
+accepts this dataset in dry-run mode. No codegen training run has been
+launched yet.
 
 After sampling, build and inspect the dataset before any training approval:
 
 ```bash
+cat \
+  data/sft/codegen_values_excluded_v1/codegen_trajectories.jsonl \
+  data/sft/codegen_cell_max12k_v1/codegen_trajectories.jsonl \
+  > data/sft/codegen_values_excluded_combined_v1/codegen_trajectories.jsonl
 uv run python build_codegen_sft.py \
-  --trajectories data/sft/codegen_values_excluded_v1/trajectories.jsonl \
-  --out-dir data/sft/codegen_values_excluded_v1/built
+  --trajectories data/sft/codegen_values_excluded_combined_v1/codegen_trajectories.jsonl \
+  --out-dir data/sft/codegen_values_excluded_combined_v1/built
 uv run python train_codegen_lora_fireworks.py \
-  --sft data/sft/codegen_values_excluded_v1/built/sft_train.jsonl \
-  --fireworks-data data/sft/codegen_values_excluded_v1/built/fireworks_sft.jsonl \
-  --manifest data/sft/codegen_values_excluded_v1/built/manifest.json  # dry run
+  --sft data/sft/codegen_values_excluded_combined_v1/built/sft_train.jsonl \
+  --fireworks-data data/sft/codegen_values_excluded_combined_v1/built/fireworks_sft.jsonl \
+  --manifest data/sft/codegen_values_excluded_combined_v1/built/manifest.json  # dry run
 ```
 
 A key interpretation risk is direct-script distillation: accepted targets
