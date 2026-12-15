@@ -256,11 +256,12 @@ smoke ID `105-24` only, then all 100 holdout inputs):
 
 ### Train-only codegen arm
 
-Status: **train-only sampling and dataset construction completed; the
-combined codegen dataset passes the readiness gate**. The generation artifacts
-(including train-only raw candidate scripts for audit/re-verification, but not
-raw hidden reasoning) are local-only and gitignored. A static validation bug
-was found after the first 8 purchased candidates: the gate counted
+Status: **train-only sampling, dataset construction, free-tier training, and
+the first paired codegen holdout evaluation completed; the adapter improved
+output completion but did not improve strict pass rate**. The generation
+artifacts (including train-only raw candidate scripts for audit/re-verification,
+but not raw hidden reasoning) are local-only and gitignored. A static validation
+bug was found after the first 8 purchased candidates: the gate counted
 `SUMMARY_JSON` source occurrences and wrongly rejected valid try/except scripts
 with separate success/error print branches. The run was stopped before further
 spend, the validator was fixed in commit `c28f196`, and local re-verification
@@ -422,7 +423,7 @@ question. The evaluation must therefore report reasoning tokens/visible script
 tokens separately; a semantic failure with collapsed reasoning would motivate
 a reasoning-preserving or verifier-guided arm rather than more of the same SFT.
 
-Next evaluation protocol, implemented offline but **not yet executed**:
+Codegen evaluation protocol and result:
 `evaluate_fireworks_codegen.py` compares base GLM 5.3 Flash with
 `accounts/papajams/models/tieout-sb-codegen-300100-20261215` using identical
 canonical codegen inputs, executes at most one statically validated script per
@@ -437,7 +438,7 @@ than silently treated as the same metric. The runner reports completion,
 static-rejection, execution failure, pass rate, cell accuracy, output/script
 tokens, reasoning size, latency, and cost.
 
-The proposed target population is the frozen holdout subset selected by the
+The target population was the frozen holdout subset selected by the
 inference-time hybrid routing rule `sheet-or-large`: every sheet-level task,
 plus cell-level tasks whose declared answer range contains more than 100 graded
 cells. This uses instruction type and answer-range metadata only, never holdout
@@ -448,7 +449,7 @@ Tokenizer preflight measured approximately 106,927 input tokens per arm before
 chat-template overhead; the conservative character-based upper bound remains
 500,482 input tokens across both arms.
 
-The proposed paid plan is: load only the codegen adapter onto serverless SMI
+The approved paid plan was: load only the codegen adapter onto serverless SMI
 (no deployment), smoke-test base and tuned on train task `433-47` (upper bound
 about $0.016), then run the 36-task paired holdout evaluation with temperature
 0.0, `max_completion_tokens=12000`, `reasoning_effort=max`, standard/default
@@ -464,6 +465,83 @@ not be touched. No response-format constraint, repair, content retry, or
 holdout pilot is part of the plan. Aggregate holdout evidence may motivate the
 next mechanism, but task-specific holdout failures must not be repaired into
 training data or prompts.
+
+First paired codegen holdout result (2026-12-15, exact approved protocol
+above):
+
+- Train smoke: train task `433-47` passed under both arms with exact canonical
+  scripts. Because this is a training task, that result validates plumbing only
+  and is not generalization evidence. Smoke cost was $0.0049864. Base used
+  6,601 reasoning tokens before a 915-token visible completion; tuned used zero
+  reasoning tokens and a 1,051-token visible completion.
+- Strict benchmark outcome, with missing outputs scored as failure: base passed
+  **19/36** (52.8%) versus tuned **16/36** (44.4%); pass-rate delta was -8.3
+  points. Overall cell accuracy was **57.28% base versus 73.69% tuned**
+  (+16.4 points) because tuned produced partially correct workbooks on large
+  tasks where base often produced no workbook. Strict paired discordance was 13
+  both-pass, 6 base-only, 3 tuned-only, and 14 neither; exploratory exact
+  McNemar p≈0.508. Thus the pass-rate difference is not statistically meaningful
+  in either direction, and the adapter does **not** meet a promotion gate
+  requiring pass-rate improvement.
+- Output completion: base wrote scorer-readable outputs for 19/36 tasks and
+  tuned for 27/36. Completion discordance was 16 both-output, 3 base-only, 11
+  tuned-only, and 6 neither (exploratory exact McNemar p≈0.057). Base statically
+  valid/exact-canonical responses were 19/36; 16 rejections were empty after
+  consuming the completion cap as reasoning and one omitted the required
+  workbook references. Tuned statically valid/exact-canonical responses were
+  31/36; its five static rejections were two reasoning-cap-empty responses and
+  three unsafe/invalid scripts. Four additional tuned scripts executed but did
+  not produce `OUT_XLSX`.
+- Semantic quality conditional on completion: every base output passed (19/19).
+  Tuned passed 16/27 output-written tasks. On the 16 tasks where both arms wrote
+  scorer-readable outputs, base passed 16/16 versus tuned 13/16; micro cell
+  accuracy was 100.00% versus 99.15%. This is the central negative result:
+  direct-script SFT improved output production, but when base completed it was
+  more reliable, while tuned introduced concrete transformation errors.
+- Type breakdown: sheet-level pass rates were base 19/31 versus tuned 15/31;
+  large cell-level pass rates were base 0/5 versus tuned 1/5. Large cell-level
+  micro accuracy was 0% base versus 33.78% tuned because base exhausted its
+  reasoning budget before emitting a script on all five. Tuned's wrong-output
+  mixture included wrong row/key selection, wrong numeric aggregation, trailing
+  whitespace/date formatting, missing output blocks, spreadsheet error values
+  such as `#N/A`, and one near-miss truncated string. This aggregate
+  analysis may motivate future mechanisms but must not be used for task-specific
+  holdout repair.
+- Reasoning/efficiency: base used 298,279 of 309,993 completion tokens as
+  reasoning (96.2%) and had zero zero-reasoning responses. Tuned used 39,314 of
+  79,060 completion tokens as reasoning (49.7%); 31/36 responses reported zero
+  reasoning tokens, while two consumed the entire cap as reasoning. Tuned's
+  usage-derived arm cost was 67.5% lower ($0.05563925 versus $0.17110575) and
+  mean API latency was 62.9% lower (19.6s versus 52.9s). Cost per strict pass
+  was about $0.00348 tuned versus $0.00901 base, but this efficiency comparison
+  does not override the lack of pass-rate improvement.
+- Cost reconciliation: artifact-recorded holdout generation spend was
+  **$0.226745**; including smoke, recorded evaluation spend was **$0.2317314**.
+  During the first tuned-arm attempt, a local executor timeout bug crashed the
+  runner after some requests were already in flight. The bytes/str timeout bug
+  was fixed in commit `3244a6f` and the same artifact directory was resumed.
+  No response was regenerated because of a model-side failure or low score;
+  only requests whose records were lost in the local crash could be repeated.
+  Scheduling evidence bounds the possibly repeated in-flight tuned requests at
+  eight; if all eight had been billed at the full output cap, additional
+  unrecorded spend would be at most $0.0509733
+  (about $0.0120798 if their usage matched the rerun). Even the conservative
+  worst-case total, **$0.2827047 including smoke**, is far below the approved
+  $0.75 ceiling.
+- Resource reconciliation: the temporary SMI copy
+  `accounts/papajams/deployedModels/tieout-sb-codegen-300100-20261215-kj82w7gi`
+  was unloaded. Post-teardown status shows zero deployments and only the
+  unrelated pre-existing `jev-intent` serverless copy still deployed. Local
+  gitignored artifacts include responses, output workbooks, predictions,
+  `scored_items.json`, per-arm summaries, paired comparison, cost records, and
+  SMI load/unload/status evidence under `data/eval/fireworks_codegen_holdout_v1/`.
+- Interpretation: this is a negative semantic-generalization result for the
+  first direct-script codegen adapter, despite improved contract compliance,
+  cell-level partial credit, latency, and cost. It does not justify more of the
+  same direct-script SFT as-is. The next mechanism should separate output-format
+  learning from transformation reasoning — for example reasoning-preserving
+  supervision, train-only verifier-guided optimization, or a controlled decoding
+  baseline — before any further paid holdout evaluation.
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
