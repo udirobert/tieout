@@ -738,22 +738,65 @@ produces complete-but-wrong output. If it does not, a semantic trigger or
 selector has little headroom; if it does, trigger/quality-selection work is
 justified before spending on decoding variants.
 
-Proposed train-only untriggered-codegen probe (**dry-run costed, not yet
-approved or executed**): run tuned codegen on exactly the six cohort tasks
-where values produced a complete-contract workbook and did not trigger:
-`208-20,37462,395-36,42216,53161,54667`. Use temperature 0,
-`max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier,
-6 API workers and 2 local script-execution workers. Prompt hash:
+Train-only untriggered-codegen probe (executed 2026-12-15 under the approved
+**$0.10 additional hard ceiling**): exactly six tuned-codegen requests were run
+for `208-20,37462,395-36,42216,53161,54667` at temperature 0,
+`max_completion_tokens=12000`, `reasoning_effort=max`, standard/default tier.
+Prompt hash:
 `2a8a85dab5111db18e4694fb243b0fdd7fb33ed463b8b4766d668a30fe6977e0`.
-Conservative upper bound **$0.046**, or **$0.055** with 20% contingency;
-proposed additional hard ceiling **$0.10**. The probe would use artifact
-directory `data/eval/fireworks_codegen_cascade_untriggered_v1/`, score only
-after generation against train goldens, and reuse the already purchased values
-outputs for zero additional values cost. It requires loading only the codegen
-adapter as a session-created SMI copy and unloading it afterward. Primary
-endpoint: strict pass count on the six tasks versus the existing values outputs
-(currently 0/6). Secondary endpoints: cell accuracy, output-contract success,
-cap exhaustion, execution time, latency, and cost.
+Artifact-recorded cost was **$0.0071659**, far below the $0.055 contingency
+bound. Session-created SMI copy `tieout-sb-codegen-300100-20261215-cpuxfjts`
+was unloaded afterward; final verification again showed zero deployments and
+only the unrelated pre-existing `jev-intent` copy deployed.
+
+The primary endpoint was negative: both values and codegen passed **0/6**. The
+secondary endpoint was worse for codegen, not better:
+
+| task | kind | values correct / graded | codegen correct / graded | codegen status |
+|---|---|---:|---:|---|
+| `208-20` | sheet-level | 221/222 | 195/222 | output written |
+| `37462` | cell-level | 238/241 | 0/241 | output written |
+| `395-36` | sheet-level | 201/300 | 201/300 | output written |
+| `42216` | cell-level | 289/320 | 0/320 | contract rejected |
+| `53161` | cell-level | 44/208 | 0/208 | execution failed |
+| `54667` | cell-level | 0/56 | 2/56 | output written |
+
+Aggregate cell accuracy on these six tasks was **73.72% values** versus
+**29.55% codegen**. Codegen wrote scorer-readable outputs for 4/6 tasks, had no
+finish-length truncation, and used zero reasoning tokens, but one script was
+statically unsafe/invalid and one statically valid script failed at runtime
+because it used `re` without importing it. Thus the probe gives **no evidence
+of positive semantic complementarity** for complete-but-wrong values outputs in
+this cohort. Triggering codegen merely because a complete values output is
+suspect would often make cell accuracy worse. A semantic selector remains
+interesting only if it has independent quality evidence; simply knowing that
+values may be wrong is not enough to prefer this codegen adapter.
+
+This redirects the next small mechanism question back to decoding/cap behavior
+for the three tasks where the existing tuned-codegen arm produced no script:
+`194-19` and `408-5` consumed all 12k completion tokens as hidden reasoning,
+while `80-42` used no hidden reasoning but produced a long invalid/unsafe
+script. A compact controlled decoding probe can compare those existing
+`reasoning_effort=max` outcomes at zero additional baseline cost against one
+low-reasoning arm.
+
+Proposed train-only low-reasoning cap probe (**dry-run costed, not yet approved
+or executed**): run tuned codegen on exactly `194-19,408-5,80-42` at
+temperature 0, `max_completion_tokens=12000`, `reasoning_effort=low`,
+standard/default tier, 3 API workers and 2 local script-execution workers.
+Prompt hash:
+`48a17afd9257d8ad9ff80657f23d1d13bf2dfbd85b0fccc42e408ff0bbc1abcc`.
+Conservative upper bound **$0.026**, or **$0.032** with 20% contingency;
+proposed additional hard ceiling **$0.05**. Artifact directory:
+`data/eval/fireworks_codegen_reasoning_low_cap_v1/`. It requires loading only
+the codegen adapter as a session-created SMI copy and unloading it afterward.
+Primary endpoint: output-contract success versus the existing max-reasoning
+baseline of 0/3 scorer-readable scripts. Secondary endpoints: strict pass, cell
+accuracy, reasoning/visible token split, script size, execution failure,
+latency, and cost. `80-42` is deliberately included as a control where the
+max-reasoning run already used zero hidden reasoning, so low reasoning cannot
+help through reasoning compression alone.
+
 
 Fireworks is offering free serverless LoRA training for
 `accounts/fireworks/models/glm-5p3-flash` and
