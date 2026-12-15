@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import contextlib
 import io
 import json
@@ -69,6 +70,17 @@ print('SUMMARY_JSON={"status":"ok","notes":"done"}')
 
 WRONG_CODE = CORRECT_CODE.replace('ws["A1"] = 1', 'ws["A1"] = 2')
 
+BRANCHED_CODE = """import openpyxl
+try:
+    wb = openpyxl.load_workbook(INIT_XLSX)
+    ws = wb["Sheet1"]
+    ws["A1"] = 1
+    wb.save(OUT_XLSX)
+    print('SUMMARY_JSON={"status":"ok","notes":"done"}')
+except Exception:
+    print('SUMMARY_JSON={"status":"error","notes":"failed"}')
+"""
+
 
 def fenced(code: str) -> str:
     return f"```python\n{code.strip()}\n```"
@@ -89,11 +101,25 @@ class CanonicalCodegenTests(unittest.TestCase):
         self.assertIsNone(roundtrip_error)
         self.assertEqual(roundtrip, code)
 
+    def test_canonical_script_completion_allows_branched_summary_prints(self):
+        code = (
+            "import openpyxl\n"
+            "try:\n"
+            "    wb = openpyxl.load_workbook(INIT_XLSX)\n"
+            "    wb.save(OUT_XLSX)\n"
+            "    print('SUMMARY_JSON={\"status\":\"ok\"}')\n"
+            "except Exception:\n"
+            "    print('SUMMARY_JSON={\"status\":\"error\"}')"
+        )
+        _canonical, parsed, error = codegen_sft.canonical_script_completion(fenced(code))
+        self.assertIsNone(error)
+        self.assertEqual(parsed, code)
+
     def test_canonical_script_completion_rejects_unsafe_or_malformed_scripts(self):
         cases = {
             "empty_script": "",
             "unsafe_or_invalid_script": fenced("import os\nprint('SUMMARY_JSON={}')"),
-            "summary_marker_count": fenced("x = INIT_XLSX\ny = OUT_XLSX\nprint('hello')"),
+            "missing_summary_marker": fenced("x = INIT_XLSX\ny = OUT_XLSX\nprint('hello')"),
             "missing_required_workbook_refs": fenced("x = 1\nprint('SUMMARY_JSON={}')"),
             "too_long": fenced("x = INIT_XLSX\ny = OUT_XLSX\n" + "#" * 200 + "\nprint('SUMMARY_JSON={}')"),
         }
@@ -287,6 +313,40 @@ class CodegenExecutionAndSelectionTests(unittest.TestCase):
         cmd = codegen_trainer.build_command(args, out_dir / "fireworks_sft.jsonl", python="/venv/python")
         self.assertEqual(cmd[:3], ["/venv/python", "-m", "examples.sft.train_sft_serverless"])
         self.assertEqual(cmd[cmd.index("--training-tier") + 1], "free")
+
+    def test_reverify_saved_contract_rows_recovers_valid_branched_script(self):
+        task = self.tasks[self.train_cell]
+        prompts = sample_codegen_sft.render_prompts([task])
+        out_dir = self.tmp / "reverify-out"
+        out_dir.mkdir()
+        raw = fenced(BRANCHED_CODE)
+        row = {
+            "id": self.train_cell,
+            "sample_idx": 0,
+            "status": "rejected_contract",
+            "reason": "summary_marker_count",
+            "content": raw,
+            "content_sha256": sample_codegen_sft.sha256_text(raw),
+            "prompt_sha256": prompts[self.train_cell]["sha256"],
+            "latency_ms": 10,
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            "cost_usd": 0.001,
+        }
+        write_jsonl(out_dir / "samples.jsonl", [row])
+        args = argparse.Namespace(
+            out_dir=str(out_dir),
+            max_script_chars=codegen_sft.DEFAULT_MAX_SCRIPT_CHARS,
+            target_group="all-train",
+        )
+        summary = asyncio.run(sample_codegen_sft.reverify_saved_contract_rows(
+            [task], prompts, args, asyncio.Semaphore(1)
+        ))
+        self.assertEqual(summary["accepted"], 1)
+        updated = json.loads((out_dir / "samples.jsonl").read_text().strip())
+        self.assertEqual(updated["status"], "accepted")
+        trajectories = [json.loads(line) for line in (out_dir / "codegen_trajectories.jsonl").read_text().splitlines()]
+        self.assertEqual(len(trajectories), 1)
+        self.assertEqual(trajectories[0]["completion"], fenced(BRANCHED_CODE))
 
     def test_builder_refuses_holdout_trajectory(self):
         traj_path = write_jsonl(self.tmp / "bad.jsonl", [

@@ -227,6 +227,130 @@ def sample_response_record(response, task: dict, sample_idx: int, latency_ms: in
     }, content
 
 
+def trajectory_record(
+    record: dict,
+    task: dict,
+    prompt_row: dict,
+    canonical: str,
+    code: str,
+    execution_meta: dict | None,
+    target_group: str,
+) -> dict:
+    trajectory = {
+        "id": task["id"],
+        "kind": "sheet-level" if "sheet" in (task.get("instruction_type") or "").lower() else "cell-level",
+        "path": "codegen",
+        "system": prompt_row["system"],
+        "prompt": prompt_row["prompt"],
+        "completion": canonical,
+        "sample_idx": int(record.get("sample_idx") or 0),
+        "latency_s": round((record.get("latency_ms") or 0) / 1000, 3),
+        "in_tokens": (record.get("usage") or {}).get("prompt_tokens"),
+        "out_tokens": (record.get("usage") or {}).get("completion_tokens"),
+        "cost_usd": record.get("cost_usd"),
+        "input_contract": codegen_sft.CODEGEN_INPUT_CONTRACT,
+        "output_contract": codegen_sft.CODEGEN_OUTPUT_CONTRACT,
+        "target_group": target_group,
+        "script_sha256": sha256_text(code),
+        "content_sha256": record["content_sha256"],
+        "finish_reason": record.get("finish_reason"),
+    }
+    if execution_meta:
+        trajectory.update(execution_meta)
+    return trajectory
+
+
+def write_jsonl_atomic(path: Path, rows: list[dict]) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text("".join(json.dumps(row, ensure_ascii=False, default=str) + "\n" for row in rows))
+    tmp.replace(path)
+
+
+async def reverify_saved_contract_rows(
+    tasks: list[dict],
+    prompts: dict[str, dict],
+    args,
+    exec_sem: asyncio.Semaphore,
+) -> dict:
+    """Re-run the current contract/execution gates over saved raw candidates.
+
+    This is local-only recovery for validator fixes: it never makes another API
+    request and never retries a paid sample. Saved train-only raw content is the
+    source of truth; accepted rows are appended to the trajectory file.
+    """
+    out_dir = Path(args.out_dir)
+    samples_path = out_dir / "samples.jsonl"
+    rows = read_jsonl(samples_path)
+    if not rows:
+        return {"rows": 0, "rechecked": 0, "accepted": 0}
+    tasks_by_id = {task["id"]: task for task in tasks}
+    trajectories_path = out_dir / "codegen_trajectories.jsonl"
+    existing = {
+        (row.get("id"), int(row.get("sample_idx") or 0), row.get("script_sha256"))
+        for row in read_jsonl(trajectories_path)
+        if row.get("id") is not None
+    }
+    rechecked = 0
+    accepted_rows = []
+    changed = False
+    for row in rows:
+        if row.get("status") != "rejected_contract" or not row.get("content"):
+            continue
+        tid = str(row.get("id") or "")
+        task = tasks_by_id.get(tid)
+        prompt_row = prompts.get(tid)
+        if task is None or prompt_row is None:
+            continue
+        if row.get("prompt_sha256") != prompt_row["sha256"]:
+            row["status"] = "rejected_contract"
+            row["reason"] = "stale_prompt"
+            changed = True
+            continue
+        rechecked += 1
+        sample_idx = int(row.get("sample_idx") or 0)
+        canonical, code, contract_error = codegen_sft.canonical_script_completion(
+            row.get("content"), max_chars=args.max_script_chars
+        )
+        execution_meta = None
+        if contract_error:
+            status = "rejected_contract"
+            reason = contract_error
+        else:
+            work_dir = out_dir / "tmp_outputs" / f"reverify-{safe_name(tid)}-{sample_idx}"
+            async with exec_sem:
+                execution_meta, verify_error = await asyncio.to_thread(
+                    codegen_sft.execute_and_verify_script,
+                    task,
+                    code,
+                    work_dir,
+                )
+            if verify_error:
+                status = "rejected_verify"
+                reason = verify_error
+            else:
+                status = "accepted"
+                reason = None
+        row["status"] = status
+        row["reason"] = reason
+        row["contract_reverified"] = True
+        if execution_meta:
+            row.update(execution_meta)
+        changed = True
+        if status == "accepted":
+            trajectory = trajectory_record(
+                row, task, prompt_row, canonical, code, execution_meta, args.target_group
+            )
+            key = (tid, sample_idx, trajectory["script_sha256"])
+            if key not in existing:
+                existing.add(key)
+                accepted_rows.append(trajectory)
+    if changed:
+        write_jsonl_atomic(samples_path, rows)
+    for trajectory in accepted_rows:
+        append_jsonl(trajectories_path, trajectory)
+    return {"rows": len(rows), "rechecked": rechecked, "accepted": len(accepted_rows)}
+
+
 async def sample_one(
     task: dict,
     sample_idx: int,
@@ -286,27 +410,9 @@ async def sample_one(
             record.update(execution_meta)
         async with write_lock:
             if status == "accepted":
-                trajectory = {
-                    "id": task["id"],
-                    "kind": "sheet-level" if "sheet" in (task.get("instruction_type") or "").lower() else "cell-level",
-                    "path": "codegen",
-                    "system": prompt_row["system"],
-                    "prompt": prompt_row["prompt"],
-                    "completion": canonical,
-                    "sample_idx": sample_idx,
-                    "latency_s": round((record.get("latency_ms") or 0) / 1000, 3),
-                    "in_tokens": (record.get("usage") or {}).get("prompt_tokens"),
-                    "out_tokens": (record.get("usage") or {}).get("completion_tokens"),
-                    "cost_usd": record.get("cost_usd"),
-                    "input_contract": codegen_sft.CODEGEN_INPUT_CONTRACT,
-                    "output_contract": codegen_sft.CODEGEN_OUTPUT_CONTRACT,
-                    "target_group": args.target_group,
-                    "script_sha256": sha256_text(code),
-                    "content_sha256": record["content_sha256"],
-                    "finish_reason": record.get("finish_reason"),
-                }
-                if execution_meta:
-                    trajectory.update(execution_meta)
+                trajectory = trajectory_record(
+                    record, task, prompt_row, canonical, code, execution_meta, args.target_group
+                )
                 append_jsonl(Path(args.out_dir) / "codegen_trajectories.jsonl", trajectory)
             append_jsonl(Path(args.out_dir) / "samples.jsonl", record)
             state["completed"] += 1
@@ -332,6 +438,10 @@ async def execute_sampling(tasks: list[dict], prompts: dict[str, dict], plan: di
     (out_dir / "sampling_config.json").write_text(json.dumps({**plan, "approval_quote": args.approval_quote}, indent=2))
 
     samples_path = out_dir / "samples.jsonl"
+    exec_sem = asyncio.Semaphore(args.execution_concurrency)
+    reverify_summary = await reverify_saved_contract_rows(tasks, prompts, args, exec_sem)
+    if reverify_summary.get("rechecked"):
+        print("local re-verification of saved candidates: " + json.dumps(reverify_summary, sort_keys=True), flush=True)
     attempted = {
         (row.get("id"), int(row.get("sample_idx")))
         for row in read_jsonl(samples_path)
@@ -353,7 +463,6 @@ async def execute_sampling(tasks: list[dict], prompts: dict[str, dict], plan: di
     )
     state = {"completed": 0, "total": len(work), "statuses": Counter()}
     sem = asyncio.Semaphore(args.concurrency)
-    exec_sem = asyncio.Semaphore(args.execution_concurrency)
     write_lock = asyncio.Lock()
     try:
         async with asyncio.TaskGroup() as tg:
@@ -365,6 +474,7 @@ async def execute_sampling(tasks: list[dict], prompts: dict[str, dict], plan: di
     samples = read_jsonl(samples_path)
     trajectories = read_jsonl(out_dir / "codegen_trajectories.jsonl")
     summary = {
+        "reverified_saved_candidates": reverify_summary,
         "attempted_records": len(samples),
         "accepted_records": len(trajectories),
         "unique_accepted_tasks": len({str(row["id"]) for row in trajectories}),
@@ -398,6 +508,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--contingency", type=float, default=0.20)
     parser.add_argument("--cost-ceiling", type=float, default=1.0)
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--reverify-existing", action="store_true", help="local-only re-run of contract/execution gates over saved raw candidates")
     parser.add_argument("--approval-quote", default="")
     return parser.parse_args(argv)
 
@@ -426,6 +537,10 @@ def main(argv=None) -> int:
     prompts = render_prompts(tasks)
     plan = build_plan(tasks, prompts, selection, args)
     print_plan(plan)
+    if args.reverify_existing:
+        exec_sem = asyncio.Semaphore(args.execution_concurrency)
+        summary = asyncio.run(reverify_saved_contract_rows(tasks, prompts, args, exec_sem))
+        print("local re-verification of saved candidates: " + json.dumps(summary, sort_keys=True), flush=True)
     if not args.execute:
         return 0
     if not args.approval_quote.strip():

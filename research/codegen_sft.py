@@ -98,8 +98,8 @@ def canonical_script_completion(raw, max_chars: int = DEFAULT_MAX_SCRIPT_CHARS):
         return None, None, "unsafe_or_invalid_script"
     if "INIT_XLSX" not in code or "OUT_XLSX" not in code:
         return None, None, "missing_required_workbook_refs"
-    if code.count(SUMMARY_MARKER) != 1:
-        return None, None, "summary_marker_count"
+    if code.count(SUMMARY_MARKER) == 0:
+        return None, None, "missing_summary_marker"
     canonical = f"```python\n{code}\n```"
     if len(canonical) > max_chars:
         return None, None, "too_long"
@@ -149,6 +149,12 @@ def execute_and_verify_script(task: dict, code: str, work_dir) -> tuple[dict | N
     result = run_snippet(code, task["init_xlsx"], str(out_path))
     if not result.get("ok"):
         return None, "executor_" + str(result.get("error") or "failed")[:180]
+    summary_lines = [
+        line for line in str(result.get("stdout") or "").splitlines()
+        if SUMMARY_MARKER in line
+    ]
+    if len(summary_lines) != 1:
+        return None, "summary_line_count"
     summary = result.get("summary")
     if not isinstance(summary, dict) or summary.get("status") != "ok":
         return None, "summary_not_ok"

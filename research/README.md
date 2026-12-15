@@ -257,9 +257,16 @@ smoke ID `105-24` only, then all 100 holdout inputs):
 ### Train-only codegen arm
 
 Status: **sampler, dataset builder, trainer gate, and unit tests implemented;
-no paid codegen sampling or training has been launched**. The generation
-artifacts (including train-only raw candidate scripts for audit/re-verification,
-but not raw hidden reasoning) are local-only and gitignored.
+approved sampling is partially complete and paused for a validator correction**.
+The generation artifacts (including train-only raw candidate scripts for
+audit/re-verification, but not raw hidden reasoning) are local-only and
+gitignored. After the first 8 purchased candidates, a static validation bug was
+found: the gate counted `SUMMARY_JSON` source occurrences and wrongly rejected
+valid try/except scripts with separate success/error print branches. The run
+was stopped before further spend; local re-verification of the saved raw
+candidates recovered 4 exact accepted scripts on 2 train tasks. Usage-derived
+cost at that pause was $0.0312. No additional requests have been made since
+the correction.
 
 The target population is defined entirely from the frozen train split. The
 values-only arm excludes 37 train tasks because their canonical golden JSON is
@@ -284,8 +291,9 @@ Canonical contracts:
   frozen training inputs.
 - Output: `python-fence-openpyxl-script-v1`, exactly one fenced Python block
   and no prose. The script must pass the harness executor's static import and
-  builtin checks, contain exactly one `SUMMARY_JSON` marker, reference both
+  builtin checks, contain at least one `SUMMARY_JSON` print path, reference both
   `INIT_XLSX` and `OUT_XLSX`, and be at most 24,000 visible completion characters.
+  Execution must emit exactly one summary line with status `ok`.
 - Acceptance: every candidate is executed against a copy of the train task's
   init workbook. The output workbook must pass the golden-independent harness
   sanity/post-checks and then agree with the train golden on every graded cell
@@ -295,8 +303,8 @@ Canonical contracts:
 - Dedup/coverage: `build_codegen_sft.py` canonicalizes whitespace inside the
   single fenced block, dedupes identical scripts, keeps at most two accepted
   scripts per task, and records overall and per-kind target-group
-  coverage/readiness in `manifest.json`. It hard-fails if any held-out ID appears rather than
-  silently filtering it.
+  coverage/readiness in `manifest.json`. It hard-fails if any held-out ID
+  appears rather than silently filtering it.
 - Trainer gate: `train_codegen_lora_fireworks.py` is dry-run-first. It
   revalidates the frozen split, file hashes, exact re-rendered canonical input,
   canonical script output, target-group readiness, and the hash of the codegen
