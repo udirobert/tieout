@@ -1,0 +1,520 @@
+{
+  "submission": "plan-verify",
+  "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "score": 0.350964,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "openai/gpt-oss-120b",
+  "date": "2026-12-15T00:23:56Z",
+  "submission_dir": "/root/ple-harness-artifact-60346b9",
+  "model_base_url": null,
+  "no_export": false,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78",
+  "tasks": [
+    {
+      "id": "data-hall-mep-routing",
+      "score": 0.0,
+      "reward": 0.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3214,
+      "trial": "attempt1/jobs/dev/data-hall-mep-routing__4euCTY2",
+      "tokens": {
+        "input": 9361603,
+        "cache": 8602112,
+        "output": 278048
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "fire-test-validation-memo",
+      "score": 0.745192,
+      "reward": 0.745192,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3012,
+      "trial": "attempt1/jobs/dev/fire-test-validation-memo__NTDLR36",
+      "tokens": {
+        "input": 19328930,
+        "cache": 17541248,
+        "output": 244854
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-hall-mep-routing-offset",
+      "score": 0.0,
+      "reward": 0.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3054,
+      "trial": "attempt1/jobs/dev/data-hall-mep-routing-offset__yXh4vnn",
+      "tokens": {
+        "input": 17224530,
+        "cache": 15944448,
+        "output": 353723
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "eor-review-corrections",
+      "score": 0.225882,
+      "reward": 0.225882,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2899,
+      "trial": "attempt1/jobs/dev/eor-review-corrections__mo2muyv",
+      "tokens": {
+        "input": 34116904,
+        "cache": 32147712,
+        "output": 388312
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "foundation-strategy",
+      "score": 0.321875,
+      "reward": 0.321875,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2991,
+      "trial": "attempt1/jobs/dev/foundation-strategy__o7hJ73v",
+      "tokens": {
+        "input": 34078144,
+        "cache": 32991360,
+        "output": 334078
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "landscape-sheet-revision",
+      "score": 0.883117,
+      "reward": 0.883117,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2305,
+      "trial": "attempt1/jobs/dev/landscape-sheet-revision__uYHGEyp",
+      "tokens": {
+        "input": 18173404,
+        "cache": 16641152,
+        "output": 217897
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-center-site-model",
+      "score": 0.0,
+      "reward": 0.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3603,
+      "trial": "attempt1/jobs/dev/data-center-site-model__sqpnBv9",
+      "tokens": {
+        "input": 239542,
+        "cache": 195072,
+        "output": 311055
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "engineers-estimate-check",
+      "score": 0.086957,
+      "reward": 0.086957,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3038,
+      "trial": "attempt1/jobs/dev/engineers-estimate-check__PzvKJUx",
+      "tokens": {
+        "input": 25155513,
+        "cache": 23444480,
+        "output": 316484
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "footing-settlement-verification",
+      "score": 0.306452,
+      "reward": 0.306452,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3083,
+      "trial": "attempt1/jobs/dev/footing-settlement-verification__vehokB5",
+      "tokens": {
+        "input": 36363150,
+        "cache": 34160000,
+        "output": 363124
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "solar-supplemental-review",
+      "score": 0.337662,
+      "reward": 0.337662,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2234,
+      "trial": "attempt1/jobs/dev/solar-supplemental-review__R5ie7cy",
+      "tokens": {
+        "input": 14068757,
+        "cache": 12948608,
+        "output": 190277
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "solar-witness-test-package",
+      "score": 0.537313,
+      "reward": 0.537313,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2734,
+      "trial": "attempt1/jobs/dev/solar-witness-test-package__UA6bamo",
+      "tokens": {
+        "input": 16596295,
+        "cache": 15358848,
+        "output": 176140
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "frame-extension-method",
+      "score": 0.3591,
+      "reward": 0.3591,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2912,
+      "trial": "attempt1/jobs/dev/frame-extension-method__JoSizsb",
+      "tokens": {
+        "input": 16032028,
+        "cache": 14805760,
+        "output": 231169
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "fire-solve-convergence",
+      "score": 0.728682,
+      "reward": 0.728682,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2456,
+      "trial": "attempt1/jobs/dev/fire-solve-convergence__hF7oY2J",
+      "tokens": {
+        "input": 23246222,
+        "cache": 21416576,
+        "output": 255676
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "les-mesh-resolution",
+      "score": 0.195122,
+      "reward": 0.195122,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2185,
+      "trial": "attempt1/jobs/dev/les-mesh-resolution__SnuUrAm",
+      "tokens": {
+        "input": 24703073,
+        "cache": 23115392,
+        "output": 322025
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "mv-conveyance-study",
+      "score": 0.137219,
+      "reward": 0.137219,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3213,
+      "trial": "attempt1/jobs/dev/mv-conveyance-study__ufrAZxt",
+      "tokens": {
+        "input": 25353934,
+        "cache": 23844992,
+        "output": 244934
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "data-hall-device-takeoff",
+      "score": 0.156522,
+      "reward": 0.156522,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3604,
+      "trial": "attempt1/jobs/dev/data-hall-device-takeoff__XsuFgTq",
+      "tokens": {
+        "input": 15951661,
+        "cache": 14914944,
+        "output": 164691
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "division-26-specifications",
+      "score": 0.166192,
+      "reward": 0.166192,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3000,
+      "trial": "attempt1/jobs/dev/division-26-specifications__TRbiQg3",
+      "tokens": {
+        "input": 16680087,
+        "cache": 15509376,
+        "output": 204428
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "heat-rejection-life-cycle-cost",
+      "score": 0.278571,
+      "reward": 0.278571,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3033,
+      "trial": "attempt1/jobs/dev/heat-rejection-life-cycle-cost__S4VxC5W",
+      "tokens": {
+        "input": 19615262,
+        "cache": 17912448,
+        "output": 190159
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "cooling-water-flush-plan",
+      "score": 0.3,
+      "reward": 0.3,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2946,
+      "trial": "attempt1/jobs/dev/cooling-water-flush-plan__xCB9hN6",
+      "tokens": {
+        "input": 12496238,
+        "cache": 11428864,
+        "output": 222323
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "seismic-diaphragm-shear",
+      "score": 0.297479,
+      "reward": 0.297479,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2942,
+      "trial": "attempt1/jobs/dev/seismic-diaphragm-shear__tBhychi",
+      "tokens": {
+        "input": 7665687,
+        "cache": 7003648,
+        "output": 186232
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "roof-deck-design",
+      "score": 0.233333,
+      "reward": 0.233333,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3101,
+      "trial": "attempt1/jobs/dev/roof-deck-design__FLJu2nB",
+      "tokens": {
+        "input": 6220815,
+        "cache": 5306880,
+        "output": 182070
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "fill-compaction-acceptance",
+      "score": 0.435185,
+      "reward": 0.435185,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 1830,
+      "trial": "attempt1/jobs/dev/fill-compaction-acceptance__yaFNi7u",
+      "tokens": {
+        "input": 14120484,
+        "cache": 13134464,
+        "output": 190539
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "shoring-design-verification",
+      "score": 0.442623,
+      "reward": 0.442623,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3052,
+      "trial": "attempt1/jobs/dev/shoring-design-verification__tpfYxzi",
+      "tokens": {
+        "input": 41158357,
+        "cache": 39664384,
+        "output": 322380
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "emergency-spillway-check",
+      "score": 1.0,
+      "reward": 1.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2900,
+      "trial": "attempt1/jobs/dev/emergency-spillway-check__kcmxiX2",
+      "tokens": {
+        "input": 13779601,
+        "cache": 12701824,
+        "output": 192139
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "pre-application-capacity-response",
+      "score": 0.589744,
+      "reward": 0.589744,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2816,
+      "trial": "attempt1/jobs/dev/pre-application-capacity-respons__6VQ7XEq",
+      "tokens": {
+        "input": 17200333,
+        "cache": 16067584,
+        "output": 183521
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "permission-to-operate-memo",
+      "score": 0.522727,
+      "reward": 0.522727,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3238,
+      "trial": "attempt1/jobs/dev/permission-to-operate-memo__pkRuPPa",
+      "tokens": {
+        "input": 23057783,
+        "cache": 21151360,
+        "output": 233183
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "backfeed-energization-reply",
+      "score": 0.163934,
+      "reward": 0.163934,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 2723,
+      "trial": "attempt1/jobs/dev/backfeed-energization-reply__6kKN8vS",
+      "tokens": {
+        "input": 15358087,
+        "cache": 14092416,
+        "output": 213062
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    },
+    {
+      "id": "lv-cable-sizing",
+      "score": 0.376104,
+      "reward": 0.376104,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3214,
+      "trial": "attempt1/jobs/dev/lv-cable-sizing__A3C2D6D",
+      "tokens": {
+        "input": 15992277,
+        "cache": 14327552,
+        "output": 223733
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}

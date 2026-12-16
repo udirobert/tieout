@@ -161,8 +161,8 @@ class TestPleFigures(unittest.TestCase):
       ])
       fig3 = (Path(tmp) / "fig3-dev-task-coverage.svg").read_text()
       self.assertIn(
-          "Measured: 3/29 | Hiddenmix8 measured: 3/8 |"
-          " Holdout-5 untouched: 5/5",
+          "Measured: 29/29 | Hiddenmix8 measured: 8/8 |"
+          " Holdout-5 measured: 5/5",
           fig3,
       )
       summary = (Path(tmp) / "summary.md").read_text()
@@ -176,7 +176,7 @@ class TestPleFigures(unittest.TestCase):
           l for l in summary.splitlines()
           if l.startswith("| fire-test-validation-memo")
       )
-      self.assertIn("0.3702", fire)
+      self.assertIn("0.7452", fire)
       self.assertIn("| hiddenmix8 |", fire)
       self.assertIn("conservative uncached attempt cost:", summary)
       fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()

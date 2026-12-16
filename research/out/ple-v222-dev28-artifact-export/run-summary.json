@@ -1,0 +1,397 @@
+{
+  "artifact_generation_model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "artifact_review": {
+    "accepted": true,
+    "counts": {
+      "empty": 1,
+      "missing": 0,
+      "ok": 28,
+      "refused": 0
+    },
+    "empty_tasks": [
+      {
+        "id": "data-center-site-model",
+        "problems": [
+          "nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)"
+        ]
+      }
+    ],
+    "grader_file_count": 561,
+    "grader_payload_bytes": 176871183,
+    "largest_task": "solar-witness-test-package",
+    "largest_task_bytes": 86912939,
+    "provenance": {
+      "dev_set": "same",
+      "edited": [],
+      "harness": "changed",
+      "manifest": "ok"
+    },
+    "warnings": [
+      {
+        "id": "wind-diaphragm-shear",
+        "warnings": [
+          "made by an earlier version of the harness than the one submitted: run this task again (`eval/run.py --tasks <id>`)"
+        ]
+      }
+    ]
+  },
+  "broad_run": {
+    "cached_input_tokens": 496373504,
+    "complete": true,
+    "exact_cost_usd": 22.391307,
+    "input_tokens": 533338701,
+    "judge_cost_status": "direct judge calls were not captured by the harness watcher; reserve/document separately",
+    "mean_score": 0.350964,
+    "output_tokens": 6936256,
+    "tasks": 28,
+    "zero_score_tasks": [
+      "data-hall-mep-routing",
+      "data-hall-mep-routing-offset",
+      "data-center-site-model"
+    ]
+  },
+  "combined_artifact_evidence": {
+    "cache_rate_cost_including_wind_usd": 23.151276,
+    "domain_means": {
+      "civil": 0.42614544444444447,
+      "electrical": 0.33193522222222227,
+      "mechanical": 0.321081,
+      "structural": 0.22964974999999999
+    },
+    "hidden_weighted_proxy_29": 0.3316590089285715,
+    "minutes_per_measured_task": 48.41551724137931,
+    "raw_mean_29": 0.3444445517241379,
+    "stage2_projected_cost_per_task_usd": {
+      "google-cloud/claude-opus-5-5": 13.776615413793106,
+      "google-cloud/gemini-3.1-pro-preview": 9.167045758620688,
+      "google-cloud/gemini-3.8-flash": 6.502285655172414,
+      "google-cloud/gemini-4-argon": 13.776615413793106,
+      "google-cloud/gemini-4-carbon": 13.776615413793106,
+      "google-cloud/gemini-4-hydrogen": 5.166230689655172,
+      "google-cloud/gemini-4-neon": 10.332461586206895,
+      "google-cloud/gemma-4-26b": 0.6129287241379311,
+      "google-cloud/glm-5.2": 5.4222688275862065,
+      "google-cloud/gpt-oss-120b": 1.8106964827586207,
+      "google-cloud/llama-4-maverick": 6.9794307931034485
+    },
+    "stage2_projected_total_cost_usd": {
+      "google-cloud/claude-opus-5-5": 399.5218470000001,
+      "google-cloud/gemini-3.1-pro-preview": 265.84432699999996,
+      "google-cloud/gemini-3.8-flash": 188.566284,
+      "google-cloud/gemini-4-argon": 399.5218470000001,
+      "google-cloud/gemini-4-carbon": 399.5218470000001,
+      "google-cloud/gemini-4-hydrogen": 149.82068999999998,
+      "google-cloud/gemini-4-neon": 299.64138599999995,
+      "google-cloud/gemma-4-26b": 17.774933,
+      "google-cloud/glm-5.2": 157.24579599999998,
+      "google-cloud/gpt-oss-120b": 52.510198,
+      "google-cloud/llama-4-maverick": 202.403493
+    },
+    "tasks_measured": 29
+  },
+  "completed_utc": "2026-12-15T00:23:56Z",
+  "harness": {
+    "broad_run_commit": "60346b9ece53eac26ad66d2b5ebc889113c1dda0",
+    "broad_run_tree": "69932e5ae935f197b3b5205f128329f1303487e686afd4f36e4920e4072559f4",
+    "mixed_version_status": "staff-allowed when documented; wind carries a kit warning and should preferably remain rather than be hand-edited",
+    "wind_commit": "d59041e50f8168c026a46588a196620fd0101fc3",
+    "wind_run": "nebius-deepseek-v2.19-wind-validation-d59041e"
+  },
+  "judge_model": "openai/gpt-oss-120b",
+  "per_task": [
+    {
+      "artifact_bytes": 9440312,
+      "artifact_file_count": 104,
+      "cache_rate_cost_usd": 0.71993,
+      "score": 0.163934,
+      "seconds": 2723,
+      "task_id": "backfeed-energization-reply",
+      "uncached_cost_usd": 4.8631
+    },
+    {
+      "artifact_bytes": 21633,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.655573,
+      "score": 0.3,
+      "seconds": 2946,
+      "task_id": "cooling-water-flush-plan",
+      "uncached_cost_usd": 4.015659
+    },
+    {
+      "artifact_bytes": 0,
+      "artifact_file_count": 0,
+      "cache_rate_cost_usd": 0.387777,
+      "score": 0.0,
+      "seconds": 3603,
+      "task_id": "data-center-site-model",
+      "uncached_cost_usd": 0.445129
+    },
+    {
+      "artifact_bytes": 7606,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.598134,
+      "score": 0.156522,
+      "seconds": 3604,
+      "task_id": "data-hall-device-takeoff",
+      "uncached_cost_usd": 4.983127
+    },
+    {
+      "artifact_bytes": 22143,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.613118,
+      "score": 0.0,
+      "seconds": 3214,
+      "task_id": "data-hall-mep-routing",
+      "uncached_cost_usd": 3.142139
+    },
+    {
+      "artifact_bytes": 49446,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.904159,
+      "score": 0.0,
+      "seconds": 3054,
+      "task_id": "data-hall-mep-routing-offset",
+      "uncached_cost_usd": 5.591827
+    },
+    {
+      "artifact_bytes": 123876,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.689583,
+      "score": 0.166192,
+      "seconds": 3000,
+      "task_id": "division-26-specifications",
+      "uncached_cost_usd": 5.24934
+    },
+    {
+      "artifact_bytes": 48719,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.630111,
+      "score": 1.0,
+      "seconds": 2900,
+      "task_id": "emergency-spillway-check",
+      "uncached_cost_usd": 4.364447
+    },
+    {
+      "artifact_bytes": 49386,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 1.033758,
+      "score": 0.086957,
+      "seconds": 3038,
+      "task_id": "engineers-estimate-check",
+      "uncached_cost_usd": 7.926435
+    },
+    {
+      "artifact_bytes": 24034,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 1.249618,
+      "score": 0.225882,
+      "seconds": 2899,
+      "task_id": "eor-review-corrections",
+      "uncached_cost_usd": 10.701045
+    },
+    {
+      "artifact_bytes": 17152,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.60326,
+      "score": 0.435185,
+      "seconds": 1830,
+      "task_id": "fill-compaction-acceptance",
+      "uncached_cost_usd": 4.464792
+    },
+    {
+      "artifact_bytes": 61851,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.984204,
+      "score": 0.728682,
+      "seconds": 2456,
+      "task_id": "fire-solve-convergence",
+      "uncached_cost_usd": 7.280678
+    },
+    {
+      "artifact_bytes": 368243,
+      "artifact_file_count": 2,
+      "cache_rate_cost_usd": 0.935377,
+      "score": 0.745192,
+      "seconds": 3012,
+      "task_id": "fire-test-validation-memo",
+      "uncached_cost_usd": 6.092504
+    },
+    {
+      "artifact_bytes": 21391,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 1.301654,
+      "score": 0.306452,
+      "seconds": 3083,
+      "task_id": "footing-settlement-verification",
+      "uncached_cost_usd": 11.344694
+    },
+    {
+      "artifact_bytes": 37849,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.924877,
+      "score": 0.321875,
+      "seconds": 2991,
+      "task_id": "foundation-strategy",
+      "uncached_cost_usd": 10.624337
+    },
+    {
+      "artifact_bytes": 22958,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.734118,
+      "score": 0.3591,
+      "seconds": 2912,
+      "task_id": "frame-extension-method",
+      "uncached_cost_usd": 5.087011
+    },
+    {
+      "artifact_bytes": 88676,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.84651,
+      "score": 0.278571,
+      "seconds": 3033,
+      "task_id": "heat-rejection-life-cycle-cost",
+      "uncached_cost_usd": 6.11277
+    },
+    {
+      "artifact_bytes": 389074,
+      "artifact_file_count": 2,
+      "cache_rate_cost_usd": 0.820999,
+      "score": 0.883117,
+      "seconds": 2305,
+      "task_id": "landscape-sheet-revision",
+      "uncached_cost_usd": 5.713497
+    },
+    {
+      "artifact_bytes": 42844,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 1.001427,
+      "score": 0.195122,
+      "seconds": 2185,
+      "task_id": "les-mesh-resolution",
+      "uncached_cost_usd": 7.797352
+    },
+    {
+      "artifact_bytes": 48168,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.853862,
+      "score": 0.376104,
+      "seconds": 3214,
+      "task_id": "lv-cable-sizing",
+      "uncached_cost_usd": 5.066163
+    },
+    {
+      "artifact_bytes": 72132,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.889673,
+      "score": 0.137219,
+      "seconds": 3213,
+      "task_id": "mv-conveyance-study",
+      "uncached_cost_usd": 7.900101
+    },
+    {
+      "artifact_bytes": 9473794,
+      "artifact_file_count": 104,
+      "cache_rate_cost_usd": 0.978655,
+      "score": 0.522727,
+      "seconds": 3238,
+      "task_id": "permission-to-operate-memo",
+      "uncached_cost_usd": 7.197155
+    },
+    {
+      "artifact_bytes": 9652434,
+      "artifact_file_count": 107,
+      "cache_rate_cost_usd": 0.656455,
+      "score": 0.589744,
+      "seconds": 2816,
+      "task_id": "pre-application-capacity-response",
+      "uncached_cost_usd": 5.380325
+    },
+    {
+      "artifact_bytes": 28719,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.524506,
+      "score": 0.233333,
+      "seconds": 3101,
+      "task_id": "roof-deck-design",
+      "uncached_cost_usd": 2.084729
+    },
+    {
+      "artifact_bytes": 42383,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.464112,
+      "score": 0.297479,
+      "seconds": 2942,
+      "task_id": "seismic-diaphragm-shear",
+      "uncached_cost_usd": 2.523184
+    },
+    {
+      "artifact_bytes": 22557,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 1.073034,
+      "score": 0.442623,
+      "seconds": 3052,
+      "task_id": "shoring-design-verification",
+      "uncached_cost_usd": 12.734363
+    },
+    {
+      "artifact_bytes": 49538,
+      "artifact_file_count": 1,
+      "cache_rate_cost_usd": 0.642069,
+      "score": 0.337662,
+      "seconds": 2234,
+      "task_id": "solar-supplemental-review",
+      "uncached_cost_usd": 4.448959
+    },
+    {
+      "artifact_bytes": 84376967,
+      "artifact_file_count": 220,
+      "cache_rate_cost_usd": 0.674755,
+      "score": 0.537313,
+      "seconds": 2734,
+      "task_id": "solar-witness-test-package",
+      "uncached_cost_usd": 5.190257
+    }
+  ],
+  "remaining_decisions": [
+    "data-center-site-model has zero grader-readable files because the DeepSeek max-reasoning worker exhausted one hour without writing evidence/calculation ledgers or model.ifc; rerun is required for a nonzero artifact, preferably with REASONING_EFFORT=high or another explicit decode control after approval",
+    "wind-diaphragm-shear is valid but from an earlier harness version; prefer documenting the staff-approved mixed provenance rather than paying to rerun solely to remove the warning",
+    "offline --artifacts regrade and final kit check remain pending and may incur judge/model cost; do not run without approval",
+    "final sponsored model_api remains undecided; public reference priors plus the measured token-envelope projection currently favor google-cloud/gemini-4-hydrogen as the Pareto baseline target, with Neon only if frontier validation shows a large quality lift"
+  ],
+  "run_id": "nebius-deepseek-v222-dev28-retry",
+  "secret_scan": {
+    "bytes_scanned": 176976510,
+    "counts": {
+      "github_token": 0,
+      "google_api_key": 0,
+      "hf_token": 0,
+      "openai_style_key": 0,
+      "private_key_block": 4,
+      "slack_token": 0
+    },
+    "files_scanned": 622,
+    "hit_locations": [
+      {
+        "count": 1,
+        "file": "backfeed-energization-reply/files/app/tools/.apps_data/wiki_js/wiki_dump.sql",
+        "pattern": "private_key_block"
+      },
+      {
+        "count": 1,
+        "file": "solar-witness-test-package/files/app/tools/.apps_data/wiki_js/wiki_dump.sql",
+        "pattern": "private_key_block"
+      },
+      {
+        "count": 1,
+        "file": "pre-application-capacity-response/files/app/tools/.apps_data/wiki_js/wiki_dump.sql",
+        "pattern": "private_key_block"
+      },
+      {
+        "count": 1,
+        "file": "permission-to-operate-memo/files/app/tools/.apps_data/wiki_js/wiki_dump.sql",
+        "pattern": "private_key_block"
+      }
+    ],
+    "interpretation": "private_key_block hits are encrypted RSA blocks inside task-fixture wiki_dump.sql files, not provider/API credentials; verify before submission but do not hand-edit artifacts"
+  }
+}

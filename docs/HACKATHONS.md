@@ -8,7 +8,7 @@ Sources: lablab.ai, Devpost, GenAI.Works and HackerEarth listings, read on 20 Oc
 quotations below are copied from the event's own pages; everything else is a paraphrase and
 should be re-checked against the live rules before an entry goes in.
 
-## Campaign status — 2026-12-12
+## Campaign status — 2026-12-16
 
 One-screen view of what is live. Detail and dated evidence remain in the sections below; when
 this table and a later section disagree, the later section and
@@ -17,7 +17,7 @@ made for this table.
 
 | Opportunity | State | Key evidence | Next action |
 |---|---|---|---|
-| **PLE** (Kaggle, solo `papajams`) | **Active — primary** | Harness v2.14 (`df1c8b9`, docs `ed90660`) adds conservative cited-file existence validation on top of v2.13 exact zip/workbook contracts. `glm-5.2` fire remains the best measured open-model result at `0.3702`; v2.10 `gpt-oss` backfeed is officially `0.065574`; v2.6 wind is `0.0`. Autopsy v2 now checks deterministic row granularity/counts: v2.6 wind represents only 1/12 wind scenarios in scenario-indexed sheets, while older GLM wind zips represent 12/12. Official artifact/reproduction checklist is drafted, but no official 29-task artifacts or funded frontier path exist. | Decide frontier access; then use v2.14 for the next explicitly approved validation and execute the official artifact checklist. **T3 full dev set 23–29 Dec; 48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary; artifact baseline ahead of schedule, finalization amber** | Harness v2.23 exists; the broad 28-task DeepSeek/Nebius artifact export completed 2026-12-15 at mean **0.350964** and exact harness cost **$22.391307**. With the separate official wind artifact (`0.161905`), current 29-task artifact evidence is raw mean **0.3444**, hidden-weighted proxy **0.3317**. `kit artifacts` accepts the tree but `data-center-site-model` has no grader-readable file and wind carries a documented mixed-version warning. Frontier target validation remains blocked: both visible GCP billing accounts were still closed on 2026-12-16. | Next 24–48h: preserve/validate artifacts (done), decide whether to approve a bounded `data-center-site-model` decode-control rerun, complete offline regrade/secret/size validation, update writeup, and choose the final sponsored `model_api` — provisional Pareto target `google-cloud/gemini-4-hydrogen` unless frontier evidence justifies Neon. **48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
 | **Contextmaxxing** (SubQ Savant) | **Submitted — entry received (2026-12-12)** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Entry form submitted 2026-12-12 and confirmed; repo public; X post live. Winners announced the week of 21 Dec — record the outcome. |
 | **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
 | **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
@@ -2579,3 +2579,109 @@ the first serial task, `data-hall-mep-routing`: Harbor reported **1 running /
 **464,100 input / 378,624 cache-read / 35,116 output tokens**, or about
 **$0.0701** inflight at cache-rate list prices — and the runner had about
 **60 GiB free**. No task artifact, score, or completion result exists yet.
+
+### 28-task DeepSeek artifact export completed — 2026-12-16 status checkpoint
+
+The stale 2026-12-14 note above is superseded. The retry run
+`/root/ple/runs/nebius-deepseek-v222-dev28-retry` completed at
+**2026-12-15 00:23:56 UTC**, eight days before the planned T3 full-benchmark
+window. It measured all **28** non-wind catalog tasks with Harness commit
+`60346b9ece53eac26ad66d2b5ebc889113c1dda0` (the v2.22-child artifact
+configuration), direct Nebius
+`openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017`, independent direct
+Nebius `openai/gpt-oss-120b` judging, and `PLE_HARNESS_BUDGET_SEC=3600`.
+Exactly reconciled harness-side spend was **$22.391307** against the approved
+**$35** cap: **533,338,701 input**, **496,373,504 cached-input**, and
+**6,936,256 output** tokens. Direct judge calls remain outside that exact
+watcher total and must be reserved/documented separately. The compact local
+evidence bundle is `research/out/ple-v222-dev28-artifact-export/`; the raw run
+remains on `ple-runner`.
+
+Scores on the 28-task run: mean **0.350964**; zero scores only on
+`data-hall-mep-routing`, `data-hall-mep-routing-offset`, and
+`data-center-site-model`; strongest results were
+`emergency-spillway-check` **1.000**, `landscape-sheet-revision` **0.883117**,
+`fire-test-validation-memo` **0.745192**, `fire-solve-convergence`
+**0.728682**, and `pre-application-capacity-response` **0.589744**. Combining
+those 28 with the separately completed official wind artifact
+(`wind-diaphragm-shear` **0.161905**, Harness commit `d59041e`) gives current
+29-task artifact evidence of:
+
+| metric | value |
+|---|---:|
+| raw 29-task mean | **0.344445** |
+| hidden-weighted proxy | **0.331659** |
+| Mechanical domain mean (hidden weight 23/56) | **0.321081** |
+| Electrical domain mean (hidden weight 18/56) | **0.331935** |
+| Civil domain mean (hidden weight 9/56) | **0.426145** |
+| Structural domain mean (hidden weight 6/56) | **0.229650** |
+| cache-rate artifact-generation cost incl. wind, excluding unmeasured judge calls | **approximately $23.151** |
+| mean wall time per measured task | **48.4 min** |
+
+`kit artifacts --json` now reports the artifact tree as accepted, with **28 ok
+/ 1 empty / 0 refused / 0 missing**, about **168.68 MiB** of grader-readable
+payload and no file over the per-file limit. The one empty task is
+`data-center-site-model`: its folder contains only `final_message.md` and
+`trajectory.json`, no `files/` payload readable by the IFC grader. The one
+warning is wind's earlier-harness provenance. Staff has explicitly said
+successive-version artifact provenance is acceptable when documented, so the
+current recommendation is to **document wind rather than pay to rerun it solely
+to remove that warning**. The artifacts remain uncommitted in the remote
+harness repository pending the remaining validation/rerun decision.
+
+The data-center failure is a decode/control failure rather than a normal
+semantic zero. DeepSeek's planner produced a strong 37-criterion IFC plan, but
+the max-reasoning worker repeatedly consumed the 32k completion budget without
+emitting usable actions, never wrote `/tmp/ple_work/evidence.json` or
+`calc_report.json`, never modified `submission/model.ifc`, and exhausted the
+one-hour budget after 19 requests. It cost only **$0.387777** at cache rates
+but emitted **311,055 output tokens** against just **239,542 input tokens** —
+the clearest evidence that hidden reasoning/output allocation can starve the
+artifact contract. Do **not** rerun this task unchanged. The harness already
+supports `REASONING_EFFORT` and `MAX_OUTPUT_TOKENS`; a bounded rerun should use
+an explicit decode control such as `REASONING_EFFORT=high` (matching the
+frontier-Gemini default more closely) and requires separate owner approval
+because it is paid inference.
+
+Artifact hygiene scan: 622 artifact files / about 176.98 MB were scanned on the
+runner for common provider-key patterns. There were no OpenAI-style, Google,
+Hugging Face, Slack, or GitHub token hits. Four encrypted RSA private-key blocks
+were found inside task-fixture `wiki_dump.sql` captures. They appear to be encrypted
+scenario data inside `.apps_data`, not provider credentials; confirm and
+document that false-positive class before submission rather than hand-editing
+artifact payloads.
+
+Current target decision: **provisional `google-cloud/gemini-4-hydrogen`** for
+Pareto value, not yet final. Projecting the measured 29-task token envelopes
+onto organizer-fixed Stage-2 prices gives approximate total/per-task costs of
+**$149.82 / $5.17** for Hydrogen, **$299.64 / $10.33** for Neon, and
+**$399.52 / $13.78** for Carbon/Opus. Hydrogen therefore sits inside its public
+reference cost band, while Carbon is already above its public reference cost
+before any behavioral difference. Neon remains the fallback if frontier access
+shows a large quality lift. This is a token-envelope projection, not frontier
+behavior evidence. The T2 frontier gate is still blocked: a read-only recheck
+on 2026-12-16 showed both visible GCP billing accounts closed.
+
+Updated critical path:
+
+1. **Dec 16 (done, zero spend):** preserve compact run evidence locally, ingest
+   the run into `research/data/ple-ledger.json`, refresh scorecard/figures,
+   validate artifact counts/sizes/provenance, and update this campaign log.
+2. **Dec 16–17:** decide whether to approve a bounded data-center decode-control
+   rerun. Prior cache-rate cost for the failed task was **$0.387777**; propose a
+   conservative hard cap of **$1.00** for one task, with no wind rerun unless a
+   separate reason emerges. Do not start this without explicit approval.
+3. **Dec 17–20:** complete artifact acceptance work — offline `--artifacts`
+   regrade where cost is approved, final secret/size/provenance documentation,
+   and commit the artifact-bearing harness only after validation. Judge/model
+   cost for regrade or `kit check` is not pre-approved.
+4. **Dec 18–22:** finish the writeup below 2,000 words using the refreshed
+   ledger/figures; decide final `model_api`; document both generation and final
+   target models exactly.
+5. **Dec 23–29:** use the original T3 window for frontier validation/replicates
+   or targeted harness fixes if access is resolved; the broad open-model
+   artifact baseline is already complete, so do not repeat it by default.
+6. **Jan 3:** 48-hour freeze begins. **Jan 5 23:59:59 UTC:** final deadline.
+
+No PLE evaluation process is currently active on the runner, and no paid rerun
+or final `kit check` has been started.

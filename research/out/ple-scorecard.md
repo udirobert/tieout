@@ -1,6 +1,6 @@
 # PLE hidden-weighted scorecard
 
-Generated: `2026-12-13T22:08:46.851923Z`
+Generated: `2026-12-16T00:36:24.885559Z`
 
 Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 `full-dev lower` counts missing/unmeasured dev tasks as zero; `renorm` renormalizes over domains with measurements and is directional only.
@@ -13,7 +13,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b | 8 | 3 | 0.0876 | 0.0139 | 0.1216 | 0.121 | $0.99 |
 | plan-verify | google-cloud/gpt-oss-120b | gpt-oss-120b-judge | 2 | 2 | 0.0096 | 0.0011 | 0.0153 | 0.085 | $0.58 |
 | plan-verify | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | 1 | 1 | 0.1619 | 0.0043 | 0.1619 | 0.027 | $6.71 |
-| plan-verify | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | openai/gpt-oss-120b | 1 | 0 | — | 0.0000 | — | 0.000 | — |
+| plan-verify | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | openai/gpt-oss-120b | 2 | 28 | 0.3510 | 0.3273 | 0.3341 | 0.973 | $6.15 |
 
 ## Runs
 
@@ -33,6 +33,7 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 | nebius-gptoss-v2.19-wind-control | google-cloud/gpt-oss-120b | 2026-12-13T20:24:14Z | 1 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | $0.34 |
 | nebius-deepseek-v2.19-wind-control | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2026-12-13T20:31:56Z | 0 | — | 0.0000 | — | — | $3.74 |
 | nebius-deepseek-v2.19-wind-validation | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2026-12-13T22:06:59Z | 1 | 0.1619 | 0.0043 | 0.1619 | 0.1619 | $6.71 |
+| nebius-deepseek-v222-dev28-retry | openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 | 2026-12-15T00:23:56Z | 28 | 0.3510 | 0.3273 | 0.3341 | 0.2576 | $168.33 |
 
 ## Domain detail by configuration group
 
@@ -76,10 +77,10 @@ Hidden weights: mechanical 23/56, electrical 18/56, civil 9/56, structural 6/56.
 
 | domain | measured/dev | mean measured | mean full-dev zero-missing | hidden weight |
 |---|---:|---:|---:|---:|
-| mechanical | 0/7 | — | 0.0000 | 0.411 |
-| electrical | 0/9 | — | 0.0000 | 0.321 |
-| civil | 0/9 | — | 0.0000 | 0.161 |
-| structural | 0/4 | — | 0.0000 | 0.107 |
+| mechanical | 7/7 | 0.3211 | 0.3211 | 0.411 |
+| electrical | 9/9 | 0.3319 | 0.3319 | 0.321 |
+| civil | 9/9 | 0.4261 | 0.4261 | 0.161 |
+| structural | 3/4 | 0.2522 | 0.1892 | 0.107 |
 
 ## Interpretation guardrails
 

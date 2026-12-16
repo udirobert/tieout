@@ -60,7 +60,7 @@
     ],
     "version": "2026-12-13"
   },
-  "generated_at": "2026-12-13T21:58:44.776780Z",
+  "generated_at": "2026-12-16T00:36:24.885559Z",
   "groups": [
     {
       "attempt_cost_per_measured_task_usd": 54.227058,
@@ -318,21 +318,21 @@
       "unmeasured_tasks": 0
     },
     {
-      "attempt_cost_per_measured_task_usd": null,
-      "attempt_cost_total_cache_rate_usd": 0.512743,
-      "attempt_cost_total_usd": 3.736903,
+      "attempt_cost_per_measured_task_usd": 6.708872,
+      "attempt_cost_total_cache_rate_usd": 0.759968,
+      "attempt_cost_total_usd": 6.708872,
       "canary": {
-        "cost_total_cache_rate_usd": 0,
-        "cost_total_usd": 0,
-        "mean": null,
-        "measured_tasks": 0,
+        "cost_total_cache_rate_usd": 0.759968,
+        "cost_total_usd": 6.708872,
+        "mean": 0.161905,
+        "measured_tasks": 1,
         "total_tasks": 8
       },
       "catalog_tasks": 29,
-      "cost_per_measured_task_cache_rate_usd": null,
-      "cost_per_measured_task_usd": null,
-      "cost_total_cache_rate_usd": 0,
-      "cost_total_usd": 0,
+      "cost_per_measured_task_cache_rate_usd": 0.759968,
+      "cost_per_measured_task_usd": 6.708872,
+      "cost_total_cache_rate_usd": 0.759968,
+      "cost_total_usd": 6.708872,
       "domains": {
         "civil": {
           "dev_task_count": 9,
@@ -361,32 +361,173 @@
         "structural": {
           "dev_task_count": 4,
           "hidden_weight": 0.10714285714285714,
-          "mean_full_dev_zero_missing": 0.0,
-          "mean_measured": null,
-          "measured_task_count": 0,
-          "scores": []
+          "mean_full_dev_zero_missing": 0.04047625,
+          "mean_measured": 0.161905,
+          "measured_task_count": 1,
+          "scores": [
+            0.161905
+          ]
         }
       },
       "evidence": {
         "aggregation": "latest measured observation per task",
         "note": "use matched replicates before promotion; this is coverage evidence, not a noise-controlled comparison"
       },
-      "hidden_weighted_coverage_renormalized": null,
-      "hidden_weighted_domain_coverage": 0,
-      "hidden_weighted_full_dev_lower_bound": 0.0,
-      "hidden_weighted_measured_contribution": 0,
-      "hidden_weighted_task_coverage": 0.0,
-      "judge_model": "openai/gpt-oss-120b",
-      "measured_mean": null,
-      "measured_task_ids": [],
-      "measured_tasks": 0,
-      "minutes_per_measured_task": null,
+      "hidden_weighted_coverage_renormalized": 0.161905,
+      "hidden_weighted_domain_coverage": 0.10714285714285714,
+      "hidden_weighted_full_dev_lower_bound": 0.004336741071428571,
+      "hidden_weighted_measured_contribution": 0.017346964285714285,
+      "hidden_weighted_task_coverage": 0.026785714285714284,
+      "judge_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "measured_mean": 0.161905,
+      "measured_task_ids": [
+        "wind-diaphragm-shear"
+      ],
+      "measured_tasks": 1,
+      "minutes_per_measured_task": 48.516666666666666,
       "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "run_count": 1,
       "run_dirs": [
-        "research/ple-runs/nebius-deepseek-v2.19-wind-control"
+        "research/ple-runs/nebius-deepseek-v2.19-wind-validation"
       ],
-      "seconds_total": 0,
+      "seconds_total": 2911.0,
+      "submission": "plan-verify",
+      "unknown_tasks": [],
+      "unmeasured_task_ids": [],
+      "unmeasured_tasks": 0
+    },
+    {
+      "attempt_cost_per_measured_task_usd": 6.145072214285714,
+      "attempt_cost_total_cache_rate_usd": 22.904051,
+      "attempt_cost_total_usd": 172.062022,
+      "canary": {
+        "cost_total_cache_rate_usd": 5.527619,
+        "cost_total_usd": 43.718078,
+        "mean": 0.25761614285714285,
+        "measured_tasks": 7,
+        "total_tasks": 8
+      },
+      "catalog_tasks": 29,
+      "cost_per_measured_task_cache_rate_usd": 0.7996895714285713,
+      "cost_per_measured_task_usd": 6.011611392857143,
+      "cost_total_cache_rate_usd": 22.391308,
+      "cost_total_usd": 168.325119,
+      "domains": {
+        "civil": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.16071428571428573,
+          "mean_full_dev_zero_missing": 0.42614544444444447,
+          "mean_measured": 0.42614544444444447,
+          "measured_task_count": 9,
+          "scores": [
+            0.0,
+            1.0,
+            0.086957,
+            0.435185,
+            0.306452,
+            0.321875,
+            0.3591,
+            0.883117,
+            0.442623
+          ]
+        },
+        "electrical": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.32142857142857145,
+          "mean_full_dev_zero_missing": 0.33193522222222227,
+          "mean_measured": 0.33193522222222227,
+          "measured_task_count": 9,
+          "scores": [
+            0.163934,
+            0.156522,
+            0.166192,
+            0.376104,
+            0.137219,
+            0.522727,
+            0.589744,
+            0.337662,
+            0.537313
+          ]
+        },
+        "mechanical": {
+          "dev_task_count": 7,
+          "hidden_weight": 0.4107142857142857,
+          "mean_full_dev_zero_missing": 0.321081,
+          "mean_measured": 0.321081,
+          "measured_task_count": 7,
+          "scores": [
+            0.3,
+            0.0,
+            0.0,
+            0.728682,
+            0.745192,
+            0.278571,
+            0.195122
+          ]
+        },
+        "structural": {
+          "dev_task_count": 4,
+          "hidden_weight": 0.10714285714285714,
+          "mean_full_dev_zero_missing": 0.1891735,
+          "mean_measured": 0.2522313333333333,
+          "measured_task_count": 3,
+          "scores": [
+            0.225882,
+            0.233333,
+            0.297479
+          ]
+        }
+      },
+      "evidence": {
+        "aggregation": "latest measured observation per task",
+        "note": "use matched replicates before promotion; this is coverage evidence, not a noise-controlled comparison"
+      },
+      "hidden_weighted_coverage_renormalized": 0.3340784642857143,
+      "hidden_weighted_domain_coverage": 1.0,
+      "hidden_weighted_full_dev_lower_bound": 0.3273222678571429,
+      "hidden_weighted_measured_contribution": 0.3340784642857143,
+      "hidden_weighted_task_coverage": 0.9732142857142857,
+      "judge_model": "openai/gpt-oss-120b",
+      "measured_mean": 0.35096382142857147,
+      "measured_task_ids": [
+        "backfeed-energization-reply",
+        "cooling-water-flush-plan",
+        "data-center-site-model",
+        "data-hall-device-takeoff",
+        "data-hall-mep-routing",
+        "data-hall-mep-routing-offset",
+        "division-26-specifications",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "eor-review-corrections",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "fire-test-validation-memo",
+        "footing-settlement-verification",
+        "foundation-strategy",
+        "frame-extension-method",
+        "heat-rejection-life-cycle-cost",
+        "landscape-sheet-revision",
+        "les-mesh-resolution",
+        "lv-cable-sizing",
+        "mv-conveyance-study",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "roof-deck-design",
+        "seismic-diaphragm-shear",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "measured_tasks": 28,
+      "minutes_per_measured_task": 48.411904761904765,
+      "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "run_count": 2,
+      "run_dirs": [
+        "research/ple-runs/nebius-deepseek-v2.19-wind-control",
+        "/root/ple/runs/nebius-deepseek-v222-dev28-retry"
+      ],
+      "seconds_total": 81332.0,
       "submission": "plan-verify",
       "unknown_tasks": [],
       "unmeasured_task_ids": [],
@@ -1355,6 +1496,207 @@
         "wind-diaphragm-shear"
       ],
       "unmeasured_tasks": 1
+    },
+    {
+      "canary": {
+        "cost_total_cache_rate_usd": 0.759968,
+        "cost_total_usd": 6.708872,
+        "mean": 0.161905,
+        "measured_tasks": 1,
+        "total_tasks": 8
+      },
+      "catalog_tasks": 29,
+      "complete": true,
+      "cost_per_measured_task_cache_rate_usd": 0.759968,
+      "cost_per_measured_task_usd": 6.708872,
+      "cost_total_cache_rate_usd": 0.759968,
+      "cost_total_usd": 6.708872,
+      "date": "2026-12-13T22:06:59Z",
+      "domains": {
+        "civil": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.16071428571428573,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "electrical": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.32142857142857145,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "mechanical": {
+          "dev_task_count": 7,
+          "hidden_weight": 0.4107142857142857,
+          "mean_full_dev_zero_missing": 0.0,
+          "mean_measured": null,
+          "measured_task_count": 0,
+          "scores": []
+        },
+        "structural": {
+          "dev_task_count": 4,
+          "hidden_weight": 0.10714285714285714,
+          "mean_full_dev_zero_missing": 0.04047625,
+          "mean_measured": 0.161905,
+          "measured_task_count": 1,
+          "scores": [
+            0.161905
+          ]
+        }
+      },
+      "hidden_weighted_coverage_renormalized": 0.161905,
+      "hidden_weighted_domain_coverage": 0.10714285714285714,
+      "hidden_weighted_full_dev_lower_bound": 0.004336741071428571,
+      "hidden_weighted_measured_contribution": 0.017346964285714285,
+      "hidden_weighted_task_coverage": 0.026785714285714284,
+      "judge_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "measured_mean": 0.161905,
+      "measured_task_ids": [
+        "wind-diaphragm-shear"
+      ],
+      "measured_tasks": 1,
+      "minutes_per_measured_task": 48.516666666666666,
+      "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "run_dir": "research/ple-runs/nebius-deepseek-v2.19-wind-validation",
+      "run_score_reported": 0.161905,
+      "seconds_total": 2911.0,
+      "submission": "plan-verify",
+      "unknown_tasks": [],
+      "unmeasured_task_ids": [],
+      "unmeasured_tasks": 0
+    },
+    {
+      "canary": {
+        "cost_total_cache_rate_usd": 5.527619,
+        "cost_total_usd": 43.718078,
+        "mean": 0.25761614285714285,
+        "measured_tasks": 7,
+        "total_tasks": 8
+      },
+      "catalog_tasks": 29,
+      "complete": true,
+      "cost_per_measured_task_cache_rate_usd": 0.7996895714285713,
+      "cost_per_measured_task_usd": 6.011611392857143,
+      "cost_total_cache_rate_usd": 22.391308,
+      "cost_total_usd": 168.325119,
+      "date": "2026-12-15T00:23:56Z",
+      "domains": {
+        "civil": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.16071428571428573,
+          "mean_full_dev_zero_missing": 0.42614544444444447,
+          "mean_measured": 0.42614544444444447,
+          "measured_task_count": 9,
+          "scores": [
+            0.321875,
+            0.883117,
+            0.0,
+            0.086957,
+            0.306452,
+            0.3591,
+            0.435185,
+            0.442623,
+            1.0
+          ]
+        },
+        "electrical": {
+          "dev_task_count": 9,
+          "hidden_weight": 0.32142857142857145,
+          "mean_full_dev_zero_missing": 0.33193522222222227,
+          "mean_measured": 0.33193522222222227,
+          "measured_task_count": 9,
+          "scores": [
+            0.337662,
+            0.537313,
+            0.137219,
+            0.156522,
+            0.166192,
+            0.589744,
+            0.522727,
+            0.163934,
+            0.376104
+          ]
+        },
+        "mechanical": {
+          "dev_task_count": 7,
+          "hidden_weight": 0.4107142857142857,
+          "mean_full_dev_zero_missing": 0.321081,
+          "mean_measured": 0.321081,
+          "measured_task_count": 7,
+          "scores": [
+            0.0,
+            0.745192,
+            0.0,
+            0.728682,
+            0.195122,
+            0.278571,
+            0.3
+          ]
+        },
+        "structural": {
+          "dev_task_count": 4,
+          "hidden_weight": 0.10714285714285714,
+          "mean_full_dev_zero_missing": 0.1891735,
+          "mean_measured": 0.2522313333333333,
+          "measured_task_count": 3,
+          "scores": [
+            0.225882,
+            0.297479,
+            0.233333
+          ]
+        }
+      },
+      "hidden_weighted_coverage_renormalized": 0.3340784642857143,
+      "hidden_weighted_domain_coverage": 1.0,
+      "hidden_weighted_full_dev_lower_bound": 0.3273222678571429,
+      "hidden_weighted_measured_contribution": 0.3340784642857143,
+      "hidden_weighted_task_coverage": 0.9732142857142857,
+      "judge_model": "openai/gpt-oss-120b",
+      "measured_mean": 0.35096382142857147,
+      "measured_task_ids": [
+        "backfeed-energization-reply",
+        "cooling-water-flush-plan",
+        "data-center-site-model",
+        "data-hall-device-takeoff",
+        "data-hall-mep-routing",
+        "data-hall-mep-routing-offset",
+        "division-26-specifications",
+        "emergency-spillway-check",
+        "engineers-estimate-check",
+        "eor-review-corrections",
+        "fill-compaction-acceptance",
+        "fire-solve-convergence",
+        "fire-test-validation-memo",
+        "footing-settlement-verification",
+        "foundation-strategy",
+        "frame-extension-method",
+        "heat-rejection-life-cycle-cost",
+        "landscape-sheet-revision",
+        "les-mesh-resolution",
+        "lv-cable-sizing",
+        "mv-conveyance-study",
+        "permission-to-operate-memo",
+        "pre-application-capacity-response",
+        "roof-deck-design",
+        "seismic-diaphragm-shear",
+        "shoring-design-verification",
+        "solar-supplemental-review",
+        "solar-witness-test-package"
+      ],
+      "measured_tasks": 28,
+      "minutes_per_measured_task": 48.411904761904765,
+      "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "run_dir": "/root/ple/runs/nebius-deepseek-v222-dev28-retry",
+      "run_score_reported": 0.350964,
+      "seconds_total": 81332.0,
+      "submission": "plan-verify",
+      "unknown_tasks": [],
+      "unmeasured_task_ids": [],
+      "unmeasured_tasks": 0
     }
   ]
 }

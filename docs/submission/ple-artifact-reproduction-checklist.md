@@ -67,26 +67,26 @@ uv run python eval/run.py ../ple-harness --env-file local.env
 
 Execution rules:
 
-- [ ] Do not pass `--no-export` for the official run.
-- [ ] Do not pass `--url` for the official run.
+- [x] Do not pass `--no-export` for the official run. The completed 28-task export used the exporter (`no_export=false` in `results.json`).
+- [x] Do not pass `--url` for the official run. The completed export used the harness repository path, not a debugging URL.
 - [ ] Record the exact command, start time, selected concurrency/`--trials`, and run directory.
-- [ ] Keep the run directory under `runs/` until artifact validation and the final submission commit are complete.
-- [ ] Batch or single-task validation runs may be merged into the entry only through the kit exporter: `uv run python -m kit artifacts <submission-dir> --from <run-dir>`. Do not hand-edit artifact payloads; document each contributing run and harness SHA in the writeup. This is the staff-approved mixed-successive-version path, not a manual artifact edit.
+- [x] Keep the run directory under `runs/` until artifact validation and the final submission commit are complete. `/root/ple/runs/nebius-deepseek-v222-dev28-retry` remains on the runner.
+- [x] Batch or single-task validation runs may be merged into the entry only through the kit exporter: `uv run python -m kit artifacts <submission-dir> --from <run-dir>`. Do not hand-edit artifact payloads; document each contributing run and harness SHA in the writeup. This is the staff-approved mixed-successive-version path, not a manual artifact edit.
 - [ ] If a task is rerun, use the same harness commit/tree and model, for example:
   ```bash
   uv run python eval/run.py ../ple-harness --env-file local.env --tasks <task-id>
   ```
-- [ ] Do not mix artifacts across harness versions. If harness code changes after the run, either treat the old artifacts as invalid for submission or revalidate very carefully against the manifest; the safe default is a fresh official run.
+- [ ] Do not mix artifacts across harness versions unless the successive-version provenance is explicitly documented. Staff clarified this path is acceptable; the safer default remains one coherent harness run. The current set is mixed (`60346b9` for 28 tasks, `d59041e` for wind) and therefore must be documented rather than hidden.
 
 Run completion acceptance criteria:
 
-- [ ] `results.json` exists.
-- [ ] Every one of the 29 dev tasks has a measurement status; investigate any `unmeasured` task before accepting the run.
-- [ ] `artifacts/manifest.json` exists.
-- [ ] `manifest.harness.dirty` is false.
-- [ ] The manifest harness file blob IDs are understood and documented. Exact blob equality is preferred for a fresh coherent run, but staff clarified that mixed successive harness versions are acceptable when documented.
-- [ ] The manifest `model_api` and the run-time `submission.yaml` exactly match the actual artifact-generation model. If `submission.yaml` is later switched to the Stage-2 target model under the Kaggle allowance, record both values explicitly; do not silently rewrite the manifest or artifacts.
-- [ ] The run used the intended judge configuration.
+- [x] `results.json` exists for the 28-task complement and is preserved locally as `research/out/ple-v222-dev28-artifact-export/eval-results.json`.
+- [x] Every one of the 29 dev tasks has a measurement status across the two contributing official runs (28-task complement + wind); none is `unmeasured`. Three score zero.
+- [x] `artifacts/manifest.json` exists and is preserved locally as `research/out/ple-v222-dev28-artifact-export/artifact-manifest.json`.
+- [x] `manifest.harness.dirty` is false.
+- [x] The manifest harness file blob IDs are understood and documented. Exact blob equality is preferred for a fresh coherent run, but staff clarified that mixed successive harness versions are acceptable when documented. Current set: 28 tasks from `60346b9` + wind from `d59041e`.
+- [x] The artifact-generation model identity is documented from `results.json` and the run-time `submission.yaml`. Note: the current artifact manifest format does not itself carry a `model_api` field. If `submission.yaml` is later switched to the Stage-2 target model under the Kaggle allowance, record both values explicitly; do not silently rewrite the manifest or artifacts.
+- [x] The run used the intended judge configuration: direct Nebius `openai/gpt-oss-120b`; deterministic checks did not require judge inference.
 
 ## 5. Validate artifacts before committing them
 
@@ -99,13 +99,13 @@ uv run python eval/run.py --artifacts ../ple-harness --env-file local.env
 
 Acceptance criteria:
 
-- [ ] `kit artifacts` has zero refusals.
+- [x] `kit artifacts` has zero refusals (`28 ok / 1 empty / 0 refused / 0 missing`).
 - [ ] No actionable warnings remain unexplained. Staff clarified that `harness.tree = null` and documented model/harness-version provenance mismatches are warnings rather than automatic failures; missing task folders, raw Harbor trial folders, misplaced files, symlinks, Git LFS pointers, oversized files, or case-colliding paths must still be resolved through valid reruns/exports, not manual artifact edits.
-- [ ] All 29 task folders are present and named exactly as in `eval/dev_set.yaml`.
+- [x] All 29 task folders are present and named exactly as in `eval/dev_set.yaml`.
 - [ ] `eval/run.py --artifacts` completes and no artifact is unusable.
 - [ ] Regraded scores are recorded. Small LLM-judge variance is expected; large discrepancies require investigation.
 - [ ] No artifact file contains an API-key-like string.
-- [ ] `artifacts/` stays under the official size/file limits: 512 MiB total, 10,000 files, 256 MiB per task, 95 MiB per deliverable file.
+- [x] `artifacts/` stays under the official size/file limits: measured about 168.68 MiB across 561 grader-readable payload files; total artifact tree 622 files / about 176.98 MB including metadata/trajectory files; largest task about 82.89 MiB; no file over 95 MiB.
 
 ## 6. Commit the final entry
 
@@ -135,37 +135,39 @@ Final acceptance criteria:
 
 ## 7. Reproduction record template
 
-Copy this table into the campaign log when the official run exists:
+Current partial record (not final until the remaining validation and commit steps complete):
 
 | Field | Value |
 |---|---|
 | Final submission commit SHA | `TBD` |
-| Artifact-producing harness commit SHA | `TBD` |
-| Harness tree digest in manifest | `TBD` |
-| Artifact-generation `model_api` / actual upstream | `TBD` |
-| Final Stage-2 target `model_api` | `TBD` |
-| Judge model/endpoint class | `TBD` |
-| Dev dataset commit in `results.json` | `TBD` |
-| Official run directory | `TBD` |
-| Exact official run command | `TBD` |
-| Start/end UTC | `TBD` |
-| Parallelism / `--trials` | `TBD` |
-| Raw 29-task mean | `TBD` |
-| Hidden-weighted proxy mean | `TBD` |
-| Tasks unmeasured or scoring zero | `TBD` |
-| Total input/output/cache-read tokens | `TBD` |
-| Conservative and cache-adjusted cost | `TBD` |
-| `kit artifacts` result | `TBD` |
-| Offline `--artifacts` regrade result | `TBD` |
-| Final `kit check` result | `TBD` |
+| Artifact-producing harness commit SHA | Broad 28 tasks: `60346b9ece53eac26ad66d2b5ebc889113c1dda0`; wind: `d59041e50f8168c026a46588a196620fd0101fc3` |
+| Harness tree digest in manifest | Broad run/tree `69932e5ae935f197b3b5205f128329f1303487e686afd4f36e4920e4072559f4`; wind tree differs and is the documented mixed-version warning |
+| Artifact-generation `model_api` / actual upstream | `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017` via `https://api.tokenfactory.nebius.com/v1` |
+| Final Stage-2 target `model_api` | `TBD — provisional google-cloud/gemini-4-hydrogen` |
+| Judge model/endpoint class | Direct Nebius `openai/gpt-oss-120b`; deterministic tasks used no judge inference |
+| Dev dataset commit in `results.json` | `cff3e546812e6528c2671ee3a513136254361d78` |
+| Official run directory | `/root/ple/runs/nebius-deepseek-v222-dev28-retry` plus wind run `nebius-deepseek-v2.19-wind-validation-d59041e` |
+| Exact official run command | `TBD — not recovered from the runner; do not fabricate it. Reconstruct future rerun commands explicitly before execution.` |
+| Start/end UTC | Retry relaunched 2026-12-13 23:38 UTC; completed 2026-12-15 00:23:56 UTC |
+| Parallelism / `--trials` | serial, `--attempts 1 --trials 1` |
+| Raw 29-task mean | `0.344445` combined artifact evidence |
+| Hidden-weighted proxy mean | `0.331659` |
+| Tasks unmeasured or scoring zero | unmeasured: none; zero: `data-hall-mep-routing`, `data-hall-mep-routing-offset`, `data-center-site-model` |
+| Total input/output/cache-read tokens | broad run: 533,338,701 input / 496,373,504 cached / 6,936,256 output |
+| Conservative and cache-adjusted cost | broad run exact cache-rate `$22.391307`; broad uncached conservative `$168.325119`; cache-rate incl. wind approximately `$23.151`; judge cost unmeasured |
+| `kit artifacts` result | accepted; 28 ok / 1 empty / 0 refused / 0 missing; wind earlier-version warning |
+| Offline `--artifacts` regrade result | `TBD — requires explicit approval because judge calls may cost money` |
+| Final `kit check` result | `TBD — requires explicit approval because smoke/model calls may cost money` |
 
 ## 8. Current blocker state
 
-As of **2026-12-14 00:25 UTC**, no complete official 29-task artifact set exists yet, but the first valid building block exists and the broad complement retry is actively running:
+As of **2026-12-16 00:57 UTC**, a broad artifact baseline exists but the entry is **amber, not submittable-final**:
 
-- `wind-diaphragm-shear` completed officially through `eval/run.py` at **score 0.161905** in run `research/ple-runs/nebius-deepseek-v2.19-wind-validation`. Artifact provenance is clean harness commit `d59041e50f8168c026a46588a196620fd0101fc3` (a v2.19 child that only selects direct-Nebius DeepSeek and sets `PLE_HARNESS_BUDGET_SEC=3600`), actual model `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017`, exact cache-rate cost `$0.759968`, and deterministic scoring with no judge involvement. This artifact is a candidate input to the official kit merge path, not a hand-editable final artifact.
-- The remaining **28 catalog tasks** are running on `ple-runner` as retry `/root/ple/runs/nebius-deepseek-v222-dev28-retry` under a **$35.00** cache-aware cap. The first attempt (`/root/ple/runs/nebius-deepseek-v222-dev28-60346b9`) died during Hugging Face download rate limiting at 23:22 UTC with zero model spend; the retry relaunched at 23:38 UTC using the partial task cache. It uses artifact commit `60346b9` (a v2.22 child with the direct DeepSeek model/base URL and one-hour harness budget), serial `--attempts 1 --trials 1`, an independent direct Nebius `openai/gpt-oss-120b` judge, and a disk watcher. At 00:25 UTC the first task (`data-hall-mep-routing`) was running, 27 were pending, exact harness usage was about `$0.0701` inflight, and no task artifact/score completion existed yet.
-- The successive-version artifact path is explicitly allowed when documented, but final artifacts must still be merged only through `uv run python -m kit artifacts <submission-dir> --from <run-dir>`. Do not hand-edit payloads or mix in diagnostic/manual-replay artifacts.
-- Direct judge calls in the active 28-task run are not yet captured by exact per-call watcher accounting; reserve/document judge budget separately. The port-4001 Nebius proxy has been upgraded with the sanitized `usage_jsonl` callback for future judge accounting, but the already-launched export does not use it.
-- Frontier access is still needed only for final Stage-2 target validation/evidence. It is not a blocker for local dev artifact generation under the documented open-model allowance.
-- Remaining decisions after the export finishes: inspect every measured/unmeasured task, ingest ledger/corpus evidence, validate artifact manifest and size limits, run `kit artifacts` and offline `--artifacts` regrade, select the final sponsored `google-cloud/<id>` target, record both artifact-generation and final target models in the writeup, then commit/push only with explicit owner approval.
+- The 28-task complement completed successfully through `eval/run.py` at mean **0.350964**, exact harness-side cache-rate cost **$22.391307**, with all 28 trials status `ok`. Adding the separately completed wind artifact gives raw 29-task mean **0.344445** and hidden-weighted proxy **0.331659**. Compact evidence is preserved in `research/out/ple-v222-dev28-artifact-export/`.
+- The artifact tree is still **uncommitted** in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`). Do not commit it until the data-center decision and remaining validation are complete.
+- `kit artifacts --json` accepts the tree with **28 ok / 1 empty / 0 refused / 0 missing**. `data-center-site-model` is empty because it has no grader-readable `files/` payload; `wind-diaphragm-shear` is valid but warns that it came from an earlier harness version.
+- The data-center zero is a decode/control failure: max-reasoning DeepSeek repeatedly consumed the 32k completion budget, emitted 311,055 output tokens against only 239,542 input tokens, never wrote the evidence/calculation ledgers or `model.ifc`, and exhausted one hour. Do not rerun unchanged. A bounded single-task rerun with an explicit decode control such as `REASONING_EFFORT=high` is the next paid candidate and requires separate owner approval; proposed hard cap: **$1.00**.
+- Do not pay to rerun wind merely to remove the mixed-version warning unless new evidence appears. Staff has explicitly allowed documented successive-version artifacts.
+- Frontier target validation remains blocked: a read-only 2026-12-16 recheck showed both visible GCP billing accounts closed. The final Stage-2 target is therefore still undecided. Provisional Pareto target: `google-cloud/gemini-4-hydrogen`; Neon only if access is restored and validation shows a large quality lift.
+- Secret scan found no provider/API token patterns in 622 artifact files. Four encrypted RSA private-key blocks occur inside task-fixture `wiki_dump.sql` captures and are currently interpreted as scenario data, not credentials; document this false-positive class before submission and never hand-edit artifact payloads.
+- Remaining validation that may cost money is **not approved**: offline `--artifacts` regrade with judge calls, final `kit check` smoke/model calls, and any data-center/wind rerun. Zero-spend validation already completed: ledger ingestion, figure refresh, artifact size/count/provenance review, and high-confidence token-pattern scan.

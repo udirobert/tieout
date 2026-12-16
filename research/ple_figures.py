@@ -466,10 +466,11 @@ def fig3(catalog, ledger, canary_ids=None):
       y += row_h
     y += 8
   canary_total = len(canary_ids) or 8
+  holdout_measured = holdout_total - holdout_unmeasured
   b.append(text(550, H - 20,
                 f"Measured: {measured}/29 | Hiddenmix8 measured:"
-                f" {canary_measured}/{canary_total} | Holdout-5 untouched:"
-                f" {holdout_unmeasured}/5",
+                f" {canary_measured}/{canary_total} | Holdout-5 measured:"
+                f" {holdout_measured}/5",
                 size=12, anchor="middle", weight="bold", fill=C_TEXT))
   return svg(W, H, b)
 

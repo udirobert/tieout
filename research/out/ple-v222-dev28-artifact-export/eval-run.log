@@ -1,0 +1,82 @@
+note: model_api openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md)
+rubric and checks-judge tasks are judged by openai/gpt-oss-120b at https://api.tokenfactory.nebius.com/v1 (JUDGE_* to change)
+building plan-verify ...
+  reusing the last build: files, install and builder unchanged (--rebuild to build anyway)
+building solar-witness-test-package's image, which its verifier starts from (up to 60 min) ...
+building fire-solve-convergence's image, which its verifier starts from (up to 60 min) ...
+building les-mesh-resolution's image, which its verifier starts from (up to 60 min) ...
+building fill-compaction-acceptance's image, which its verifier starts from (up to 60 min) ...
+building shoring-design-verification's image, which its verifier starts from (up to 60 min) ...
+building emergency-spillway-check's image, which its verifier starts from (up to 60 min) ...
+building pre-application-capacity-response's image, which its verifier starts from (up to 60 min) ...
+building permission-to-operate-memo's image, which its verifier starts from (up to 60 min) ...
+attempt 1: 28 task(s), 1 at a time; Harbor writes /root/ple/runs/nebius-deepseek-v222-dev28-retry/attempt1/harbor.log (tail -f it to follow)
+
+task                               score  status
+data-hall-mep-routing              0.000  ok (3214 s)
+fire-test-validation-memo          0.745  ok (3012 s)
+data-hall-mep-routing-offset       0.000  ok (3054 s)
+eor-review-corrections             0.226  ok (2899 s)
+foundation-strategy                0.322  ok (2991 s)
+landscape-sheet-revision           0.883  ok (2305 s)
+data-center-site-model             0.000  ok (3603 s)
+engineers-estimate-check           0.087  ok (3038 s)
+footing-settlement-verification    0.306  ok (3083 s)
+solar-supplemental-review          0.338  ok (2234 s)
+solar-witness-test-package         0.537  ok (2734 s)
+frame-extension-method             0.359  ok (2912 s)
+fire-solve-convergence             0.729  ok (2456 s)
+les-mesh-resolution                0.195  ok (2185 s)
+mv-conveyance-study                0.137  ok (3213 s)
+data-hall-device-takeoff           0.157  ok (3604 s)
+division-26-specifications         0.166  ok (3000 s)
+heat-rejection-life-cycle-cost     0.279  ok (3033 s)
+cooling-water-flush-plan           0.300  ok (2946 s)
+seismic-diaphragm-shear            0.297  ok (2942 s)
+roof-deck-design                   0.233  ok (3101 s)
+fill-compaction-acceptance         0.435  ok (1830 s)
+shoring-design-verification        0.443  ok (3052 s)
+emergency-spillway-check           1.000  ok (2900 s)
+pre-application-capacity-response  0.590  ok (2816 s)
+permission-to-operate-memo         0.523  ok (3238 s)
+backfeed-energization-reply        0.164  ok (2723 s)
+lv-cable-sizing                    0.376  ok (3214 s)
+
+plan-verify (openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017): 0.351 over 28 task(s)
+results: /root/ple/runs/nebius-deepseek-v222-dev28-retry/results.json
+
+artifacts: 28 task(s) in /root/ple/runs/nebius-deepseek-v222-dev28-retry/artifacts
+  /root/ple-harness-artifact-60346b9/artifacts: replaced backfeed-energization-reply, cooling-water-flush-plan, data-center-site-model, data-hall-device-takeoff, data-hall-mep-routing, data-hall-mep-routing-offset, division-26-specifications, emergency-spillway-check, engineers-estimate-check, eor-review-corrections, fill-compaction-acceptance, fire-solve-convergence, fire-test-validation-memo, footing-settlement-verification, foundation-strategy, frame-extension-method, heat-rejection-life-cycle-cost, landscape-sheet-revision, les-mesh-resolution, lv-cable-sizing, mv-conveyance-study, permission-to-operate-memo, pre-application-capacity-response, roof-deck-design, seismic-diaphragm-shear, shoring-design-verification, solar-supplemental-review, solar-witness-test-package
+artifacts/: 28 of 29 dev tasks usable, 1 empty
+  ok       data-hall-mep-routing  (1 file(s), 2.8 MiB)
+  ok       fire-test-validation-memo  (2 file(s), 3.9 MiB)
+  ok       data-hall-mep-routing-offset  (1 file(s), 4.5 MiB)
+  ok       eor-review-corrections  (1 file(s), 2.4 MiB)
+  ok       foundation-strategy  (1 file(s), 1.2 MiB)
+  ok       landscape-sheet-revision  (2 file(s), 3.0 MiB)
+  empty    data-center-site-model  (0 file(s), 0.1 MiB)
+           refused: nothing this task's grader reads: no file under files/ (its grader does not read final_message.md)
+  ok       engineers-estimate-check  (1 file(s), 3.1 MiB)
+  ok       footing-settlement-verification  (1 file(s), 3.7 MiB)
+  ok       solar-supplemental-review  (1 file(s), 2.8 MiB)
+  ok       solar-witness-test-package  (220 file(s), 82.9 MiB)
+  ok       frame-extension-method  (1 file(s), 0.8 MiB)
+  ok       fire-solve-convergence  (1 file(s), 2.5 MiB)
+  ok       les-mesh-resolution  (1 file(s), 2.6 MiB)
+  ok       mv-conveyance-study  (1 file(s), 1.3 MiB)
+  ok       data-hall-device-takeoff  (1 file(s), 2.8 MiB)
+  ok       division-26-specifications  (1 file(s), 1.0 MiB)
+  ok       heat-rejection-life-cycle-cost  (1 file(s), 1.2 MiB)
+  ok       cooling-water-flush-plan  (1 file(s), 1.4 MiB)
+  ok       wind-diaphragm-shear  (1 file(s), 0.9 MiB)
+           warning: made by an earlier version of the harness than the one submitted: run this task again (`eval/run.py --tasks <id>`)
+  ok       seismic-diaphragm-shear  (1 file(s), 0.7 MiB)
+  ok       roof-deck-design  (1 file(s), 0.6 MiB)
+  ok       fill-compaction-acceptance  (1 file(s), 2.1 MiB)
+  ok       shoring-design-verification  (1 file(s), 2.2 MiB)
+  ok       emergency-spillway-check  (1 file(s), 2.6 MiB)
+  ok       pre-application-capacity-response  (107 file(s), 10.8 MiB)
+  ok       permission-to-operate-memo  (104 file(s), 11.8 MiB)
+  ok       backfeed-energization-reply  (104 file(s), 12.2 MiB)
+  ok       lv-cable-sizing  (1 file(s), 0.8 MiB)
+commit them with the harness, though data-center-site-model would count 0 on the server (see above): git -C /root/ple-harness-artifact-60346b9 add -A && git -C /root/ple-harness-artifact-60346b9 commit -m 'dev artifacts'

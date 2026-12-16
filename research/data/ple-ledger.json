@@ -1876,5 +1876,1821 @@
       }
     ],
     "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
+  },
+  {
+    "complete": true,
+    "date": "2026-12-15T00:23:56Z",
+    "judge_model": "openai/gpt-oss-120b",
+    "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "run_dir": "/root/ple/runs/nebius-deepseek-v222-dev28-retry",
+    "score": 0.350964,
+    "stage2_cost_projection_meta": {
+      "gemini_pro_tier_note": "gemini-3.1-pro-preview uses the <=200k base tier because the ledger aggregates tokens across calls and cannot reconstruct per-call tier crossing; Harness v2 proactive compaction makes >200k calls unlikely.",
+      "method": "total input tokens include cached input; cost is uncached input at the input rate plus cached input at the cached-input rate plus output at the output rate. Models marked N/A for cached input are billed conservatively at the full input rate for every input token.",
+      "source": "organizer-fixed pricing table in Kaggle discussion #761530"
+    },
+    "submission": "plan-verify",
+    "tasks": [
+      {
+        "artifacts": {
+          "bytes": 22143,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": null,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 2.808481,
+          "output_list_price": 0.333658,
+          "total_if_cached_input_at_cache_rate": 0.613118,
+          "total_if_cached_input_free": 0.561505,
+          "total_if_no_cache_discount": 3.142139
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 11,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 1,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 3214,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 10.319346,
+          "google-cloud/gemini-3.1-pro-preview": 6.57598,
+          "google-cloud/gemini-3.8-flash": 4.514913,
+          "google-cloud/gemini-4-argon": 10.319346,
+          "google-cloud/gemini-4-carbon": 10.319346,
+          "google-cloud/gemini-4-hydrogen": 3.869755,
+          "google-cloud/gemini-4-neon": 7.73951,
+          "google-cloud/gemma-4-26b": 0.409784,
+          "google-cloud/glm-5.2": 3.490994,
+          "google-cloud/gpt-oss-120b": 0.942642,
+          "google-cloud/llama-4-maverick": 3.596316
+        },
+        "status": "ok",
+        "task_id": "data-hall-mep-routing",
+        "tokens": {
+          "cache_share": 0.918872,
+          "cached_input": 8602112,
+          "input": 9361603,
+          "output": 278048
+        },
+        "trajectory_steps": 156,
+        "trial": "attempt1/jobs/dev/data-hall-mep-routing__4euCTY2"
+      },
+      {
+        "artifacts": {
+          "bytes": 368243,
+          "file_count": 2
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.798679,
+          "output_list_price": 0.293825,
+          "total_if_cached_input_at_cache_rate": 0.935377,
+          "total_if_cached_input_free": 0.830129,
+          "total_if_no_cache_discount": 6.092504
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 20,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 42,
+          "criteria_total": 48,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 208.0,
+          "weighted_points": 155.0
+        },
+        "kind": "ok",
+        "reward": 0.745192,
+        "score": 0.745192,
+        "seconds": 3012,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 15.556058,
+          "google-cloud/gemini-3.1-pro-preview": 10.021862,
+          "google-cloud/gemini-3.8-flash": 7.149115,
+          "google-cloud/gemini-4-argon": 15.556058,
+          "google-cloud/gemini-4-carbon": 15.556058,
+          "google-cloud/gemini-4-hydrogen": 5.833522,
+          "google-cloud/gemini-4-neon": 11.667043,
+          "google-cloud/gemma-4-26b": 0.678183,
+          "google-cloud/glm-5.2": 6.035887,
+          "google-cloud/gpt-oss-120b": 1.827751,
+          "google-cloud/llama-4-maverick": 7.046708
+        },
+        "status": "ok",
+        "task_id": "fire-test-validation-memo",
+        "tokens": {
+          "cache_share": 0.907513,
+          "cached_input": 17541248,
+          "input": 19328930,
+          "output": 244854
+        },
+        "trajectory_steps": 342,
+        "trial": "attempt1/jobs/dev/fire-test-validation-memo__NTDLR36"
+      },
+      {
+        "artifacts": {
+          "bytes": 49446,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": null,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.167359,
+          "output_list_price": 0.424468,
+          "total_if_cached_input_at_cache_rate": 0.904159,
+          "total_if_cached_input_free": 0.808492,
+          "total_if_no_cache_discount": 5.591827
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 16,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 3
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 3054,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 15.383678,
+          "google-cloud/gemini-3.1-pro-preview": 9.99373,
+          "google-cloud/gemini-3.8-flash": 6.964713,
+          "google-cloud/gemini-4-argon": 15.383678,
+          "google-cloud/gemini-4-carbon": 15.383678,
+          "google-cloud/gemini-4-hydrogen": 5.768879,
+          "google-cloud/gemini-4-neon": 11.537758,
+          "google-cloud/gemma-4-26b": 0.643413,
+          "google-cloud/glm-5.2": 5.580719,
+          "google-cloud/gpt-oss-120b": 1.677548,
+          "google-cloud/llama-4-maverick": 6.435367
+        },
+        "status": "ok",
+        "task_id": "data-hall-mep-routing-offset",
+        "tokens": {
+          "cache_share": 0.925683,
+          "cached_input": 15944448,
+          "input": 17224530,
+          "output": 353723
+        },
+        "trajectory_steps": 268,
+        "trial": "attempt1/jobs/dev/data-hall-mep-routing-offset__yXh4vnn"
+      },
+      {
+        "artifacts": {
+          "bytes": 24034,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 10.235071,
+          "output_list_price": 0.465974,
+          "total_if_cached_input_at_cache_rate": 1.249618,
+          "total_if_cached_input_free": 1.056732,
+          "total_if_no_cache_discount": 10.701045
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 36,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 5
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.225882,
+        "score": 0.225882,
+        "seconds": 2899,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 22.07255,
+          "google-cloud/gemini-3.1-pro-preview": 15.02767,
+          "google-cloud/gemini-3.8-flash": 10.688285,
+          "google-cloud/gemini-4-argon": 22.07255,
+          "google-cloud/gemini-4-carbon": 22.07255,
+          "google-cloud/gemini-4-hydrogen": 8.277206,
+          "google-cloud/gemini-4-neon": 16.554413,
+          "google-cloud/gemma-4-26b": 1.010582,
+          "google-cloud/glm-5.2": 8.966121,
+          "google-cloud/gpt-oss-120b": 3.210314,
+          "google-cloud/llama-4-maverick": 12.387475
+        },
+        "status": "ok",
+        "task_id": "eor-review-corrections",
+        "tokens": {
+          "cache_share": 0.942281,
+          "cached_input": 32147712,
+          "input": 34116904,
+          "output": 388312
+        },
+        "trajectory_steps": 446,
+        "trial": "attempt1/jobs/dev/eor-review-corrections__mo2muyv"
+      },
+      {
+        "artifacts": {
+          "bytes": 37849,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 10.223443,
+          "output_list_price": 0.400894,
+          "total_if_cached_input_at_cache_rate": 0.924877,
+          "total_if_cached_input_free": 0.726929,
+          "total_if_no_cache_discount": 10.624337
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 29,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.321875,
+        "score": 0.321875,
+        "seconds": 2991,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 17.626968,
+          "google-cloud/gemini-3.1-pro-preview": 12.780776,
+          "google-cloud/gemini-3.8-flash": 9.084465,
+          "google-cloud/gemini-4-argon": 17.626968,
+          "google-cloud/gemini-4-carbon": 17.626968,
+          "google-cloud/gemini-4-hydrogen": 6.610113,
+          "google-cloud/gemini-4-neon": 13.220226,
+          "google-cloud/gemma-4-26b": 0.858335,
+          "google-cloud/glm-5.2": 7.610231,
+          "google-cloud/gpt-oss-120b": 3.187301,
+          "google-cloud/llama-4-maverick": 12.31154
+        },
+        "status": "ok",
+        "task_id": "foundation-strategy",
+        "tokens": {
+          "cache_share": 0.968109,
+          "cached_input": 32991360,
+          "input": 34078144,
+          "output": 334078
+        },
+        "trajectory_steps": 290,
+        "trial": "attempt1/jobs/dev/foundation-strategy__o7hJ73v"
+      },
+      {
+        "artifacts": {
+          "bytes": 389074,
+          "file_count": 2
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.452021,
+          "output_list_price": 0.261476,
+          "total_if_cached_input_at_cache_rate": 0.820999,
+          "total_if_cached_input_free": 0.721152,
+          "total_if_no_cache_discount": 5.713497
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 16,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 15,
+          "criteria_total": 18,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 77.0,
+          "weighted_points": 68.0
+        },
+        "kind": "ok",
+        "reward": 0.883117,
+        "score": 0.883117,
+        "seconds": 2305,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 13.815178,
+          "google-cloud/gemini-3.1-pro-preview": 9.007498,
+          "google-cloud/gemini-3.8-flash": 6.428778,
+          "google-cloud/gemini-4-argon": 13.815178,
+          "google-cloud/gemini-4-carbon": 13.815178,
+          "google-cloud/gemini-4-hydrogen": 5.180692,
+          "google-cloud/gemini-4-neon": 10.361384,
+          "google-cloud/gemma-4-26b": 0.610193,
+          "google-cloud/glm-5.2": 5.433661,
+          "google-cloud/gpt-oss-120b": 1.714049,
+          "google-cloud/llama-4-maverick": 6.611273
+        },
+        "status": "ok",
+        "task_id": "landscape-sheet-revision",
+        "tokens": {
+          "cache_share": 0.915687,
+          "cached_input": 16641152,
+          "input": 18173404,
+          "output": 217897
+        },
+        "trajectory_steps": 263,
+        "trial": "attempt1/jobs/dev/landscape-sheet-revision__uYHGEyp"
+      },
+      {
+        "artifacts": {
+          "bytes": 0,
+          "file_count": 0
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": null,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 0.071863,
+          "output_list_price": 0.373266,
+          "total_if_cached_input_at_cache_rate": 0.387777,
+          "total_if_cached_input_free": 0.386607,
+          "total_if_no_cache_discount": 0.445129
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 0,
+          "deliverable_missing_events": 1,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.0,
+        "score": 0.0,
+        "seconds": 3603,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 6.437994,
+          "google-cloud/gemini-3.1-pro-preview": 3.860614,
+          "google-cloud/gemini-3.8-flash": 2.428878,
+          "google-cloud/gemini-4-argon": 6.437994,
+          "google-cloud/gemini-4-carbon": 6.437994,
+          "google-cloud/gemini-4-hydrogen": 2.414248,
+          "google-cloud/gemini-4-neon": 4.828496,
+          "google-cloud/gemma-4-26b": 0.19623,
+          "google-cloud/glm-5.2": 1.45821,
+          "google-cloud/gpt-oss-120b": 0.133539,
+          "google-cloud/llama-4-maverick": 0.441553
+        },
+        "status": "ok",
+        "task_id": "data-center-site-model",
+        "tokens": {
+          "cache_share": 0.814354,
+          "cached_input": 195072,
+          "input": 239542,
+          "output": 311055
+        },
+        "trajectory_steps": 21,
+        "trial": "attempt1/jobs/dev/data-center-site-model__sqpnBv9"
+      },
+      {
+        "artifacts": {
+          "bytes": 49386,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 7.546654,
+          "output_list_price": 0.379781,
+          "total_if_cached_input_at_cache_rate": 1.033758,
+          "total_if_cached_input_free": 0.893091,
+          "total_if_no_cache_discount": 7.926435
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 16,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 3
+        },
+        "judge": {
+          "criteria_passed": 4,
+          "criteria_total": 10,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 46.0,
+          "weighted_points": 4.0
+        },
+        "kind": "ok",
+        "reward": 0.086957,
+        "score": 0.086957,
+        "seconds": 3038,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 17.862708,
+          "google-cloud/gemini-3.1-pro-preview": 11.90877,
+          "google-cloud/gemini-3.8-flash": 8.456851,
+          "google-cloud/gemini-4-argon": 17.862708,
+          "google-cloud/gemini-4-carbon": 17.862708,
+          "google-cloud/gemini-4-hydrogen": 6.698515,
+          "google-cloud/gemini-4-neon": 13.397031,
+          "google-cloud/gemma-4-26b": 0.798213,
+          "google-cloud/glm-5.2": 7.070203,
+          "google-cloud/gpt-oss-120b": 2.37793,
+          "google-cloud/llama-4-maverick": 9.168386
+        },
+        "status": "ok",
+        "task_id": "engineers-estimate-check",
+        "tokens": {
+          "cache_share": 0.931982,
+          "cached_input": 23444480,
+          "input": 25155513,
+          "output": 316484
+        },
+        "trajectory_steps": 266,
+        "trial": "attempt1/jobs/dev/engineers-estimate-check__PzvKJUx"
+      },
+      {
+        "artifacts": {
+          "bytes": 21391,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 10.908945,
+          "output_list_price": 0.435749,
+          "total_if_cached_input_at_cache_rate": 1.301654,
+          "total_if_cached_input_free": 1.096694,
+          "total_if_no_cache_discount": 11.344694
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 30,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 4,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 11,
+          "criteria_total": 17,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 62.0,
+          "weighted_points": 19.0
+        },
+        "kind": "ok",
+        "reward": 0.306452,
+        "score": 0.306452,
+        "seconds": 3083,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 22.90708,
+          "google-cloud/gemini-3.1-pro-preview": 15.595788,
+          "google-cloud/gemini-3.8-flash": 11.152155,
+          "google-cloud/gemini-4-argon": 22.90708,
+          "google-cloud/gemini-4-carbon": 22.90708,
+          "google-cloud/gemini-4-hydrogen": 8.590155,
+          "google-cloud/gemini-4-neon": 17.18031,
+          "google-cloud/gemma-4-26b": 1.060747,
+          "google-cloud/glm-5.2": 9.464556,
+          "google-cloud/gpt-oss-120b": 3.403408,
+          "google-cloud/llama-4-maverick": 13.144695
+        },
+        "status": "ok",
+        "task_id": "footing-settlement-verification",
+        "tokens": {
+          "cache_share": 0.939413,
+          "cached_input": 34160000,
+          "input": 36363150,
+          "output": 363124
+        },
+        "trajectory_steps": 374,
+        "trial": "attempt1/jobs/dev/footing-settlement-verification__vehokB5"
+      },
+      {
+        "artifacts": {
+          "bytes": 49538,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.220627,
+          "output_list_price": 0.228332,
+          "total_if_cached_input_at_cache_rate": 0.642069,
+          "total_if_cached_input_free": 0.564377,
+          "total_if_no_cache_discount": 4.448959
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 12,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 10,
+          "criteria_total": 22,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 77.0,
+          "weighted_points": 26.0
+        },
+        "kind": "ok",
+        "reward": 0.337662,
+        "score": 0.337662,
+        "seconds": 2234,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 10.875858,
+          "google-cloud/gemini-3.1-pro-preview": 7.113344,
+          "google-cloud/gemini-3.8-flash": 5.049592,
+          "google-cloud/gemini-4-argon": 10.875858,
+          "google-cloud/gemini-4-carbon": 10.875858,
+          "google-cloud/gemini-4-hydrogen": 4.078447,
+          "google-cloud/gemini-4-neon": 8.156893,
+          "google-cloud/gemma-4-26b": 0.476418,
+          "google-cloud/glm-5.2": 4.218233,
+          "google-cloud/gpt-oss-120b": 1.334688,
+          "google-cloud/llama-4-maverick": 5.142883
+        },
+        "status": "ok",
+        "task_id": "solar-supplemental-review",
+        "tokens": {
+          "cache_share": 0.92038,
+          "cached_input": 12948608,
+          "input": 14068757,
+          "output": 190277
+        },
+        "trajectory_steps": 232,
+        "trial": "attempt1/jobs/dev/solar-supplemental-review__R5ie7cy"
+      },
+      {
+        "artifacts": {
+          "bytes": 84376967,
+          "file_count": 220
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.978889,
+          "output_list_price": 0.211368,
+          "total_if_cached_input_at_cache_rate": 0.674755,
+          "total_if_cached_input_free": 0.582602,
+          "total_if_no_cache_discount": 5.190257
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 15,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 25,
+          "criteria_total": 34,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 67.0,
+          "weighted_points": 36.0
+        },
+        "kind": "ok",
+        "reward": 0.537313,
+        "score": 0.537313,
+        "seconds": 2734,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 11.544358,
+          "google-cloud/gemini-3.1-pro-preview": 7.660344,
+          "google-cloud/gemini-3.8-flash": 5.481048,
+          "google-cloud/gemini-4-argon": 11.544358,
+          "google-cloud/gemini-4-carbon": 11.544358,
+          "google-cloud/gemini-4-hydrogen": 4.329134,
+          "google-cloud/gemini-4-neon": 8.658268,
+          "google-cloud/gemma-4-26b": 0.521684,
+          "google-cloud/glm-5.2": 4.657681,
+          "google-cloud/gpt-oss-120b": 1.557077,
+          "google-cloud/llama-4-maverick": 6.011264
+        },
+        "status": "ok",
+        "task_id": "solar-witness-test-package",
+        "tokens": {
+          "cache_share": 0.925438,
+          "cached_input": 15358848,
+          "input": 16596295,
+          "output": 176140
+        },
+        "trajectory_steps": 277,
+        "trial": "attempt1/jobs/dev/solar-witness-test-package__UA6bamo"
+      },
+      {
+        "artifacts": {
+          "bytes": 22958,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.809608,
+          "output_list_price": 0.277403,
+          "total_if_cached_input_at_cache_rate": 0.734118,
+          "total_if_cached_input_free": 0.645283,
+          "total_if_no_cache_discount": 5.087011
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 22,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 3,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 4
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": "claude-opus-5-5",
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.3591,
+        "score": 0.3591,
+        "seconds": 2912,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 12.489604,
+          "google-cloud/gemini-3.1-pro-preview": 8.187716,
+          "google-cloud/gemini-3.8-flash": 5.794034,
+          "google-cloud/gemini-4-argon": 12.489604,
+          "google-cloud/gemini-4-carbon": 12.489604,
+          "google-cloud/gemini-4-hydrogen": 4.683601,
+          "google-cloud/gemini-4-neon": 9.367203,
+          "google-cloud/gemma-4-26b": 0.544728,
+          "google-cloud/glm-5.2": 4.806725,
+          "google-cloud/gpt-oss-120b": 1.526103,
+          "google-cloud/llama-4-maverick": 5.877054
+        },
+        "status": "ok",
+        "task_id": "frame-extension-method",
+        "tokens": {
+          "cache_share": 0.923511,
+          "cached_input": 14805760,
+          "input": 16032028,
+          "output": 231169
+        },
+        "trajectory_steps": 205,
+        "trial": "attempt1/jobs/dev/frame-extension-method__JoSizsb"
+      },
+      {
+        "artifacts": {
+          "bytes": 61851,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 6.973867,
+          "output_list_price": 0.306811,
+          "total_if_cached_input_at_cache_rate": 0.984204,
+          "total_if_cached_input_free": 0.855705,
+          "total_if_no_cache_discount": 7.280678
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 24,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 3,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 31,
+          "criteria_total": 43,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 129.0,
+          "weighted_points": 94.0
+        },
+        "kind": "ok",
+        "reward": 0.728682,
+        "score": 0.728682,
+        "seconds": 2456,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 16.715419,
+          "google-cloud/gemini-3.1-pro-preview": 11.010719,
+          "google-cloud/gemini-3.8-flash": 7.874525,
+          "google-cloud/gemini-4-argon": 16.715419,
+          "google-cloud/gemini-4-carbon": 16.715419,
+          "google-cloud/gemini-4-hydrogen": 6.268282,
+          "google-cloud/gemini-4-neon": 12.536564,
+          "google-cloud/gemma-4-26b": 0.749101,
+          "google-cloud/glm-5.2": 6.684799,
+          "google-cloud/gpt-oss-120b": 2.184203,
+          "google-cloud/llama-4-maverick": 8.430205
+        },
+        "status": "ok",
+        "task_id": "fire-solve-convergence",
+        "tokens": {
+          "cache_share": 0.921293,
+          "cached_input": 21416576,
+          "input": 23246222,
+          "output": 255676
+        },
+        "trajectory_steps": 315,
+        "trial": "attempt1/jobs/dev/fire-solve-convergence__hF7oY2J"
+      },
+      {
+        "artifacts": {
+          "bytes": 42844,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 7.410922,
+          "output_list_price": 0.38643,
+          "total_if_cached_input_at_cache_rate": 1.001427,
+          "total_if_cached_input_free": 0.862734,
+          "total_if_no_cache_discount": 7.797352
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 24,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 5,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 4,
+          "criteria_total": 14,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 82.0,
+          "weighted_points": 16.0
+        },
+        "kind": "ok",
+        "reward": 0.195122,
+        "score": 0.195122,
+        "seconds": 2185,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 17.414302,
+          "google-cloud/gemini-3.1-pro-preview": 11.66274,
+          "google-cloud/gemini-3.8-flash": 8.264018,
+          "google-cloud/gemini-4-argon": 17.414302,
+          "google-cloud/gemini-4-carbon": 17.414302,
+          "google-cloud/gemini-4-hydrogen": 6.530363,
+          "google-cloud/gemini-4-neon": 13.060727,
+          "google-cloud/gemma-4-26b": 0.778098,
+          "google-cloud/glm-5.2": 6.875818,
+          "google-cloud/gpt-oss-120b": 2.339206,
+          "google-cloud/llama-4-maverick": 9.016404
+        },
+        "status": "ok",
+        "task_id": "les-mesh-resolution",
+        "tokens": {
+          "cache_share": 0.935729,
+          "cached_input": 23115392,
+          "input": 24703073,
+          "output": 322025
+        },
+        "trajectory_steps": 298,
+        "trial": "attempt1/jobs/dev/les-mesh-resolution__SnuUrAm"
+      },
+      {
+        "artifacts": {
+          "bytes": 72132,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.3558,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": 0.0,
+          "officially_measured": true,
+          "paper_reward": 0.13721864342554,
+          "parse_ok": true,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 7.60618,
+          "output_list_price": 0.293921,
+          "total_if_cached_input_at_cache_rate": 0.889673,
+          "total_if_cached_input_free": 0.746603,
+          "total_if_no_cache_discount": 7.900101
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 25,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.137219,
+        "score": 0.137219,
+        "seconds": 3213,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 15.703446,
+          "google-cloud/gemini-3.1-pro-preview": 10.72609,
+          "google-cloud/gemini-3.8-flash": 7.677167,
+          "google-cloud/gemini-4-argon": 15.703446,
+          "google-cloud/gemini-4-carbon": 15.703446,
+          "google-cloud/gemini-4-hydrogen": 5.888792,
+          "google-cloud/gemini-4-neon": 11.777585,
+          "google-cloud/gemma-4-26b": 0.730977,
+          "google-cloud/glm-5.2": 6.528527,
+          "google-cloud/gpt-oss-120b": 2.37003,
+          "google-cloud/llama-4-maverick": 9.155551
+        },
+        "status": "ok",
+        "task_id": "mv-conveyance-study",
+        "tokens": {
+          "cache_share": 0.940485,
+          "cached_input": 23844992,
+          "input": 25353934,
+          "output": 244934
+        },
+        "trajectory_steps": 281,
+        "trial": "attempt1/jobs/dev/mv-conveyance-study__ufrAZxt"
+      },
+      {
+        "artifacts": {
+          "bytes": 7606,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": 0.156522,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.785498,
+          "output_list_price": 0.197629,
+          "total_if_cached_input_at_cache_rate": 0.598134,
+          "total_if_cached_input_free": 0.508644,
+          "total_if_no_cache_discount": 4.983127
+        },
+        "events": {
+          "artifact_format_gap_events": 4,
+          "compaction_events": 13,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.156522,
+        "score": 0.156522,
+        "seconds": 3604,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 10.423677,
+          "google-cloud/gemini-3.1-pro-preview": 7.032715,
+          "google-cloud/gemini-3.8-flash": 5.0275,
+          "google-cloud/gemini-4-argon": 10.423677,
+          "google-cloud/gemini-4-carbon": 10.423677,
+          "google-cloud/gemini-4-hydrogen": 3.908879,
+          "google-cloud/gemini-4-neon": 7.817758,
+          "google-cloud/gemma-4-26b": 0.478046,
+          "google-cloud/glm-5.2": 4.264136,
+          "google-cloud/gpt-oss-120b": 1.494938,
+          "google-cloud/llama-4-maverick": 5.772476
+        },
+        "status": "ok",
+        "task_id": "data-hall-device-takeoff",
+        "tokens": {
+          "cache_share": 0.935009,
+          "cached_input": 14914944,
+          "input": 15951661,
+          "output": 164691
+        },
+        "trajectory_steps": 209,
+        "trial": "attempt1/jobs/dev/data-hall-device-takeoff__XsuFgTq"
+      },
+      {
+        "artifacts": {
+          "bytes": 123876,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.4284,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": 0.0416,
+          "officially_measured": true,
+          "paper_reward": 0.166192,
+          "parse_ok": true,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.004026,
+          "output_list_price": 0.245314,
+          "total_if_cached_input_at_cache_rate": 0.689583,
+          "total_if_cached_input_free": 0.596527,
+          "total_if_no_cache_discount": 5.24934
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 17,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.166192,
+        "score": 0.166192,
+        "seconds": 3000,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 11.873279,
+          "google-cloud/gemini-3.1-pro-preview": 7.896433,
+          "google-cloud/gemini-3.8-flash": 5.615683,
+          "google-cloud/gemini-4-argon": 11.873279,
+          "google-cloud/gemini-4-carbon": 11.873279,
+          "google-cloud/gemini-4-hydrogen": 4.45248,
+          "google-cloud/gemini-4-neon": 8.904959,
+          "google-cloud/gemma-4-26b": 0.530904,
+          "google-cloud/glm-5.2": 4.709791,
+          "google-cloud/gpt-oss-120b": 1.574802,
+          "google-cloud/llama-4-maverick": 6.073123
+        },
+        "status": "ok",
+        "task_id": "division-26-specifications",
+        "tokens": {
+          "cache_share": 0.929814,
+          "cached_input": 15509376,
+          "input": 16680087,
+          "output": 204428
+        },
+        "trajectory_steps": 209,
+        "trial": "attempt1/jobs/dev/division-26-specifications__TRbiQg3"
+      },
+      {
+        "artifacts": {
+          "bytes": 88676,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": 0.278571,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.884579,
+          "output_list_price": 0.228191,
+          "total_if_cached_input_at_cache_rate": 0.84651,
+          "total_if_cached_input_free": 0.739035,
+          "total_if_no_cache_discount": 6.11277
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 22,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 3,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 0
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.278571,
+        "score": 0.278571,
+        "seconds": 3033,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 14.196926,
+          "google-cloud/gemini-3.1-pro-preview": 9.270026,
+          "google-cloud/gemini-3.8-flash": 6.667281,
+          "google-cloud/gemini-4-argon": 14.196926,
+          "google-cloud/gemini-4-carbon": 14.196926,
+          "google-cloud/gemini-4-hydrogen": 5.323847,
+          "google-cloud/gemini-4-neon": 10.647694,
+          "google-cloud/gemma-4-26b": 0.638204,
+          "google-cloud/glm-5.2": 5.728382,
+          "google-cloud/gpt-oss-120b": 1.833831,
+          "google-cloud/llama-4-maverick": 7.084025
+        },
+        "status": "ok",
+        "task_id": "heat-rejection-life-cycle-cost",
+        "tokens": {
+          "cache_share": 0.913189,
+          "cached_input": 17912448,
+          "input": 19615262,
+          "output": 190159
+        },
+        "trajectory_steps": 215,
+        "trial": "attempt1/jobs/dev/heat-rejection-life-cycle-cost__S4VxC5W"
+      },
+      {
+        "artifacts": {
+          "bytes": 21633,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": null,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": null,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": null,
+          "officially_measured": true,
+          "paper_reward": 0.3,
+          "parse_ok": null,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 3.748871,
+          "output_list_price": 0.266788,
+          "total_if_cached_input_at_cache_rate": 0.655573,
+          "total_if_cached_input_free": 0.587,
+          "total_if_no_cache_discount": 4.015659
+        },
+        "events": {
+          "artifact_format_gap_events": 4,
+          "compaction_events": 15,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.3,
+        "score": 0.3,
+        "seconds": 2946,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 11.001729,
+          "google-cloud/gemini-3.1-pro-preview": 7.088397,
+          "google-cloud/gemini-3.8-flash": 4.982813,
+          "google-cloud/gemini-4-argon": 11.001729,
+          "google-cloud/gemini-4-carbon": 11.001729,
+          "google-cloud/gemini-4-hydrogen": 4.125648,
+          "google-cloud/gemini-4-neon": 8.251297,
+          "google-cloud/gemma-4-26b": 0.464933,
+          "google-cloud/glm-5.2": 4.072586,
+          "google-cloud/gpt-oss-120b": 1.204698,
+          "google-cloud/llama-4-maverick": 4.629355
+        },
+        "status": "ok",
+        "task_id": "cooling-water-flush-plan",
+        "tokens": {
+          "cache_share": 0.914584,
+          "cached_input": 11428864,
+          "input": 12496238,
+          "output": 222323
+        },
+        "trajectory_steps": 173,
+        "trial": "attempt1/jobs/dev/cooling-water-flush-plan__xCB9hN6"
+      },
+      {
+        "artifacts": {
+          "bytes": 42383,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": 0.0,
+          "installed_cost": 325407.2,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.7436974789915967,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": 0.7792045779059791,
+          "officially_measured": true,
+          "paper_reward": 0.29747899159663865,
+          "parse_ok": true,
+          "register": {
+            "neutral_rows": null,
+            "precision": null,
+            "recall_all": null,
+            "recall_hard": null,
+            "rows_filed": null,
+            "wrong_rows": 0
+          },
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 2.299706,
+          "output_list_price": 0.223478,
+          "total_if_cached_input_at_cache_rate": 0.464112,
+          "total_if_cached_input_free": 0.42209,
+          "total_if_no_cache_discount": 2.523184
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 8,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 3,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.297479,
+        "score": 0.297479,
+        "seconds": 2942,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 7.773526,
+          "google-cloud/gemini-3.1-pro-preview": 4.959592,
+          "google-cloud/gemini-3.8-flash": 3.440346,
+          "google-cloud/gemini-4-argon": 7.773526,
+          "google-cloud/gemini-4-carbon": 7.773526,
+          "google-cloud/gemini-4-hydrogen": 2.915072,
+          "google-cloud/gemini-4-neon": 5.830144,
+          "google-cloud/gemma-4-26b": 0.3161,
+          "google-cloud/glm-5.2": 2.726786,
+          "google-cloud/gpt-oss-120b": 0.756955,
+          "google-cloud/llama-4-maverick": 2.897157
+        },
+        "status": "ok",
+        "task_id": "seismic-diaphragm-shear",
+        "tokens": {
+          "cache_share": 0.913636,
+          "cached_input": 7003648,
+          "input": 7665687,
+          "output": 186232
+        },
+        "trajectory_steps": 126,
+        "trial": "attempt1/jobs/dev/seismic-diaphragm-shear__tBhychi"
+      },
+      {
+        "artifacts": {
+          "bytes": 28719,
+          "file_count": 1
+        },
+        "checks": {
+          "feasible_all_scenarios": false,
+          "hard_rate": null,
+          "installed_cost": null,
+          "installed_cost_is_inf": false,
+          "mean_p": 0.5833333333333331,
+          "measurement_source": "evaluator",
+          "objective_paid": null,
+          "objective_raw": 0.7221162256610955,
+          "officially_measured": true,
+          "paper_reward": 0.233333,
+          "parse_ok": true,
+          "register": null,
+          "scenario_count": 0
+        },
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 1.866245,
+          "output_list_price": 0.218484,
+          "total_if_cached_input_at_cache_rate": 0.524506,
+          "total_if_cached_input_free": 0.492665,
+          "total_if_no_cache_discount": 2.084729
+        },
+        "events": {
+          "artifact_format_gap_events": 1,
+          "compaction_events": 8,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": null,
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.233333,
+        "score": 0.233333,
+        "seconds": 3101,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 8.358516,
+          "google-cloud/gemini-3.1-pro-preview": 5.074086,
+          "google-cloud/gemini-3.8-flash": 3.532459,
+          "google-cloud/gemini-4-argon": 8.358516,
+          "google-cloud/gemini-4-carbon": 8.358516,
+          "google-cloud/gemini-4-hydrogen": 3.134443,
+          "google-cloud/gemini-4-neon": 6.268887,
+          "google-cloud/gemma-4-26b": 0.325935,
+          "google-cloud/glm-5.2": 2.82358,
+          "google-cloud/gpt-oss-120b": 0.625419,
+          "google-cloud/llama-4-maverick": 2.386666
+        },
+        "status": "ok",
+        "task_id": "roof-deck-design",
+        "tokens": {
+          "cache_share": 0.853084,
+          "cached_input": 5306880,
+          "input": 6220815,
+          "output": 182070
+        },
+        "trajectory_steps": 116,
+        "trial": "attempt1/jobs/dev/roof-deck-design__FLJu2nB"
+      },
+      {
+        "artifacts": {
+          "bytes": 17152,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.236145,
+          "output_list_price": 0.228647,
+          "total_if_cached_input_at_cache_rate": 0.60326,
+          "total_if_cached_input_free": 0.524453,
+          "total_if_no_cache_discount": 4.464792
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 13,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 2
+        },
+        "judge": {
+          "criteria_passed": 17,
+          "criteria_total": 28,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 108.0,
+          "weighted_points": 47.0
+        },
+        "kind": "ok",
+        "reward": 0.435185,
+        "score": 0.435185,
+        "seconds": 1830,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 10.381753,
+          "google-cloud/gemini-3.1-pro-preview": 6.885401,
+          "google-cloud/gemini-3.8-flash": 4.878242,
+          "google-cloud/gemini-4-argon": 10.381753,
+          "google-cloud/gemini-4-carbon": 10.381753,
+          "google-cloud/gemini-4-hydrogen": 3.893157,
+          "google-cloud/gemini-4-neon": 7.786315,
+          "google-cloud/gemma-4-26b": 0.459243,
+          "google-cloud/glm-5.2": 4.057625,
+          "google-cloud/gpt-oss-120b": 1.339438,
+          "google-cloud/llama-4-maverick": 5.161289
+        },
+        "status": "ok",
+        "task_id": "fill-compaction-acceptance",
+        "tokens": {
+          "cache_share": 0.930171,
+          "cached_input": 13134464,
+          "input": 14120484,
+          "output": 190539
+        },
+        "trajectory_steps": 228,
+        "trial": "attempt1/jobs/dev/fill-compaction-acceptance__yaFNi7u"
+      },
+      {
+        "artifacts": {
+          "bytes": 22557,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 12.347507,
+          "output_list_price": 0.386856,
+          "total_if_cached_input_at_cache_rate": 1.073034,
+          "total_if_cached_input_free": 0.835048,
+          "total_if_no_cache_discount": 12.734363
+        },
+        "events": {
+          "artifact_format_gap_events": 4,
+          "compaction_events": 41,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 4,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 3
+        },
+        "judge": {
+          "criteria_passed": 18,
+          "criteria_total": 30,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 122.0,
+          "weighted_points": 54.0
+        },
+        "kind": "ok",
+        "reward": 0.442623,
+        "score": 0.442623,
+        "seconds": 3052,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 20.356369,
+          "google-cloud/gemini-3.1-pro-preview": 14.789383,
+          "google-cloud/gemini-3.8-flash": 10.608467,
+          "google-cloud/gemini-4-argon": 20.356369,
+          "google-cloud/gemini-4-carbon": 20.356369,
+          "google-cloud/gemini-4-hydrogen": 7.633638,
+          "google-cloud/gemini-4-neon": 15.267277,
+          "google-cloud/gemma-4-26b": 1.01249,
+          "google-cloud/glm-5.2": 9.063048,
+          "google-cloud/gpt-oss-120b": 3.820309,
+          "google-cloud/llama-4-maverick": 14.776162
+        },
+        "status": "ok",
+        "task_id": "shoring-design-verification",
+        "tokens": {
+          "cache_share": 0.963702,
+          "cached_input": 39664384,
+          "input": 41158357,
+          "output": 322380
+        },
+        "trajectory_steps": 368,
+        "trial": "attempt1/jobs/dev/shoring-design-verification__tpfYxzi"
+      },
+      {
+        "artifacts": {
+          "bytes": 48719,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.13388,
+          "output_list_price": 0.230567,
+          "total_if_cached_input_at_cache_rate": 0.630111,
+          "total_if_cached_input_free": 0.5539,
+          "total_if_no_cache_discount": 4.364447
+        },
+        "events": {
+          "artifact_format_gap_events": 3,
+          "compaction_events": 11,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 4,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 15,
+          "criteria_total": 15,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 37.0,
+          "weighted_points": 37.0
+        },
+        "kind": "ok",
+        "reward": 1.0,
+        "score": 1.0,
+        "seconds": 2900,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 10.694253,
+          "google-cloud/gemini-3.1-pro-preview": 7.001587,
+          "google-cloud/gemini-3.8-flash": 4.962982,
+          "google-cloud/gemini-4-argon": 10.694253,
+          "google-cloud/gemini-4-carbon": 10.694253,
+          "google-cloud/gemini-4-hydrogen": 4.010345,
+          "google-cloud/gemini-4-neon": 8.02069,
+          "google-cloud/gemma-4-26b": 0.467477,
+          "google-cloud/glm-5.2": 4.132555,
+          "google-cloud/gpt-oss-120b": 1.309334,
+          "google-cloud/llama-4-maverick": 5.04382
+        },
+        "status": "ok",
+        "task_id": "emergency-spillway-check",
+        "tokens": {
+          "cache_share": 0.921785,
+          "cached_input": 12701824,
+          "input": 13779601,
+          "output": 192139
+        },
+        "trajectory_steps": 224,
+        "trial": "attempt1/jobs/dev/emergency-spillway-check__kcmxiX2"
+      },
+      {
+        "artifacts": {
+          "bytes": 9652434,
+          "file_count": 107
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 5.1601,
+          "output_list_price": 0.220225,
+          "total_if_cached_input_at_cache_rate": 0.656455,
+          "total_if_cached_input_free": 0.56005,
+          "total_if_no_cache_discount": 5.380325
+        },
+        "events": {
+          "artifact_format_gap_events": 2,
+          "compaction_events": 16,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 0,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 12,
+          "criteria_total": 14,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 39.0,
+          "weighted_points": 23.0
+        },
+        "kind": "ok",
+        "reward": 0.589744,
+        "score": 0.589744,
+        "seconds": 2816,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 11.414933,
+          "google-cloud/gemini-3.1-pro-preview": 7.681267,
+          "google-cloud/gemini-3.8-flash": 5.485669,
+          "google-cloud/gemini-4-argon": 11.414933,
+          "google-cloud/gemini-4-carbon": 11.414933,
+          "google-cloud/gemini-4-hydrogen": 4.2806,
+          "google-cloud/gemini-4-neon": 8.5612,
+          "google-cloud/gemma-4-26b": 0.521039,
+          "google-cloud/glm-5.2": 4.642803,
+          "google-cloud/gpt-oss-120b": 1.614098,
+          "google-cloud/llama-4-maverick": 6.231166
+        },
+        "status": "ok",
+        "task_id": "pre-application-capacity-response",
+        "tokens": {
+          "cache_share": 0.934144,
+          "cached_input": 16067584,
+          "input": 17200333,
+          "output": 183521
+        },
+        "trajectory_steps": 280,
+        "trial": "attempt1/jobs/dev/pre-application-capacity-respons__6VQ7XEq"
+      },
+      {
+        "artifacts": {
+          "bytes": 9473794,
+          "file_count": 104
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 6.917335,
+          "output_list_price": 0.27982,
+          "total_if_cached_input_at_cache_rate": 0.978655,
+          "total_if_cached_input_free": 0.851746,
+          "total_if_no_cache_discount": 7.197155
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 24,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 2,
+          "verifier_empty": 0,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 7,
+          "criteria_total": 13,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 44.0,
+          "weighted_points": 23.0
+        },
+        "kind": "ok",
+        "reward": 0.522727,
+        "score": 0.522727,
+        "seconds": 3238,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 16.519624,
+          "google-cloud/gemini-3.1-pro-preview": 10.841314,
+          "google-cloud/gemini-3.8-flash": 7.781211,
+          "google-cloud/gemini-4-argon": 16.519624,
+          "google-cloud/gemini-4-carbon": 16.519624,
+          "google-cloud/gemini-4-hydrogen": 6.194859,
+          "google-cloud/gemini-4-neon": 12.389718,
+          "google-cloud/gemma-4-26b": 0.743144,
+          "google-cloud/glm-5.2": 6.656188,
+          "google-cloud/gpt-oss-120b": 2.159146,
+          "google-cloud/llama-4-maverick": 8.338384
+        },
+        "status": "ok",
+        "task_id": "permission-to-operate-memo",
+        "tokens": {
+          "cache_share": 0.91732,
+          "cached_input": 21151360,
+          "input": 23057783,
+          "output": 233183
+        },
+        "trajectory_steps": 287,
+        "trial": "attempt1/jobs/dev/permission-to-operate-memo__pkRuPPa"
+      },
+      {
+        "artifacts": {
+          "bytes": 9440312,
+          "file_count": 104
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.607426,
+          "output_list_price": 0.255674,
+          "total_if_cached_input_at_cache_rate": 0.71993,
+          "total_if_cached_input_free": 0.635376,
+          "total_if_no_cache_discount": 4.8631
+        },
+        "events": {
+          "artifact_format_gap_events": 0,
+          "compaction_events": 19,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 0,
+          "verifier_pass_events": 1,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 6,
+          "criteria_total": 17,
+          "method": "portable_weighted_rubric_equivalent",
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": 61.0,
+          "weighted_points": 10.0
+        },
+        "kind": "ok",
+        "reward": 0.163934,
+        "score": 0.163934,
+        "seconds": 2723,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 12.142407,
+          "google-cloud/gemini-3.1-pro-preview": 7.906569,
+          "google-cloud/gemini-3.8-flash": 5.610334,
+          "google-cloud/gemini-4-argon": 12.142407,
+          "google-cloud/gemini-4-carbon": 12.142407,
+          "google-cloud/gemini-4-hydrogen": 4.553403,
+          "google-cloud/gemini-4-neon": 9.106805,
+          "google-cloud/gemma-4-26b": 0.529074,
+          "google-cloud/glm-5.2": 4.68235,
+          "google-cloud/gpt-oss-120b": 1.45893,
+          "google-cloud/llama-4-maverick": 5.620352
+        },
+        "status": "ok",
+        "task_id": "backfeed-energization-reply",
+        "tokens": {
+          "cache_share": 0.917589,
+          "cached_input": 14092416,
+          "input": 15358087,
+          "output": 213062
+        },
+        "trajectory_steps": 271,
+        "trial": "attempt1/jobs/dev/backfeed-energization-reply__6kKN8vS"
+      },
+      {
+        "artifacts": {
+          "bytes": 48168,
+          "file_count": 1
+        },
+        "checks": null,
+        "estimated_cost_usd": {
+          "input_if_no_cache_discount": 4.797683,
+          "output_list_price": 0.26848,
+          "total_if_cached_input_at_cache_rate": 0.853862,
+          "total_if_cached_input_free": 0.767897,
+          "total_if_no_cache_discount": 5.066163
+        },
+        "events": {
+          "artifact_format_gap_events": 5,
+          "compaction_events": 18,
+          "deliverable_missing_events": 0,
+          "mcp_blocked_events": 0,
+          "rate_limit_events": 1,
+          "verifier_empty": 1,
+          "verifier_pass_events": 0,
+          "verifier_rounds": 1
+        },
+        "judge": {
+          "criteria_passed": 0,
+          "criteria_total": 0,
+          "method": null,
+          "model": "openai/gpt-oss-120b",
+          "possible_weighted_points": null,
+          "weighted_points": null
+        },
+        "kind": "ok",
+        "reward": 0.376104,
+        "score": 0.376104,
+        "seconds": 3214,
+        "stage2_cost_projection_usd": {
+          "google-cloud/claude-opus-5-5": 13.99907,
+          "google-cloud/gemini-3.1-pro-preview": 8.879756,
+          "google-cloud/gemini-3.8-flash": 6.324218,
+          "google-cloud/gemini-4-argon": 13.99907,
+          "google-cloud/gemini-4-carbon": 13.99907,
+          "google-cloud/gemini-4-hydrogen": 5.249651,
+          "google-cloud/gemini-4-neon": 10.499303,
+          "google-cloud/gemma-4-26b": 0.598862,
+          "google-cloud/glm-5.2": 5.320897,
+          "google-cloud/gpt-oss-120b": 1.519849,
+          "google-cloud/llama-4-maverick": 5.85459
+        },
+        "status": "ok",
+        "task_id": "lv-cable-sizing",
+        "tokens": {
+          "cache_share": 0.895904,
+          "cached_input": 14327552,
+          "input": 15992277,
+          "output": 223733
+        },
+        "trajectory_steps": 170,
+        "trial": "attempt1/jobs/dev/lv-cable-sizing__A3C2D6D"
+      }
+    ],
+    "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78"
   }
 ]
