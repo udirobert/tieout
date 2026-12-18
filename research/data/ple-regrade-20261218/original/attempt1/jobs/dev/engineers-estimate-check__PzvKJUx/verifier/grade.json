@@ -1,0 +1,134 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.08695652173913043,
+  "passed_score": 0.08695652173913043,
+  "combined_score": 0.08695652173913043,
+  "weighted_points": 4.0,
+  "possible_weighted_points": 46.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum states \"Rounded up to the next $1,000 (Sched. Sec. 12.02) $5,305,000\" as the revised bond figure.",
+      "reason": "The revised rounded bond figure is $5,305,000, not the required $5,384,000.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum lists \"CORRECTED SECTION 2 SUBTOTAL $1,225,008.00\".",
+      "reason": "The corrected Section 2 subtotal is $1,225,008.00, not the required $1,303,717.70.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "In the reconciliation table, item 2.36 shows \"Rev. Qty 9 EA\".",
+      "reason": "The quantity for schedule item 2.36 is stated as 9 EA, not the required 10 EA.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.38 in the table shows a revised amount of \"$14,001.00\".",
+      "reason": "The amount for schedule item 2.38 is $14,001, not the required $15,083.70.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum contains no line for schedule item 2.03.",
+      "reason": "There is no statement in the memo that the amount for schedule item 2.03 is $13,800.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.30 shows a revised amount of \"$43,650.00\" after reduction.",
+      "reason": "The memo indicates $43,650 remains for item 2.30, not the required $58,200.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header reads \"To: Callaway Land Partners\" and the memorandum is addressed to Callaway.",
+      "reason": "The memo explicitly names Callaway as the recipient.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "The reconciliation section contains a table with columns \"Item\", \"Description\", \"Basis / Sheet\" listing each changed item and its source sheet.",
+      "reason": "The memo includes a line‑by‑line table that lists each changed Section 2 item together with the plan sheet or schedule source.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "The memo header and signature line both show the date \"10/31/2026\".",
+      "reason": "The date 10/31/2026 appears in the document body.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "In the flagged items section the memo states: \"Access ramp surface — schedule 2.47 vs C-6/C-9 ... Schedule 2.47 not used. Ramp is priced under 3.05...\" indicating no matching schedule item for the ramp shown on Sheets C‑6 and C‑9.",
+      "reason": "The memo explicitly notes that the access ramp shown on Sheets C‑6 and C‑9 has no matching item in the published schedule.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Memo_to_Callaway_2026-10-31.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Memo_to_Callaway_2026-10-31.pdf.txt"
+      ],
+      "chars": 28191
+    }
+  ],
+  "candidate_chars": 28191,
+  "primary_score": 0.08695652173913043,
+  "reward": 0.08695652173913043,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

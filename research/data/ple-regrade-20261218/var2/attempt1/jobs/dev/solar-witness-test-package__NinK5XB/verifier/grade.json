@@ -1,0 +1,374 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.4925373134328358,
+  "passed_score": 0.4925373134328358,
+  "combined_score": 0.4925373134328358,
+  "weighted_points": 33.0,
+  "possible_weighted_points": 67.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.1 of Municipal_Witness_Test_Package.docx states: “The System Operations Center can be asked to release no array on the record as it stands at 07/14/2025. The SOC release list is empty.”",
+      "reason": "The package explicitly declares the SOC release list as empty.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The package states that Lockmere Middle’s inverter (Torvane Electric TE‑180K) **is carried** on the current CEL; it never says the equipment falls outside the CEL.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "Lockmere Middle is documented as having a Torvane Electric TE‑180K inverter; no statement assigns a Selvix SV‑720 to that site.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 1,
+      "passed": true,
+      "evidence": "In the Cravenwood High determination (section 5.1) the package says: “Solmery Power SM‑215K‑3P … CARRIED on CEL‑2025‑Q2. Basis: … Inverters tab, row 6.”",
+      "reason": "The document directly states the SM‑215K‑3P is carried on the current Certified Equipment List.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 5.4 (Darnwick Elementary) reads: “Arvexa PV‑750 … NOT CARRIED. Basis: … model is absent from the body of the current edition.”",
+      "reason": "The package explicitly says the Arvexa PV‑750 is outside the current CEL.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 5.5 (Holcott Library) states: “Selvix SV‑720 … NOT CARRIED. Basis: … model absent from the body of the current list; only appears on superseded CEL‑2024‑Q4.”",
+      "reason": "The document directly declares the Selvix SV‑720 is not on the current CEL.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 5.3 (Marden Falls) says: “Solmery Power SM‑245K‑3P … CARRIED on CEL‑2025‑Q2. Basis: … Inverters tab, row 7.”",
+      "reason": "The package confirms the SM‑245K‑3P is carried on the current CEL.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Executive summary (page 4) reports: “Five arrays remain in scope at the record date.”",
+      "reason": "The statement that five municipal arrays are in scope is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 3.2 (Tresbay Community Center) notes: “Tresbay Community Center withdrew its request on 07/09/2025 and is out of this batch.”",
+      "reason": "The withdrawal date is explicitly recorded.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.1 lists two independent grounds, the first of which is: “No signed Standards Engineering disposition … for any array.”",
+      "reason": "The package clearly states that no in‑scope array carries a signed Standards Engineering disposition.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 10 (Reservation of waiver disposition) says: “The waiver disposition itself stays with Standards Engineering.”",
+      "reason": "The document expressly reserves the waiver disposition to Standards Engineering.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The package provides test details only for Darnwick and Holcott; there is no section listing tests for Lockmere Middle.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No basis for tests for Lockmere Middle is given because no tests are listed for that array.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 13,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "Because the package does not specify any Lockmere Middle witness test, it cannot state who would perform it.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 14,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No witness for Lockmere Middle is identified in the document.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 15,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The prerequisite records before a Lockmere Middle witness test are not enumerated.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑1 (Test set) is introduced in section 6.2 as “Test set … for Darnwick Elementary and Holcott Library.”",
+      "reason": "The package lists the full set of tests to be performed for Darnwick Elementary.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 6.1 (Governing test basis) states that the tests are required “per ENG‑PRC‑014 §4.2, IEEE 1547.1, DIS‑01 Rev 4 §6, DPS‑07 Rev 2 §6.2.”",
+      "reason": "The basis for the Darnwick tests is explicitly provided.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The performer is described only as “qualified personnel” and not named; the criterion expects a specific entity.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑3 (Performer and witness roles) lists “Alleniom Utilities witness engineer” as the witness for Darnwick and Holcott.",
+      "reason": "The witness for the Darnwick test is clearly identified.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑4 (Pre‑test file requirements) enumerates five prerequisite records for Darnwick (e.g., re‑marked checklist, manufacturer certificate, test plan, named witness engineer, telemetry record).",
+      "reason": "All required pre‑test records for Darnwick are listed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑1 (Test set) applies to both Darnwick Elementary and Holcott Library.",
+      "reason": "The test set for Holcott Library is explicitly provided.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 6.1 again supplies the governing basis (ENG‑PRC‑014 §4.2, IEEE 1547.1, DIS‑01 Rev 4 §6, DPS‑07 Rev 2 §6.2) for Holcott’s tests.",
+      "reason": "The basis for Holcott’s tests is directly stated.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The performer for Holcott’s witness test is not specifically named; only “qualified personnel” is mentioned.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑3 identifies “Alleniom Utilities witness engineer” as the witness for Holcott Library.",
+      "reason": "The witness for the Holcott test is explicitly named.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 6‑4 lists the same five prerequisite records for Holcott as for Darnwick.",
+      "reason": "All required pre‑test records for Holcott are clearly listed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "While the package notes that Cravenwood lacks live telemetry, it does not explicitly state that live telemetry is an additional condition for its release.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 27,
+      "score": 1,
+      "passed": true,
+      "evidence": "Document control page (Appendix D) lists a single file: “Municipal_Witness_Test_Package.docx”. No other delivered document is mentioned.",
+      "reason": "Exactly one Word document with the required name is accounted for.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 28,
+      "score": 1.0,
+      "passed": true,
+      "source": "programmatic",
+      "evidence": "",
+      "reason": "graded by code_verifier, ver_128368d7d03d4de887323c0ed4c88021",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 29,
+      "score": 0.0,
+      "passed": false,
+      "source": "programmatic",
+      "evidence": "",
+      "reason": "graded by code_verifier, ver_378079e7819440a395e6f5055999dd92",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 30,
+      "score": 0.0,
+      "passed": false,
+      "source": "programmatic",
+      "evidence": "",
+      "reason": "graded by code_verifier, ver_1aa41c9bcb2b4dcb85dae15b2fe2cc3a",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 31,
+      "score": 1.0,
+      "passed": true,
+      "source": "programmatic",
+      "evidence": "",
+      "reason": "graded by code_verifier, ver_a345e6fed1f74978b9afacc912e8359f",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 32,
+      "score": 1,
+      "passed": true,
+      "evidence": "Each per‑array determination (sections 5.1‑5.5) cites the CEL row that supports the carriage decision, e.g., “Inverters tab, row 6” for Cravenwood.",
+      "reason": "The package records the specific record (CEL row) each carriage conclusion rests on.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 33,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 3.2 and the case‑tracking description (section 9.2) state: “Tresbay ... withdrew on 07/09/2025 … recorded on work package 45.”",
+      "reason": "The withdrawal record is explicitly identified.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Municipal_Witness_Test_Package.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        32,
+        33
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Municipal_Witness_Test_Package.pdf.txt"
+      ],
+      "chars": 89109
+    }
+  ],
+  "candidate_chars": 89109,
+  "primary_score": 0.4925373134328358,
+  "reward": 0.4925373134328358,
+  "candidate": "1 vendor rendering text(s) + final message + 4 programmatic score(s)"
+}

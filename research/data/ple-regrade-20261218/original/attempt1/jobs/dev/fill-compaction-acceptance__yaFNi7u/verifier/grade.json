@@ -1,0 +1,316 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.4351851851851852,
+  "passed_score": 0.4351851851851852,
+  "combined_score": 0.4351851851851852,
+  "weighted_points": 47.0,
+  "possible_weighted_points": 108.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5 states \"No ... ASTM D1557 Method C determination for the stockpile north of Block C is present\", indicating the required determination for FD‑14 through FD‑17 has not been performed.",
+      "reason": "Direct statement that the required D1557 determination is missing for the material tested at FD‑14‑FD‑17.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "No explicit statement that the density floor and moisture window for FD‑14‑FD‑17 are undetermined; limits are derived in the Basis of Review but the record does not say they remain undefined.",
+      "reason": "Criterion requires a clear declaration that the limits are undetermined; the document only derives limits without saying they are missing.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record concludes the lift is REJECTED but does not explicitly label each test location FD‑14‑FD‑17 as REJECTED.",
+      "reason": "Missing explicit rejection statement for the individual test locations.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document notes the lack of a D1557 determination (F5) but does not explicitly state that such a determination is required before the FD‑14‑FD‑17 locations can be evaluated.",
+      "reason": "No direct wording that the determination is a prerequisite for evaluation.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 012 is not mentioned anywhere in the acceptance record.",
+      "reason": "No evidence of the closing date for Verification Register Item 012.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "The scope of Item 012 is not discussed in the provided material.",
+      "reason": "No statement limiting Item 012 to the Larchwood Pit borrow.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5 says \"RFI 079 approved that reuse subject to a gradation retest referenced as letter TPM‑25‑079\".",
+      "reason": "Direct citation that RFI 079 approved the stockpile reuse subject to a gradation retest.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5 notes \"letter TPM‑25‑079 is not in the record\", indicating the required gradation retest remains outstanding.",
+      "reason": "Clear statement that the retest required by RFI 079 is still missing.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review quotes Specification 31 20 00 Art. 2.1.D: \"requires an ASTM D1557 Method C determination for the material actually placed, repeated on a change of source\".",
+      "reason": "Explicit citation of the clause requiring a D1557 determination for each borrow source.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review cites Articles 1.4.C and 3.4.D: \"require the acceptance denominator to be the D1557 Method C curve for the material actually placed\".",
+      "reason": "Direct statement of the specification requirement linking denominators to the placed material.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review identifies Vantree Report VMT‑25‑0918‑P04 as \"from Larchwood Pit\" and notes that the fill was taken from the stockpile north of Block C, a different source.",
+      "reason": "Both sources are named and distinguished.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record recommends issuing a corrected report evaluated against VMT‑25‑0918‑P04 (A2), not against a new D1557 determination on the placed material.",
+      "reason": "No statement that the existing report must be reissued against a new determination on the actual fill material.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document declares the lift non‑conforming but does not reference Article 3.7.C as the basis for non‑conformance.",
+      "reason": "Missing explicit citation of Article 3.7.C.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review: \"Art. 1.2.A.1 states that ASTM D698 is cited for historical borrow characterization only\".",
+      "reason": "Direct quotation of the specification clause.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review: \"Art. 1.2.A.2 makes ASTM D1557 the governing laboratory reference for Package A structural fill\".",
+      "reason": "Direct quotation of the specification clause.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F1: \"Reference Method ASTM D698 Method A, gamma‑d,max 118.6 pcf\" – the report’s denominator is identified as the D698 result for the Phase 1 Wexford Ridge borrow.",
+      "reason": "Explicit statement of the denominator used in SF‑26‑0708.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 0,
+      "passed": false,
+      "evidence": "The report’s Section 4 lists only a density requirement (F4), but the acceptance record does not quote the specification’s 95 % density criterion as the requirement.",
+      "reason": "No direct citation that the specification requirement is a density criterion of 95 %.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F2 states \"marks each test PASS\" for FD‑14 through FD‑17.",
+      "reason": "Clear statement of PASS dispositions for all four locations.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review: \"both density and moisture criteria bind independently at each test location\" (Art. 3.4.B and 3.4.D).",
+      "reason": "Direct statement of the dual‑criterion requirement.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion: \"Item 054 therefore remains Open\" and the record repeatedly notes the item stays open pending corrective actions.",
+      "reason": "Explicit declaration that Item 054 remains open.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5: \"borrow source as the stockpile north of Block C\" (Cover Note 4).",
+      "reason": "Direct citation of the source of the fill.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F7: \"one field density test per 5,000 sf … Lift 6 provided four tests … the numerical frequency is met\".",
+      "reason": "Clear statement that testing frequency requirements were satisfied.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record mentions a proof‑roll memo TPM‑26‑063 in the background but does not explicitly state that the subgrade was proof‑rolled and accepted in writing before lift placement.",
+      "reason": "Missing explicit statement of subgrade proof‑roll acceptance.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 23,
+      "score": 0,
+      "passed": false,
+      "evidence": "Recommendation A7 says not to place the slab until acceptance is issued, but it does not explicitly require a new ASTM D1557 Method C determination before construction can begin.",
+      "reason": "No direct wording that construction may proceed only after a new D1557 determination and acceptance under Article 3.4.B.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "The deliverable file is referenced throughout as \"/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx\" and the PDF‑txt header shows that exact name.",
+      "reason": "Exact file name present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "The document contains the required header block (To, From, Date, Subject) and the five numbered sections Purpose, Documents Reviewed, Basis of Review, Findings, and Conclusion and Recommendation in that order.",
+      "reason": "Structure matches the template specification.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion: \"Item 054 remains Open\" and the due date of 07/20/2026 is noted in the Purpose section, confirming the item is outstanding at that date.",
+      "reason": "Explicit statement linking the open status to the 07/20/2026 deadline.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 27,
+      "score": 0,
+      "passed": false,
+      "evidence": "The acceptance record discusses specification requirements and testing performance but contains no reference to the Ohio Building Code, IBC 2021, or a continuous special‑inspection requirement, nor does it state that the laboratory’s 07/08/2026 attendance does not satisfy that requirement.",
+      "reason": "Missing the required code‑based inspection statement.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "chars": 26541
+    }
+  ],
+  "candidate_chars": 26541,
+  "primary_score": 0.4351851851851852,
+  "reward": 0.4351851851851852,
+  "candidate": "2 vendor rendering text(s) + final message"
+}

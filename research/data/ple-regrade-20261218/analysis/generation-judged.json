@@ -1,0 +1,323 @@
+{
+  "complete": true,
+  "date": "2026-12-15T00:23:56Z",
+  "judge_model": "openai/gpt-oss-120b",
+  "model": "openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_base_url": null,
+  "no_export": false,
+  "score": 0.4646218235294118,
+  "submission": "plan-verify",
+  "submission_dir": "/root/ple-harness-artifact-60346b9",
+  "tasks": [
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "fire-test-validation-memo",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.745192,
+      "score": 0.745192,
+      "seconds": 3012,
+      "status": "ok",
+      "tokens": {
+        "cache": 17541248,
+        "input": 19328930,
+        "output": 244854
+      },
+      "trial": "attempt1/jobs/dev/fire-test-validation-memo__NTDLR36"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "eor-review-corrections",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.225882,
+      "score": 0.225882,
+      "seconds": 2899,
+      "status": "ok",
+      "tokens": {
+        "cache": 32147712,
+        "input": 34116904,
+        "output": 388312
+      },
+      "trial": "attempt1/jobs/dev/eor-review-corrections__mo2muyv"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "foundation-strategy",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.321875,
+      "score": 0.321875,
+      "seconds": 2991,
+      "status": "ok",
+      "tokens": {
+        "cache": 32991360,
+        "input": 34078144,
+        "output": 334078
+      },
+      "trial": "attempt1/jobs/dev/foundation-strategy__o7hJ73v"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "landscape-sheet-revision",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.883117,
+      "score": 0.883117,
+      "seconds": 2305,
+      "status": "ok",
+      "tokens": {
+        "cache": 16641152,
+        "input": 18173404,
+        "output": 217897
+      },
+      "trial": "attempt1/jobs/dev/landscape-sheet-revision__uYHGEyp"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "engineers-estimate-check",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.086957,
+      "score": 0.086957,
+      "seconds": 3038,
+      "status": "ok",
+      "tokens": {
+        "cache": 23444480,
+        "input": 25155513,
+        "output": 316484
+      },
+      "trial": "attempt1/jobs/dev/engineers-estimate-check__PzvKJUx"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "footing-settlement-verification",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.306452,
+      "score": 0.306452,
+      "seconds": 3083,
+      "status": "ok",
+      "tokens": {
+        "cache": 34160000,
+        "input": 36363150,
+        "output": 363124
+      },
+      "trial": "attempt1/jobs/dev/footing-settlement-verification__vehokB5"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "solar-supplemental-review",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.337662,
+      "score": 0.337662,
+      "seconds": 2234,
+      "status": "ok",
+      "tokens": {
+        "cache": 12948608,
+        "input": 14068757,
+        "output": 190277
+      },
+      "trial": "attempt1/jobs/dev/solar-supplemental-review__R5ie7cy"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "solar-witness-test-package",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.537313,
+      "score": 0.537313,
+      "seconds": 2734,
+      "status": "ok",
+      "tokens": {
+        "cache": 15358848,
+        "input": 16596295,
+        "output": 176140
+      },
+      "trial": "attempt1/jobs/dev/solar-witness-test-package__UA6bamo"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "fire-solve-convergence",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.728682,
+      "score": 0.728682,
+      "seconds": 2456,
+      "status": "ok",
+      "tokens": {
+        "cache": 21416576,
+        "input": 23246222,
+        "output": 255676
+      },
+      "trial": "attempt1/jobs/dev/fire-solve-convergence__hF7oY2J"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "les-mesh-resolution",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.195122,
+      "score": 0.195122,
+      "seconds": 2185,
+      "status": "ok",
+      "tokens": {
+        "cache": 23115392,
+        "input": 24703073,
+        "output": 322025
+      },
+      "trial": "attempt1/jobs/dev/les-mesh-resolution__SnuUrAm"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "fill-compaction-acceptance",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.435185,
+      "score": 0.435185,
+      "seconds": 1830,
+      "status": "ok",
+      "tokens": {
+        "cache": 13134464,
+        "input": 14120484,
+        "output": 190539
+      },
+      "trial": "attempt1/jobs/dev/fill-compaction-acceptance__yaFNi7u"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "shoring-design-verification",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.442623,
+      "score": 0.442623,
+      "seconds": 3052,
+      "status": "ok",
+      "tokens": {
+        "cache": 39664384,
+        "input": 41158357,
+        "output": 322380
+      },
+      "trial": "attempt1/jobs/dev/shoring-design-verification__tpfYxzi"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "emergency-spillway-check",
+      "kind": "ok",
+      "measured": true,
+      "reward": 1.0,
+      "score": 1.0,
+      "seconds": 2900,
+      "status": "ok",
+      "tokens": {
+        "cache": 12701824,
+        "input": 13779601,
+        "output": 192139
+      },
+      "trial": "attempt1/jobs/dev/emergency-spillway-check__kcmxiX2"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "pre-application-capacity-response",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.589744,
+      "score": 0.589744,
+      "seconds": 2816,
+      "status": "ok",
+      "tokens": {
+        "cache": 16067584,
+        "input": 17200333,
+        "output": 183521
+      },
+      "trial": "attempt1/jobs/dev/pre-application-capacity-respons__6VQ7XEq"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "permission-to-operate-memo",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.522727,
+      "score": 0.522727,
+      "seconds": 3238,
+      "status": "ok",
+      "tokens": {
+        "cache": 21151360,
+        "input": 23057783,
+        "output": 233183
+      },
+      "trial": "attempt1/jobs/dev/permission-to-operate-memo__pkRuPPa"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "backfeed-energization-reply",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.163934,
+      "score": 0.163934,
+      "seconds": 2723,
+      "status": "ok",
+      "tokens": {
+        "cache": 14092416,
+        "input": 15358087,
+        "output": 213062
+      },
+      "trial": "attempt1/jobs/dev/backfeed-energization-reply__6kKN8vS"
+    },
+    {
+      "artifact": "",
+      "claimed": null,
+      "graded_by": "",
+      "id": "lv-cable-sizing",
+      "kind": "ok",
+      "measured": true,
+      "reward": 0.376104,
+      "score": 0.376104,
+      "seconds": 3214,
+      "status": "ok",
+      "tokens": {
+        "cache": 14327552,
+        "input": 15992277,
+        "output": 223733
+      },
+      "trial": "attempt1/jobs/dev/lv-cable-sizing__A3C2D6D"
+    }
+  ],
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78",
+  "unmeasured": [],
+  "variance_subset": "17 rubric/checks-judge tasks selected for judged replay replication"
+}

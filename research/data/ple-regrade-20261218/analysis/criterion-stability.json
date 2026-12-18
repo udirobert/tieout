@@ -1,0 +1,5911 @@
+{
+  "criteria": [
+    {
+      "index": 0,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 9.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 9.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 9.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 7,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 8,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 9,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 1.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "backfeed-energization-reply",
+      "weight": 2.0
+    },
+    {
+      "index": 0,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 3,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 10.0
+    },
+    {
+      "index": 4,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 3.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 11,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "emergency-spillway-check",
+      "weight": 3.0
+    },
+    {
+      "index": 0,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 10.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 10.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 10.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "engineers-estimate-check",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 10.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 9.0
+    },
+    {
+      "index": 3,
+      "pass_count": 2,
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 3.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 8.0
+    },
+    {
+      "index": 6,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 2.0
+    },
+    {
+      "index": 7,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 7.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 4.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 10.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 7.0
+    },
+    {
+      "index": 12,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 4.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 16,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 17,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 18,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 19,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 2.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 21,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 22,
+      "pass_count": 2,
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 23,
+      "pass_count": 1,
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 7.0
+    },
+    {
+      "index": 24,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 25,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 26,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 1.0
+    },
+    {
+      "index": 27,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fill-compaction-acceptance",
+      "weight": 10.0
+    },
+    {
+      "index": 0,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 2.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 2.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 4.0
+    },
+    {
+      "index": 4,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 3.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 10,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 6.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 3.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 2.0
+    },
+    {
+      "index": 13,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 17,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 18,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 5.0
+    },
+    {
+      "index": 19,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 8.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 21,
+      "pass_count": 1,
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 22,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 3.0
+    },
+    {
+      "index": 23,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 6.0
+    },
+    {
+      "index": 24,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 8.0
+    },
+    {
+      "index": 25,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 8.0
+    },
+    {
+      "index": 26,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 2.0
+    },
+    {
+      "index": 27,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 2.0
+    },
+    {
+      "index": 28,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 29,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 30,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 9.0
+    },
+    {
+      "index": 31,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 32,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 3.0
+    },
+    {
+      "index": 33,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 34,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 35,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 10.0
+    },
+    {
+      "index": 36,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 10.0
+    },
+    {
+      "index": 37,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 38,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 39,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 10.0
+    },
+    {
+      "index": 40,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 41,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 42,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-solve-convergence",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 4,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1,
+        1,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 5,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 4.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 7.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 12,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 13,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 6.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 16,
+      "pass_count": 2,
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 17,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 18,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 19,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 21,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 22,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 23,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 24,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 4.0
+    },
+    {
+      "index": 25,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 26,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 27,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 28,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 29,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 30,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 31,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 32,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 33,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 34,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 35,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 36,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 37,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 6.0
+    },
+    {
+      "index": 38,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 8.0
+    },
+    {
+      "index": 39,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 40,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 41,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 42,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 3.0
+    },
+    {
+      "index": 43,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 44,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 45,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 46,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 47,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "fire-test-validation-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 0,
+      "pass_count": 1,
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 5.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 10.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 9.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 5.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 4.0
+    },
+    {
+      "index": 5,
+      "pass_count": 1,
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 10.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 11,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 4.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "footing-settlement-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 7.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 5.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 8.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 3.0
+    },
+    {
+      "index": 4,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 6.0
+    },
+    {
+      "index": 5,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 6.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 4.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 7.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 3.0
+    },
+    {
+      "index": 9,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 5.0
+    },
+    {
+      "index": 11,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 10.0
+    },
+    {
+      "index": 12,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 3.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 1.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 1.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 2.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 2.0
+    },
+    {
+      "index": 17,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "landscape-sheet-revision",
+      "weight": 2.0
+    },
+    {
+      "index": 0,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 7.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 1.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 7.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 9.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 8.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 8.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 6.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 7.0
+    },
+    {
+      "index": 9,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 8.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 1.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 8.0
+    },
+    {
+      "index": 12,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 8.0
+    },
+    {
+      "index": 13,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "les-mesh-resolution",
+      "weight": 3.0
+    },
+    {
+      "index": 0,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 6.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 4.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 9.0
+    },
+    {
+      "index": 7,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 4.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 2.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0.0,
+        0
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "permission-to-operate-memo",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 6.0
+    },
+    {
+      "index": 2,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 3,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 4,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 2.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 10.0
+    },
+    {
+      "index": 11,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 2.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "pre-application-capacity-response",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 9.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 9.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 8.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 8.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 7.0
+    },
+    {
+      "index": 6,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0.8
+      ],
+      "task": "shoring-design-verification",
+      "weight": 7.0
+    },
+    {
+      "index": 7,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 6.0
+    },
+    {
+      "index": 8,
+      "pass_count": 1,
+      "passes": [
+        false,
+        false,
+        true
+      ],
+      "scores": [
+        0,
+        0,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 5.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 5.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 11,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 5.0
+    },
+    {
+      "index": 12,
+      "pass_count": 1,
+      "passes": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        1,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 4.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 14,
+      "pass_count": 2,
+      "passes": [
+        true,
+        false,
+        true
+      ],
+      "scores": [
+        1,
+        0,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 15,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 17,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 18,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 19,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 21,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 22,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 23,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 24,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 25,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 26,
+      "pass_count": 1,
+      "passes": [
+        false,
+        true,
+        false
+      ],
+      "scores": [
+        0,
+        1,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 2.0
+    },
+    {
+      "index": 27,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "shoring-design-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 28,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 1.0
+    },
+    {
+      "index": 29,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "shoring-design-verification",
+      "weight": 3.0
+    },
+    {
+      "index": 0,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 7.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 3,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 5.0
+    },
+    {
+      "index": 4,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 5,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 5.0
+    },
+    {
+      "index": 6,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 7,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 5.0
+    },
+    {
+      "index": 8,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 9,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 5.0
+    },
+    {
+      "index": 10,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 4.0
+    },
+    {
+      "index": 11,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 12,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 13,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 14,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 15,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 17,
+      "pass_count": 2,
+      "passes": [
+        false,
+        true,
+        true
+      ],
+      "scores": [
+        0,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 18,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 19,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0,
+        0,
+        0
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 2.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 3.0
+    },
+    {
+      "index": 21,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1,
+        1,
+        1
+      ],
+      "task": "solar-supplemental-review",
+      "weight": 1.0
+    },
+    {
+      "index": 0,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 10.0
+    },
+    {
+      "index": 1,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 10.0
+    },
+    {
+      "index": 2,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 4.0
+    },
+    {
+      "index": 3,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 4,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 5,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 6,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 7,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 8,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 9,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 10,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 11,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 7.0
+    },
+    {
+      "index": 12,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 13,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 14,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 15,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 16,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 17,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 18,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1.0,
+        1,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 19,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 20,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 21,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 22,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 23,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1.0,
+        1,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 24,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 25,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 26,
+      "pass_count": 2,
+      "passes": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        1.0,
+        1,
+        0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 27,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 28,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 29,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 30,
+      "pass_count": 0,
+      "passes": [
+        false,
+        false,
+        false
+      ],
+      "scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 31,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    },
+    {
+      "index": 32,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 2.0
+    },
+    {
+      "index": 33,
+      "pass_count": 3,
+      "passes": [
+        true,
+        true,
+        true
+      ],
+      "scores": [
+        1.0,
+        1,
+        1
+      ],
+      "task": "solar-witness-test-package",
+      "weight": 1.0
+    }
+  ],
+  "labels": [
+    "original",
+    "ple-regrade-20261218",
+    "var2"
+  ],
+  "tasks": {
+    "backfeed-energization-reply": {
+      "criteria": 17,
+      "unstable": [],
+      "unstable_criteria": 0,
+      "unstable_weight": 0
+    },
+    "emergency-spillway-check": {
+      "criteria": 15,
+      "unstable": [
+        {
+          "index": 0,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "emergency-spillway-check",
+          "weight": 10.0
+        }
+      ],
+      "unstable_criteria": 1,
+      "unstable_weight": 10.0
+    },
+    "engineers-estimate-check": {
+      "criteria": 10,
+      "unstable": [],
+      "unstable_criteria": 0,
+      "unstable_weight": 0
+    },
+    "fill-compaction-acceptance": {
+      "criteria": 28,
+      "unstable": [
+        {
+          "index": 1,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 10.0
+        },
+        {
+          "index": 3,
+          "pass_count": 2,
+          "passes": [
+            false,
+            true,
+            true
+          ],
+          "scores": [
+            0,
+            1,
+            1
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 3.0
+        },
+        {
+          "index": 6,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 2.0
+        },
+        {
+          "index": 7,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 7.0
+        },
+        {
+          "index": 12,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 4.0
+        },
+        {
+          "index": 16,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 1.0
+        },
+        {
+          "index": 22,
+          "pass_count": 2,
+          "passes": [
+            false,
+            true,
+            true
+          ],
+          "scores": [
+            0,
+            1,
+            1
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 1.0
+        },
+        {
+          "index": 23,
+          "pass_count": 1,
+          "passes": [
+            false,
+            true,
+            false
+          ],
+          "scores": [
+            0,
+            1,
+            0
+          ],
+          "task": "fill-compaction-acceptance",
+          "weight": 7.0
+        }
+      ],
+      "unstable_criteria": 8,
+      "unstable_weight": 35.0
+    },
+    "fire-solve-convergence": {
+      "criteria": 43,
+      "unstable": [
+        {
+          "index": 5,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1,
+            1,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 3.0
+        },
+        {
+          "index": 7,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1,
+            1,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 1.0
+        },
+        {
+          "index": 18,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 5.0
+        },
+        {
+          "index": 19,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 8.0
+        },
+        {
+          "index": 21,
+          "pass_count": 1,
+          "passes": [
+            false,
+            true,
+            false
+          ],
+          "scores": [
+            0,
+            1,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 1.0
+        },
+        {
+          "index": 22,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 3.0
+        },
+        {
+          "index": 23,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 6.0
+        },
+        {
+          "index": 32,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 3.0
+        },
+        {
+          "index": 35,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 10.0
+        },
+        {
+          "index": 36,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 10.0
+        },
+        {
+          "index": 40,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "fire-solve-convergence",
+          "weight": 1.0
+        }
+      ],
+      "unstable_criteria": 11,
+      "unstable_weight": 51.0
+    },
+    "fire-test-validation-memo": {
+      "criteria": 48,
+      "unstable": [
+        {
+          "index": 0,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1,
+            1,
+            0
+          ],
+          "task": "fire-test-validation-memo",
+          "weight": 10.0
+        },
+        {
+          "index": 4,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1,
+            1,
+            0
+          ],
+          "task": "fire-test-validation-memo",
+          "weight": 10.0
+        },
+        {
+          "index": 16,
+          "pass_count": 2,
+          "passes": [
+            false,
+            true,
+            true
+          ],
+          "scores": [
+            0,
+            1,
+            1
+          ],
+          "task": "fire-test-validation-memo",
+          "weight": 3.0
+        }
+      ],
+      "unstable_criteria": 3,
+      "unstable_weight": 23.0
+    },
+    "footing-settlement-verification": {
+      "criteria": 17,
+      "unstable": [
+        {
+          "index": 0,
+          "pass_count": 1,
+          "passes": [
+            false,
+            true,
+            false
+          ],
+          "scores": [
+            0,
+            1,
+            0
+          ],
+          "task": "footing-settlement-verification",
+          "weight": 5.0
+        },
+        {
+          "index": 5,
+          "pass_count": 1,
+          "passes": [
+            false,
+            true,
+            false
+          ],
+          "scores": [
+            0,
+            1,
+            0
+          ],
+          "task": "footing-settlement-verification",
+          "weight": 10.0
+        }
+      ],
+      "unstable_criteria": 2,
+      "unstable_weight": 15.0
+    },
+    "landscape-sheet-revision": {
+      "criteria": 18,
+      "unstable": [
+        {
+          "index": 12,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "landscape-sheet-revision",
+          "weight": 3.0
+        }
+      ],
+      "unstable_criteria": 1,
+      "unstable_weight": 3.0
+    },
+    "les-mesh-resolution": {
+      "criteria": 14,
+      "unstable": [
+        {
+          "index": 0,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "les-mesh-resolution",
+          "weight": 7.0
+        }
+      ],
+      "unstable_criteria": 1,
+      "unstable_weight": 7.0
+    },
+    "permission-to-operate-memo": {
+      "criteria": 13,
+      "unstable": [],
+      "unstable_criteria": 0,
+      "unstable_weight": 0
+    },
+    "pre-application-capacity-response": {
+      "criteria": 14,
+      "unstable": [
+        {
+          "index": 1,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "pre-application-capacity-response",
+          "weight": 6.0
+        }
+      ],
+      "unstable_criteria": 1,
+      "unstable_weight": 6.0
+    },
+    "shoring-design-verification": {
+      "criteria": 30,
+      "unstable": [
+        {
+          "index": 6,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0.8
+          ],
+          "task": "shoring-design-verification",
+          "weight": 7.0
+        },
+        {
+          "index": 7,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "shoring-design-verification",
+          "weight": 6.0
+        },
+        {
+          "index": 8,
+          "pass_count": 1,
+          "passes": [
+            false,
+            false,
+            true
+          ],
+          "scores": [
+            0,
+            0,
+            1
+          ],
+          "task": "shoring-design-verification",
+          "weight": 5.0
+        },
+        {
+          "index": 11,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "shoring-design-verification",
+          "weight": 5.0
+        },
+        {
+          "index": 12,
+          "pass_count": 1,
+          "passes": [
+            true,
+            false,
+            false
+          ],
+          "scores": [
+            1,
+            0,
+            0
+          ],
+          "task": "shoring-design-verification",
+          "weight": 4.0
+        },
+        {
+          "index": 14,
+          "pass_count": 2,
+          "passes": [
+            true,
+            false,
+            true
+          ],
+          "scores": [
+            1,
+            0,
+            1
+          ],
+          "task": "shoring-design-verification",
+          "weight": 3.0
+        },
+        {
+          "index": 26,
+          "pass_count": 1,
+          "passes": [
+            false,
+            true,
+            false
+          ],
+          "scores": [
+            0,
+            1,
+            0
+          ],
+          "task": "shoring-design-verification",
+          "weight": 2.0
+        }
+      ],
+      "unstable_criteria": 7,
+      "unstable_weight": 32.0
+    },
+    "solar-supplemental-review": {
+      "criteria": 22,
+      "unstable": [
+        {
+          "index": 17,
+          "pass_count": 2,
+          "passes": [
+            false,
+            true,
+            true
+          ],
+          "scores": [
+            0,
+            1,
+            1
+          ],
+          "task": "solar-supplemental-review",
+          "weight": 3.0
+        }
+      ],
+      "unstable_criteria": 1,
+      "unstable_weight": 3.0
+    },
+    "solar-witness-test-package": {
+      "criteria": 34,
+      "unstable": [
+        {
+          "index": 18,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1.0,
+            1,
+            0
+          ],
+          "task": "solar-witness-test-package",
+          "weight": 1.0
+        },
+        {
+          "index": 23,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1.0,
+            1,
+            0
+          ],
+          "task": "solar-witness-test-package",
+          "weight": 1.0
+        },
+        {
+          "index": 26,
+          "pass_count": 2,
+          "passes": [
+            true,
+            true,
+            false
+          ],
+          "scores": [
+            1.0,
+            1,
+            0
+          ],
+          "task": "solar-witness-test-package",
+          "weight": 1.0
+        }
+      ],
+      "unstable_criteria": 3,
+      "unstable_weight": 3.0
+    }
+  },
+  "totals": {
+    "criteria": 323,
+    "pass_count_distribution": {
+      "0": 89,
+      "1": 22,
+      "2": 17,
+      "3": 195
+    },
+    "unstable_criteria": 39,
+    "unstable_weight": 188.0,
+    "unstable_weight_fraction": 0.1622088006902502,
+    "weight": 1159.0
+  }
+}

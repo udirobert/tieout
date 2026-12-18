@@ -2922,3 +2922,50 @@ Immutable artifact-bearing candidates now exist without mutating any payload:
 Choose v2.23 versus v2.24 only after validation or an explicit schedule-risk
 decision; do not silently conflate the artifact-generation harness with either
 final candidate.
+
+### 2026-12-18 judged-variance replicate closure
+
+The judged-task-only replicate completed at 20:28 UTC: **17/17** rubric/checks-judge
+rows measured, no unmeasured rows, in about 22 minutes. It adds a second offline
+judge sample to the generation-time sample and first full replay. Compact evidence
+is now under `research/data/ple-regrade-20261218/` including original and replay
+criterion-level grade JSONs, score-level reports, pairwise flip reports, stability
+analysis, and full-dev hybrid estimates.
+
+Key score results:
+
+| sample/estimate | judged-17 mean | raw 29 mean | hidden-weighted proxy |
+|---|---:|---:|---:|
+| generation-time + separate wind | 0.464622 | **0.344445** | **0.331659** |
+| first full offline replay | 0.436755 | **0.328109** | **0.312144** |
+| second judged replay, hybrid full-dev estimate | 0.460585 | **0.342078** | **0.325632** |
+| mean of three judge samples, hybrid estimate | 0.453987 | **0.338210** | **0.323145** |
+
+The hybrid construction is justified because every usable deterministic checks
+task reproduced exactly; it substitutes only the 17 judged rows and holds the 12
+nonjudged rows fixed. Interpretation: the first replay's low mean was not a new
+artifact-quality measurement. The defensible current local estimate is a range,
+roughly **0.328–0.344 raw / 0.312–0.332 hidden-weighted**, centered near
+**0.338 / 0.323** under three local `gpt-oss` judge samples. This is not evidence
+about the official hidden Claude Opus judge.
+
+Criterion-level analysis is more actionable than the means:
+
+- across 323 portable-rubric criterion decisions sampled three times,
+  **195 always passed**, **89 always failed**, and **39 were mixed**;
+- mixed criteria are **12.1%** of count but **16.2%** of weight;
+- pairwise samples flip 24–28 decisions and 121–133 weighted points;
+- instability concentrates in `fire-solve-convergence` (11 mixed criteria),
+  `fill-compaction-acceptance` (8), and `shoring-design-verification` (7);
+- manual examples include both pure recognition error (a direct footing
+  hold/delay statement missed in one sample) and legitimate strictness (missing
+  direct fire statements about patch count, compass-vector correctness, overhead,
+  and contingency). The design lesson remains explicit, redundant, locator-rich
+  engineering communication rather than inferential evidence.
+
+Cost closure: all 49 logged validation judge calls, including the aborted first
+regrade attempt and one smoke, cost **$0.295243** at list/upper-bound rates
+(**$0.198259** cache-rate estimate). The completed full replay plus second judged
+replicate alone cost **$0.268562** upper / **$0.171629** cache-rate. This is far
+below the approved **$10–15** validation cap; no frontier inference and no
+data-center rerun has started. The runner ended stable at about **67 GiB** free.

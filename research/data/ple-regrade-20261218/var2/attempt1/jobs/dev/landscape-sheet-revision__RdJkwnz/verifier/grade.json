@@ -1,0 +1,184 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "verifiers[]",
+  "family": "weighted_rubric",
+  "score_key": "passed_score",
+  "score": 0.8831168831168831,
+  "passed_score": 0.8831168831168831,
+  "combined_score": 0.8831168831168831,
+  "weighted_points": 68.0,
+  "possible_weighted_points": 77.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"Condition 14 of TM-22-500041 requires that any significant change to approved plans, “including but not limited to changes to landscape and streetscape treatments in common areas,” receive design review before the Town Advisory Board and Planning Commission prior to staff-level action.\"",
+      "reason": "The memo explicitly states that Condition 14 governs whether the revision may proceed to staff‑level action.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"including but not limited to changes to landscape and streetscape treatments in common areas\" within the description of Condition 14.",
+      "reason": "The memo clearly mentions that Condition 14 covers landscape and streetscape treatments in common areas.",
+      "weight": 5.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"This revision is a textbook significant change. It adds 150 street trees ... The 10/30/2026 weekly meeting notes record the landscape scope as ‘additional trees on street frontages and a modified planting palette in the common-area park’ — which is precisely the common-area landscape and streetscape treatment Condition 14 names.\"",
+      "reason": "The memo states that the L‑4 street‑tree revision falls within the scope of Condition 14.",
+      "weight": 8.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not contain a direct statement that the streetscape planting area is a common area owned by the homeowners association.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"Only a written no‑significant‑change determination from Comprehensive Planning (Odette Marchetti) can keep the work at staff level, and no such determination exists.\"",
+      "reason": "The memo explicitly says that no significant‑change determination has been issued.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"Only a written no‑significant‑change determination from Comprehensive Planning (Odette Marchetti) ...\"",
+      "reason": "The memo identifies Clark County Comprehensive Planning as the body that makes the significant‑change determination.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo provides specific dates for the TAB cutoff but does not state the general rule that applications are due 21 days before the meeting.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"2026-10-28 Enterprise TAB application cutoff for the 11/18/2026 meeting — passed 3 days before this memo\"",
+      "reason": "The memo explicitly mentions that the application window for the 11/18/2026 TAB meeting closed on 10/28/2026.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"2026-12-16 Next available Enterprise TAB meeting\"",
+      "reason": "The memo states that 12/16/2026 is the next available Enterprise Town Advisory Board meeting.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not contain a statement that Town Advisory Board action is a recommendation forwarded to the Planning Commission.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"Condition 14 requires that any significant change ... receive design review before the Town Advisory Board and Planning Commission prior to staff‑level action.\"",
+      "reason": "The memo clearly states that design review must occur before staff‑level action on the resubmittal.",
+      "weight": 5.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"We cannot commit to the 11/30/2026 resubmittal on this revision, and 11/30/2026 would not preserve the 12/18/2026 recordation target... Only a written no‑significant‑change determination from Comprehensive Planning ... can keep the work at staff level, and no such determination exists.\"",
+      "reason": "The memo links the inability to commit to the need for Comprehensive Planning’s determination.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"4. Written request to Comprehensive Planning for a Condition 14 no‑significant‑change determination...\" (listed as step 4 in the 'What Has To Happen First' table).",
+      "reason": "The memo lists obtaining Comprehensive Planning’s written determination as the immediate next action.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"The County requires 208 street trees on 4,160 linear feet of frontage; 58 are shown.\"",
+      "reason": "The memo states that 58 street trees are shown on the current landscape sheets.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"Based on 4,160 linear feet of frontage, 208 trees are required; 58 are shown.\"",
+      "reason": "The memo states that the required number of trees per the 1‑per‑20‑ft standard is 208.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx: \"L‑1 through L‑4 to be sealed by the landscape architect of record\" (Finding 8). This includes the revised planting plan required by comment L‑4.",
+      "reason": "The memo indicates that the revised planting plan must be sealed by the landscape architect of record.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Output contains the file DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx (and the PDF version), which is a readable memo document.",
+      "reason": "A single readable memo document is present in the output.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "DSR_Ph3_L4_Street_Tree_Resubmittal_Commitment_Memo_2026-10-31.docx header: \"TO: Garrett Nokes, Vice President — Land Development, Callaway Land Partners\" and \"DATE: October 31, 2026\".",
+      "reason": "The memo is addressed to Callaway and dated 10/31/2026.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "truncated": false,
+  "answer_truncated": false,
+  "candidate_chars": 126880,
+  "primary_score": 0.8831168831168831,
+  "reward": 0.8831168831168831,
+  "candidate": "output/ contract collection (3 file(s), world diffed in the container)"
+}

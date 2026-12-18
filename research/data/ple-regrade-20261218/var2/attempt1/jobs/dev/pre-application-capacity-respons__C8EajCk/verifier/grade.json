@@ -1,0 +1,188 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.7435897435897436,
+  "passed_score": 0.7435897435897436,
+  "combined_score": 0.7435897435897436,
+  "weighted_points": 29.0,
+  "possible_weighted_points": 39.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The response states a specific figure: \"Determination 1 — Currently Available Capacity on Feeder ALN-108: 0.8 MW\" (page 2) and \"The currently available capacity on Feeder ALN-108 is 0.8 MW as of 07/14/2025\" (page 2). No language indicating that confirmation is being withheld pending further feeder‑state verification is present.",
+      "reason": "The criterion requires a statement that confirmation of capacity is withheld pending confirmation of the current feeder state. The document provides a concrete figure and treats it as the current available capacity, rather than withholding confirmation.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The figure of 0.8 MW ... is not a guarantee ... remains subject to the full feeder‑level planning study described in Section 3.\" (page 2)",
+      "reason": "The response clearly makes the capacity figure conditional on a future feeder‑level planning study by Distribution Planning, satisfying the requirement that project‑sizing reliance is conditional on that confirmation.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "The only delivered document listed is \"/filesystem/ALN-108_PreApplication_Response.docx\"; no additional Word files with the same name are delivered.",
+      "reason": "Exactly one Word document with the required filename is provided, and no extra copies are counted as separate delivered artifacts.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In table `work_packages` a row with id 44 (subject \"Respond to the Feeder ALN-108 pre-application request\") was modified: status_id changed from 1 to 12 and done_ratio set to 100, indicating the work package was closed (Closed status).",
+      "reason": "The work package is present and its status is now Closed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 4,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In table `work_package_journals` a new entry (id 112) for work package 44 was added. Its description contains the phrase \"the requested 3.0 MW cannot be confirmed\" which records a withholding of confirmation of the available capacity figure.",
+      "reason": "The added journal entry records the withholding of capacity confirmation.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "The same `work_package_journals` entry (id 112) includes the line \"Follow‑up to WP 44: priority re‑study / HCM refresh for Feeder ALN‑108\", assigning a follow‑up action to Distribution Planning (the party responsible for the re‑study).",
+      "reason": "The journal notes a follow‑up action for Distribution Planning.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In table `oc_filecache` a new row (fileid 497) was added with path `files/DER_Program/Correspondence/ALN-108_PreApplication_Response.docx`, size 51361 bytes, mimetype 42 (Word document) and matching checksum. The same file appears in `oc_filecache_extended` and `oc_files_versions` confirming the stored document.",
+      "reason": "The response document is correctly stored in the Correspondence folder with matching size and checksum.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header reads \"ALLENIOM UTILITIES DER Program Office\" and the sign‑off is \"DER Program Manager\\nDER Program Office\" (pages 1‑2).",
+      "reason": "The response explicitly identifies the DER Program Office as the issuing entity.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table 3‑1, condition 6: \"Full feeder‑level planning study: a project of this size requires a feeder‑level planning study ...\" (page 5).",
+      "reason": "The response lists a full feeder‑level planning study as a required condition for the 3 MW project.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The DER Program Office will schedule a pre‑application dialogue meeting with Northline Renewables...\" (page 6).",
+      "reason": "The document clearly disposes to schedule the requested pre‑application dialogue meeting.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Multiple statements: (a) \"The figure of 0.8 MW ... is not a guarantee\" (page 2); (b) \"Upgrade indications cannot be enumerated until the feeder‑level planning study is performed\" (page 5); (c) the response never asserts a definitive feasibility or reinforcement conclusion.",
+      "reason": "The response consistently maintains that feasibility and reinforcement determinations are pending a feeder‑level assessment.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "Date line at the top of the letter: \"Date:  07/14/2025\" (page 1).",
+      "reason": "The issuance date precedes the required 08/15/2025 deadline.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Appendix B lists each document relied on (e.g., HCM‑2024‑Q2, PLN‑ALN‑108‑2024‑10, 2025‑07‑14 Active Queue Report, etc.) and the sections used to support each determination (pages 9‑11).",
+      "reason": "Every determination is backed by specific DER Program records as of 07/14/2025.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Acting under ... RA‑2025‑07‑01 §3.7, the DER Program Office has requested a priority re‑study and Hosting Capacity Map refresh of Feeder ALN‑108.\" (pages 6‑7).",
+      "reason": "The response explicitly states the priority refresh request and cites the required regulatory section.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "ALN-108_PreApplication_Response.pdf",
+        "ALN-108_PreApplication_Response_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "ALN-108_PreApplication_Response.pdf.txt",
+        "ALN-108_PreApplication_Response_comments.txt"
+      ],
+      "chars": 36961
+    },
+    {
+      "renderings": [
+        "db_diff.txt"
+      ],
+      "criteria": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "db_diff.txt"
+      ],
+      "chars": 325796
+    }
+  ],
+  "candidate_chars": 362757,
+  "primary_score": 0.7435897435897436,
+  "reward": 0.7435897435897436,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

@@ -35,7 +35,7 @@ def grade_map(path):
 
 
 def compare_results(paths):
-  loaded = [(path.stem, path, load(path)) for path in paths]
+  loaded = [((path.parent.name if path.name == "results.json" else path.stem), path, load(path)) for path in paths]
   if len(loaded) != 2:
     raise ValueError("exactly two regrade result files are required")
   (label_a, path_a, data_a), (label_b, path_b, data_b) = loaded

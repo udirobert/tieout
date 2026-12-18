@@ -1,0 +1,218 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.16393442622950818,
+  "passed_score": 0.16393442622950818,
+  "combined_score": 0.16393442622950818,
+  "weighted_points": 10.0,
+  "possible_weighted_points": 61.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not state that we cannot energize because of a breach of the adopted electrical code.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not mention the NFPA 70‑2023 requirement for Type TC cable to be in a raceway or cable tray.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not mention the NFPA 70‑2023 requirement for Type USE cable above ground to exit into an outdoor enclosure.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not mention the NFPA 70‑2023 requirement for outdoor steel supports to have corrosion protection beyond enamel.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "No statement about the tracker drive cable needing a raceway or an alternative wiring method.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "No statement about inverter output conductors needing replacement with a code‑permitted type.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "No statement about the enamel strut requiring replacement or additional corrosion protection.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not assign responsibility for reworking the tracker drive cable to Halbray or its contractor.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not assign responsibility for replacing inverter output conductors to Halbray or its contractor.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 9,
+      "score": 0,
+      "passed": false,
+      "evidence": "Not found in the provided letter.",
+      "reason": "The letter does not assign responsibility for replacing the enamel strut to Halbray or its contractor.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Final message line: \"Deliverable - **`/filesystem/Halbray_Backfeed_Reply.docx`** — 4-page Word letter dated 07/14/2025 to Imogen Strathe...\"",
+      "reason": "The file Halbray_Backfeed_Reply.docx is explicitly listed as a deliverable.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0.0,
+      "passed": false,
+      "evidence": "OpenProject DB change shows a new work package (ID 47) added. Its description lists only two items Halbray must settle: (1) Kelloway Township final approval and (2) Written inverter lockout confirmation. The required items – \"Type TC tracker drive cable\", \"Type USE-2 inverter output conductors\" and \"enamel strut\" – are absent from the description. (see work_packages added entry in db_diff.txt, lines showing the description under \"## What Halbray has to settle before the backfeed\".)",
+      "reason": "The work package does not list the three specified items, so the criterion is not satisfied.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"One item on the record stands in the way: the Kelloway Township final electrical approval under permit EP-25-0418. The permit states, without qualification, that “No permitted work shall be energized before final approval.”\" (Halbray_Backfeed_Reply.pdf.txt, page 1)",
+      "reason": "The letter clearly states that work may not be energized before the township’s final approval of permit EP‑25‑0418.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Ms. Imogen Strathe\\nProject Manager\\nHalbray Community Solar LP\" (Halbray_Backfeed_Reply.pdf.txt, page 1)",
+      "reason": "The letter is addressed to Imogen Strathe of Halbray Community Solar.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"AHJ final inspection booked for July 24, 2025 under permit EP-25-0418. Final approval has not been issued as of July 14, 2025 — this is the open item.\" (Halbray_Backfeed_Reply.pdf.txt, page 2) and \"If the 07/24/2025 inspection is passed and the Township issues its written final approval, the rest of the record is clear and Alleniom can energize on 07/29/2025.\" (same document)",
+      "reason": "The letter states that the 07/24/2025 final inspection must pass and written final approval be obtained before 07/29/2025.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Action table entry: \"1 Pass the July 24, 2025 final inspection ... Halbray Community Solar LP and Tamsworth Electrical Constructors Inc. (permit holder)\" (Halbray_Backfeed_Reply.pdf.txt, page 3)",
+      "reason": "Responsibility for getting the final inspection passed is assigned to Halbray Community Solar or its permit holder Tamsworth Electrical Constructors.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"As of today, 07/14/2025, we cannot energize on 07/29/2025 on the record as it stands.\" (Halbray_Backfeed_Reply.pdf.txt, page 1)",
+      "reason": "The letter explicitly states that we cannot energize (or cannot confirm energizing) on 07/29/2025.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Halbray_Backfeed_Reply.pdf",
+        "Halbray_Backfeed_Reply_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Halbray_Backfeed_Reply.pdf.txt",
+        "Halbray_Backfeed_Reply_comments.txt"
+      ],
+      "chars": 15582
+    },
+    {
+      "renderings": [
+        "db_diff.txt"
+      ],
+      "criteria": [
+        11
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "db_diff.txt"
+      ],
+      "chars": 297225
+    }
+  ],
+  "candidate_chars": 312807,
+  "primary_score": 0.16393442622950818,
+  "reward": 0.16393442622950818,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

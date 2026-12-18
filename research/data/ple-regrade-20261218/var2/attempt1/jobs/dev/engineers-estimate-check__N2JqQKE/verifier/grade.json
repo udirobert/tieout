@@ -1,0 +1,134 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.08695652173913043,
+  "passed_score": 0.08695652173913043,
+  "combined_score": 0.08695652173913043,
+  "weighted_points": 4.0,
+  "possible_weighted_points": 46.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum states \"REVISED PHASE 3 PERFORMANCE BOND FIGURE $5,305,000\" (see section 5 of the memo). This does not match the required $5,384,000.",
+      "reason": "The bond figure required by the criterion is not present; the memo shows a different figure.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum lists the corrected Section 2 subtotal as \"$1,225,008.00\" (see the line \"CORRECTED SECTION 2 SUBTOTAL $1,225,008.00\").",
+      "reason": "The required subtotal $1,303,717.70 is not stated; the memo provides a different amount.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.36 in the table shows a revised quantity of 9 EA (see row for 2.36: \"Rev. Qty 9\").",
+      "reason": "The criterion expects 10 EA; the memo records 9 EA.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.38 in the table lists a revised amount of $14,001.00 (see row for 2.38).",
+      "reason": "The required amount $15,083.70 is not present; the memo shows a different amount.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum contains no reference to schedule item 2.03.",
+      "reason": "The criterion requires a statement of $13,800 for item 2.03, which is absent.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.30 shows a revised amount of $43,650.00 (see row for 2.30) and the memo does not retain $58,200 in the subtotal.",
+      "reason": "The memo does not state that $58,200 remains for item 2.30.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "The memo header includes \"To:\\nCallaway Land Partners\" indicating Callaway is the recipient.",
+      "reason": "The recipient named matches the criterion.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "The memo contains a detailed line‑by‑line reconciliation table (Section 3) with a \"Basis / Sheet\" column that identifies the plan sheet or schedule source for each changed item.",
+      "reason": "A table listing each changed Section 2 item with its source is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "The memo displays the date \"10/31/2026\" in the header (Date: 10/31/2026) and again in the signature block.",
+      "reason": "The required date appears in the document body.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "In the \"Flagged items\" section the memo states: \"Access ramp surface — schedule 2.47 vs C-6/C-9 ... No matching item. Schedule 2.47 not used.\" This addresses the basin maintenance access ramp having no matching schedule item.",
+      "reason": "The memo explicitly notes that the access ramp shown on Sheets C‑6 and C‑9 has no matching schedule item.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Memo_to_Callaway_2026-10-31.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Memo_to_Callaway_2026-10-31.pdf.txt"
+      ],
+      "chars": 28191
+    }
+  ],
+  "candidate_chars": 28191,
+  "primary_score": 0.08695652173913043,
+  "reward": 0.08695652173913043,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

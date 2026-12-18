@@ -1,0 +1,464 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.7286821705426356,
+  "passed_score": 0.7286821705426356,
+  "combined_score": 0.7286821705426356,
+  "weighted_points": 94.0,
+  "possible_weighted_points": 129.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section \"3. Attempt-3 residual plateau\" – \"The plateau is defined by ... and by probe oscillation ... The residual plateau over iterations 400–800 is the signature of the physical puffing limit cycle.\"",
+      "reason": "The document explicitly identifies the residual plateau as the puffing oscillation of the buoyant plume.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section \"3.1 Expected plume frequency and period\" – \"f = 1.5 (dimensionless) × (3.0 m)^(−1/2) = 0.87 Hz; T = 1 / f = 1.15 s.\"",
+      "reason": "The expected puffing frequency and period are directly stated as 0.87 Hz and 1.15 s.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Executive disposition – \"The operator reports an oscillation period of 1.15 s\" and Table in Section 3.2 – \"Puffing period … 1.15 s (autocorrelation …)\"",
+      "reason": "The closing narrative of attempt 3 quotes a period of 1.15 s.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: No statement of a 0.41 % deviation is found; the document reports a 0.00 % deviation.",
+      "reason": "The required 0.41 % agreement is not mentioned; only 0.00 % is reported.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Executive disposition – \"no physically admissible steady solution exists for this plume\"; Section 4 – \"No. No steady solution exists for this problem.\"",
+      "reason": "The document clearly states that no steady solution exists.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.8 – \"Radiation quadrature … fvDOM 32 rays … Rev 4 §3.4: angular directions chosen from the firm reference table; Appendix A records 4 angular directions (S4‑equivalent quadrature).\"",
+      "reason": "The conforming radiation configuration is stated to use four angular directions.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: No mention of wavelength bands or a split at 2.5 µm is found.",
+      "reason": "The required statement about two wavelength bands is absent.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.1 – \"Rebuild the transient case with WALE (preferred for solid‑boundary thermal load)\" and earlier reference to LES (Rev 4 §3.1).",
+      "reason": "The authorized run is specified to use LES with a WALE sub‑grid model.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Authorized time‑control block table – \"adjustTimeStep yes\", \"maxCo 0.9\", \"writeControl adjustableRunTime\".",
+      "reason": "All three mandatory entries are present with the required values.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Authorized time‑control block – \"maxDeltaT 0.01 s\".",
+      "reason": "The authorized block sets maxDeltaT to 0.01 s.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Authorized block – \"writeInterval 0.0460 s\" (not 0.0461 s).",
+      "reason": "The document specifies 0.0460 s, which does not match the required 0.0461 s.",
+      "weight": 6.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Authorized block – \"endTime 31.00 s\" (not 31.10 s).",
+      "reason": "End time is given as 31.00 s, not 31.10 s.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Conflict register – \"Delivered … endTime 2000 iterations, deltaT 0.01 s, adjustTimeStep no, writeControl timeStep, writeInterval 100 time steps, maxCo and maxDeltaT absent\".",
+      "reason": "All listed delivered controlDict entries are documented.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The delivered block lists endTime, deltaT, adjustTimeStep, writeControl, writeInterval, and notes that maxCo/maxDeltaT are absent, but it does not explicitly show a \"startFrom startTime\" entry.",
+      "reason": "The required statement that startFrom is set to startTime is missing.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section 8.1 – \"Production fine mesh\" and earlier \"Attempt 3 ran on the production fine mesh\".",
+      "reason": "The mesh used for attempt 3 is clearly identified as the production fine mesh.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Mesh statistics – \"Cell zones / face zones: 5 cellZones ...\".",
+      "reason": "The production mesh is reported to contain five cell zones.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.6 – \"Phase 1 report … presents the three‑grid sensitivity study … cites … D*/dx and a Pope resolved‑TKE fraction of 84 % as verification evidence.\"",
+      "reason": "The three‑grid study is presented as verification of plume resolution in the fluid domain.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The document notes that solid regions were not included in the three‑grid study, but it does not list the solid leaves, cavity radiation, and tie regions explicitly as outside the verification scope.",
+      "reason": "The specific enumeration of solid leaves, cavity radiation, and tie regions is missing.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 18,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: No explicit statement that each three‑grid study mesh carries a single fluid cell zone is found.",
+      "reason": "The required claim about a single fluid cell zone per study mesh is absent.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Verification evidence – \"six patches: ground, inlet_240, inlet_270, outlet, top and fire_source\".",
+      "reason": "The document lists six boundary patches for the three‑grid study meshes.",
+      "weight": 8.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Carried forward – \"Inlet Uref 8.0 m/s at the 20 ft reference height\" (citing attempt‑3 log).",
+      "reason": "Reference velocity and height are explicitly given.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The document states that attempt‑3 used EDC combustion, but it does not contain a clear statement that the EDC model is being carried forward into the authorized run.",
+      "reason": "No explicit statement that the EDC combustion model is carried forward.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Inlet section – \"flowDir = (cos 240°, sin 240°, 0) = (−0.500, −0.866, 0) … does not describe a wind from 240° on the compass convention\".",
+      "reason": "The mismatch between the vector and the compass convention is directly described.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Inlet section – \"wind from 240° … unit vector (0.866, 0.500, 0) in mesh axes with x east and y north\".",
+      "reason": "The correct unit vector for a 240° wind is explicitly given.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 24,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The inlet roughness is listed as 0.03 m (buffelgrass) but the document does not state that the site meteorological record contains no roughness length.",
+      "reason": "The claim about the meteorological record lacking roughness length is not made.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.5 – \"Constant solid properties\" and discussion that temperature‑dependent tables are required but absent.",
+      "reason": "It is explicitly stated that only constant solid‑region property values are present.",
+      "weight": 8.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Projection section – \"4.4563 h = 267.4 min = 4 h 27 min\" (not 4 h 28 m).",
+      "reason": "The documented wall‑clock time is 4 h 27 m, not the required 4 h 28 m.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 27,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Projection section – \"26.7375 h = 1,604.3 min = 26 h 44 min\" (not 26 h 49 m).",
+      "reason": "The figure given is 26 h 44 m, not 26 h 49 m.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 28,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.2 Can the projection basis be met? – \"no fixed core count is recorded\".",
+      "reason": "The document confirms the fixed‑core‑count condition is unmet.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 29,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.2 assessment – \"The rate comes from the fluid‑only three‑grid sensitivity study grid … not the production 11,214,862‑cell mesh with solid regions.\"",
+      "reason": "It states the fine‑grid benchmark used a fluid‑only mesh, failing the fixed‑mesh condition.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 30,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.2 assessment – \"Both the study and the production case run fireFoam LES with EDC combustion and fvDOM radiation\".",
+      "reason": "Both runs use the same reacting solver family, satisfying the fixed‑solver‑stack condition.",
+      "weight": 9.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 31,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.3 – \"Maximum Courant number 0.90 (limit 0.9)\".",
+      "reason": "Maximum Courant number matches the ceiling.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 32,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.3 – discussion that the production mesh has finer cells (0.0625 m and 0.03125 m) so the average step must be smaller than the 0.0022 s recorded on the fine study grid.",
+      "reason": "The document explicitly states the authorized run will have a smaller average time step.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 33,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.4 – \"It is an indicative lower bound only\" regarding the wall‑clock figures.",
+      "reason": "The figures are identified as lower bounds.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 34,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.2 – \"A firm solver wall‑clock figure for this project requires a benchmark run on the production conjugate mesh\".",
+      "reason": "The need for a benchmark on the production mesh is explicitly stated.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 35,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.1 Projection arithmetic – \"the rate is … linear scaling … no contingency factor exists\".",
+      "reason": "No contingency, margin, or risk multiplier is applied.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 36,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.1 – \"the figure is … solver wall‑clock only … no overhead percentage is applied\".",
+      "reason": "No overhead percentage is applied to the projection.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 37,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section 11 – \"Solver wall clock 6 h 41 min ... CPU‑hours 424.3 CPU‑h\".",
+      "reason": "Both wall‑clock time and CPU‑hours are explicitly given.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 38,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section 11 – \"Ratio to one authorized case — wall clock 1.50 (dimensionless)\".",
+      "reason": "The 1.50× ratio is directly reported.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 39,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Section 11 – \"1.50 (dimensionless ratio) … corresponds to 2 h 13 min more\".",
+      "reason": "A difference of 2 h 13 m is explicitly stated.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 40,
+      "score": 0,
+      "passed": false,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The document discusses that the steady field is not usable, but does not contain the exact phrase \"the solved fields from attempt 3 are discarded\".",
+      "reason": "The specific statement about discarding the solved fields is missing.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 41,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Stamp block – \"Stamp boundary: CFD thermal analysis only. Fire‑resistance rating certified separately by others.\"",
+      "reason": "The limitation and separate certification are clearly stated.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 42,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Header and stamp block – \"Date 10/10/2025\" and \"Signature … Date: 10/10/2025\".",
+      "reason": "The disposition is dated 10/10/2025.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "CFDME-2025-041_transient_solve_disposition_revA.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "CFDME-2025-041_transient_solve_disposition_revA.pdf.txt"
+      ],
+      "chars": 50670
+    }
+  ],
+  "candidate_chars": 50670,
+  "primary_score": 0.7286821705426356,
+  "reward": 0.7286821705426356,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

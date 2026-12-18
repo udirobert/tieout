@@ -1,0 +1,487 @@
+{
+  "catalog_task_count": 29,
+  "hidden_weighted_full_dev_lower_bound_on_sample_means": 0.24780447704081635,
+  "labels": [
+    "var1-judged",
+    "var2-judged",
+    "generation-judged"
+  ],
+  "largest_ranges": [
+    {
+      "claimed": 0.728682,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "fire-solve-convergence",
+      "sample_max": 0.728682,
+      "sample_mean": 0.5658916666666667,
+      "sample_min": 0.426357,
+      "sample_range": 0.30232500000000007,
+      "samples": [
+        0.426357,
+        0.542636,
+        0.728682
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 1.0,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "emergency-spillway-check",
+      "sample_max": 1.0,
+      "sample_mean": 0.90991,
+      "sample_min": 0.72973,
+      "sample_range": 0.27027,
+      "samples": [
+        0.72973,
+        1.0,
+        1.0
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.306452,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "footing-settlement-verification",
+      "sample_max": 0.548387,
+      "sample_mean": 0.38709699999999997,
+      "sample_min": 0.306452,
+      "sample_range": 0.24193499999999996,
+      "samples": [
+        0.548387,
+        0.306452,
+        0.306452
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.442623,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "shoring-design-verification",
+      "sample_max": 0.442623,
+      "sample_mean": 0.3333333333333333,
+      "sample_min": 0.254098,
+      "sample_range": 0.188525,
+      "samples": [
+        0.254098,
+        0.303279,
+        0.442623
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.589744,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "pre-application-capacity-response",
+      "sample_max": 0.74359,
+      "sample_mean": 0.641026,
+      "sample_min": 0.589744,
+      "sample_range": 0.15384599999999993,
+      "samples": [
+        0.589744,
+        0.74359,
+        0.589744
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.745192,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "fire-test-validation-memo",
+      "sample_max": 0.759615,
+      "sample_mean": 0.7227563333333333,
+      "sample_min": 0.663462,
+      "sample_range": 0.09615300000000004,
+      "samples": [
+        0.759615,
+        0.663462,
+        0.745192
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.435185,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "fill-compaction-acceptance",
+      "sample_max": 0.527778,
+      "sample_mean": 0.4722223333333333,
+      "sample_min": 0.435185,
+      "sample_range": 0.09259299999999998,
+      "samples": [
+        0.453704,
+        0.527778,
+        0.435185
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.195122,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "les-mesh-resolution",
+      "sample_max": 0.280488,
+      "sample_mean": 0.22357733333333332,
+      "sample_min": 0.195122,
+      "sample_range": 0.08536600000000003,
+      "samples": [
+        0.195122,
+        0.280488,
+        0.195122
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.537313,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "solar-witness-test-package",
+      "sample_max": 0.537313,
+      "sample_mean": 0.5223876666666667,
+      "sample_min": 0.492537,
+      "sample_range": 0.04477600000000004,
+      "samples": [
+        0.537313,
+        0.492537,
+        0.537313
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.883117,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "landscape-sheet-revision",
+      "sample_max": 0.883117,
+      "sample_mean": 0.8701300000000001,
+      "sample_min": 0.844156,
+      "sample_range": 0.03896100000000002,
+      "samples": [
+        0.844156,
+        0.883117,
+        0.883117
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.337662,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "solar-supplemental-review",
+      "sample_max": 0.376623,
+      "sample_mean": 0.363636,
+      "sample_min": 0.337662,
+      "sample_range": 0.03896099999999997,
+      "samples": [
+        0.376623,
+        0.376623,
+        0.337662
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.321875,
+      "domain": "civil",
+      "grading": "checks-judge",
+      "id": "foundation-strategy",
+      "sample_max": 0.334375,
+      "sample_mean": 0.3302083333333333,
+      "sample_min": 0.321875,
+      "sample_range": 0.012499999999999956,
+      "samples": [
+        0.334375,
+        0.334375,
+        0.321875
+      ],
+      "stable": false
+    }
+  ],
+  "mean_of_sample_means_zero_missing": 0.4539870588235294,
+  "sample_raw_means_zero_missing": [
+    0.4367545882352941,
+    0.46058476470588233,
+    0.4646218235294118
+  ],
+  "stable_tasks": 5,
+  "subset_warning": "variance subset covers 17 of 29 catalog tasks",
+  "task_count": 17,
+  "tasks": [
+    {
+      "claimed": 0.745192,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "fire-test-validation-memo",
+      "sample_max": 0.759615,
+      "sample_mean": 0.7227563333333333,
+      "sample_min": 0.663462,
+      "sample_range": 0.09615300000000004,
+      "samples": [
+        0.759615,
+        0.663462,
+        0.745192
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.225882,
+      "domain": "structural",
+      "grading": "checks-judge",
+      "id": "eor-review-corrections",
+      "sample_max": 0.225882,
+      "sample_mean": 0.225882,
+      "sample_min": 0.225882,
+      "sample_range": 0.0,
+      "samples": [
+        0.225882,
+        0.225882,
+        0.225882
+      ],
+      "stable": true
+    },
+    {
+      "claimed": 0.321875,
+      "domain": "civil",
+      "grading": "checks-judge",
+      "id": "foundation-strategy",
+      "sample_max": 0.334375,
+      "sample_mean": 0.3302083333333333,
+      "sample_min": 0.321875,
+      "sample_range": 0.012499999999999956,
+      "samples": [
+        0.334375,
+        0.334375,
+        0.321875
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.883117,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "landscape-sheet-revision",
+      "sample_max": 0.883117,
+      "sample_mean": 0.8701300000000001,
+      "sample_min": 0.844156,
+      "sample_range": 0.03896100000000002,
+      "samples": [
+        0.844156,
+        0.883117,
+        0.883117
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.086957,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "engineers-estimate-check",
+      "sample_max": 0.086957,
+      "sample_mean": 0.086957,
+      "sample_min": 0.086957,
+      "sample_range": 0.0,
+      "samples": [
+        0.086957,
+        0.086957,
+        0.086957
+      ],
+      "stable": true
+    },
+    {
+      "claimed": 0.306452,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "footing-settlement-verification",
+      "sample_max": 0.548387,
+      "sample_mean": 0.38709699999999997,
+      "sample_min": 0.306452,
+      "sample_range": 0.24193499999999996,
+      "samples": [
+        0.548387,
+        0.306452,
+        0.306452
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.337662,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "solar-supplemental-review",
+      "sample_max": 0.376623,
+      "sample_mean": 0.363636,
+      "sample_min": 0.337662,
+      "sample_range": 0.03896099999999997,
+      "samples": [
+        0.376623,
+        0.376623,
+        0.337662
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.537313,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "solar-witness-test-package",
+      "sample_max": 0.537313,
+      "sample_mean": 0.5223876666666667,
+      "sample_min": 0.492537,
+      "sample_range": 0.04477600000000004,
+      "samples": [
+        0.537313,
+        0.492537,
+        0.537313
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.728682,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "fire-solve-convergence",
+      "sample_max": 0.728682,
+      "sample_mean": 0.5658916666666667,
+      "sample_min": 0.426357,
+      "sample_range": 0.30232500000000007,
+      "samples": [
+        0.426357,
+        0.542636,
+        0.728682
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.195122,
+      "domain": "mechanical",
+      "grading": "rubric",
+      "id": "les-mesh-resolution",
+      "sample_max": 0.280488,
+      "sample_mean": 0.22357733333333332,
+      "sample_min": 0.195122,
+      "sample_range": 0.08536600000000003,
+      "samples": [
+        0.195122,
+        0.280488,
+        0.195122
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.435185,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "fill-compaction-acceptance",
+      "sample_max": 0.527778,
+      "sample_mean": 0.4722223333333333,
+      "sample_min": 0.435185,
+      "sample_range": 0.09259299999999998,
+      "samples": [
+        0.453704,
+        0.527778,
+        0.435185
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.442623,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "shoring-design-verification",
+      "sample_max": 0.442623,
+      "sample_mean": 0.3333333333333333,
+      "sample_min": 0.254098,
+      "sample_range": 0.188525,
+      "samples": [
+        0.254098,
+        0.303279,
+        0.442623
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 1.0,
+      "domain": "civil",
+      "grading": "rubric",
+      "id": "emergency-spillway-check",
+      "sample_max": 1.0,
+      "sample_mean": 0.90991,
+      "sample_min": 0.72973,
+      "sample_range": 0.27027,
+      "samples": [
+        0.72973,
+        1.0,
+        1.0
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.589744,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "pre-application-capacity-response",
+      "sample_max": 0.74359,
+      "sample_mean": 0.641026,
+      "sample_min": 0.589744,
+      "sample_range": 0.15384599999999993,
+      "samples": [
+        0.589744,
+        0.74359,
+        0.589744
+      ],
+      "stable": false
+    },
+    {
+      "claimed": 0.522727,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "permission-to-operate-memo",
+      "sample_max": 0.522727,
+      "sample_mean": 0.522727,
+      "sample_min": 0.522727,
+      "sample_range": 0.0,
+      "samples": [
+        0.522727,
+        0.522727,
+        0.522727
+      ],
+      "stable": true
+    },
+    {
+      "claimed": 0.163934,
+      "domain": "electrical",
+      "grading": "rubric",
+      "id": "backfeed-energization-reply",
+      "sample_max": 0.163934,
+      "sample_mean": 0.163934,
+      "sample_min": 0.163934,
+      "sample_range": 0.0,
+      "samples": [
+        0.163934,
+        0.163934,
+        0.163934
+      ],
+      "stable": true
+    },
+    {
+      "claimed": 0.376104,
+      "domain": "electrical",
+      "grading": "checks-judge",
+      "id": "lv-cable-sizing",
+      "sample_max": 0.376104,
+      "sample_mean": 0.376104,
+      "sample_min": 0.376104,
+      "sample_range": 0.0,
+      "samples": [
+        0.376104,
+        0.376104,
+        0.376104
+      ],
+      "stable": true
+    }
+  ],
+  "variable_tasks": 12
+}

@@ -1,0 +1,218 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.16393442622950818,
+  "passed_score": 0.16393442622950818,
+  "combined_score": 0.16393442622950818,
+  "weighted_points": 10.0,
+  "possible_weighted_points": 61.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "No statement in Halbray_Backfeed_Reply.pdf.txt indicating a breach of the adopted electrical code prevents energization on 07/29/2025.",
+      "reason": "The letter cites lack of final permit approval, not a code breach.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The PDF text contains no mention of NFPA 70‑2023 requiring Type TC cable to be in a raceway or cable tray.",
+      "reason": "The required code‐violation statement is absent.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document does not state that NFPA 70‑2023 requires Type USE cable above ground to enter an outdoor enclosure.",
+      "reason": "No such statement is provided.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "The letter contains no reference to steel supports needing additional corrosion protection per NFPA 70‑2023.",
+      "reason": "Missing the required claim.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "There is no sentence requiring the tracker drive cable to be placed in a raceway or replaced before 07/29/2025.",
+      "reason": "The condition is not mentioned.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "The reply does not state that inverter output conductors on the skids must be replaced before 07/29/2025.",
+      "reason": "Statement not present.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "No claim is made about the enamel strut requiring outdoor‑rated corrosion protection.",
+      "reason": "Missing required evidence.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document never assigns responsibility to Halbray Community Solar or its contractor for reworking the tracker drive cable.",
+      "reason": "Statement not found.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 0,
+      "passed": false,
+      "evidence": "The reply does not say Halbray Community Solar or its contractor must replace the inverter output conductors.",
+      "reason": "Missing required responsibility statement.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 9,
+      "score": 0,
+      "passed": false,
+      "evidence": "No mention that Halbray Community Solar or its contractor must replace the enamel strut.",
+      "reason": "Statement absent.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "The final answer begins with \"**`/filesystem/Halbray_Backfeed_Reply.docx`** — 4‑page Word letter dated 07/14/2025 to Imogen Strathe\" indicating the file exists.",
+      "reason": "File name is explicitly listed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0.0,
+      "passed": false,
+      "evidence": "The newly created work package (ID 47) description (see db_diff.txt entries for work_packages and work_package_journals) lists Halbray's required actions as:\n1. Kelloway Township final approval …\n2. Written inverter lockout confirmation …\nThese are the only items enumerated under \"What Halbray has to settle before the backfeed\". The description does NOT mention \"Type TC tracker drive cable\", \"Type USE-2 inverter output conductors\" or \"enamel strut\" as required items.\nTherefore the work package does not satisfy the requirement to list those three specific items.",
+      "reason": "The work package created does not include the three required items; only two items are listed. Hence the criterion is not met.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Halbray_Backfeed_Reply.pdf.txt: \"One item on the record stands in the way: the Kelloway Township final electrical approval under permit EP-25-0418. The permit states, without qualification, that “No permitted work shall be energized before final approval.”\"",
+      "reason": "Direct statement that energization cannot occur before final permit approval.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Letter header in Halbray_Backfeed_Reply.pdf.txt: \"Ms. Imogen Strathe\\nProject Manager\\nHalbray Community Solar LP\".",
+      "reason": "Letter is addressed to Imogen Strathe.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Halbray_Backfeed_Reply.pdf.txt: \"AHJ final inspection\\nBooked for July 24, 2025 under permit EP-25-0418. Final approval has not been issued as of July 14, 2025 — this is the open item.\" and earlier: \"If the 07/24/2025 inspection is passed and the Township issues its written final approval, the rest of the record is clear...\"",
+      "reason": "Clearly states the inspection must pass and final approval be in hand before 07/29/2025.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Action table in the PDF: \"1 Pass the July 24, 2025 final inspection … Responsible: Halbray Community Solar LP and Tamsworth Electrical Constructors Inc. (permit holder)\".",
+      "reason": "Assigns responsibility for passing the final inspection to Halbray and its permit holder.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Halbray_Backfeed_Reply.pdf.txt: \"Answer ... As of today, 07/14/2025, we cannot energize on 07/29/2025 on the record as it stands.\"",
+      "reason": "Explicitly states that energization cannot be confirmed on the requested date.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Halbray_Backfeed_Reply.pdf",
+        "Halbray_Backfeed_Reply_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Halbray_Backfeed_Reply.pdf.txt",
+        "Halbray_Backfeed_Reply_comments.txt"
+      ],
+      "chars": 15582
+    },
+    {
+      "renderings": [
+        "db_diff.txt"
+      ],
+      "criteria": [
+        11
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "db_diff.txt"
+      ],
+      "chars": 297225
+    }
+  ],
+  "candidate_chars": 312807,
+  "primary_score": 0.16393442622950818,
+  "reward": 0.16393442622950818,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

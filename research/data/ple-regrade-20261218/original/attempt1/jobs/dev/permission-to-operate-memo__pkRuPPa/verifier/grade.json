@@ -1,0 +1,178 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.5227272727272727,
+  "passed_score": 0.5227272727272727,
+  "combined_score": 0.5227272727272727,
+  "weighted_points": 23.0,
+  "possible_weighted_points": 44.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf, page 1: “Permission to Operate cannot issue on 08/04/2025 on the record as it stands.”",
+      "reason": "The memo explicitly states that PTO cannot be issued on the requested date.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf, page 4: “The utility RTU at Corwyn is powered from PP‑1 circuit 1 … fed from TX‑1 … TX‑1 is fed from a 40 A two‑pole breaker in SWBD‑PV. Before PTO, ISA §6.1 requires the POI recloser to be kept open …”",
+      "reason": "The memo clearly describes that the RTU’s only station service is fed from SWBD‑PV below the POI recloser, which must remain open before PTO.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf, pages 3‑4: “The 07/08/2025 confirmation is therefore a single‑point confirmation obtained during the witness test; it is not evidence that telemetry will be live at the moment PTO is issued, as TCS‑02 §5 requires.”",
+      "reason": "The memo directly ties live‑telemetry requirement at issuance to TCS‑02 §5 and rejects the 07/08/2025 SOC confirmation for 08/04/2025.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not contain a statement that a written amendment under ISA §12.1 must be signed before 08/04/2025 to enable live telemetry.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No clause assigning the DER Program Office (Contracts) and Corwyn Realty Partners the responsibility to sign such an amendment is present.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not mention Distribution Operations energizing the Facility only after a written amendment.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "There is no explicit statement that per‑inverter RTU points are valid only once the inverters are powered from an energized Facility.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not reference inverter AC disconnects AD‑C1 to AD‑C5 or require them to be closed before PTO.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Final deliverable listing: “**`/filesystem/Corwyn_PTO_Memo.docx`** — rebuilt Word memo to Lena Kovalchuk…”.",
+      "reason": "The file Corwyn_PTO_Memo.docx is explicitly listed as an output.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf, page 1: “TO: Lena Kovalchuk, SOC Shift Supervisor”.",
+      "reason": "The memo is addressed to Lena Kovalchuk.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In db_diff.txt the OpenProject table **work_packages** shows a new row (id 47, project_id 3) with subject \"Corwyn Office Complex PV … PTO determination and pre-PTO actions\" and a description that includes the sentence **\"**Permission to Operate (PTO) cannot issue on 08/04/2025 on the record as it stands.**\" This records the determination that PTO is withheld for the requested date, satisfying ver_a30c207a626a477780510179fd0c4cec.",
+      "reason": "The work package records the PTO‑withholding determination and is in project 3 (the DER Program Backlog Review project).",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0.0,
+      "passed": false,
+      "evidence": "The description of the newly created work package (rows added for id 47 and id 110) lists the required pre‑PTO actions (new dedicated circuit, permit revision, UPS sizing, change‑order processing, etc.) but **does not contain any reference to a \"Corwyn Realty Partners' signature of a written amendment permitting pre‑PTO energization\"**. The absence of this item means the work package does not list the required amendment.",
+      "reason": "The required amendment signature is not mentioned among the items to be settled.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf, page 10‑11: “Reviewed and approved by (P.E.): /s/ M. Halbrook, P.E.”",
+      "reason": "A signature block for the reviewing engineer (P.E.) is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Corwyn_PTO_Memo.pdf",
+        "Corwyn_PTO_Memo_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Corwyn_PTO_Memo.pdf.txt",
+        "Corwyn_PTO_Memo_comments.txt"
+      ],
+      "chars": 35296
+    },
+    {
+      "renderings": [
+        "db_diff.txt"
+      ],
+      "criteria": [
+        10,
+        11
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "db_diff.txt"
+      ],
+      "chars": 311297
+    }
+  ],
+  "candidate_chars": 346593,
+  "primary_score": 0.5227272727272727,
+  "reward": 0.5227272727272727,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

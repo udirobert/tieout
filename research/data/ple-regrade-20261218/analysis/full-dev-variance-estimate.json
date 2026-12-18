@@ -1,0 +1,89 @@
+{
+  "cost_estimate": {
+    "all_logged_validation_calls_including_aborted_first_attempt_and_smoke": {
+      "cache_rate_estimate": 0.19825905,
+      "cache_read_tokens": 718400,
+      "calls": 49,
+      "input_tokens": 1336479,
+      "output_tokens": 157952,
+      "upper_full_input_cost": 0.29524305
+    },
+    "full_regrade": {
+      "cache_rate_estimate": 0.11986905,
+      "cache_read_tokens": 99520,
+      "calls": 21,
+      "input_tokens": 619339,
+      "output_tokens": 67339,
+      "upper_full_input_cost": 0.13330425
+    },
+    "judged_var2": {
+      "cache_rate_estimate": 0.05176029,
+      "cache_read_tokens": 618496,
+      "calls": 21,
+      "input_tokens": 619331,
+      "output_tokens": 70596,
+      "upper_full_input_cost": 0.13525725
+    },
+    "price_assumption_usd_per_mtok": {
+      "cache_read_input": 0.015,
+      "input": 0.15,
+      "output": 0.6
+    }
+  },
+  "judged_task_ids": [
+    "backfeed-energization-reply",
+    "emergency-spillway-check",
+    "engineers-estimate-check",
+    "eor-review-corrections",
+    "fill-compaction-acceptance",
+    "fire-solve-convergence",
+    "fire-test-validation-memo",
+    "footing-settlement-verification",
+    "foundation-strategy",
+    "landscape-sheet-revision",
+    "les-mesh-resolution",
+    "lv-cable-sizing",
+    "permission-to-operate-memo",
+    "pre-application-capacity-response",
+    "shoring-design-verification",
+    "solar-supplemental-review",
+    "solar-witness-test-package"
+  ],
+  "method": "Generation-time grading is treated as one local gpt-oss judge sample. var2 hybrid substitutes var2 scores only for the 17 rubric/checks-judge tasks and keeps the 12 deterministic checks rows from var1 because every usable deterministic checks task reproduced exactly. The three-sample estimate averages generation, var1, and var2 only on judged rows and likewise keeps nonjudged rows fixed.",
+  "nonjudged_task_ids": [
+    "cooling-water-flush-plan",
+    "data-center-site-model",
+    "data-hall-device-takeoff",
+    "data-hall-mep-routing",
+    "data-hall-mep-routing-offset",
+    "division-26-specifications",
+    "frame-extension-method",
+    "heat-rejection-life-cycle-cost",
+    "mv-conveyance-study",
+    "roof-deck-design",
+    "seismic-diaphragm-shear",
+    "wind-diaphragm-shear"
+  ],
+  "samples": {
+    "generation_full_plus_separate_wind": {
+      "hidden_weighted_full_dev_lower_bound": 0.3316590089285715,
+      "judged17_mean": 0.4646218235294118,
+      "raw29_mean": 0.3444445517241379
+    },
+    "mean_of_three_judge_samples_hybrid_full_estimate": {
+      "hidden_weighted_full_dev_lower_bound": 0.3231448431122449,
+      "judged17_mean": 0.4539870588235294,
+      "raw29_mean": 0.33821037931034487
+    },
+    "var1_full": {
+      "hidden_weighted_full_dev_lower_bound": 0.3121439426020408,
+      "judged17_mean": 0.4367545882352941,
+      "raw29_mean": 0.32810858620689654
+    },
+    "var2_hybrid_full_estimate": {
+      "hidden_weighted_full_dev_lower_bound": 0.32563157780612245,
+      "judged17_mean": 0.46058476470588233,
+      "raw29_mean": 0.342078
+    }
+  }
+}

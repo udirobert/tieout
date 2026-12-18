@@ -1,0 +1,352 @@
+{
+  "task_id": "task",
+  "judge_model": "openai/gpt-oss-120b",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.4426229508196721,
+  "passed_score": 0.4426229508196721,
+  "combined_score": 0.4426229508196721,
+  "weighted_points": 54.0,
+  "possible_weighted_points": 122.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memorandum does not contain a direct statement that the lateral load case of Supplement Section R2.3 cannot be carried forward.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement giving the retained height as about 8.5 ft is present.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not state that no free water surface at El. 742.0 can act behind the wall.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "There is no statement that the 250 psf construction surcharge is not the loading behind the wall.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not specify that the tieback anchor row at El. 745.5 lies inside the completed basement.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No statement is provided that a 30.5 ft sheet‑pile cannot be driven with the plant the design relies on.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.12: \"The excavation to El. 726.0 removes, over the plant‑room footprint, the full 12 ft of engineered fill ... pile caps top El. 734.5, underside El. 732.0 ...\"",
+      "reason": "The memo directly states that the excavation undermines the Block B pile caps at underside El. 732.0.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.14: \"Not carried forward: base heave … active and passive earth pressures and the tieback reaction … anchor bond length … flexural … overturning … wall deflection and behind‑wall settlement.\"",
+      "reason": "The memorandum explicitly lists the toe‑embedment, anchor‑load, sheet‑flexure and deflection checks as not being carried forward because they depend on R2.3.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not contain a statement that no temporary support of the basement mat and pile caps is designed in Rev.1 or Rev.2.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.12: \"No mat opening is shown at the plant‑room...\"",
+      "reason": "The document directly states that no opening in the continuous basement mat over the plant‑room pit is shown.",
+      "weight": 5.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.12: \"plant‑room excavation outlined within Block B footprint ... inside the continuous basement mat\"",
+      "reason": "The memo clearly states that the plant‑room excavation outline lies inside the extent of the Blocks A/B basement mat.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.3: \"The confined head is 12 ft above subgrade ...\" (followed by calculations showing increased effective stress).",
+      "reason": "The memorandum explains that holding the confined piezometric head raises the effective stress in the clay aquitard.",
+      "weight": 5.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.12: \"None of these effects is analyzed in Rev.2. The excavation cannot be treated as an external cut...\"",
+      "reason": "The memo states that the effect of the excavation and aquifer depressurisation on Block B piles, pile caps and basement mat has not been evaluated.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.6: \"Rev.2's Su = 1,400 psf is unsupported.\"",
+      "reason": "The document explicitly says the 1,400 psf undrained shear strength is not supported by the record.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.9: \"at Su = 1,100 psf … FS = 0.81; at Su = 900 psf … FS = 0.31. The toe embedment is therefore not stable at the governing strength.\"",
+      "reason": "The memorandum provides the toe‑embedment factor‑of‑safety calculations showing it does not meet the 1.50 requirement.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No statement is found about the tieback bond zone lying within the CL clay aquitard.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.3: \"Submittal 31‑DW‑A Rev.1 ... limited to Block A ... no design for Block B\"",
+      "reason": "The memo clearly states that no sealed dewatering design covering the Block B relief wells exists.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.5: \"FSheave = 648/1,123.2 = 0.58\"",
+      "reason": "The document computes the base‑heave factor of safety as about 0.58 without relief‑well pumping.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memorandum does not mention a piezometer stop‑work trigger at El. 727.0.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 19,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No drive‑ability analysis for the revised sheet‑pile tip elevation of El. 719.5 is provided.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 4.15: \"Specification Section 31 50 00 … is not included in the reviewed record set\"",
+      "reason": "The memo identifies that Spec 31 50 00 is missing from the project record.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 5.1: \"Item 048 is NOT VERIFIED\"",
+      "reason": "The memorandum expressly states that the register item is not verified.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 5.2: \"Status: Open\"",
+      "reason": "The document records the item status as Open.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 5.4: \"The 08/10/2026 Block B plant‑room excavation start cannot proceed\"",
+      "reason": "The memo clearly states that the excavation is not released.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 5.2: \"Reviewer / responder: A. Vance … Response date: 07/20/2026\"",
+      "reason": "The register response is presented with the required name and date.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Section 5.3: lists (a) Kesterline Engineering – sealed Rev.3 calculation set, (b) Rowan Bay Constructors – revised Submittal 31‑DW‑A, (c) Calloway Braddock Structural Engineers – SEOR written acceptance, (d) Kelbrook Geotechnical – written confirmation.",
+      "reason": "The memorandum enumerates the deliverables required before excavation and assigns responsibility.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "While the PDF is supplied, the memo does not explicitly state that the verification conclusions are saved in a Word document named Thelbridge_Verification_Memo_Item048_BlockB.docx.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 27,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf – Header: \"To: Rachel Marlbeck, University Program Director — Thornbury State University (Owner)\"",
+      "reason": "The addressee is clearly Rachel Marlbeck.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 28,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "The memorandum text (Thelbridge_Verification_Memo_Item048_BlockB.pdf.txt) shows the required headings:\n- \"1.  PURPOSE\" (line starting with \"1.  PURPOSE\")\n- \"2.  DOCUMENTS REVIEWED\" (line starting with \"2.  DOCUMENTS REVIEWED\")\n- \"3.  BASIS OF REVIEW\" (line starting with \"3.  BASIS OF REVIEW\")\n- \"4.  FINDINGS\" (line starting with \"4.  FINDINGS\")\n- \"5.  CONCLUSION AND RECOMMENDATION\" (line starting with \"5.  CONCLUSION AND RECOMMENDATION\")\nThese headings are present in the saved memo (/filesystem/Thelbridge_Verification_Memo_Item048_BlockB.docx).",
+      "reason": "All five required section headings are present and correctly named, satisfying the criterion.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 29,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not show the subtraction of El. 734.5 minus El. 726.0 to derive the retained height.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Verification_Memo_Item048_BlockB.pdf",
+        "Thelbridge_Verification_Memo_Item048_BlockB_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Verification_Memo_Item048_BlockB.pdf.txt",
+        "Thelbridge_Verification_Memo_Item048_BlockB_comments.txt"
+      ],
+      "chars": 42578
+    },
+    {
+      "renderings": [
+        "Thelbridge_Verification_Memo_Item048_BlockB.pdf",
+        "Thelbridge_Verification_Memo_Item048_BlockB_style.txt",
+        "Thelbridge_Verification_Memo_Item048_BlockB_comments.txt"
+      ],
+      "criteria": [
+        28
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Verification_Memo_Item048_BlockB.pdf.txt",
+        "Thelbridge_Verification_Memo_Item048_BlockB_style.txt",
+        "Thelbridge_Verification_Memo_Item048_BlockB_comments.txt"
+      ],
+      "chars": 44086
+    }
+  ],
+  "candidate_chars": 86664,
+  "primary_score": 0.4426229508196721,
+  "reward": 0.4426229508196721,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

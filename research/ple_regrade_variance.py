@@ -65,9 +65,15 @@ def compare(resultsets, catalog):
     sample_means.append(sum(vals) / len(vals) if vals else None)
   mean_of_sample_means = sum(row["sample_mean"] for row in rows) / len(rows) if rows else None
   variable = sorted(rows, key=lambda row: row["sample_range"] or 0, reverse=True)
+  catalog_count = len((catalog or {}).get("tasks") or [])
   return {
       "labels": labels,
       "task_count": len(rows),
+      "catalog_task_count": catalog_count,
+      "subset_warning": (
+          f"variance subset covers {len(rows)} of {catalog_count} catalog tasks"
+          if catalog_count and len(rows) != catalog_count else None
+      ),
       "sample_raw_means_zero_missing": sample_means,
       "mean_of_sample_means_zero_missing": mean_of_sample_means,
       "hidden_weighted_full_dev_lower_bound_on_sample_means": hidden[
@@ -92,11 +98,13 @@ def markdown(summary):
       f"- raw replicate means: {', '.join(fmt(x) for x in summary['sample_raw_means_zero_missing'])}",
       f"- mean of per-task sample means: **{fmt(summary['mean_of_sample_means_zero_missing'])}**",
       f"- hidden-weighted lower bound on sample means: **{fmt(summary['hidden_weighted_full_dev_lower_bound_on_sample_means'])}**",
+      (f"- subset warning: {summary['subset_warning']}" if summary.get('subset_warning') else None),
       f"- stable tasks: **{summary['stable_tasks']}**; variable tasks: **{summary['variable_tasks']}**",
       "",
       "| task | grading | claimed | samples | mean | range |",
       "|---|---|---:|---|---:|---:|",
   ]
+  lines = [line for line in lines if line is not None]
   for row in summary["tasks"]:
     samples = ", ".join(fmt(x) for x in row["samples"])
     lines.append(

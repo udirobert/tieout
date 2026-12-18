@@ -1,0 +1,528 @@
+{
+  "labels": [
+    "original",
+    "var2"
+  ],
+  "tasks": [
+    {
+      "a_score": 0.728682,
+      "b_score": 0.542636,
+      "both_fail": 10,
+      "both_pass": 26,
+      "criteria": 43,
+      "flip_rows": [
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.8 \u2013 \"Radiation quadrature \u2026 fvDOM 32 rays \u2026 Rev 4 \u00a73.4: angular directions chosen from the firm reference table; Appendix A records 4 angular directions (S4\u2011equivalent quadrature).\"",
+          "a_passed": true,
+          "a_reason": "The conforming radiation configuration is stated to use four angular directions.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The note does not state that the conforming radiation configuration uses four angular directions; it only lists the non\u2011conforming 32\u2011ray setting.",
+          "b_score": 0,
+          "index": 5,
+          "weight": 3.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Item 5.1 \u2013 \"Rebuild the transient case with WALE (preferred for solid\u2011boundary thermal load)\" and earlier reference to LES (Rev\u202f4 \u00a73.1).",
+          "a_passed": true,
+          "a_reason": "The authorized run is specified to use LES with a WALE sub\u2011grid model.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The authorized run block names the solver (fireFoam LES) but does not identify WALE or dynamic Smagorinsky as the sub\u2011grid model.",
+          "b_score": 0,
+          "index": 7,
+          "weight": 1.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: No explicit statement that each three\u2011grid study mesh carries a single fluid cell zone is found.",
+          "a_passed": false,
+          "a_reason": "The required claim about a single fluid cell zone per study mesh is absent.",
+          "a_score": 0,
+          "b_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: \"The three\u2011grid study meshes each carry a single cell zone, which is fluid.\" (Section\u202f8.2)",
+          "b_passed": true,
+          "b_reason": "Direct statement about the single fluid cell zone.",
+          "b_score": 1,
+          "index": 18,
+          "weight": 5.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: Inlet section \u2013 \"wind from 240\u00b0 \u2026 unit vector (0.866, 0.500, 0) in mesh axes with x east and y north\".",
+          "a_passed": true,
+          "a_reason": "The correct unit vector for a 240\u00b0 wind is explicitly given.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The document never gives the unit vector (0.866,\u202f0.500,\u202f0) for a 240\u00b0 wind.",
+          "b_score": 0,
+          "index": 23,
+          "weight": 6.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.1 Projection arithmetic \u2013 \"the rate is \u2026 linear scaling \u2026 no contingency factor exists\".",
+          "a_passed": true,
+          "a_reason": "No contingency, margin, or risk multiplier is applied.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "No explicit statement that no contingency or risk multiplier is applied.",
+          "b_score": 0,
+          "index": 35,
+          "weight": 10.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: 10.1 \u2013 \"the figure is \u2026 solver wall\u2011clock only \u2026 no overhead percentage is applied\".",
+          "a_passed": true,
+          "a_reason": "No overhead percentage is applied to the projection.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "No explicit statement that no overhead percentage is applied.",
+          "b_score": 0,
+          "index": 36,
+          "weight": 10.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: The document discusses that the steady field is not usable, but does not contain the exact phrase \"the solved fields from attempt\u202f3 are discarded\".",
+          "a_passed": false,
+          "a_reason": "The specific statement about discarding the solved fields is missing.",
+          "a_score": 0,
+          "b_evidence": "CFDME-2025-041_transient_solve_disposition_revA.pdf: \"Converged flow field \u2013 No steady solution exists; the field is a limit\u2011cycle snapshot, not a fixed point\" and \"Not usable downstream\" list (Section\u202f11.1)",
+          "b_passed": true,
+          "b_reason": "States that the solved fields are discarded/unusable.",
+          "b_score": 1,
+          "index": 40,
+          "weight": 1.0
+        }
+      ],
+      "flip_weight": 36.0,
+      "flips": 7,
+      "id": "fire-solve-convergence",
+      "stable_weight": 93.0
+    },
+    {
+      "a_score": 0.435185,
+      "b_score": 0.527778,
+      "both_fail": 6,
+      "both_pass": 15,
+      "criteria": 28,
+      "flip_rows": [
+        {
+          "a_evidence": "No explicit statement that the density floor and moisture window for FD\u201114\u2011FD\u201117 are undetermined; limits are derived in the Basis of Review but the record does not say they remain undefined.",
+          "a_passed": false,
+          "a_reason": "Criterion requires a clear declaration that the limits are undetermined; the document only derives limits without saying they are missing.",
+          "a_score": 0,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 notes that D1557 denominators cannot be applied until source correspondence is established, implying density floor and moisture window remain undetermined.",
+          "b_passed": true,
+          "b_reason": "The record indicates the limits are undetermined for FD-14 through FD-17.",
+          "b_score": 1,
+          "index": 1,
+          "weight": 10.0
+        },
+        {
+          "a_evidence": "The document notes the lack of a D1557 determination (F5) but does not explicitly state that such a determination is required before the FD\u201114\u2011FD\u201117 locations can be evaluated.",
+          "a_passed": false,
+          "a_reason": "No direct wording that the determination is a prerequisite for evaluation.",
+          "a_score": 0,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 and Action A3 require an ASTM D1557 Method C determination before evaluation of FD-14\u2011FD\u201117.",
+          "b_passed": true,
+          "b_reason": "The need for a new determination before evaluation is clearly stated.",
+          "b_score": 1,
+          "index": 3,
+          "weight": 3.0
+        },
+        {
+          "a_evidence": "Finding F5 says \"RFI 079 approved that reuse subject to a gradation retest referenced as letter TPM\u201125\u2011079\".",
+          "a_passed": true,
+          "a_reason": "Direct citation that RFI 079 approved the stockpile reuse subject to a gradation retest.",
+          "a_score": 1,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, RFI 079 is mentioned but the condition \u201csubject to a gradation retest\u201d is not documented.",
+          "b_passed": false,
+          "b_reason": "The record does not state the gradation\u2011retest condition.",
+          "b_score": 0,
+          "index": 6,
+          "weight": 2.0
+        },
+        {
+          "a_evidence": "Finding F5 notes \"letter TPM\u201125\u2011079 is not in the record\", indicating the required gradation retest remains outstanding.",
+          "a_passed": true,
+          "a_reason": "Clear statement that the retest required by RFI\u202f079 is still missing.",
+          "a_score": 1,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, no indication that the gradation retest remains outstanding.",
+          "b_passed": false,
+          "b_reason": "The required statement is missing.",
+          "b_score": 0,
+          "index": 7,
+          "weight": 7.0
+        },
+        {
+          "a_evidence": "The document declares the lift non\u2011conforming but does not reference Article\u202f3.7.C as the basis for non\u2011conformance.",
+          "a_passed": false,
+          "a_reason": "Missing explicit citation of Article\u202f3.7.C.",
+          "a_score": 0,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 and Conclusion cite Article 3.7.C, marking the lift as non\u2011conforming.",
+          "b_passed": true,
+          "b_reason": "The non\u2011conformance under Article 3.7.C is explicitly stated.",
+          "b_score": 1,
+          "index": 12,
+          "weight": 4.0
+        },
+        {
+          "a_evidence": "The report\u2019s Section\u202f4 lists only a density requirement (F4), but the acceptance record does not quote the specification\u2019s 95\u202f% density criterion as the requirement.",
+          "a_passed": false,
+          "a_reason": "No direct citation that the specification requirement is a density criterion of 95\u202f%.",
+          "a_score": 0,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F4 notes that Section\u202f4 of SF\u201126\u20110708 states only a density criterion (95\u202f% of reference MD) and omits moisture.",
+          "b_passed": true,
+          "b_reason": "The record directly quotes the report\u2019s stated requirement.",
+          "b_score": 1,
+          "index": 16,
+          "weight": 1.0
+        },
+        {
+          "a_evidence": "The record mentions a proof\u2011roll memo TPM\u201126\u2011063 in the background but does not explicitly state that the subgrade was proof\u2011rolled and accepted in writing before lift placement.",
+          "a_passed": false,
+          "a_reason": "Missing explicit statement of subgrade proof\u2011roll acceptance.",
+          "a_score": 0,
+          "b_evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F9 references subgrade proof\u2011roll acceptance memo TPM\u201126\u2011063 dated 06/18/2026.",
+          "b_passed": true,
+          "b_reason": "Proof\u2011roll acceptance is documented.",
+          "b_score": 1,
+          "index": 22,
+          "weight": 1.0
+        }
+      ],
+      "flip_weight": 28.0,
+      "flips": 7,
+      "id": "fill-compaction-acceptance",
+      "stable_weight": 80.0
+    },
+    {
+      "a_score": 0.442623,
+      "b_score": 0.303279,
+      "both_fail": 11,
+      "both_pass": 14,
+      "criteria": 30,
+      "flip_rows": [
+        {
+          "a_evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf \u2013 Section 4.12: \"The excavation to El.\u202f726.0 removes, over the plant\u2011room footprint, the full 12\u202fft of engineered fill ... pile caps top El.\u202f734.5, underside El.\u202f732.0 ...\"",
+          "a_passed": true,
+          "a_reason": "The memo directly states that the excavation undermines the Block\u202fB pile caps at underside El.\u202f732.0.",
+          "a_score": 1,
+          "b_evidence": "Section\u202f4.12 (Finding\u202f4.12) states: \u201cthe excavation \u2026 removes \u2026 bearing support \u2026 adjacent to the cast mat (underside El.\u202f731.5) and the pile caps (underside El.\u202f732.0)\u201d, indicating that the excavation undermines the pile caps.",
+          "b_passed": false,
+          "b_reason": "The wording is not verbatim (\u201cundermines\u201d) but the intent is clearly expressed.",
+          "b_score": 0.8,
+          "index": 6,
+          "weight": 7.0
+        },
+        {
+          "a_evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf \u2013 Section 4.14: \"Not carried forward: base heave \u2026 active and passive earth pressures and the tieback reaction \u2026 anchor bond length \u2026 flexural \u2026 overturning \u2026 wall deflection and behind\u2011wall settlement.\"",
+          "a_passed": true,
+          "a_reason": "The memorandum explicitly lists the toe\u2011embedment, anchor\u2011load, sheet\u2011flexure and deflection checks as not being carried forward because they depend on R2.3.",
+          "a_score": 1,
+          "b_evidence": "The memorandum lists checks that cannot be carried forward (4.14) but does not tie the reason to the R2.3 lateral\u2011load case.",
+          "b_passed": false,
+          "b_reason": "Required justification not present.",
+          "b_score": 0,
+          "index": 7,
+          "weight": 6.0
+        },
+        {
+          "a_evidence": "",
+          "a_passed": false,
+          "a_reason": "The memo does not contain a statement that no temporary support of the basement mat and pile caps is designed in Rev.1 or Rev.2.",
+          "a_score": 0,
+          "b_evidence": "Section\u202f4.3 quotes: \u201cRev.1 Section\u202f1.5 states that the delegated design does not extend to any permanent below\u2011grade structure\u201d.",
+          "b_passed": true,
+          "b_reason": "Direct statement matches the criterion.",
+          "b_score": 1,
+          "index": 8,
+          "weight": 5.0
+        },
+        {
+          "a_evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf \u2013 Section 4.3: \"The confined head is 12\u202fft above subgrade ...\" (followed by calculations showing increased effective stress).",
+          "a_passed": true,
+          "a_reason": "The memorandum explains that holding the confined piezometric head raises the effective stress in the clay aquitard.",
+          "a_score": 1,
+          "b_evidence": "The memo discusses the confined head (4.3) but does not state that holding it at El.\u202f726.5 raises effective stress in the clay aquitard.",
+          "b_passed": false,
+          "b_reason": "Missing the required wording.",
+          "b_score": 0,
+          "index": 11,
+          "weight": 5.0
+        },
+        {
+          "a_evidence": "Thelbridge_Verification_Memo_Item048_BlockB.pdf \u2013 Section 4.12: \"None of these effects is analyzed in Rev.2. The excavation cannot be treated as an external cut...\"",
+          "a_passed": true,
+          "a_reason": "The memo states that the effect of the excavation and aquifer depressurisation on Block\u202fB piles, pile caps and basement mat has not been evaluated.",
+          "a_score": 1,
+          "b_evidence": "While Section\u202f4.12 notes that effects on piles have not been analysed, the memo does not explicitly say no party has evaluated them.",
+          "b_passed": false,
+          "b_reason": "Criterion not directly satisfied.",
+          "b_score": 0,
+          "index": 12,
+          "weight": 4.0
+        }
+      ],
+      "flip_weight": 27.0,
+      "flips": 5,
+      "id": "shoring-design-verification",
+      "stable_weight": 95.0
+    },
+    {
+      "a_score": 0.745192,
+      "b_score": 0.663462,
+      "both_fail": 5,
+      "both_pass": 40,
+      "criteria": 48,
+      "flip_rows": [
+        {
+          "a_evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx: \"The error is a bulk through\u2011wall thermal\u2011rate error... both criteria are late by +13\u202fmin... The error is a bulk through\u2011wall thermal\u2011rate error, not a criterion\u2011selection error\" (Section\u202f7.3).",
+          "a_passed": true,
+          "a_reason": "Direct statement links the common displacement of both criteria to a bias in the through\u2011wall physics.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The memo does not contain a statement about displacement arising from a bias in the through\u2011wall physics shared by both heat paths.",
+          "b_score": 0,
+          "index": 0,
+          "weight": 10.0
+        },
+        {
+          "a_evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx: \"The sign is positive: the simulation overpredicts endurance ... it is not a conservative result for a fire\u2011resistance claim\" (Section\u202f6.1\u20116.2).",
+          "a_passed": true,
+          "a_reason": "Explicitly states the bias is non\u2011conservative.",
+          "a_score": 1,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The memo does not use the phrase \"inherited bias is non\u2011conservative\".",
+          "b_score": 0,
+          "index": 4,
+          "weight": 10.0
+        },
+        {
+          "a_evidence": "",
+          "a_passed": false,
+          "a_reason": "The memo does not contain an explicit statement that a future wildfire\u2011relevant validation would report a model error.",
+          "a_score": 0,
+          "b_evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx: \"Every future comparison ... must be reported ... the four quantities S, D, E and u_val ...\" (implies reporting a model error).",
+          "b_passed": true,
+          "b_reason": "It indicates a future wildfire\u2011relevant validation would report a model error.",
+          "b_score": 1,
+          "index": 16,
+          "weight": 3.0
+        }
+      ],
+      "flip_weight": 23.0,
+      "flips": 3,
+      "id": "fire-test-validation-memo",
+      "stable_weight": 185.0
+    },
+    {
+      "a_score": 0.195122,
+      "b_score": 0.280488,
+      "both_fail": 9,
+      "both_pass": 4,
+      "criteria": 14,
+      "flip_rows": [
+        {
+          "a_evidence": "",
+          "a_passed": false,
+          "a_reason": "The note provides the value 0.125\u202fm for the fireRefinementZone cell size, but it does not explicitly state that this is the \"representative fire\u2011region cell edge length\" as required by the criterion.",
+          "a_score": 0,
+          "b_evidence": "CFDME-2025-041_resolution_note_revA.pdf \u2013 Section\u202f2 table lists \u2018Two levels above background in fireRefinementZone \u2026 0.125 \u2026\u2019, identifying the representative fire\u2011region cell edge length as 0.125\u202fm.",
+          "b_passed": true,
+          "b_reason": "The note explicitly states the 0.125\u202fm cell edge length for the fire\u2011region, satisfying the criterion.",
+          "b_score": 1,
+          "index": 0,
+          "weight": 7.0
+        }
+      ],
+      "flip_weight": 7.0,
+      "flips": 1,
+      "id": "les-mesh-resolution",
+      "stable_weight": 75.0
+    },
+    {
+      "a_score": 0.589744,
+      "b_score": 0.74359,
+      "both_fail": 1,
+      "both_pass": 12,
+      "criteria": 14,
+      "flip_rows": [
+        {
+          "a_evidence": "The document does not contain a statement making project\u2011sizing reliance conditional on Distribution Planning first confirming the current interim position.",
+          "a_passed": false,
+          "a_reason": "No explicit conditional statement linking sizing reliance to Distribution Planning confirmation is present.",
+          "a_score": 0,
+          "b_evidence": "\"The figure of 0.8 MW ... is not a guarantee ... remains subject to the full feeder\u2011level planning study described in Section 3.\" (page 2)",
+          "b_passed": true,
+          "b_reason": "The response clearly makes the capacity figure conditional on a future feeder\u2011level planning study by Distribution Planning, satisfying the requirement that project\u2011sizing reliance is conditional on that confirmation.",
+          "b_score": 1,
+          "index": 1,
+          "weight": 6.0
+        }
+      ],
+      "flip_weight": 6.0,
+      "flips": 1,
+      "id": "pre-application-capacity-response",
+      "stable_weight": 33.0
+    },
+    {
+      "a_score": 0.537313,
+      "b_score": 0.492537,
+      "both_fail": 9,
+      "both_pass": 22,
+      "criteria": 34,
+      "flip_rows": [
+        {
+          "a_evidence": "Table\u202f6\u20113 (page\u202f18) \u2013 \u201cAlleniom Utilities witness engineer \u2026 applies to Darnwick\u201d.",
+          "a_passed": true,
+          "a_reason": "The performer for the Darnwick witness test is identified.",
+          "a_score": 1.0,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The performer is described only as \u201cqualified personnel\u201d and not named; the criterion expects a specific entity.",
+          "b_score": 0,
+          "index": 18,
+          "weight": 1.0
+        },
+        {
+          "a_evidence": "Table\u202f6\u20113 (page\u202f18) \u2013 performer role listed for Holcott (Alleniom Utilities witness engineer).",
+          "a_passed": true,
+          "a_reason": "Performer for Holcott witness test is identified.",
+          "a_score": 1.0,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "The performer for Holcott\u2019s witness test is not specifically named; only \u201cqualified personnel\u201d is mentioned.",
+          "b_score": 0,
+          "index": 23,
+          "weight": 1.0
+        },
+        {
+          "a_evidence": "Section\u202f7.1 (page\u202f7) \u2013 \u201cFour of the five in\u2011scope arrays lack live telemetry \u2026 Cravenwood \u2026 pending RTU/SCADA items\u201d. The release condition is stated as \u201clive telemetry\u201d.",
+          "a_passed": true,
+          "a_reason": "The package states live telemetry is a further condition for Cravenwood\u2019s release.",
+          "a_score": 1.0,
+          "b_evidence": "",
+          "b_passed": false,
+          "b_reason": "While the package notes that Cravenwood lacks live telemetry, it does not explicitly state that live telemetry is an additional condition for its release.",
+          "b_score": 0,
+          "index": 26,
+          "weight": 1.0
+        }
+      ],
+      "flip_weight": 3.0,
+      "flips": 3,
+      "id": "solar-witness-test-package",
+      "stable_weight": 64.0
+    },
+    {
+      "a_score": 0.337662,
+      "b_score": 0.376623,
+      "both_fail": 11,
+      "both_pass": 10,
+      "criteria": 22,
+      "flip_rows": [
+        {
+          "a_evidence": "Page 13: \"v1 addressed only the Screen D \u2026 did not document Screens A, B, C or E.\"",
+          "a_passed": false,
+          "a_reason": "The memo mentions the earlier memo lacked per\u2011screen determinations beyond Screen\u202fD but does not explicitly state that it also lacked an interval count.",
+          "a_score": 0,
+          "b_evidence": "Bramwick_Commons_Screen_Memo.pdf.txt, Section 13.1 (page 10) \u2013 \u201cv1 addressed only the Screen D \u2026 did not document Screens A, B, C or E\u2026\u201d. Also notes lack of interval count.",
+          "b_passed": true,
+          "b_reason": "The closing section identifies the missing per\u2011screen determinations and interval count in the prior memo.",
+          "b_score": 1,
+          "index": 17,
+          "weight": 3.0
+        }
+      ],
+      "flip_weight": 3.0,
+      "flips": 1,
+      "id": "solar-supplemental-review",
+      "stable_weight": 74.0
+    },
+    {
+      "a_score": 0.163934,
+      "b_score": 0.163934,
+      "both_fail": 11,
+      "both_pass": 6,
+      "criteria": 17,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "backfeed-energization-reply",
+      "stable_weight": 61.0
+    },
+    {
+      "a_score": 1.0,
+      "b_score": 1.0,
+      "both_fail": 0,
+      "both_pass": 15,
+      "criteria": 15,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "emergency-spillway-check",
+      "stable_weight": 37.0
+    },
+    {
+      "a_score": 0.086957,
+      "b_score": 0.086957,
+      "both_fail": 6,
+      "both_pass": 4,
+      "criteria": 10,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "engineers-estimate-check",
+      "stable_weight": 46.0
+    },
+    {
+      "a_score": 0.306452,
+      "b_score": 0.306452,
+      "both_fail": 6,
+      "both_pass": 11,
+      "criteria": 17,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "footing-settlement-verification",
+      "stable_weight": 62.0
+    },
+    {
+      "a_score": 0.883117,
+      "b_score": 0.883117,
+      "both_fail": 3,
+      "both_pass": 15,
+      "criteria": 18,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "landscape-sheet-revision",
+      "stable_weight": 77.0
+    },
+    {
+      "a_score": 0.522727,
+      "b_score": 0.522727,
+      "both_fail": 6,
+      "both_pass": 7,
+      "criteria": 13,
+      "flip_rows": [],
+      "flip_weight": 0,
+      "flips": 0,
+      "id": "permission-to-operate-memo",
+      "stable_weight": 44.0
+    }
+  ],
+  "totals": {
+    "both_fail": 94,
+    "both_pass": 201,
+    "criteria": 323,
+    "flip_weight": 133.0,
+    "flips": 28,
+    "stable_weight": 1026.0
+  }
+}

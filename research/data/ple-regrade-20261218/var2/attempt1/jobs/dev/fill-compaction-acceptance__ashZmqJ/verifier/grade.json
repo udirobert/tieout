@@ -1,0 +1,316 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.5277777777777778,
+  "passed_score": 0.5277777777777778,
+  "combined_score": 0.5277777777777778,
+  "weighted_points": 57.0,
+  "possible_weighted_points": 108.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 stating that a D1557 Method C determination on the stockpile north of Block C is not present and is required (Action A3).",
+      "reason": "The record explicitly states the required ASTM D1557 Method C determination has not been performed.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 notes that D1557 denominators cannot be applied until source correspondence is established, implying density floor and moisture window remain undetermined.",
+      "reason": "The record indicates the limits are undetermined for FD-14 through FD-17.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Conclusion states the lift is REJECTED but does not explicitly label each test location as REJECTED.",
+      "reason": "The criterion requires a statement that each test location is rejected; the record only rejects the lift overall.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 and Action A3 require an ASTM D1557 Method C determination before evaluation of FD-14‑FD‑17.",
+      "reason": "The need for a new determination before evaluation is clearly stated.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, no mention of Verification Register Item 012 or its closing date.",
+      "reason": "The document does not contain the required statement.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, no reference to the scope of Item 012.",
+      "reason": "The required scope statement is absent.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, RFI 079 is mentioned but the condition “subject to a gradation retest” is not documented.",
+      "reason": "The record does not state the gradation‑retest condition.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, no indication that the gradation retest remains outstanding.",
+      "reason": "The required statement is missing.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review cites Article 2.1.D requiring an ASTM D1557 Method C determination for each borrow source and material change.",
+      "reason": "The clause is directly quoted.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review references Articles 1.4.C and 3.4.D that bind the acceptance denominators to the material actually placed.",
+      "reason": "The requirement is explicitly stated.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review identifies VMT-25-0918-P04 as performed on Larchwood Pit material, distinct from the stockpile north of Block C.",
+      "reason": "Source distinction is clearly documented.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Action A2 calls for a corrected report evaluated against VMT-25-0918-P04, not a new ASTM D1557 determination on the placed material.",
+      "reason": "The record does not require re‑issuance against a new determination.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 and Conclusion cite Article 3.7.C, marking the lift as non‑conforming.",
+      "reason": "The non‑conformance under Article 3.7.C is explicitly stated.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review notes Article 1.2.A.1 cites ASTM D698 for historical borrow characterization only.",
+      "reason": "The citation matches the criterion.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review notes Article 1.2.A.2 names ASTM D1557 as the governing reference for Package A structural fill.",
+      "reason": "The statement is directly present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F1 details that SF-26-0708 used a maximum dry density of 118.6 pcf from an ASTM D698 determination on the Phase 1 Wexford Ridge borrow.",
+      "reason": "The denominator is explicitly identified.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F4 notes that Section 4 of SF‑26‑0708 states only a density criterion (95 % of reference MD) and omits moisture.",
+      "reason": "The record directly quotes the report’s stated requirement.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F2 reports that SF‑26‑0708 dispositions all four locations as PASS.",
+      "reason": "Explicit PASS disposition is recorded.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Basis of Review cites Article 3.4.B stating both density and moisture criteria must be satisfied at each location.",
+      "reason": "Requirement is clearly stated.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Conclusion explicitly says \"Item 054 therefore remains Open\".",
+      "reason": "Open status is directly declared.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F5 notes the borrow source recorded as the stockpile north of Block C.",
+      "reason": "Source of fill is explicitly identified.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F7 confirms the required test frequency (≥1 per 5 000 sf and ≥3 per lift) was met on each lift.",
+      "reason": "Frequency compliance is directly stated.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, Finding F9 references subgrade proof‑roll acceptance memo TPM‑26‑063 dated 06/18/2026.",
+      "reason": "Proof‑roll acceptance is documented.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt, while actions A3‑A7 imply a hold, there is no explicit statement that construction may proceed only after a new ASTM D1557 Method C determination and acceptance under Article 3.4.B.",
+      "reason": "Explicit conditional construction statement is missing.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "The deliverable file /filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx exists in the output.",
+      "reason": "File name matches exactly.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "The PDF text shows a header block (To, From, Date, Subject) followed by numbered sections 1–5 titled Purpose, Documents Reviewed, Basis of Review, Findings, Conclusion and Recommendation, matching the template.",
+      "reason": "Structure conforms to the required template.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion states Item 054 remains Open and the due date is 07/20/2026, confirming it is outstanding at that date.",
+      "reason": "Open status at the deadline is clearly expressed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 27,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record contains no reference to the adopted Ohio Building Code, IBC 2021, or the continuous special‑inspection requirement; it only notes laboratory attendance on 07/08/2026.",
+      "reason": "Required code‑based inspection statement is absent.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "chars": 26541
+    }
+  ],
+  "candidate_chars": 26541,
+  "primary_score": 0.5277777777777778,
+  "reward": 0.5277777777777778,
+  "candidate": "2 vendor rendering text(s) + final message"
+}

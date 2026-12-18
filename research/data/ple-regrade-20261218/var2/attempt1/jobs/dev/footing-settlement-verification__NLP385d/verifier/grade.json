@@ -1,0 +1,204 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.3064516129032258,
+  "passed_score": 0.3064516129032258,
+  "combined_score": 0.3064516129032258,
+  "weighted_points": 19.0,
+  "possible_weighted_points": 62.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo discusses the elevation discrepancy (Finding 4) but never states that the settlement computed in CB‑GEO‑007 depends on which of the two foundation elevations is correct.",
+      "reason": "No direct statement linking settlement to the choice of elevation is present.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo notes the requirement in Article 3.6.C to transmit readings to the Owner’s Representative, but it does not say that Round 15 readings were routed to the Contractor’s own staff.",
+      "reason": "The criterion requires an explicit statement about routing to Contractor staff, which is absent.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "No passage in the memo mentions CB‑GEO‑007 citing S‑101 Rev.2 dated 09/12/2025 or the discrepancy with the drawing’s actual Rev.2 date of 12/12/2025.",
+      "reason": "The required mismatch statement is missing.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo’s Findings do not contain any comparison of liquid‑limit values (40‑41 vs 34‑39) from the laboratory index and the investigation report.",
+      "reason": "No explicit statement of the liquid‑limit discrepancy is provided.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo does not mention plasticity‑index values (21 vs 15‑19) from the laboratory index versus the investigation report.",
+      "reason": "The required PI discrepancy statement is absent.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo concludes that Item 051 is not verified and that the Level‑3 placement is scheduled for 07/22/2026, but it does not state that the placement over Blocks A and B must be delayed or its hold‑point moved until Item 051 is verified.",
+      "reason": "No explicit delay or hold‑point change for the Level‑3 placement is asserted.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding 1: “Sheet 3 computes only Schmertmann immediate/elastic settlement in the upper sand…\" (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo directly states that CB‑GEO‑007 computes only immediate settlement.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding 2: “The computed total settlement of 5.1 to 5.4 in exceeds the 1.0 in total tolerance of Spec 31 20 00 Art. 3.6.A.” (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo explicitly states the total settlement exceeds the 1.0 in tolerance.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding 12: “The governing long‑term mechanism … exceeds … triggers Spec 31 20 00 Art. 3.6.B. The Structural Engineer of Record must be notified in writing, and no additional load may be applied until a written disposition is issued.” (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo clearly links Article 3.6.B to the condition on further loading.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion: “Item 051 remains OPEN — NON‑CONFORMING, disposition NOT VERIFIED.” (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The disposition places the item outside the verified categories.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 2. DOCUMENTS REVIEWED lists all project documents reviewed (e.g., Geotechnical Investigation Report, Laboratory Consolidation Test Report, etc.). (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo enumerates the documents relied upon for the disposition.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 3. BASIS OF REVIEW cites Specification Section 31 20 00 Article 3.6.A/B/C and the Geotechnical Investigation Report as governing requirements. (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo identifies the contractual and geotechnical requirements applied.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion/Action Table: “A‑1 … Issue a sealed revised settlement analysis that explicitly computes consolidation settlement …” (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo states that a consolidation settlement analysis must be produced before closure.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Action Table A‑1 assigns the task to “Calloway Braddock Structural Engineers, LLC — Gregory Nash, PE (EOR)” to produce the revised settlement analysis. (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo identifies the Structural Engineer of Record as the responsible party.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding 2 presents a step‑by‑step recomputation using Cc, H, e0, Δσ and shows the resulting settlement of 5.42 in (Table 1). (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo shows the full derivation and reproduces the primary consolidation figure.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "The document contains the headings: 1. PURPOSE, 2. DOCUMENTS REVIEWED, 3. BASIS OF REVIEW, 4. FINDINGS, 5. CONCLUSION AND RECOMMENDATION. (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "All required section headings are present in order.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header lines: “To: Adrian Vance, Project Engineer From: Rahul Nimkar, Geotechnical Reviewer Cc: Rachel Marlbeck…” (Thelbridge_Verification_Memo_Item051_BlockC.pdf).",
+      "reason": "The memo correctly identifies the author, addressee, and copied party.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Verification_Memo_Item051_BlockC.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Verification_Memo_Item051_BlockC.pdf.txt"
+      ],
+      "chars": 31723
+    }
+  ],
+  "candidate_chars": 31723,
+  "primary_score": 0.3064516129032258,
+  "reward": 0.3064516129032258,
+  "candidate": "1 vendor rendering text(s) + final message"
+}
