@@ -1,0 +1,13 @@
+2026-12-18T22:30:09.650377+00:00 watcher start pid=3809298 cap=0.45 in_price=0.15 out_price=0.6 cached_price=0.1 run_dir=/root/ple/runs/nebius-gptoss-v227-dc-medium-ccd790e
+2026-12-18T22:30:09.699834+00:00 total_usd=0.000000 completed_usd=0.000000 inflight_usd=0.000000 completed_trials=0 in=0 cached=0 out=0 egress_up=0 egress_down=0 usage_events=0 cost_source=trial_usage_plus_egress
+2026-12-18T22:30:39.753205+00:00 total_usd=0.000000 completed_usd=0.000000 inflight_usd=0.000000 completed_trials=0 in=0 cached=0 out=0 egress_up=0 egress_down=0 usage_events=0 cost_source=trial_usage_plus_egress
+2026-12-18T22:31:09.873836+00:00 total_usd=0.009787 completed_usd=0.000000 inflight_usd=0.009787 completed_trials=0 in=68365 cached=53056 out=3642 egress_up=0 egress_down=0 usage_events=8 cost_source=exact_usage_log
+2026-12-18T22:31:40.001560+00:00 total_usd=0.029476 completed_usd=0.000000 inflight_usd=0.029476 completed_trials=0 in=201076 cached=167520 out=12818 egress_up=0 egress_down=0 usage_events=15 cost_source=exact_usage_log
+2026-12-18T22:32:10.123025+00:00 total_usd=0.047445 completed_usd=0.000000 inflight_usd=0.047445 completed_trials=0 in=307058 cached=262336 out=24172 egress_up=0 egress_down=0 usage_events=19 cost_source=exact_usage_log
+2026-12-18T22:32:40.243037+00:00 total_usd=0.088506 completed_usd=0.000000 inflight_usd=0.088506 completed_trials=0 in=681648 cached=613136 out=28193 egress_up=0 egress_down=0 usage_events=37 cost_source=exact_usage_log
+2026-12-18T22:33:10.363770+00:00 total_usd=0.121071 completed_usd=0.000000 inflight_usd=0.121071 completed_trials=0 in=923579 cached=837344 out=40669 egress_up=0 egress_down=0 usage_events=46 cost_source=exact_usage_log
+2026-12-18T22:33:40.486500+00:00 total_usd=0.143064 completed_usd=0.000000 inflight_usd=0.143064 completed_trials=0 in=1089424 cached=989936 out=48578 egress_up=0 egress_down=0 usage_events=60 cost_source=exact_usage_log
+2026-12-18T22:34:10.612981+00:00 total_usd=0.209834 completed_usd=0.000000 inflight_usd=0.209834 completed_trials=0 in=1656611 cached=1541536 out=64032 egress_up=0 egress_down=0 usage_events=71 cost_source=exact_usage_log
+2026-12-18T22:34:40.641287+00:00 total_usd=0.242360 completed_usd=0.242360 inflight_usd=0.000000 completed_trials=0 in=1961628 cached=1840080 out=66867 egress_up=0 egress_down=0 usage_events=76 cost_source=exact_usage_log
+2026-12-18T22:35:10.642173+00:00 final_reconciliation total_usd=0.242360 completed_trials=1 in=1961628 cached=1840080 out=66867 usage_events=0 cost_source=completed_trial_usage
+2026-12-18T22:35:10.642250+00:00 watched pid 3809298 exited — watcher done

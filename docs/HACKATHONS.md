@@ -3098,3 +3098,135 @@ because 4000/4001 are occupied, run the two tiny endpoint probes only after
 `/root/.ple-neon.env` exists, and only then run model-connected
 `uv run python -m kit check /root/ple-harness-check-cd79f6b`. No Neon credential
 was present and no model-connected check or paid inference was started.
+
+### 2026-12-18 data-center decode-control negative result and model probes
+
+The owner-approved bounded data-center rerun sequence first falsified the
+original DeepSeek decode-control hypothesis. The archive-only v2.24 control was
+stopped almost immediately because it could not produce correct Git provenance;
+its measured cost was **$0.017738**. The git-backed v2.24 control at `3c4ad71`
+then reproduced the failure cleanly: no workspace writes, cancellation after
+504 s, **130,326 input / 99,328 cached / 98,051 output** tokens, final
+reconciled cost **$0.127557**. Harness v2.25 (`256398d`) added the explicit
+sub-16k-character chunked-write instruction, but the git-backed rerun still
+showed exact/near-exact 32k completion-budget exhaustion before useful tool
+emission. It was stopped after 553 s with no evidence, calculation, or candidate
+writes beyond the pre-indexed workspace extraction: **133,933 input / 102,784
+cached / 127,655 output** tokens, final reconciled cost **$0.163147**. The three
+cancelled rerun attempts therefore cost **$0.308442** in total and established
+that prompt-level chunking alone does not bind when hidden reasoning consumes
+the completion allocation.
+
+A small direct-probe matrix on the real data-center prompt (about 24.5k input
+characters, saved in `research/data/ple-dc-decode-probes-20261218/`) isolated
+the model/controller interaction for less than about **$0.10** conservatively:
+
+- DeepSeek V4.1 Flash `low` and `high` each consumed the full 12k completion
+  probe budget as reasoning and emitted no tool call. `none` emitted immediate
+  tool calls on simple prompts, but on the realistic IFC-generator prompt the
+  response again exhausted the cap before usable script content; adding
+  `chat_template_kwargs: {"thinking": false}` did not change that behavior.
+  The v2.26 `REASONING_EFFORT: "none"` branch (`e36d004`) was therefore
+  protected for provenance but **not launched**.
+- GLM-5.3-Flash default/`none`/low consumed the full 4k or 8k probe budgets as
+  reasoning (`reasoning_tokens` equaled completion tokens) and emitted no tool
+  call. This is consistent with the upstream note that GLM-5.3-Flash has no
+  reasoning-off level; it is not a decode-compatible cheap artifact generator
+  for this task shape.
+- Nebius `openai/gpt-oss-120b` was the only probed cheap model that reliably
+  emitted a complete generator-script tool call on the realistic prompt. At
+  `reasoning_effort=low` it used **2,592** completion tokens and produced a
+  **7,440-character** syntactically valid Python script. At `medium` it used
+  **5,897** completion tokens and produced a more detailed **10,571-character**
+  script, although that one-shot script still had a syntax error — exactly the
+  kind of defect the iterative harness worker can compile and repair. `high`
+  consumed the full 8k probe budget as reasoning and emitted no tool call.
+
+This evidence motivated Harness v2.27 artifact-generation branch
+**`ccd790e` (`artifact-nebius-gptoss-v227-dc-medium`)**: direct Nebius
+`openai/gpt-oss-120b`, `REASONING_EFFORT: "medium"`, and
+`MAX_OUTPUT_TOKENS: "8000"` on top of the v2.25 chunked-write worker contract.
+This is strictly an artifact-generation experiment; the final submission target
+remains Gemini Neon. The branch is protected on private `udirobert/ple-harness`
+and in the runner object repository, cloned cleanly at
+`/root/ple-harness-dc-gptoss-git-ccd790e`, and passes zero-spend `kit validate`
+with the expected local-only openai-compatible notice.
+
+At **22:30 UTC** the bounded v2.27 data-center run started at
+`/root/ple/runs/nebius-gptoss-v227-dc-medium-ccd790e` under a **$0.45** hard
+watcher cap using exact Nebius gpt-oss list rates (**$0.15/M input, $0.10/M
+cached input, $0.60/M output**). It completed officially in **211 s** for
+**$0.242360** — far below cap — with **1,961,628 input / 1,840,080 cached /
+66,867 output** tokens and no decode starvation. This is the first control
+result: the decode failure is solvable. The run wrote and captured a real
+**9,596-byte** `submission/model.ifc` (`sha256
+2c4a7a95d0188680ccd567f235425c39d0573a59dbd7ff408c7642bb76e36c84`) and the
+official deterministic verifier returned a measured row rather than an
+unmeasured cancellation. However the score remained **0.0** because the IFC
+hard gate failed: `IFC_INVALID / file:parse_error` (`parser crashed (signal
+11)`). Compact evidence is in `research/data/ple-dc-gptoss-v227-ccd790e/`.
+
+The autopsy also exposed two harness control-plane defects independent of model
+quality. First, gpt-oss incorrectly declared `/tmp/ple_work/evidence.json` as
+a deliverable, so deterministic ledger-quality lint consumed repair rounds
+before the actual IFC artifact was verified. Second, both planner and worker
+substituted domain-intuitive IFC entities/property names instead of treating
+`docs/example.ifc` as the authoritative serialization skeleton; the verifier
+correctly caught the initially empty model, but the final repaired file was
+produced only at the end of the fix-round budget and never received another
+internal review before the official parse failure. Harness v2.28 (`68970ea`,
+`artifact-nebius-gptoss-v228-dc-template`) therefore makes two general fixes:
+scratch paths under `/tmp/ple_work` are no longer accepted as declared
+deliverables, and planner/worker instructions require shipped machine-readable
+examples to control entity/property names, argument ordering, relationship
+patterns, quoting, and schema idioms. The regression test
+`test_scratch_paths_are_not_declared_deliverables` passes locally.
+
+At **22:43 UTC** one final bounded v2.28 attempt started at
+`/root/ple/runs/nebius-gptoss-v228-dc-template-68970ea` under a **$0.25** hard
+cap. The 30-second watcher poll crossed the cap between samples and sent SIGINT
+at **$0.289346**, just as the agent phase completed; the evaluator nevertheless
+continued through verification and produced a complete measured row in **223
+s**. No further inference was charged after the interrupt. Exact usage was
+**2,450,619 input / 2,345,504 cached / 65,047 output** tokens. The run wrote a
+**10,451-byte** `model.ifc` (`sha256
+9439d5b8f841767a689a4f9c05220ccea1d5c112dcedfe56a3d4ccf8f4e0ce70`) but again
+scored **0.0** with `IFC_INVALID / file:parse_error` (`parser crashed (signal
+11)`). Compact evidence is in `research/data/ple-dc-gptoss-v228-68970ea/`.
+Controlled reruns therefore cost **$0.840148** in total; even with the
+conservative sub-$0.10 direct-probe allowance the campaign remains below the
+owner-approved **$1.00**. No artifact replacement is justified: both measured
+artifacts are hard-zero diagnostics, not improvements over the frozen final
+candidate.
+
+The v2.28 autopsy was more important than the rerun itself. Scratch filtering
+worked only partly: `/tmp/ple_work` was no longer a declared deliverable, but
+the deterministic lint still treated missing/imprecise internal evidence
+ledgers as repair work. Rounds 0–5 were again dominated by ledger quality; the
+verifier fixated on the planner's hallucinated evidence-ledger criterion and
+never gave the final IFC a meaningful adversarial review. Meanwhile the actual
+IFC contained obvious machine-checkable corruption: duplicate STEP entity ids,
+literal `#{storey_id+1}` template lines, invalid root GUIDs, and zero-depth
+extrusions. v2.27 had a different but equally checkable shape: `IFCPROPERTYSET`
+arity 6 instead of 5, `IFCRELAGGREGATES` arity 5 instead of 6, and invalid root
+GUIDs. Thus the cheap-model experiment isolated a harness validation gap, not
+merely a model-capability gap.
+
+Harness v2.29 is committed on master as **`7846826` (`harness v2.29: verify
+artifacts before ledger repair`)** and protected on private GitHub plus the
+runner object repository. It makes the control-loop correction explicit:
+deterministic repair rounds are reserved for objective structural artifact
+failures, while advisory ledger/semantic concerns go directly to the adversarial
+verifier as untrusted context; structural repair prompts exclude advisory noise.
+It also prevents planners from making `/tmp/ple_work` process ledgers into
+deliverables or numbered criteria, keeps the template-oracle and chunked-write
+instructions, and adds conservative IFC STEP lint for duplicate entity ids,
+unexpanded template entities, known IFC4 arity violations, malformed root GUIDs,
+zero-depth extrusions, and missing STEP terminators. Positive/negative offline
+controls are sharp: the canonical `docs/example.ifc` passes cleanly, while the
+real captured v2.27 and v2.28 artifacts are both flagged with exactly the
+defect classes that preceded their official parser crashes. The focused lint,
+control-loop, prompt, and path tests pass; the full PLE harness test file passes
+**154/154**. This is a zero-cost master improvement, but it is **not yet** a
+validated final-artifact revision: the artifact-bearing final candidate remains
+v2.24 `cd79f6b` until a separate validation/freeze decision.

@@ -1,0 +1,19 @@
+2026-12-18T22:42:30.070666+00:00 watcher start pid=3823892 cap=0.25 in_price=0.15 out_price=0.6 cached_price=0.1 run_dir=/root/ple/runs/nebius-gptoss-v228-dc-template-68970ea
+2026-12-18T22:42:30.126258+00:00 total_usd=0.000000 completed_usd=0.000000 inflight_usd=0.000000 completed_trials=0 in=0 cached=0 out=0 egress_up=0 egress_down=0 usage_events=0 cost_source=trial_usage_plus_egress
+2026-12-18T22:43:00.177783+00:00 total_usd=0.000000 completed_usd=0.000000 inflight_usd=0.000000 completed_trials=0 in=0 cached=0 out=0 egress_up=0 egress_down=0 usage_events=0 cost_source=trial_usage_plus_egress
+2026-12-18T22:43:30.300035+00:00 total_usd=0.004543 completed_usd=0.000000 inflight_usd=0.004543 completed_trials=0 in=21743 cached=10672 out=3025 egress_up=0 egress_down=0 usage_events=4 cost_source=exact_usage_log
+2026-12-18T22:44:00.421310+00:00 total_usd=0.029863 completed_usd=0.000000 inflight_usd=0.029863 completed_trials=0 in=209330 cached=194464 out=13645 egress_up=0 egress_down=0 usage_events=17 cost_source=exact_usage_log
+2026-12-18T22:44:30.539765+00:00 total_usd=0.049470 completed_usd=0.000000 inflight_usd=0.049470 completed_trials=0 in=351296 cached=328496 out=22000 egress_up=0 egress_down=0 usage_events=33 cost_source=exact_usage_log
+2026-12-18T22:45:00.656381+00:00 total_usd=0.073338 completed_usd=0.000000 inflight_usd=0.073338 completed_trials=0 in=500386 cached=452912 out=34876 egress_up=0 egress_down=0 usage_events=40 cost_source=exact_usage_log
+2026-12-18T22:45:30.774904+00:00 total_usd=0.141279 completed_usd=0.000000 inflight_usd=0.141279 completed_trials=0 in=1130161 cached=1070960 out=42172 egress_up=0 egress_down=0 usage_events=60 cost_source=exact_usage_log
+2026-12-18T22:46:00.894238+00:00 total_usd=0.209890 completed_usd=0.000000 inflight_usd=0.209890 completed_trials=0 in=1752254 cached=1668752 out=50816 egress_up=0 egress_down=0 usage_events=75 cost_source=exact_usage_log
+2026-12-18T22:46:31.017102+00:00 total_usd=0.240921 completed_usd=0.000000 inflight_usd=0.240921 completed_trials=0 in=2010773 cached=1907808 out=57825 egress_up=0 egress_down=0 usage_events=86 cost_source=exact_usage_log
+2026-12-18T22:47:01.045186+00:00 total_usd=0.289346 completed_usd=0.289346 inflight_usd=0.000000 completed_trials=0 in=2450619 cached=2345504 out=65047 egress_up=0 egress_down=0 usage_events=102 cost_source=exact_usage_log
+2026-12-18T22:47:01.045264+00:00 cap reached: 0.289346 >= 0.25 — terminating pid 3823892
+2026-12-18T22:47:01.045333+00:00 sent SIGINT to pgid/pid 3823892
+2026-12-18T22:47:03.301168+00:00 watcher start pid=3823892 cap=0.35 in_price=0.15 out_price=0.6 cached_price=0.1 run_dir=/root/ple/runs/nebius-gptoss-v228-dc-template-68970ea
+2026-12-18T22:47:03.329437+00:00 total_usd=0.289346 completed_usd=0.289346 inflight_usd=0.000000 completed_trials=0 in=2450619 cached=2345504 out=65047 egress_up=0 egress_down=0 usage_events=102 cost_source=exact_usage_log
+2026-12-18T22:47:18.359129+00:00 total_usd=0.289346 completed_usd=0.289346 inflight_usd=0.000000 completed_trials=0 in=2450619 cached=2345504 out=65047 egress_up=0 egress_down=0 usage_events=102 cost_source=exact_usage_log
+2026-12-18T22:47:33.387681+00:00 total_usd=0.289346 completed_usd=0.289346 inflight_usd=0.000000 completed_trials=1 in=2450619 cached=2345504 out=65047 egress_up=0 egress_down=0 usage_events=102 cost_source=exact_usage_log
+2026-12-18T22:47:48.388486+00:00 final_reconciliation total_usd=0.289346 completed_trials=1 in=2450619 cached=2345504 out=65047 usage_events=0 cost_source=completed_trial_usage
+2026-12-18T22:47:48.388574+00:00 watched pid 3823892 exited — watcher done

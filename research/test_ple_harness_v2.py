@@ -316,6 +316,17 @@ class TestPlanExtraction(unittest.TestCase):
         ["/app/files/output/submission.zip", "/app/files/output/report.docx"],
     )
 
+  def test_scratch_paths_are_not_declared_deliverables(self):
+    plan = (
+        "plan\n```deliverables\n"
+        "/tmp/ple_work/evidence.json\n"
+        "/app/files/frontier/submission/model.ifc\n```\n"
+    )
+    self.assertEqual(
+        serve.deliverable_paths(plan, "/app/files/frontier"),
+        ["/app/files/frontier/submission/model.ifc"],
+    )
+
   def test_objective(self):
     self.assertEqual(
         serve.objective(self.PLAN), "minimize installed cost, USD"
@@ -715,6 +726,10 @@ class TestSubstantiveArtifactPrompts(unittest.TestCase):
     self.assertIn("grading/scoring section", serve.PLANNER)
     self.assertIn("copied blank templates", serve.PLANNER)
     self.assertIn("zero-filled schedules", serve.PLANNER)
+    self.assertIn("authoritative serialization skeleton", serve.PLANNER)
+    self.assertIn("not task deliverables or scored requirements", serve.PLANNER)
+    self.assertIn("numbered chunks", serve.WORKER)
+    self.assertIn("authoritative serialization skeleton", serve.WORKER)
     self.assertIn("DUMMY", serve.WORKER)
     self.assertIn("copied-blank rows/drawings", serve.WORKER)
     self.assertIn("grader's evidence bundle", serve.WORKER)
@@ -726,6 +741,67 @@ class TestSubstantiveArtifactPrompts(unittest.TestCase):
 
 
 class TestFormatLint(unittest.TestCase):
+
+  @staticmethod
+  def minimal_ifc(extra_entities=""):
+    return """ISO-10303-21;
+HEADER;
+FILE_DESCRIPTION(('ViewDefinition[DesignTransferView]'),'2;1');
+FILE_NAME('model.ifc','2026-01-01',(''),(''),'x','x','Nobody');
+FILE_SCHEMA(('IFC4'));
+ENDSEC;
+DATA;
+#1=IFCPROJECT('0000000000000000000000',$,'P',$,$,$,$,$,$);
+#2=IFCSITE('0000000000000000000001',$,'S',$,$,$,$,$,$,$,$,$,$,$);
+#3=IFCBUILDING('0000000000000000000002',$,'B',$,$,$,$,$,$,$,$,$);
+#4=IFCBUILDINGSTOREY('0000000000000000000003',$,'ST',$,$,$,$,$,$,0.);
+#5=IFCPROPERTYSET('0000000000000000000004',$,'DCD_Layout',$,(#6));
+#6=IFCPROPERTYSINGLEVALUE('LayoutId',$,IFCLABEL('B'),$);
+#7=IFCRELAGGREGATES('0000000000000000000005',$,$,$,#1,(#2));
+#8=IFCRELDEFINESBYPROPERTIES('0000000000000000000006',$,$,$,(#3),#5);
+#9=IFCEXTRUDEDAREASOLID($,$,$,10.);
+""" + extra_entities + """ENDSEC;
+END-ISO-10303-21;
+"""
+
+  def test_ifc_positive_control_passes(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "model.ifc")
+      with open(p, "w") as f:
+        f.write(self.minimal_ifc())
+      gaps = run_lint(tmp, [p])
+      self.assertEqual(gaps, [])
+
+  def test_ifc_lint_catches_v227_arity_and_guid_defects(self):
+    bad = self.minimal_ifc(
+        "#10=IFCPROPERTYSET('bad',$,'DCD_Layout','', $,(#6));\n"
+        "#11=IFCRELAGGREGATES('bad','','',#1,(#2));\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "model.ifc")
+      with open(p, "w") as f:
+        f.write(bad)
+      gaps = run_lint(tmp, [p])
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("IFC STEP structure invalid", reason)
+      self.assertIn("wrong IFC entity arity", reason)
+      self.assertIn("invalid IfcGloballyUniqueId", reason)
+
+  def test_ifc_lint_catches_v228_duplicate_template_and_zero_depth(self):
+    bad = self.minimal_ifc(
+        "#5=IFCPROPERTYSET('0000000000000000000007',$,'DUPLICATE',$,(#6));\n"
+        "#{storey_id+1}=IFCRELAGGREGATES('0000000000000000000008',$,$,$,#3,(#4));\n"
+        "#12=IFCEXTRUDEDAREASOLID($,$,$,0);\n"
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+      p = os.path.join(tmp, "model.ifc")
+      with open(p, "w") as f:
+        f.write(bad)
+      gaps = run_lint(tmp, [p])
+      reason = " ".join(g["reason"] for g in gaps)
+      self.assertIn("duplicate STEP entity ids #5", reason)
+      self.assertIn("unexpanded template entity lines", reason)
+      self.assertIn("zero-height IfcExtrudedAreaSolid", reason)
 
   def test_markdown_in_docx(self):
     with tempfile.TemporaryDirectory() as tmp:
@@ -2801,9 +2877,7 @@ none
         return plan
       if number == 2:
         return "worker summary"
-      if 3 <= number <= 6:
-        return f"repair summary {number}"
-      if number == 7:
+      if number == 3:
         review_prompts.append(messages[-1]["content"])
         return (
             "PASS\n"
@@ -2858,8 +2932,8 @@ none
           serve.evidence_status,
       ) = saved
 
-    self.assertEqual(result, "repair summary 6")
-    self.assertEqual(len(calls), 7)
+    self.assertEqual(result, "worker summary")
+    self.assertEqual(len(calls), 3)
     self.assertTrue(calls[-1]["read_only"])
     self.assertEqual(len(review_prompts), 1)
     self.assertIn("Unresolved Deterministic Audit/Quality Gaps", review_prompts[0])
@@ -2870,7 +2944,7 @@ none
         any("verifier will audit deliverables independently" in line for line in session.logs)
     )
 
-  def test_repeated_advisory_gaps_stall_then_verify(self):
+  def test_advisory_gaps_verify_without_deterministic_repair(self):
     plan = """plan text
 ```archetype
 checks_design_opt
@@ -2901,8 +2975,6 @@ none
       if number == 2:
         return "worker summary"
       if number == 3:
-        return "repair summary 3"
-      if number == 4:
         review_prompts.append(messages[-1]["content"])
         return (
             "PASS\n"
@@ -2956,17 +3028,12 @@ none
           serve.evidence_status,
       ) = saved
 
-    self.assertEqual(result, "repair summary 3")
-    self.assertEqual(len(calls), 4)
+    self.assertEqual(result, "worker summary")
+    self.assertEqual(len(calls), 3)
     self.assertTrue(calls[-1]["read_only"])
     self.assertEqual(len(review_prompts), 1)
     self.assertIn(semantic_gap, review_prompts[0])
-    self.assertTrue(
-        any("deterministic artifact gaps repeated identically" in line for line in session.logs)
-    )
-    self.assertTrue(
-        any("deterministic_artifact_stall" in line for line in session.logs)
-    )
+    self.assertFalse(any(call["final"] for call in calls[2:]))
 
   def test_persistent_structural_gaps_stop_after_repair_cap(self):
     plan = """plan text
@@ -2989,11 +3056,20 @@ none
         "/filesystem/task/output/submission.zip: ZIP archive missing exact "
         "contract members: calculations.pdf"
     )
+    advisory_gap = (
+        "/tmp/ple_work/evidence.json: pass coverage entries use "
+        "placeholder/generic text"
+    )
 
     async def fake_agent(session, messages, tools, until, final=False,
                          read_only=False, usage=None):
       number = len(calls) + 1
-      calls.append({"number": number, "final": final, "read_only": read_only})
+      calls.append({
+          "number": number,
+          "final": final,
+          "read_only": read_only,
+          "snapshot": [dict(message) for message in messages],
+      })
       if number == 1:
         return plan
       if number == 2:
@@ -3016,7 +3092,7 @@ none
           expected_zip_members=None, expected_xlsx_specs=None,
       ):
       lint_rounds.append(len(lint_rounds) + 1)
-      return [f"{hard_gap} (round {len(lint_rounds)})"]
+      return [f"{hard_gap} (round {len(lint_rounds)})", advisory_gap]
 
     async def fake_evidence(session):
       return ""
@@ -3056,6 +3132,14 @@ none
     self.assertTrue(
         any("deterministic_artifact_lockout" in line for line in session.logs)
     )
+    repair_prompts = [
+        call["snapshot"][-1]["content"]
+        for call in calls
+        if call["final"] and call["number"] > 2
+    ]
+    self.assertTrue(repair_prompts)
+    self.assertTrue(all(hard_gap in prompt for prompt in repair_prompts))
+    self.assertTrue(all(advisory_gap not in prompt for prompt in repair_prompts))
 
   def test_uncorrectable_verbose_verdict_is_inconclusive_not_worker_repair(self):
     plan = """plan text
