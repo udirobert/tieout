@@ -2890,3 +2890,35 @@ Remaining owner-gated critical path is unchanged but sharper:
 3. After the variance replicate and Neon preflight, freeze the final artifact-
    bearing SHA, run final `kit check`, resolve repository visibility/GitHub App,
    and submit the writeup before the 2027-01-02 target rather than the deadline.
+
+### 2026-12-18 final-message evidence-brief correction
+
+Inspection of the task grader contract showed why several rubric outcomes are
+so sensitive: for rendering-bound rubric tasks the judge input deliberately
+includes `FINAL_MESSAGE.md` before the rendered deliverable. Existing
+plan-verify final messages often spent that high-salience space on ledger
+repair, lint counts, and process narration rather than the engineering result.
+Harness v2.24 **`6f4c2599042e2c4be970f59b1b41133efcb4d5ef`** therefore changes
+the worker closeout contract: the final reply must be a concise engineering
+evidence brief with governing conclusions, units, explicit negative/scope
+findings, MCP actions, and deliverable section/page locators, not a process
+log. This is a quality hypothesis grounded in the replay evidence; it is not
+yet a measured frontier improvement. Tieout's harness positive-control suite
+passes **149/149** under the documented `openpyxl==3.1.5` +
+`pdfminer-six==20260107` test environment, and the new prompt requirement is
+pinned in `research/test_ple_harness_v2.py`.
+
+The v2.24 branch is protected on private `udirobert/ple-harness` master.
+Immutable artifact-bearing candidates now exist without mutating any payload:
+
+- `artifact-candidate/ple-v224-6f4c259-dev29` =
+  **`7001528df628bbf01df91b169e364b73e3356980`**;
+- `artifact-candidate/ple-v224-neon-dev29` =
+  **`cd79f6b914991fedff4fc680d8b5a933c9ddb889`**, differing only in
+  `model_api: google-cloud/gemini-4-neon`;
+- both preserve artifact tree digest
+  **`939e0fbf102ee582ca9f841b15618e8704cc5508`** exactly.
+
+Choose v2.23 versus v2.24 only after validation or an explicit schedule-risk
+decision; do not silently conflate the artifact-generation harness with either
+final candidate.
