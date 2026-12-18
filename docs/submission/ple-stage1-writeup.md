@@ -2,9 +2,9 @@
 
 - **Competition:** Physical-Engineering's Last Exam (PLE), Google / Kaggle
 - **Team:** `papajams` (solo)
-- **Repository:** `https://github.com/thisyearnofear/ple-harness`
+- **Repository:** `https://github.com/udirobert/ple-harness`
 - **Submission Commit SHA:** `[TBD — final clean 40-char SHA before the 2027-01-03 freeze]`
-- **Target `model_api`:** `[provisional: google-cloud/gemini-4-hydrogen; final decision pending frontier validation]`
+- **Target `model_api`:** `[default prize lane: google-cloud/gemini-4-neon; final compatibility/cost validation pending]`
 - **License:** Apache-2.0 (harness code), CC BY 4.0 (writeup)
 - **Generation/Judge Disclosure:** dev artifacts were generated locally through the official `eval/run.py` path using direct-Nebius `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017`; rubric/checks-judge grading used direct-Nebius `openai/gpt-oss-120b`. Staff clarified that local/personal-model artifact generation plus a different final sponsored `model_api` is valid when documented. The final writeup must state the generation model, judge, harness versions, and final target model exactly.
 - **Word-count budget:** target <= 1,900 words; strict limit 2,000.
@@ -67,7 +67,7 @@ Harness v2.6+ writes exact per-call `{input, output, cache_read}` usage inside t
 
 Token engineering is causal, not cosmetic: surgical edits and bounded reads reduce prefix-cache thrashing; proactive compaction controls context growth; the pre-indexer avoids rediscovery; anti-stall caps prevent zero-value repair loops. On fire, Harness v2 raised `gpt-oss-120b` from **0.0192** to **0.1971** while input tokens fell from 4.85M to 2.58M. GLM-5.2 reached **0.3702** on fire but cost orders of magnitude more per successful iteration, making it capability evidence rather than an affordable substrate.
 
-Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 prices gives approximate per-task costs of **$5.17 Hydrogen**, **$10.33 Neon**, and **$13.78 Carbon/Opus**. Hydrogen sits inside its public reference band (**$4.01–$7.74/task**) and is the provisional Pareto target. Neon remains a fallback only if frontier validation demonstrates enough quality lift to justify roughly doubling projected cost; Carbon is not currently cost-justified. This projection is an envelope comparison, not evidence about frontier behavior.
+Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 prices gives approximate per-task costs of **$5.17 Hydrogen**, **$10.33 Neon**, and **$13.78 Carbon/Opus**. The live hidden-reference matrix now favors Neon: Neon/Hermes **0.525**, Neon/Claude Code **0.519**, and Neon/agy **0.507**, versus Carbon/agy **0.468** and Hydrogen/Claude Code **0.430**. Because the final ranking rewards mean score among Pareto-nondominated systems, Neon is the default prize lane; Carbon is the fallback and Hydrogen the efficiency backup. This projection is an envelope comparison, not evidence about frontier behavior.
 
 `[TBD: insert final 3× replicate variance on representative tasks if approved before the freeze.]`
 
@@ -80,9 +80,9 @@ Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 pric
 | `google-cloud/gpt-oss-120b` | fire **0.1971**, wind **0.0000**, backfeed **0.0656** | cents/task cache-rate in small probes | validates plumbing cheaply; hits causal, extraction, and design ceilings |
 | `google-cloud/glm-5.2` | fire **0.3702**; wind diagnostic replay up to **0.1556** | about **$6.2** cache-rate on wind | stronger reasoning/extraction but uneconomic as an iteration substrate |
 | DeepSeek V4.1 Flash via Nebius | 29-task artifact evidence: raw **0.3444**, hidden-weighted **0.3317** | **$23.15** cache-rate incl. wind | best current artifact-generation substrate; not an eligible final `model_api` |
-| Gemini 4 Hydrogen | public reference prior **0.388–0.437** | official price table; projected envelope **$5.17/task** | provisional Pareto target |
-| Gemini 4 Carbon | public reference prior **0.468** | projected envelope **$13.78/task** | higher score prior but poor cost fit for this harness envelope |
-| Gemini 4 Neon | public reference prior **0.484–0.525** | projected envelope **$10.33/task** | maximum-score fallback if validation justifies cost |
+| Gemini 4 Hydrogen | public hidden reference up to **0.437** | projected envelope **$5.17/task** | efficiency backup, not the expected first-place lane |
+| Gemini 4 Carbon | public hidden reference **0.468** on agy | projected envelope **$13.78/task** | best fallback if Neon compatibility/cost fails |
+| Gemini 4 Neon | public hidden reference **0.507–0.525** across mature harnesses | projected envelope **$10.33/task** | default maximum-score target |
 
 The key generalizability result is that harness behavior is model-agnostic: the same criterion-ledger, lint, verifier, accounting, and artifact-export path ran across OpenAI, Zhipu, and DeepSeek open-weight families with only `model_api` changed. The remaining model-dependent differences are semantic reasoning, vision, and decode discipline.
 
@@ -97,6 +97,7 @@ The key generalizability result is that harness behavior is model-agnostic: the 
 - [x] `kit artifacts` accepts the tree: 28 ok / 1 empty / 0 refused / 0 missing; wind has a documented earlier-version warning
 - [ ] `data-center-site-model` rerun decision completed; current artifact is empty and scored zero
 - [ ] `eval/run.py --artifacts` regrade completed and discrepancies investigated
+- [ ] Root `harness.py` compatibility entrypoint exists alongside `serve.py`
 - [ ] `uv run python -m kit check` ends with `ready to submit`
 - [ ] Final artifact-bearing commit SHA, artifact-producing SHA(s), tree digest(s), generation model, judge, and final target model recorded without conflation
 - [ ] Repository visibility confirmed (public or `ple-submission` GitHub App installed)

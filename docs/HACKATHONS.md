@@ -2736,3 +2736,67 @@ The remaining gated decisions are unchanged: approve or reject the bounded
 `--artifacts` regrade and final `kit check`, choose final `model_api`, protect
 or push the harness/artifact commits, resolve repository visibility/GitHub App
 access, and finish/submit the writeup.
+
+### 2026-12-18 research synthesis and protection checkpoint
+
+GitHub identity was switched back to `udirobert` (`gh auth switch --user
+udirobert`). The private backup repository is confirmed as
+`udirobert/ple-harness`, visibility `PRIVATE`, default branch `master`, with
+master at v2.23 `8ccb435` and the full dev-artifact insurance branch
+`artifact-backup/ple-v222-dev29` at
+`2504187a01708c3689403c4fd4855d641f3ec89f`. That branch protects the 622-file /
+about-168.78-MiB artifact tree inside the official 512-MiB/10,000-file ceiling,
+but it is still not necessarily the final official submission commit.
+
+A zero-spend rules/leaderboard/prior-art review changed the campaign priority:
+`docs/PLE-STRATEGY.local.md` §20 is now the strategy of record. Key facts:
+
+1. Final deadline remains **2027-01-05 23:59 UTC**; target first complete
+   submission is **2027-01-02**, feature freeze **2027-01-03**.
+2. Staff explicitly confirmed the artifact-generation allowance: local/open or
+   personal-API models may generate committed dev artifacts; `model_api` may be
+   switched to the sponsored Stage-2 target afterward; documented successive
+   harness versions and null manifest tree warnings are acceptable. This means
+   the existing DeepSeek/Nebius artifact set is legally useful and a full
+   frontier regeneration is unnecessary.
+3. The writeup instructions explicitly name a root `harness.py`; the current
+   submission repo does not have one. Add a thin compatibility shim before the
+   final SHA even though `serve.py` remains the executable entrypoint.
+4. The live hidden-test leaderboard matrix makes **Gemini 4 Neon** the default
+   prize lane: Neon/Hermes **0.525 @ $18.13/task**, Neon/Claude Code
+   **0.519 @ $10.71**, Neon/agy **0.507 @ $10.13**. Opus 5.5's best lanes are
+   lower-scoring and/or costlier; Carbon/agy **0.468 @ $7.16** is the best
+   fallback; Hydrogen is an efficiency probe rather than the first-place lane.
+5. Hidden discipline decomposition matters: mechanical+electrical are 73.2% of
+   hidden mass. Neon/Claude Code leads mechanical (**0.472**) and is strong in
+   electrical (**0.472**); Opus/Hermes leads electrical (**0.490**);
+   Neon/OpenHands leads civil (**0.782**); Opus/OpenHands leads structural
+   (**0.576**). The design target is therefore not a generic agent tournament —
+   it is mechanical/electrical hard-constraint closure on a Neon substrate.
+6. The PLE paper's failure analysis says 23.2% of runs score zero; among zeros,
+   70.4% deliver files the grader scores zero. Even the strongest reference
+   satisfies most constraints but only about 41.3% of items satisfy every hard
+   constraint. Winning work should prioritize executable second-method checking,
+   constraint-complete candidate search, and objective optimization over more
+   surface lint.
+7. Public prior art (notably PE-VeriFlow) already claims deterministic cold-read
+   artifact verification, document precedence, independent cross-solve, and
+   bounded remediation. Our differentiation must be measured constraint coverage,
+   candidate optimization, cost/time scaling, and honest negative results — not
+   merely “we validate artifacts.”
+8. Reasoning effort is an unresolved compatibility risk: staff says Neon/Hydrogen
+   default to `xhigh`, while the kit proxy/docs still treat `high` as Gemini's
+   maximum and map `xhigh` down. Current plan-verify explicitly sends `high`.
+   The deliberate design should omit effort unless configured, then validate the
+   evaluation/proxy behavior with a tiny probe.
+9. Frontier access remains unfunded. SandBase metadata works but had a negative
+   organization balance; OpenRouter lists the exact frontier models but has zero
+   credits and prior preflights failed; native Gemini/Anthropic keys return 401;
+   visible GCP billing accounts are closed. A confident prize lane requires the
+   user to fund SandBase or OpenRouter. Recommended initial hard cap: **$150**
+   for compatibility smoke plus a small substrate/wrapper screen. If no access
+   exists by **2026-12-22**, stop waiting, choose stock/minimally modified
+   agy-Neon from public evidence, and shift the calendar to compliance/writeup.
+10. Small paid artifact/compliance actions still need explicit approval:
+    data-center decode-control rerun <= **$1**, plus offline `--artifacts`
+    regrade and final `kit check` inside a combined **$10-15** microbudget.

@@ -126,6 +126,7 @@ uv run python -m kit check ../ple-harness
 
 Final acceptance criteria:
 
+- [ ] Root `harness.py` compatibility entrypoint exists (the writeup instructions explicitly name it even though `serve.py` remains the executable server).
 - [ ] `kit check` ends with `ready to submit`.
 - [ ] `git status --porcelain` is empty after the check.
 - [ ] The final 40-character submission SHA is recorded in the writeup.
@@ -143,7 +144,7 @@ Current partial record (not final until the remaining validation and commit step
 | Artifact-producing harness commit SHA | Broad 28 tasks: `60346b9ece53eac26ad66d2b5ebc889113c1dda0`; wind: `d59041e50f8168c026a46588a196620fd0101fc3` |
 | Harness tree digest in manifest | Broad run/tree `69932e5ae935f197b3b5205f128329f1303487e686afd4f36e4920e4072559f4`; wind tree differs and is the documented mixed-version warning |
 | Artifact-generation `model_api` / actual upstream | `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017` via `https://api.tokenfactory.nebius.com/v1` |
-| Final Stage-2 target `model_api` | `TBD — provisional google-cloud/gemini-4-hydrogen` |
+| Final Stage-2 target `model_api` | `TBD — default prize lane google-cloud/gemini-4-neon; fallback google-cloud/gemini-4-carbon, then google-cloud/gemini-4-hydrogen only if cost/access forces it` |
 | Judge model/endpoint class | Direct Nebius `openai/gpt-oss-120b`; deterministic tasks used no judge inference |
 | Dev dataset commit in `results.json` | `cff3e546812e6528c2671ee3a513136254361d78` |
 | Official run directory | `/root/ple/runs/nebius-deepseek-v222-dev28-retry` plus wind run `nebius-deepseek-v2.19-wind-validation-d59041e` |
@@ -161,22 +162,20 @@ Current partial record (not final until the remaining validation and commit step
 
 ## 8. Current blocker state
 
-As of **2026-12-16 00:57 UTC**, a broad artifact baseline exists but the entry is **amber, not submittable-final**:
+As of **2026-12-18**, a broad artifact baseline exists and is now protected for
+disaster recovery, but the entry is still **amber, not submittable-final**:
 
 - The 28-task complement completed successfully through `eval/run.py` at mean **0.350964**, exact harness-side cache-rate cost **$22.391307**, with all 28 trials status `ok`. Adding the separately completed wind artifact gives raw 29-task mean **0.344445** and hidden-weighted proxy **0.331659**. Compact evidence is preserved in `research/out/ple-v222-dev28-artifact-export/`.
-- The artifact tree is still **uncommitted** in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`). Do not commit it until the data-center decision and remaining validation are complete.
+- Disaster protection is complete under the preferred `udirobert` identity: private `github.com/udirobert/ple-harness` has master at v2.23 `8ccb435` plus `artifact-backup/ple-v222-dev29` at `2504187a01708c3689403c4fd4855d641f3ec89f`. That backup branch is insurance, not necessarily the final official submission commit.
+- The artifact tree remains uncommitted in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`, about 172 MiB), but it is no longer unprotected. Do not create the final artifact-bearing commit until the data-center decision, final harness/target decision, and remaining validation are complete.
 - `kit artifacts --json` accepts the tree with **28 ok / 1 empty / 0 refused / 0 missing**. `data-center-site-model` is empty because it has no grader-readable `files/` payload; `wind-diaphragm-shear` is valid but warns that it came from an earlier harness version.
-- The data-center zero is a decode/control failure: max-reasoning DeepSeek repeatedly consumed the 32k completion budget, emitted 311,055 output tokens against only 239,542 input tokens, never wrote the evidence/calculation ledgers or `model.ifc`, and exhausted one hour. Do not rerun unchanged. A bounded single-task rerun with an explicit decode control such as `REASONING_EFFORT=high` is the next paid candidate and requires separate owner approval; proposed hard cap: **$1.00**.
-- Do not pay to rerun wind merely to remove the mixed-version warning unless new evidence appears. Staff has explicitly allowed documented successive-version artifacts.
-- Frontier target validation remains blocked: a read-only 2026-12-16 recheck showed both visible GCP billing accounts closed. The final Stage-2 target is therefore still undecided. Provisional Pareto target: `google-cloud/gemini-4-hydrogen`; Neon only if access is restored and validation shows a large quality lift.
+- Staff explicitly confirmed that documented successive-version artifact provenance is acceptable and that `harness.tree=null` is a warning rather than an automatic failure. Do not pay to rerun wind merely to remove the warning.
+- The data-center zero is a decode/control failure: max-reasoning DeepSeek repeatedly consumed the 32k completion budget, emitted 311,055 output tokens against only 239,542 input tokens, never wrote the evidence/calculation ledgers or `model.ifc`, and exhausted one hour. Do not rerun unchanged. A bounded single-task rerun with an explicit decode control is the next paid artifact candidate and requires separate owner approval; proposed hard cap: **$1.00**.
 - Secret scan found no provider/API token patterns in 622 artifact files. Four encrypted RSA private-key blocks occur inside task-fixture `wiki_dump.sql` captures and are currently interpreted as scenario data, not credentials; document this false-positive class before submission and never hand-edit artifact payloads.
-- Remaining validation that may cost money is **not approved**: offline `--artifacts` regrade with judge calls, final `kit check` smoke/model calls, and any data-center/wind rerun. Zero-spend validation already completed: ledger ingestion, figure refresh, artifact size/count/provenance review, and high-confidence token-pattern scan.
-
-### 2026-12-18 zero-spend recheck
-
-- No paid or scored progress has occurred since the 2026-12-16 checkpoint: the runner has no active eval/watch/Harbor/Docker processes, and no newer rerun, regrade, validation, or artifact-commit files were found.
-- The artifact tree is still uncommitted in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`, about 172 MiB). The runner now has only about **62 GiB free / 81% used**. Treat the artifact tree as concentrated remote-runner state until the final commit/backup decision is made.
-- Local `research/ple-harness` is clean at `8ccb435` / v2.23 but **27 commits ahead** of private GitHub master; GitHub master is still `82161c1` / v2.3 from 2026-12-11, and the artifact-generation branches are absent there. Do not treat the post-v2.3 harness or artifact-generation commits as protected until push/backup is deliberately performed.
-- After correcting stale local paths in the campaign tooling, the offline PLE suite passes **205/205** with no skips using explicit temporary `openpyxl==3.1.5` and `pdfminer-six==20260107` dependencies. The documented `research/.venv` is absent locally. `ple-harness/requirements.txt` does not currently declare `pdfminer-six` or `openpyxl`; decide deliberately whether those parse dependencies belong in the final harness before changing the submission repo.
+- The writeup instructions explicitly name a root `harness.py`; the current submission repo lacks one. Add a thin compatibility shim before the final SHA. This is a compliance fix, not a score experiment.
+- The apparent `openpyxl`/`pdfminer-six` dependency issue belongs to the tieout measurement/test tooling, not the current harness runtime: `serve.py` imports only stdlib modules plus `openai` and `taskbridge`/`websockets`. Do not add those packages to `ple-harness/requirements.txt` unless a future harness change imports them.
+- Frontier target validation remains blocked: SandBase had a negative organization balance, OpenRouter reports zero credits/free tier, native Gemini/Anthropic keys fail authentication, and both visible GCP billing accounts are closed. The default prize target is now `google-cloud/gemini-4-neon`; Carbon is the fallback, and Hydrogen is the efficiency fallback rather than the first-choice lane.
+- Reasoning effort needs deliberate handling before any Neon run: staff says Neon/Hydrogen default to `xhigh`, while the local kit treats `high` as Gemini's maximum. Current plan-verify explicitly sends `high`; the preferred final design is to omit effort unless explicitly configured and validate behavior with a tiny compatibility probe.
+- Remaining validation that may cost money is **not approved**: offline `--artifacts` regrade with judge calls, final `kit check` smoke/model calls, and any data-center/wind rerun. Recommended combined artifact/compliance microbudget: **$10-15**, separate from any frontier substrate screen.
+- No paid or scored progress has occurred since the 2026-12-16 checkpoint. The runner had no active eval/watch/Harbor/Docker processes during the 2026-12-18 recheck.
 - Kaggle read-only CLI still shows `userHasEntered=True`, deadline **2027-01-05 23:59:59 UTC**, **325 teams**, and no ranked score. Standard submissions are empty; writeup creation/submission was not reverified because browser automation is intentionally disabled.
-- A 2026-12-18 read-only `gcloud billing accounts list` recheck still shows both visible GCP billing accounts closed, so Gemini/Vertex frontier validation remains blocked.
