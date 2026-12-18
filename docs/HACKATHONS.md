@@ -3064,10 +3064,13 @@ assets in `research/data/ple-figures/` were regenerated and visually inspected:
   `research/ple_cover.py`; high-resolution PNG renderings of all three required
   figures were also exported for Kaggle upload compatibility.
 
-The writeup is compressed to **1,845 regex-counted words**
-(**1,721 whitespace-separated**) before the internal checklist section. The checklist is
-explicitly marked as not part of the Kaggle paste body, leaving only the final
-submission SHA as the single deliberate TBD. Figure-generator defaults are now
+The writeup is compressed to **1,892 regex-counted words**
+(**1,773 whitespace-separated**) before the internal checklist section. After
+rechecking the official rubric, Section 3 now includes a concrete
+`wind-diaphragm-shear` trajectory-versus-licensed-engineer walkthrough and
+Section 4 explicitly states the control-plane plateau/headroom interpretation.
+The checklist is explicitly marked as not part of the Kaggle paste body, leaving
+only the final submission SHA as the single deliberate TBD. Figure-generator defaults are now
 path-independent under both repository-root and `research/` working directories.
 The full local suite passed **356 tests / 0 failures / 4 skips** in the
 documented `openpyxl==3.1.5` + `pdfminer-six==20260107` environment.
