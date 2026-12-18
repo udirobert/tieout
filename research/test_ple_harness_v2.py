@@ -695,6 +695,10 @@ class TestSubstantiveArtifactPrompts(unittest.TestCase):
     self.assertIn("zero-filled schedules", serve.PLANNER)
     self.assertIn("DUMMY", serve.WORKER)
     self.assertIn("copied-blank rows/drawings", serve.WORKER)
+    self.assertIn("grader's evidence bundle", serve.WORKER)
+    self.assertIn("engineering evidence brief rather than a process log", serve.WORKER)
+    self.assertIn("explicit negative and scope findings", serve.WORKER)
+    self.assertIn("Do not narrate ledger repairs", serve.WORKER)
     self.assertIn("Do not confuse required population", serve.VERIFIER)
     self.assertIn("thin calculation PDFs", serve.VERIFIER)
 
