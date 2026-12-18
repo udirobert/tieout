@@ -3230,3 +3230,21 @@ control-loop, prompt, and path tests pass; the full PLE harness test file passes
 **154/154**. This is a zero-cost master improvement, but it is **not yet** a
 validated final-artifact revision: the artifact-bearing final candidate remains
 v2.24 `cd79f6b` until a separate validation/freeze decision.
+
+### Harness v2.29 artifact-bearing validation candidate prepared — 2026-12-18
+
+Using Git plumbing only (no 172 MiB checkout or payload mutation), v2.29 master
+`78468262eb35fc15299ecae73d96c74d7c59c580` was merged with the protected dev-29
+artifact backup as **`6970092aa1a829b959c3bcf91debff96422ed144`** on
+`artifact-candidate/ple-v229-7846826-dev29`. A metadata-only Neon descendant
+**`36789bd235f2f40c82d9c8898a2c335a47e4c8c4`** now exists on
+`artifact-candidate/ple-v229-neon-dev29`; it changes exactly one line to
+`model_api: google-cloud/gemini-4-neon`. Both preserve artifact tree digest
+`939e0fbf102ee582ca9f841b15618e8704cc5508` exactly and are protected on private
+GitHub plus the runner object repository. Zero-spend validation of the Neon
+candidate passes `kit validate` (`ok: plan-verify, google-cloud/gemini-4-neon`)
+and `kit artifacts` remains **28 ok / 1 empty / 0 refused / 0 missing**, with the
+expected harness-changed-after-artifact warning. Evidence is in
+`research/data/ple-v229-candidate-36789bd/`. This is a prepared validation
+candidate only; the frozen final candidate is still v2.24 Neon `cd79f6b` until
+the v2.24/v2.29 Neon bakeoff or an explicit schedule-risk decision.
