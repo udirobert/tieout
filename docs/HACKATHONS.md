@@ -3041,3 +3041,35 @@ regrade attempt and one smoke, cost **$0.295243** at list/upper-bound rates
 replicate alone cost **$0.268562** upper / **$0.171629** cache-rate. This is far
 below the approved **$10–15** validation cap; no frontier inference and no
 data-center rerun has started. The runner ended stable at about **67 GiB** free.
+
+### 2026-12-18 final presentation assets refreshed, no inference spend
+
+The Stage-1 presentation layer is now aligned with the v2.24 candidate and the
+variance evidence; no model inference or paid validation was run. Canonical
+assets in `research/data/ple-figures/` were regenerated and visually inspected:
+
+- Figure 1 now says **Harness Architecture v2.24** and records the
+  evidence-brief final-message contract;
+- Figure 2 uses the current public hidden-reference lanes (Neon/Hermes
+  **0.525**, Neon/Claude Code **0.519**, Neon/agy **0.507**, Opus/OpenHands
+  **0.486**, Carbon/agy **0.468**, Hydrogen lanes **0.437/0.430**) and plots
+  measured local runs against a consistent Gemini-4-Neon projection of the same
+  token envelope rather than mixing open-model invoice prices with sponsor
+  prices;
+- Figure 3 now shows three-local-judge-sample means with min/max whiskers where
+  judge-sensitive, while deterministic rows remain exact;
+- a media-gallery cover was generated at
+  `research/data/ple-figures/cover.png` (1200×630, 8-bit PNG, about 71 KiB)
+  with reproducible SVG source `cover.svg` and generator
+  `research/ple_cover.py`.
+
+The writeup is compressed back to exactly **1,900 words** before the metadata
+and checklist section by the project's simple regex token count (**2,118
+words** including metadata/checklist), leaving only the final submission SHA as
+the single deliberate TBD. Figure-generator defaults are now path-independent
+under both repository-root and `research/` working directories. The full local
+suite passed **352 tests / 0 failures / 4 skips**
+in the documented `openpyxl==3.1.5` + `pdfminer-six==20260107` environment.
+This closes presentation readiness, not official validation: `kit check`,
+Neon credentials, the data-center rerun decision, repository visibility, and
+Kaggle upload remain open.

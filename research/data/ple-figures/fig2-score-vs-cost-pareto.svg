@@ -32,56 +32,47 @@
 <text x='70.0' y='130.7' font-size='10' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.50</text>
 <line x1='75.0' y1='50.0' x2='80.0' y2='50.0' stroke='#1a2332' stroke-width='1.4'/>
 <text x='70.0' y='54.0' font-size='10' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>0.60</text>
-<text x='525.0' y='558.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Cost per measured task outcome (USD, log scale — organizer-fixed Stage-2 price projection, includes failed/cancelled attempts)</text>
+<text x='525.0' y='558.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Projected Gemini 4 Neon cost per measured task outcome (same token envelope; log scale, includes failed/cancelled attempts)</text>
 <text x='22.0' y='280.0' font-size='11' fill='#1a2332' text-anchor='middle' font-weight='normal' font-family='Helvetica,Arial,sans-serif' transform='rotate(-90 22 280.0)'>Mean task score</text>
 <line x1='80.0' y1='404.2' x2='970.0' y2='404.2' stroke='#dc2626' stroke-width='1.4' stroke-dasharray='6,4'/>
-<text x='964.0' y='398.2' font-size='10.5' fill='#dc2626' text-anchor='end' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Stage 2 Prize Floor (0.138)</text>
-<polyline points='223.3,510.0 223.3,474.7 621.5,474.7 621.5,311.4 690.0,311.4 690.0,212.5 770.7,212.5 770.7,151.2 799.0,151.2 799.0,138.9 872.4,138.9 872.4,137.4 899.9,137.4 899.9,107.5' fill='none' stroke='#94a3b8' stroke-width='1.6' stroke-dasharray='2,3'/>
+<text x='88.0' y='398.2' font-size='10.5' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>Stage 2 Prize Floor (0.138)</text>
+<polyline points='223.3,510.0 223.3,474.7 714.7,474.7 714.7,180.3 770.7,180.3 770.7,151.2 818.9,151.2 818.9,121.3 826.7,121.3 826.7,112.1 899.9,112.1 899.9,107.5' fill='none' stroke='#94a3b8' stroke-width='1.6' stroke-dasharray='2,3'/>
 <circle cx='899.9' cy='107.5' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<circle cx='799.0' cy='138.9' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
+<circle cx='826.7' cy='112.1' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
+<circle cx='818.9' cy='121.3' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <circle cx='872.4' cy='137.4' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <circle cx='770.7' cy='151.2' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<circle cx='690.0' cy='212.5' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<circle cx='621.5' cy='311.4' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<circle cx='828.2' cy='326.0' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
+<circle cx='781.5' cy='175.0' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
+<circle cx='714.7' cy='180.3' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
 <circle cx='223.3' cy='474.7' r='5.5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<text x='891.9' y='100.5' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 4 Neon (best ref)</text>
-<text x='791.0' y='142.9' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 4 Neon (lean ref)</text>
-<text x='864.4' y='130.4' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Claude Opus 5.5 (ref)</text>
-<text x='762.7' y='155.2' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 4 Carbon (ref)</text>
-<text x='698.0' y='205.5' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 4 Hydrogen (ref)</text>
-<text x='629.5' y='304.4' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Gemini 3.8 Flash (ref)</text>
-<text x='820.2' y='319.0' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>GLM 5.2 (ref)</text>
+<text x='891.9' y='100.5' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Neon / Hermes</text>
+<text x='818.7' y='105.1' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Neon / Claude Code</text>
+<text x='810.9' y='147.3' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Neon / agy</text>
+<text x='864.4' y='130.4' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Opus 5.5 / OpenHands</text>
+<text x='762.7' y='210.2' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Carbon / agy</text>
+<text x='773.5' y='190.0' font-size='9.5' fill='#64748b' text-anchor='end' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Hydrogen / Hermes</text>
+<text x='722.7' y='173.3' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>Hydrogen / Claude Code</text>
 <text x='231.3' y='467.7' font-size='9.5' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>gpt-oss 120B (ref)</text>
-<rect x='394.3' y='397.1' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
-<text x='410.3' y='415.1' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-truthfulness-canary3 (n=1 tasks)</text>
-<rect x='302.4' y='496.6' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
-<text x='318.4' y='514.6' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-budgeted-canary (n=2 tasks)</text>
-<rect x='295.0' y='428.4' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
-<text x='311.0' y='446.4' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2-t0 (n=2 tasks)</text>
-<rect x='197.7' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
-<text x='213.7' y='522.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.1-t05b (n=1 tasks)</text>
-<rect x='744.1' y='220.2' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
-<text x='760.1' y='238.2' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>glm-v2.2-t1 (n=1 tasks)</text>
-<rect x='335.6' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
-<text x='351.6' y='522.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.6-wind-regression (n=1 tasks)</text>
-<rect x='402.9' y='453.7' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
-<text x='418.9' y='471.7' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.10-backfeed-retry (n=1 tasks)</text>
-<rect x='263.1' y='504.0' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
-<text x='279.1' y='522.0' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.13-wind-control (n=1 tasks)</text>
-<rect x='342.4' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
-<text x='358.4' y='522.0' font-size='10' fill='#d97706' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2.15-wind-control (n=1 tasks)</text>
-<rect x='265.6' y='504.0' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
-<text x='281.6' y='522.0' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-gptoss-v2.16-wind-control (n=1 tasks)</text>
-<rect x='270.7' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
-<text x='286.7' y='522.0' font-size='10' fill='#dc2626' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-gptoss-v2.19-wind-control (n=1 tasks)</text>
-<rect x='755.6' y='379.9' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
-<text x='771.6' y='397.9' font-size='10' fill='#059669' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-deepseek-v2.19-wind-validation (n=1 tasks)</text>
-<rect x='740.3' y='234.9' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
-<text x='756.3' y='252.9' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>nebius-deepseek-v222-dev28-retry (n=28 tasks)</text>
-<rect x='90.0' y='54.0' width='400.0' height='46.0' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
+<rect x='681.0' y='397.1' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='597.0' y='496.6' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='628.8' y='428.4' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<text x='644.8' y='446.4' font-size='10' fill='#7c3aed' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>gptoss-v2-t0 probe (n=2)</text>
+<rect x='522.5' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='853.1' y='220.2' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
+<text x='869.1' y='238.2' font-size='10' fill='#0891b2' text-anchor='start' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>GLM fire probe (n=1)</text>
+<rect x='609.5' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='629.1' y='453.7' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='570.2' y='504.0' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='632.2' y='504.0' width='12' height='12' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='526.9' y='504.0' width='12' height='12' fill='#0891b2' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='546.4' y='504.0' width='12' height='12' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/>
+<rect x='814.5' y='379.9' width='12' height='12' fill='#059669' stroke='#ffffff' stroke-width='1.5'/>
+<text x='810.5' y='378.9' font-size='10' fill='#059669' text-anchor='end' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DeepSeek wind validation (n=1)</text>
+<rect x='815.7' y='234.9' width='12' height='12' fill='#7c3aed' stroke='#ffffff' stroke-width='1.5'/>
+<text x='811.7' y='244.9' font-size='10' fill='#7c3aed' text-anchor='end' font-weight='bold' font-family='Helvetica,Arial,sans-serif'>DeepSeek 28-task artifact run (n=28)</text>
+<rect x='90.0' y='54.0' width='470.0' height='46.0' rx='6' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.2' />
 <circle cx='105' cy='68' r='5' fill='#ffffff' stroke='#64748b' stroke-width='1.8'/>
-<text x='116.0' y='72.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>public reference harness baseline (docs/HACKATHONS.md)</text>
+<text x='116.0' y='72.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>public hidden-test reference baseline (docs/PLE-STRATEGY.local.md)</text>
 <rect x='99' y='80' width='12' height='12' fill='#dc2626'/>
-<text x='116.0' y='90.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>measured run from --ledger (partial canary: n&lt;29)</text>
+<text x='116.0' y='90.0' font-size='10' fill='#64748b' text-anchor='start' font-weight='normal' font-family='Helvetica,Arial,sans-serif'>local measured run; x is the Neon envelope projection, not open-model invoice cost</text>
 </svg>

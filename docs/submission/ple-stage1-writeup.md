@@ -27,7 +27,7 @@ The final-candidate line is compatibility commit `dbbb034` (root shim/effort omi
 
 The hidden set is discipline-weighted differently from dev: Mechanical 23/56 (41.1%), Electrical 18/56 (32.1%), Civil 9/56 (16.1%), Structural 6/56 (10.7%). Mechanical+Electrical therefore carry 73.2% of hidden mass. The dev set contains 29 tasks across five deliverable contracts: 12 MCP/workspace rubric tasks, 12 zip-based checks/checks-judge tasks, two MEP `solution.py` tasks, two workspace-only rubric tasks, and one IFC BIM model task.
 
-**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.svg` — all 29 tasks now have at least one measured official-path result. Generation-time domain means were Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exactly reproduced deterministic checks fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
+**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.svg` — all 29 tasks have measured official-path results; bars/whiskers show mean/min-max across judge samples, and deterministic rows are exact. Generation domain means: Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exact deterministic rows fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
 
 The measured failure taxonomy is:
 
@@ -68,13 +68,13 @@ These are the strongest honest lineage comparisons, not a factorial ablation or 
 
 ## 4. Efficiency, Scaling & Pareto Discipline (Rubric: 20 pts · ~350 words)
 
-**Figure 2:** `research/data/ple-figures/fig2-score-vs-cost-pareto.svg` — score versus organizer-fixed Stage-2 projected cost.
+**Figure 2:** `research/data/ple-figures/fig2-score-vs-cost-pareto.svg` — score versus Neon-envelope projected cost and public hidden-reference lanes.
 
 Harness v2.6+ writes exact per-call `{input, output, cache_read}` usage inside the serve container. The 28-task broad export reconciled exactly at **533.34M input / 496.37M cache-read / 6.94M output tokens**, a **93.1%** cache share, and **$22.391307** cache-rate cost. Including wind, the 29-task artifact evidence cost approximately **$23.151** at cache rates, excluding direct judge calls, which were not captured by the harness watcher. Conservative uncached accounting for the broad run alone was **$168.325119**, showing why cache behavior is central to Pareto efficiency.
 
 Token engineering is causal, not cosmetic: surgical edits and bounded reads reduce prefix-cache thrashing; proactive compaction controls context growth; the pre-indexer avoids rediscovery; anti-stall caps prevent zero-value repair loops. The lineage table quantifies the corresponding score, token, and control effects. GLM-5.2 reached **0.3702** on fire but cost orders of magnitude more per successful iteration, making it capability evidence rather than an affordable substrate.
 
-Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 prices gives approximate per-task costs of **$5.17 Hydrogen**, **$10.33 Neon**, and **$13.78 Carbon/Opus**. The live hidden-reference matrix now favors Neon: Neon/Hermes **0.525**, Neon/Claude Code **0.519**, and Neon/agy **0.507**, versus Carbon/agy **0.468** and Hydrogen/Claude Code **0.430**. Because the final ranking rewards mean score among Pareto-nondominated systems, Neon is the default prize lane; Carbon is the fallback and Hydrogen the efficiency backup. This projection is an envelope comparison, not evidence about frontier behavior.
+Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 prices gives approximate per-task costs of **$5.17 Hydrogen**, **$10.33 Neon**, and **$13.78 Carbon/Opus**. The live hidden-reference matrix now favors Neon: Neon/Hermes **0.525**, Neon/Claude Code **0.519**, and Neon/agy **0.507**, versus Carbon/agy **0.468** and Hydrogen/Claude Code **0.430**. Because the final ranking rewards mean score among Pareto-nondominated systems, Neon is the default prize lane; Carbon is the fallback and Hydrogen the efficiency backup. This is an envelope projection, not frontier behavior evidence.
 
 The completed validation replicate also quantifies judge noise cheaply: all logged offline validation calls, including the aborted first attempt and smoke, cost **$0.295243** at list/upper-bound rates (**$0.198259** cache-rate estimate). This is cheap insurance against the generation envelope and requires reporting dev scores as ranges, not point estimates.
 
@@ -91,7 +91,7 @@ The completed validation replicate also quantifies judge noise cheaply: all logg
 | Gemini 4 Carbon | public hidden reference **0.468** on agy | projected envelope **$13.78/task** | best fallback if Neon compatibility/cost fails |
 | Gemini 4 Neon | public hidden reference **0.507–0.525** across mature harnesses | projected envelope **$10.33/task** | default maximum-score target |
 
-The key generalizability result is that harness behavior is model-agnostic: the same criterion-ledger, lint, verifier, accounting, and artifact-export path ran across OpenAI, Zhipu, and DeepSeek open-weight families with only `model_api` changed. The remaining model-dependent differences are semantic reasoning, vision, and decode discipline.
+Harness behavior is model-agnostic: the same criterion-ledger, lint, verifier, accounting, and artifact-export path ran across OpenAI, Zhipu, and DeepSeek open-weight families with only `model_api` changed. Model-dependent differences remain semantic reasoning, vision, and decode discipline.
 
 ---
 
@@ -99,7 +99,7 @@ The key generalizability result is that harness behavior is model-agnostic: the 
 
 - [x] Harness licensed under Apache-2.0 (`ple-harness/LICENSE`)
 - [x] No provider/API token patterns found in the 622-file artifact scan; the only PEM hits are encrypted Wiki.js certificate keys inside task-fixture `wiki_dump.sql` captures (four files, two unique encrypted blocks), documented as scenario-data warnings rather than credentials
-- [x] Deterministic figure generation from `research/data/ple-ledger.json` and `research/data/ple-dev-catalog.json`
+- [x] Deterministic figure generation from `research/data/ple-ledger.json` and `research/data/ple-dev-catalog.json`; media-gallery cover generated as `research/data/ple-figures/cover.png` (plus SVG source)
 - [x] Artifacts exported through `eval/run.py` / the kit exporter, not hand-edited; generation model, judge, and mixed harness provenance documented
 - [x] `kit artifacts` accepts the tree: 28 ok / 1 empty / 0 refused / 0 missing; wind has a documented earlier-version warning
 - [ ] `data-center-site-model` rerun decision completed; current artifact is empty and scored zero

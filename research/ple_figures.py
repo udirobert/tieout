@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 FONT = "font-family='Helvetica,Arial,sans-serif'"
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
 C_TEXT = "#1a2332"
 C_MUTED = "#64748b"
@@ -43,13 +44,13 @@ CONTRACT_ORDER = [
 ]
 
 REFERENCE_BASELINES = [
-    ("Gemini 4 Neon (best ref)", 18.13, 0.525),
-    ("Gemini 4 Neon (lean ref)", 8.78, 0.484),
-    ("Claude Opus 5.5 (ref)", 14.87, 0.486),
-    ("Gemini 4 Carbon (ref)", 7.16, 0.468),
-    ("Gemini 4 Hydrogen (ref)", 4.01, 0.388),
-    ("Gemini 3.8 Flash (ref)", 2.45, 0.259),
-    ("GLM 5.2 (ref)", 10.83, 0.240),
+    ("Neon / Hermes", 18.13, 0.525),
+    ("Neon / Claude Code", 10.71, 0.519),
+    ("Neon / agy", 10.13, 0.507),
+    ("Opus 5.5 / OpenHands", 14.87, 0.486),
+    ("Carbon / agy", 7.16, 0.468),
+    ("Hydrogen / Hermes", 7.74, 0.437),
+    ("Hydrogen / Claude Code", 4.79, 0.430),
     ("gpt-oss 120B (ref)", 0.14, 0.046),
 ]
 PRIZE_FLOOR = 0.138
@@ -120,7 +121,7 @@ def box(x, y, w, h, title, lines, fill=C_PANEL, title_fill=C_TEXT,
 
 def fig1():
   b = []
-  b.append(text(550, 30, "Harness Architecture v2.23 — plan · work · verify",
+  b.append(text(550, 30, "Harness Architecture v2.24 — plan · work · verify",
                 size=17, weight="bold", anchor="middle"))
   # input -> planner -> worker -> gates -> output
   b += box(20, 70, 190, 90, "Task Input", [
@@ -153,7 +154,7 @@ def fig1():
       "unknown ≠ pass · anti-stall exit"], fill="#ecfdf5", title_fill=C_OK)
   b += box(850, 80, 220, 80, "Clean Deliverables", [
       "exported from output/",
-      "final message recorded"], fill="#f0fdf4", title_fill=C_OK)
+      "evidence-brief final message"], fill="#f0fdf4", title_fill=C_OK)
   # forward flow
   b.append(line(210, 115, 255, 115, marker="arrow"))
   b.append(line(475, 115, 540, 115, marker="arrow"))
@@ -229,22 +230,49 @@ def load_canary_ids(path):
   }
 
 
+def load_variance(path):
+  """Loads optional per-task local-judge min/mean/max statistics."""
+  try:
+    data = json.loads(Path(path).read_text())
+  except (OSError, ValueError):
+    return {}
+  return {
+      item["id"]: item
+      for item in data.get("tasks") or []
+      if item.get("id")
+      and isinstance(item.get("sample_mean"), (int, float))
+      and isinstance(item.get("sample_min"), (int, float))
+      and isinstance(item.get("sample_max"), (int, float))
+  }
+
+
 def effective_role(task, canary_ids):
   if task.get("id") in canary_ids:
     return "hiddenmix8"
   return task.get("canary_role") or "dev_pool"
 
 
-def official_stage2_task_cost(task, run):
-  """Returns the task's projected cost at its run model's fixed Stage-2 price."""
+def official_stage2_task_cost(task, _run):
+  """Returns the task token envelope projected at Gemini 4 Neon's fixed price."""
   projections = task.get("stage2_cost_projection_usd") or {}
-  model = run.get("model")
-  cost = projections.get(model)
+  cost = projections.get("google-cloud/gemini-4-neon")
   if isinstance(cost, (int, float)):
     return cost
   return (task.get("estimated_cost_usd") or {}).get(
       "total_if_no_cache_discount"
   )
+
+
+RUN_LABELS = {
+    "gptoss-v2-t0": ("gptoss-v2-t0 probe", "start", 10, 12),
+    "glm-v2.2-t1": ("GLM fire probe", "start", 10, 12),
+    "nebius-deepseek-v2.19-wind-validation": (
+        "DeepSeek wind validation", "end", -10, -7,
+    ),
+    "nebius-deepseek-v222-dev28-retry": (
+        "DeepSeek 28-task artifact run", "end", -10, 4,
+    ),
+}
 
 
 def run_points(ledger):
@@ -298,15 +326,15 @@ def fig2(ledger):
     b.append(line(L - 5, y, L, y, stroke=C_TEXT))
     b.append(text(L - 10, y + 4, f"{tick:.2f}", size=10, fill=C_MUTED,
                   anchor="end"))
-  b.append(text(L + pw / 2, H - 22, "Cost per measured task outcome (USD, log scale —"
-                " organizer-fixed Stage-2 price projection, includes failed/cancelled attempts)", size=11, anchor="middle"))
+  b.append(text(L + pw / 2, H - 22, "Projected Gemini 4 Neon cost per measured task outcome"
+                " (same token envelope; log scale, includes failed/cancelled attempts)", size=11, anchor="middle"))
   b.append(text(22, T + ph / 2, "Mean task score", size=11, anchor="middle",
                 style=" transform='rotate(-90 22 " + str(T + ph / 2) + ")'"))
   # prize floor
   yf = Y(PRIZE_FLOOR)
   b.append(line(L, yf, L + pw, yf, stroke=C_BAD, dash="6,4"))
-  b.append(text(L + pw - 6, yf - 6, "Stage 2 Prize Floor (0.138)", size=10.5,
-                fill=C_BAD, anchor="end", weight="bold"))
+  b.append(text(L + 8, yf - 6, "Stage 2 Prize Floor (0.138)", size=10.5,
+                fill=C_BAD, anchor="start", weight="bold"))
   # pareto frontier over reference points
   refs = sorted(REFERENCE_BASELINES, key=lambda p: p[1])
   frontier = []
@@ -361,7 +389,8 @@ def fig2(ledger):
   for lb in labels:
     b.append(text(lb["x"], lb["y"], lb["name"], size=9.5, fill=C_MUTED,
                   anchor=lb["anchor"]))
-  # measured runs (filled, colored)
+  # measured runs (filled, colored); label only the decision-relevant
+  # milestones so cheap probe points do not collapse into unreadable overlap.
   runs = run_points(ledger)
   for i, (name, cost, score, n) in enumerate(runs):
     x, y = X(cost), Y(score)
@@ -370,23 +399,26 @@ def fig2(ledger):
         f"<rect x='{x - 6:.1f}' y='{y - 6:.1f}' width='12' height='12'"
         f" fill='{color}' stroke='#ffffff' stroke-width='1.5'/>"
     )
-    b.append(text(x + 10, y + 12, f"{name} (n={n} tasks)", size=10,
-                  fill=color, weight="bold"))
+    label_spec = RUN_LABELS.get(name)
+    if label_spec:
+      label, anchor, dx, dy = label_spec
+      b.append(text(x + dx, y + dy, f"{label} (n={n})", size=10,
+                    fill=color, anchor=anchor, weight="bold"))
   # legend
   lx, ly = L + 20, T + 18
-  b.append(rect(lx - 10, ly - 14, 400, 46, "#ffffff", stroke=C_BORDER, rx=6))
+  b.append(rect(lx - 10, ly - 14, 470, 46, "#ffffff", stroke=C_BORDER, rx=6))
   b.append(
       f"<circle cx='{lx + 5}' cy='{ly}' r='5' fill='#ffffff'"
       f" stroke='#64748b' stroke-width='1.8'/>"
   )
-  b.append(text(lx + 16, ly + 4, "public reference harness baseline"
-               " (docs/HACKATHONS.md)", size=10, fill=C_MUTED))
+  b.append(text(lx + 16, ly + 4, "public hidden-test reference baseline"
+               " (docs/PLE-STRATEGY.local.md)", size=10, fill=C_MUTED))
   b.append(
       f"<rect x='{lx - 1}' y='{ly + 12}' width='12' height='12'"
       f" fill='{RUN_COLORS[0]}'/>"
   )
-  b.append(text(lx + 16, ly + 22, "measured run from --ledger (partial"
-               " canary: n<29)", size=10, fill=C_MUTED))
+  b.append(text(lx + 16, ly + 22, "local measured run; x is the Neon envelope"
+               " projection, not open-model invoice cost", size=10, fill=C_MUTED))
   return svg(W, H, b)
 
 
@@ -407,16 +439,17 @@ def latest_scores(ledger):
   return out
 
 
-def fig3(catalog, ledger, canary_ids=None):
+def fig3(catalog, ledger, canary_ids=None, variance=None):
   canary_ids = set(canary_ids or ())
+  variance = variance or {}
   W, H = 1100, 740
   tasks = catalog.get("tasks") or []
   scores = latest_scores(ledger)
   by_contract = {}
   for t in tasks:
     by_contract.setdefault(t.get("deliverable_contract"), []).append(t)
-  b = [text(550, 28, "PLE dev set — 29 tasks, contract coverage and latest"
-            " measured status", size=16, weight="bold", anchor="middle")]
+  b = [text(550, 28, "PLE dev set — 29 tasks, coverage and local judge"
+            " variance", size=16, weight="bold", anchor="middle")]
   y = 52
   measured = canary_measured = 0
   holdout_total = holdout_unmeasured = 0
@@ -452,13 +485,26 @@ def fig3(catalog, ledger, canary_ids=None):
       b.append(rect(bar_x, y + 1, bar_w, row_h - 4, "#f1f5f9",
                     stroke="#e2e8f0", rx=3))
       if measured_flag:
-        s = rec["score"]
+        var = variance.get(tid)
+        s = var["sample_mean"] if var else rec["score"]
         frac = max(0.0, min(1.0, s / score_max))
         color = C_OK if s >= PRIZE_FLOOR else (C_WARN if s > 0 else C_BAD)
         if frac > 0:
           b.append(rect(bar_x, y + 1, max(2, bar_w * frac), row_h - 4, color,
                         stroke="none", rx=3))
-        b.append(text(bar_x + bar_w + 10, y + 11, f"{s:.3f}", size=10,
+        if var:
+          x0 = bar_x + bar_w * max(0.0, min(1.0, var["sample_min"]))
+          x1 = bar_x + bar_w * max(0.0, min(1.0, var["sample_max"]))
+          ymid = y + 12
+          b.append(line(x0, ymid, x1, ymid, stroke="#0f172a", width=1.1))
+          b.append(line(x0, ymid - 3, x0, ymid + 2, stroke="#0f172a", width=1.1))
+          b.append(line(x1, ymid - 3, x1, ymid + 2, stroke="#0f172a", width=1.1))
+          label = (
+              f"{s:.3f} [{var['sample_min']:.2f}-{var['sample_max']:.2f}]"
+          )
+        else:
+          label = f"{s:.3f}"
+        b.append(text(bar_x + bar_w + 10, y + 11, label, size=10,
                       fill=color))
       else:
         b.append(text(bar_x + bar_w / 2, y + 11, "unmeasured", size=9.5,
@@ -467,7 +513,11 @@ def fig3(catalog, ledger, canary_ids=None):
     y += 8
   canary_total = len(canary_ids) or 8
   holdout_measured = holdout_total - holdout_unmeasured
-  b.append(text(550, H - 20,
+  b.append(text(550, H - 38,
+                "Bars are means across three local judge samples where available;"
+                " whiskers are min-max. Deterministic checks reproduced exactly.",
+                size=10.5, anchor="middle", fill=C_MUTED))
+  b.append(text(550, H - 18,
                 f"Measured: {measured}/29 | Hiddenmix8 measured:"
                 f" {canary_measured}/{canary_total} | Holdout-5 measured:"
                 f" {holdout_measured}/5",
@@ -532,11 +582,12 @@ def summary_md(catalog, ledger, out_dir, canary_ids=None):
       f"- measured task outcomes: {measured_count}",
       f"- conservative uncached attempt cost: ${total_cost:.2f}",
       f"- cache-rate attempt cost where known: ${cache_cost:.2f}",
-      f"- organizer-fixed Stage-2 projected attempt cost: ${stage2_cost:.2f}",
+      f"- organizer-fixed Gemini 4 Neon projected attempt cost: ${stage2_cost:.2f}",
       (
           "- figures: fig1-harness-v2-architecture.svg,"
           " fig2-score-vs-cost-pareto.svg, fig3-dev-task-coverage.svg"
       ),
+      "- cover: cover.svg plus cover.png generated by research/ple_cover.py",
   ]
   (Path(out_dir) / "summary.md").write_text("\n".join(lines) + "\n")
 
@@ -544,13 +595,20 @@ def summary_md(catalog, ledger, out_dir, canary_ids=None):
 def main(argv=None):
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument(
-      "--ledger", default="research/data/ple-ledger.json")
+      "--ledger", default=str(DATA_DIR / "ple-ledger.json"))
   parser.add_argument(
-      "--catalog", default="research/data/ple-dev-catalog.json")
+      "--catalog", default=str(DATA_DIR / "ple-dev-catalog.json"))
   parser.add_argument(
-      "--canary", default="research/data/ple-canary-hiddenmix8.json")
+      "--canary", default=str(DATA_DIR / "ple-canary-hiddenmix8.json"))
   parser.add_argument(
-      "--out-dir", default="research/data/ple-figures")
+      "--variance",
+      default=str(
+          DATA_DIR
+          / "ple-regrade-20261218"
+          / "analysis"
+          / "judged-variance.json"))
+  parser.add_argument(
+      "--out-dir", default=str(DATA_DIR / "ple-figures"))
   args = parser.parse_args(argv)
   ledger = load_ledger(args.ledger)
   try:
@@ -560,10 +618,11 @@ def main(argv=None):
   out = Path(args.out_dir)
   out.mkdir(parents=True, exist_ok=True)
   canary_ids = load_canary_ids(args.canary)
+  variance = load_variance(args.variance)
   figures = {
       "fig1-harness-v2-architecture.svg": fig1(),
       "fig2-score-vs-cost-pareto.svg": fig2(ledger),
-      "fig3-dev-task-coverage.svg": fig3(catalog, ledger, canary_ids),
+      "fig3-dev-task-coverage.svg": fig3(catalog, ledger, canary_ids, variance),
   }
   for name, content in figures.items():
     ET.fromstring(content)  # well-formedness gate

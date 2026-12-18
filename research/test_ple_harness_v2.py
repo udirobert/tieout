@@ -102,6 +102,11 @@ fig_spec = importlib.util.spec_from_file_location("ple_figures", FIG_PATH)
 figures = importlib.util.module_from_spec(fig_spec)
 fig_spec.loader.exec_module(figures)
 
+COVER_PATH = str(RESEARCH_DIR / "ple_cover.py")
+cover_spec = importlib.util.spec_from_file_location("ple_cover", COVER_PATH)
+cover = importlib.util.module_from_spec(cover_spec)
+cover_spec.loader.exec_module(cover)
+
 WATCH_PATH = str(RESEARCH_DIR / "ple_budget_watch.py")
 watch_spec = importlib.util.spec_from_file_location("ple_budget_watch", WATCH_PATH)
 watch = importlib.util.module_from_spec(watch_spec)
@@ -163,6 +168,9 @@ class TestPleFigures(unittest.TestCase):
           " Holdout-5 measured: 5/5",
           fig3,
       )
+      self.assertIn("coverage and local judge variance", fig3)
+      self.assertIn("Bars are means across three local judge samples", fig3)
+      self.assertIn("0.387 [0.31-0.55]", fig3)
       summary = (Path(tmp) / "summary.md").read_text()
       self.assertIn("fire-test-validation-memo", summary)
       self.assertIn("wind-diaphragm-shear", summary)
@@ -179,6 +187,20 @@ class TestPleFigures(unittest.TestCase):
       self.assertIn("conservative uncached attempt cost:", summary)
       fig2 = (Path(tmp) / "fig2-score-vs-cost-pareto.svg").read_text()
       self.assertIn("gptoss-v2-t0", fig2)
+      self.assertIn("Neon / Hermes", fig2)
+      self.assertIn("Projected Gemini 4 Neon cost", fig2)
+
+  def test_cover_svg_generation(self):
+    with tempfile.TemporaryDirectory() as tmp:
+      out = Path(tmp) / "cover.svg"
+      cover.main(["--out", str(out)])
+      content = out.read_text()
+      root = ET.fromstring(content)
+      self.assertEqual(root.attrib["width"], "1200")
+      self.assertEqual(root.attrib["height"], "630")
+      self.assertIn("plan-verify", content)
+      self.assertIn("29/29", content)
+      self.assertIn("0.328–0.344", content)
 
   def test_empty_ledger_resilience(self):
     with tempfile.TemporaryDirectory() as tmp:
