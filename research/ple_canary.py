@@ -21,7 +21,7 @@ import ple_probe_report
 import ple_scorecard
 
 DEFAULT_CANARY = ROOT / "data" / "ple-canary-hiddenmix8.json"
-DEFAULT_PLE_REPO = Path("/Users/udingethe/Dev/ple")
+DEFAULT_PLE_REPO = Path("/Users/udingethe/Dev/research/ple")
 DEFAULT_RUN_ROOT = ROOT / "ple-runs"
 DEFAULT_LEDGER = ROOT / "data" / "ple-ledger.json"
 DEFAULT_CATALOG = ROOT / "data" / "ple-dev-catalog.json"

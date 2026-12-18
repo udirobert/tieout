@@ -14,7 +14,7 @@ This checklist is for the one official 29-task dev-set artifact set that can be 
 
 ## 2. Freeze the harness before the official run
 
-Complete these checks in `/Users/udingethe/Dev/ple-harness` before any official dev-set execution:
+Complete these checks in `/Users/udingethe/Dev/research/ple-harness` before any official dev-set execution:
 
 - [ ] Final `model_api` selected and written in `submission.yaml` as an exact sponsored `google-cloud/<id>` value.
 - [ ] `MODEL_NAME` is read from the runtime environment; no provider key or endpoint is hard-coded.
@@ -34,7 +34,7 @@ Important SHA distinction: the artifact-producing harness commit and the final s
 
 ## 3. Preflight the official runtime environment
 
-From `/Users/udingethe/Dev/ple`:
+From `/Users/udingethe/Dev/research/ple`:
 
 - [ ] Docker is running with enough CPU, memory, and disk. The full dev set sizes slots around 6 CPUs / 16.25 GB each; world images are large (about 17 GB). Given this Mac's disk constraints, use the remote runner. As of the v2.15 preflight it has 8 CPUs, about 16.75 GiB RAM, Docker 29.10.2, Harbor 0.20.0, and about 168 GiB free, but Docker already holds about 48 GiB of images and 104 GiB of build cache. Plan for serial `--trials 1`, run `/root/ple/ple_disk_watch.py` with an explicit free-GiB floor (implemented in `research/ple_disk_watch.py`; it logs filesystem/inode/Docker usage and terminates only the eval process group, never prunes data), and do not prune cache/images without explicit owner approval.
 - [ ] Harbor is the required version:
@@ -59,7 +59,7 @@ From `/Users/udingethe/Dev/ple`:
 
 ## 4. Run the official dev set
 
-Use the harness repository as the entry path. From `/Users/udingethe/Dev/ple`:
+Use the harness repository as the entry path. From `/Users/udingethe/Dev/research/ple`:
 
 ```bash
 uv run python eval/run.py ../ple-harness --env-file local.env
@@ -90,7 +90,7 @@ Run completion acceptance criteria:
 
 ## 5. Validate artifacts before committing them
 
-From `/Users/udingethe/Dev/ple`:
+From `/Users/udingethe/Dev/research/ple`:
 
 ```bash
 uv run python -m kit artifacts ../ple-harness
@@ -109,7 +109,7 @@ Acceptance criteria:
 
 ## 6. Commit the final entry
 
-In `/Users/udingethe/Dev/ple-harness`:
+In `/Users/udingethe/Dev/research/ple-harness`:
 
 ```bash
 git add -A
@@ -118,7 +118,7 @@ git rev-parse HEAD
 git status --porcelain
 ```
 
-Then from `/Users/udingethe/Dev/ple`:
+Then from `/Users/udingethe/Dev/research/ple`:
 
 ```bash
 uv run python -m kit check ../ple-harness
@@ -171,3 +171,12 @@ As of **2026-12-16 00:57 UTC**, a broad artifact baseline exists but the entry i
 - Frontier target validation remains blocked: a read-only 2026-12-16 recheck showed both visible GCP billing accounts closed. The final Stage-2 target is therefore still undecided. Provisional Pareto target: `google-cloud/gemini-4-hydrogen`; Neon only if access is restored and validation shows a large quality lift.
 - Secret scan found no provider/API token patterns in 622 artifact files. Four encrypted RSA private-key blocks occur inside task-fixture `wiki_dump.sql` captures and are currently interpreted as scenario data, not credentials; document this false-positive class before submission and never hand-edit artifact payloads.
 - Remaining validation that may cost money is **not approved**: offline `--artifacts` regrade with judge calls, final `kit check` smoke/model calls, and any data-center/wind rerun. Zero-spend validation already completed: ledger ingestion, figure refresh, artifact size/count/provenance review, and high-confidence token-pattern scan.
+
+### 2026-12-18 zero-spend recheck
+
+- No paid or scored progress has occurred since the 2026-12-16 checkpoint: the runner has no active eval/watch/Harbor/Docker processes, and no newer rerun, regrade, validation, or artifact-commit files were found.
+- The artifact tree is still uncommitted in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`, about 172 MiB). The runner now has only about **62 GiB free / 81% used**. Treat the artifact tree as concentrated remote-runner state until the final commit/backup decision is made.
+- Local `research/ple-harness` is clean at `8ccb435` / v2.23 but **27 commits ahead** of private GitHub master; GitHub master is still `82161c1` / v2.3 from 2026-12-11, and the artifact-generation branches are absent there. Do not treat the post-v2.3 harness or artifact-generation commits as protected until push/backup is deliberately performed.
+- After correcting stale local paths in the campaign tooling, the offline PLE suite passes **205/205** with no skips using explicit temporary `openpyxl==3.1.5` and `pdfminer-six==20260107` dependencies. The documented `research/.venv` is absent locally. `ple-harness/requirements.txt` does not currently declare `pdfminer-six` or `openpyxl`; decide deliberately whether those parse dependencies belong in the final harness before changing the submission repo.
+- Kaggle read-only CLI still shows `userHasEntered=True`, deadline **2027-01-05 23:59:59 UTC**, **325 teams**, and no ranked score. Standard submissions are empty; writeup creation/submission was not reverified because browser automation is intentionally disabled.
+- A 2026-12-18 read-only `gcloud billing accounts list` recheck still shows both visible GCP billing accounts closed, so Gemini/Vertex frontier validation remains blocked.

@@ -29,14 +29,11 @@ def external_path(env_var, *candidates):
 
 PLE = external_path(
     "PLE_REPO",
-    EXTERNAL_ROOT / "ple",
-    Path.home() / "Dev" / "ple",
+    Path.home() / "Dev" / "research" / "ple",
 )
 CAMPAIGN = external_path(
     "PLE_HARNESS_REPO",
-    EXTERNAL_ROOT / "ple-harness",
-    Path.home() / "Dev" / "ple-harness",
-    Path.home() / "Dev" / "products" / "ple-harness",
+    Path.home() / "Dev" / "research" / "ple-harness",
 )
 DEFAULT_OUT = Path(__file__).resolve().parent / "ple-substrates"
 

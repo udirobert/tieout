@@ -346,7 +346,7 @@ cutoff. All receipts/scripts live in this repo; nothing was kept on the box.
   publish test-task prompts/files. No rule requires the repo to be public before
   submission — and since an entry is a repo+commit, the repo boundary *is* the
   disclosure boundary. Harness therefore lives in its own repo
-  (`~/Dev/ple-harness`, private github.com/thisyearnofear/ple-harness, started
+  (`~/Dev/research/ple-harness`, private github.com/thisyearnofear/ple-harness, started
   from the `plan-verify` sample — planner/worker/verifier roles match
   close-keeper's verify-first discipline); flip public only when submission
   mechanics require it. Keep harness code and artifacts out of tieout.
@@ -808,7 +808,7 @@ serving variant is faithful). Keys are local-only in the gitignored
 
 - **Baseten:** key created in the `tynf` org and verified end-to-end through
   a local LiteLLM PLE proxy. `gpt-oss-120b` returned the expected smoke-test
-  response. Local proxy files: `~/Dev/ple/kit/model_proxy/config.baseten.yaml`
+  response. Local proxy files: `~/Dev/research/ple/kit/model_proxy/config.baseten.yaml`
   and `start_baseten.sh`; Baseten is now reserved for `gpt-oss` because its
   vision-capable GLM serving is a derived variant.
 - **Nebius:** an initial key under the wrong Google login returned
@@ -817,7 +817,7 @@ serving variant is faithful). Keys are local-only in the gitignored
   account balance. A fresh `ple-harness-dev-ungethe` key replaced the local
   `NEBIUS_API_KEY` and was verified both directly and end-to-end through a
   local LiteLLM PLE proxy. `gpt-oss-120b` returned the expected smoke-test
-  response. Local proxy files: `~/Dev/ple/kit/model_proxy/config.nebius.yaml`
+  response. Local proxy files: `~/Dev/research/ple/kit/model_proxy/config.nebius.yaml`
   and `start_nebius.sh`. The primary remote proxy is the combined variant
   (`config.combined.yaml`, `start_combined.sh`): Baseten for `gpt-oss`, Nebius
   for GLM.
@@ -1021,7 +1021,7 @@ Useful failure evidence extracted from the probe:
   percentage rather than minute-based validation framework, wrong checklist
   disposition, and missing shared-through-wall/field-mean reasoning.
 
-Harness response, now committed locally in `~/Dev/ple-harness` as
+Harness response, now committed locally in `~/Dev/research/ple-harness` as
 **9a9887a** (`verification: workspace-relative output handling and
 deterministic artifact lint`):
 
@@ -1121,7 +1121,7 @@ Negative validation results:
   values, missing-run-record provenance, and the shared-through-wall physics
   explanation.
 
-Harness response committed locally in `~/Dev/ple-harness` as **bbaf829**
+Harness response committed locally in `~/Dev/research/ple-harness` as **bbaf829**
 (`harden artifact lint and add probe time budgeting`):
 
 - ZIP Office lint now parses every `.xml` and `.rels` member and rejects
@@ -2685,3 +2685,54 @@ Updated critical path:
 
 No PLE evaluation process is currently active on the runner, and no paid rerun
 or final `kit check` has been started.
+
+### Zero-spend progress recheck — 2026-12-18
+
+This recheck started no model inference, regrade, `kit check`, or artifact rerun.
+Canonical local paths were corrected in the campaign docs and PLE helper tooling:
+the upstream kit is `~/Dev/research/ple`; the entry harness is
+`~/Dev/research/ple-harness`.
+
+Read-only Kaggle CLI state: `userHasEntered=True`, deadline **2027-01-05
+23:59:59 UTC**, **325 teams**, no ranked score yet. Standard competition
+submissions are empty, which is expected for the writeup/repo-style entry but
+does not prove that the required Kaggle Writeup has been created or submitted.
+Browser verification of the writeup page remains intentionally unrun.
+
+Local harness state: `research/ple-harness` is clean at **`8ccb435` / v2.23**,
+but it is **27 commits ahead** of the private GitHub `origin/master`. GitHub
+still has master at **`82161c1` / v2.3**, pushed 2026-12-11; the
+`artifact-nebius-deepseek-*` branches are not on GitHub. Do not treat the
+post-v2.3 harness or artifact-generation commits as protected until they are
+pushed through the authenticated owner account or otherwise backed up.
+
+Runner state: `ple-runner` is up, with no eval, watcher, Harbor, or Docker
+container processes active. Disk is tighter than the last checkpoint: **62 GiB
+free / 81% used**. The 172 MiB artifact tree still exists only as uncommitted
+`?? artifacts/` inside `/root/ple-harness-artifact-60346b9`; no validation,
+rerun, regrade, or artifact-commit files have appeared since the 2026-12-15
+completion/2026-12-16 evidence preservation. The raw artifact tree therefore
+remains both uncommitted and concentrated on the remote runner.
+
+Offline verification after the path corrections: the PLE unit suite passes
+**205/205** with no skips when run through
+`uv run --no-project --with openpyxl==3.1.5 --with pdfminer-six==20260107 python -m unittest discover -s research -p 'test_ple*.py' -v`.
+Two caveats matter: the documented `research/.venv` is currently absent on this
+Mac, and `ple-harness/requirements.txt` does not declare `pdfminer-six` or
+`openpyxl`; review deliberately whether the final harness should declare those
+parse dependencies before any future artifact/harness commit. Do not silently
+change the submission harness while artifact provenance is unresolved.
+
+Frontier access state: a read-only 2026-12-18 `gcloud billing accounts list`
+recheck still shows both visible GCP billing accounts closed, so the Gemini/Vertex
+frontier-validation gate remains blocked.
+
+Writeup state: `docs/submission/ple-stage1-writeup.md` is approximately
+**1,531 words in narrative sections 1–5** and **1,835 words including
+metadata/checklist** by a rough local count, with **4 TBDs** remaining.
+Figures 1–3 exist under `research/data/ple-figures/`.
+The remaining gated decisions are unchanged: approve or reject the bounded
+**$1** data-center decode-control rerun, decide whether to pay for offline
+`--artifacts` regrade and final `kit check`, choose final `model_api`, protect
+or push the harness/artifact commits, resolve repository visibility/GitHub App
+access, and finish/submit the writeup.

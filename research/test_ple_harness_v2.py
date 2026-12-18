@@ -26,9 +26,7 @@ RESEARCH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = RESEARCH_DIR.parent
 SERVE_CANDIDATES = [
     Path(os.environ["PLE_HARNESS_SERVE"]) if os.environ.get("PLE_HARNESS_SERVE") else None,
-    REPO_ROOT.parent / "ple-harness" / "serve.py",
-    Path.home() / "Dev" / "ple-harness" / "serve.py",
-    Path.home() / "Dev" / "products" / "ple-harness" / "serve.py",
+    Path.home() / "Dev" / "research" / "ple-harness" / "serve.py",
 ]
 SERVE_CANDIDATES = [p for p in SERVE_CANDIDATES if p is not None]
 SERVE_PATH = next((p for p in SERVE_CANDIDATES if p.exists()), SERVE_CANDIDATES[0])
