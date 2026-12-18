@@ -3,7 +3,7 @@
 - **Competition:** Physical-Engineering's Last Exam (PLE), Google / Kaggle
 - **Team:** `papajams` (solo)
 - **Repository:** `https://github.com/udirobert/ple-harness`
-- **Submission Commit SHA:** `[TBD — final clean 40-char SHA before the 2027-01-03 freeze]`
+- **Submission Commit SHA:** `[TBD — provisional artifact candidate cd79f6b914991fedff4fc680d8b5a933c9ddb889 pending Neon validation/freeze]`
 - **Target `model_api`:** `[default prize lane: google-cloud/gemini-4-neon; final compatibility/cost validation pending]`
 - **License:** Apache-2.0 (harness code), CC BY 4.0 (writeup)
 - **Generation/Judge Disclosure:** dev artifacts were generated locally through the official `eval/run.py` path using direct-Nebius `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017`; rubric/checks-judge grading used direct-Nebius `openai/gpt-oss-120b`. Staff clarified that local/personal-model artifact generation plus a different final sponsored `model_api` is valid when documented. The final writeup must state the generation model, judge, harness versions, and final target model exactly.
@@ -40,23 +40,29 @@ The measured failure taxonomy is:
 7. **Infrastructure friction.** The first broad export died during Hugging Face 429 throttling with zero model spend; the retry reused the task cache. Infrastructure events are not model evidence.
 8. **Judge/evidence salience.** Replays used unchanged artifacts and effectively identical judge inputs. Every usable deterministic checks task reproduced exactly, but rubric outcomes varied: across 323 portable-rubric criteria sampled three times, **195** always passed, **89** always failed, and **39** were mixed (**12.1%** of criteria, **16.2%** of weight). Direct statements were sometimes missed; inferential evidence was unreliable. Explicit engineering communication is a correctness requirement.
 
-The full-dev local-judge range is **0.328109–0.344445** raw and **0.312144–0.331659** hidden-weighted; the three-sample mean is **0.338210 / 0.323145**. These are local variance ranges, not hidden-judge evidence; deterministic checks reproduction was exact.
+The full-dev local-judge range is **0.328109–0.344445** raw and **0.312144–0.331659** hidden-weighted; the three-sample mean is **0.338210 / 0.323145**. These are local variance ranges, not hidden-judge evidence; deterministic reproduction was exact.
 
 ---
 
 ## 3. Engineering Reasoning — Causal Design Choices (Rubric: 25 pts · ~450 words)
 
-Every major component maps to a measured failure rather than ad hoc prompt engineering:
+Every component maps to a measured failure, not ad hoc prompt engineering:
 
 1. **Zero-cost workspace pre-indexer.** Before model inference, the harness inventories PDFs, Office files, DXF/IFC artifacts, images, and text into `/tmp/ple_work/workspace_index.json` plus extracted evidence outside captured deliverable paths. This removes repeated discovery turns and prevents intermediate files from contaminating `output/`.
 2. **Bounded tools and multimodal perception.** `edit_file`, line-bounded `read_file`, bash timeouts, MCP image passthrough, and gated `view_image` give the worker precise mutation and perception channels. Image pruning keeps at most two old images in context, attacking pixel-driven token blowups.
 3. **Read-only planner/verifier MCP guard.** Planner and verifier phases cannot invoke mutating MCP tools, preventing accidental corruption of `/app/tools/.apps_data/` on the 12 application-state tasks.
-4. **Criterion-ledger contract.** Planner criteria receive stable `C###` identifiers. Worker evidence and calculations must cite criteria, scenarios, source files, artifact evidence, and `pass/fail/unknown` status. The verifier must dispose every criterion exactly once; a generic PASS is invalid. Because final messages are judge-visible evidence, v2.24 requires direct conclusions, negative findings, and locators rather than process logs.
+4. **Criterion-ledger contract.** Planner criteria receive stable `C###` identifiers. Worker evidence and calculations must cite criteria, scenarios, source files, artifact evidence, and `pass/fail/unknown` status. The verifier must dispose every criterion exactly once; a generic PASS is invalid. v2.24 therefore requires judge-visible final messages to state conclusions, negative findings, and locators, not process.
 5. **Two-tier verification.** Tier-1 lint deterministically checks file existence, exact archive members, workbook sheet/column contracts, embedded ZIP/XML/XLSX/DXF/PDF/Python structure, placeholder content, missing cited files, and circular evidence. Tier-2 then samples source documents, recomputes physics/costs, and audits causal claims. Separating structural lockouts from advisory semantic gaps prevents lint loops from starving the adversarial verifier.
 6. **Anti-stall repair control.** Repeated identical lint signatures terminate deterministic repair; v2.22 instructs the worker to parse and reuse valid planner-created deliverables rather than duplicate them; v2.23 fixes the intended one-hour dev budget in `submission.yaml`.
 7. **Generalization discipline.** The harness does not branch on task IDs or inspect graders at runtime. Five dev tasks (`seismic-diaphragm-shear`, `roof-deck-design`, `shoring-design-verification`, `permission-to-operate-memo`, `lv-cable-sizing`) were reserved until the broad benchmark and all now have measurements.
 
-`[TBD: add the final concise ablation table if time permits; do not invent deltas that are not in the ledger.]`
+These are the strongest honest lineage comparisons, not a factorial ablation or independent replicate estimates:
+
+| Comparison | Control held | Measured change | Interpretation |
+|---|---|---|---|
+| v1 fire controls → Harness v2 | task and `gpt-oss-120b` | budget-matched **0.0192→0.1971** (4/208→41/208 points); against the less constrained v1 baseline, **0.1394→0.1971** while input fell **4.85M→2.58M** and time **3,021→1,573 s** | criterion-led verification improved quality without a token/time penalty; single draws |
+| v2.15 → v2.19, wind | task and `gpt-oss-120b` | parse failure/zero verifier rounds → parse success/three rounds; register precision **0.50** with three wrong rows; score stayed **0**; time **2,095→223 s** | anti-stall restored verifier control and stopped waste, but could not fix weak model physics/cost reasoning |
+| v2.19 `gpt-oss` → DeepSeek Flash, wind | harness lineage and task | **0.0000→0.1619**; hard-register recall **0.061→0.606**, precision **0.50→1.00**, cost **$0.343→$0.760** | artifact substrate, not the control plane, was the binding constraint |
 
 ---
 
@@ -66,11 +72,11 @@ Every major component maps to a measured failure rather than ad hoc prompt engin
 
 Harness v2.6+ writes exact per-call `{input, output, cache_read}` usage inside the serve container. The 28-task broad export reconciled exactly at **533.34M input / 496.37M cache-read / 6.94M output tokens**, a **93.1%** cache share, and **$22.391307** cache-rate cost. Including wind, the 29-task artifact evidence cost approximately **$23.151** at cache rates, excluding direct judge calls, which were not captured by the harness watcher. Conservative uncached accounting for the broad run alone was **$168.325119**, showing why cache behavior is central to Pareto efficiency.
 
-Token engineering is causal, not cosmetic: surgical edits and bounded reads reduce prefix-cache thrashing; proactive compaction controls context growth; the pre-indexer avoids rediscovery; anti-stall caps prevent zero-value repair loops. On fire, Harness v2 raised `gpt-oss-120b` from **0.0192** to **0.1971** while input tokens fell from 4.85M to 2.58M. GLM-5.2 reached **0.3702** on fire but cost orders of magnitude more per successful iteration, making it capability evidence rather than an affordable substrate.
+Token engineering is causal, not cosmetic: surgical edits and bounded reads reduce prefix-cache thrashing; proactive compaction controls context growth; the pre-indexer avoids rediscovery; anti-stall caps prevent zero-value repair loops. The lineage table quantifies the corresponding score, token, and control effects. GLM-5.2 reached **0.3702** on fire but cost orders of magnitude more per successful iteration, making it capability evidence rather than an affordable substrate.
 
 Projecting the measured 29-task token envelope onto organizer-fixed Stage-2 prices gives approximate per-task costs of **$5.17 Hydrogen**, **$10.33 Neon**, and **$13.78 Carbon/Opus**. The live hidden-reference matrix now favors Neon: Neon/Hermes **0.525**, Neon/Claude Code **0.519**, and Neon/agy **0.507**, versus Carbon/agy **0.468** and Hydrogen/Claude Code **0.430**. Because the final ranking rewards mean score among Pareto-nondominated systems, Neon is the default prize lane; Carbon is the fallback and Hydrogen the efficiency backup. This projection is an envelope comparison, not evidence about frontier behavior.
 
-The completed validation replicate also quantifies judge noise cheaply: all logged offline validation calls, including the aborted first attempt and smoke, cost **$0.295243** at list/upper-bound rates (**$0.198259** cache-rate estimate). This is small insurance compared with the generation envelope and materially changes how dev scores should be reported: as ranges, not point estimates.
+The completed validation replicate also quantifies judge noise cheaply: all logged offline validation calls, including the aborted first attempt and smoke, cost **$0.295243** at list/upper-bound rates (**$0.198259** cache-rate estimate). This is cheap insurance against the generation envelope and requires reporting dev scores as ranges, not point estimates.
 
 ---
 

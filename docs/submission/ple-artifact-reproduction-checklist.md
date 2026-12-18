@@ -126,7 +126,8 @@ uv run python -m kit check ../ple-harness
 
 Final acceptance criteria:
 
-- [ ] Root `harness.py` compatibility entrypoint exists (the writeup instructions explicitly name it even though `serve.py` remains the executable server).
+- [x] Root `harness.py` compatibility entrypoint exists (the writeup instructions explicitly name it even though `serve.py` remains the executable server).
+- [x] Exact provisional Neon candidate `cd79f6b914991fedff4fc680d8b5a933c9ddb889` passes zero-spend validation: `kit validate` ok, `kit artifacts` accepted (28 ok / 1 known empty / 0 refused / 0 missing), `kit build` pass, container `py_compile` pass, and no-model server startup reaches `listening on 8765`. Evidence: `research/data/ple-final-candidate-cd79f6b/`.
 - [ ] `kit check` ends with `ready to submit`.
 - [ ] `git status --porcelain` is empty after the check.
 - [ ] The final 40-character submission SHA is recorded in the writeup.
@@ -144,7 +145,7 @@ Current partial record (not final until the remaining validation and commit step
 | Artifact-producing harness commit SHA | Broad 28 tasks: `60346b9ece53eac26ad66d2b5ebc889113c1dda0`; wind: `d59041e50f8168c026a46588a196620fd0101fc3` |
 | Harness tree digest in manifest | Broad run/tree `69932e5ae935f197b3b5205f128329f1303487e686afd4f36e4920e4072559f4`; wind tree differs and is the documented mixed-version warning |
 | Artifact-generation `model_api` / actual upstream | `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017` via `https://api.tokenfactory.nebius.com/v1` |
-| Final Stage-2 target `model_api` | `TBD — default prize lane google-cloud/gemini-4-neon; fallback google-cloud/gemini-4-carbon, then google-cloud/gemini-4-hydrogen only if cost/access forces it` |
+| Final Stage-2 target `model_api` | `TBD — provisional candidate google-cloud/gemini-4-neon in cd79f6b; fallback google-cloud/gemini-4-carbon, then google-cloud/gemini-4-hydrogen only if validation/cost forces it` |
 | Judge model/endpoint class | Direct Nebius `openai/gpt-oss-120b`; deterministic tasks used no judge inference |
 | Dev dataset commit in `results.json` | `cff3e546812e6528c2671ee3a513136254361d78` |
 | Official run directory | `/root/ple/runs/nebius-deepseek-v222-dev28-retry` plus wind run `nebius-deepseek-v2.19-wind-validation-d59041e` |

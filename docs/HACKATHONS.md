@@ -2923,6 +2923,32 @@ Choose v2.23 versus v2.24 only after validation or an explicit schedule-risk
 decision; do not silently conflate the artifact-generation harness with either
 final candidate.
 
+### 2026-12-18 exact v2.24 Neon candidate zero-spend compliance validation
+
+The exact Git object for provisional Neon candidate
+**`cd79f6b914991fedff4fc680d8b5a933c9ddb889`** was streamed with `git archive`
+to `/root/ple-harness-candidate-cd79f6b` on the runner — no payload rebuild or
+hand edit — and checked with the current kit:
+
+- `kit validate`: **ok** — `plan-verify`, `google-cloud/gemini-4-neon`, egress
+  `none`;
+- `kit artifacts --json`: **accepted**, zero top-level problems/warnings,
+  **28 ok / 1 empty / 0 refused / 0 missing**; the only empty task remains
+  `data-center-site-model` and its artifact problem is still the known zero-score
+  payload gap, not a new compliance failure;
+- `kit build`: **pass**, bundle **115 MiB** in 23 s, serve image
+  `plebench-serve:6fd29f1304d824d5`;
+- inside that exact image, `py_compile` passed for `serve.py`, `harness.py`,
+  and `taskbridge.py`; with dummy model environment variables and no model
+  call, the server reached `listening on 8765` before the deliberate five-second
+  timeout.
+
+Evidence is copied to `research/data/ple-final-candidate-cd79f6b/`. This closes
+the zero-cost candidate validation layer only. It is **not** `kit check`: the
+official model-probe/listen/smoke/MCP sequence still requires the Neon credential
+or an explicit fallback decision. The writeup's concise lineage-comparison table
+was also filled from ledger records rather than left as a fabricated ablation.
+
 ### 2026-12-18 judged-variance replicate closure
 
 The judged-task-only replicate completed at 20:28 UTC: **17/17** rubric/checks-judge

@@ -1,0 +1,6 @@
+image=plebench-serve:6fd29f1304d824d5
+container_py_compile=ok
+serve_exit=124
+stdout
+listening on 8765
+stderr

@@ -1,0 +1,1 @@
+ok: plan-verify, google-cloud/gemini-4-neon (Gemini 4 Neon); egress none
