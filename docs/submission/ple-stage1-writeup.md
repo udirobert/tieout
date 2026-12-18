@@ -13,11 +13,11 @@
 
 ## 1. Executive Summary & System Architecture (~250 words)
 
-PLE is not won by a single prompt loop. The tasks require agents to extract evidence from heterogeneous project files, produce real Office/CAD/IFC/application-state artifacts, and verify engineering consequences rather than surface compliance. Harness v2.23 is therefore a deterministic control plane around a model, not a prompt template: pre-index the workspace at zero model cost, plan stable criteria, execute with bounded tools, validate artifact contracts before verifier spend, and require an adversarial verifier to dispose every criterion.
+PLE is not won by a single prompt loop. The tasks require agents to extract evidence from heterogeneous project files, produce real Office/CAD/IFC/application-state artifacts, and verify engineering consequences rather than surface compliance. Harness v2.24 is therefore a deterministic control plane around a model, not a prompt template: pre-index the workspace at zero model cost, plan stable criteria, execute with bounded tools, validate artifact contracts before verifier spend, and require an adversarial verifier to dispose every criterion.
 
-**Figure 1:** `research/data/ple-figures/fig1-harness-v2-architecture.svg` — `plan · pre-index · work · criterion-ledgered two-tier verify · anti-stall repair control · planner-artifact reuse · one-hour bounded dev allocation · durable traces`.
+**Figure 1:** `research/data/ple-figures/fig1-harness-v2-architecture.png` — `plan · pre-index · work · criterion-ledgered two-tier verify · anti-stall repair control · planner-artifact reuse · one-hour bounded dev allocation · durable traces`.
 
-Current dev evidence comes from the official local evaluation path, not a host Stage-2 run. A 28-task DeepSeek/Nebius export completed all trials at mean **0.350964**; adding the separately exported wind artifact (**0.161905**) gives raw 29-task mean **0.344445** and hidden-weighted proxy **0.331659**. Cache-rate harness cost was approximately **$23.151** including wind, excluding unmeasured judge calls. Mean wall time was **48.4 minutes/task**. This is artifact-generation evidence, not a prediction of frontier target behavior.
+Current dev evidence comes from the official local evaluation path, not a host Stage-2 run. A 28-task DeepSeek/Nebius export completed all trials at mean **0.350964**; adding the separately exported wind artifact (**0.161905**) gives generation-time raw mean **0.344445** and hidden-weighted proxy **0.331659**. Three local judge samples span **0.328109–0.344445** raw and **0.312144–0.331659** proxy. Cache-rate harness cost was approximately **$23.151** including wind, excluding unmeasured judge calls. Mean wall time was **48.4 minutes/task**. This is artifact-generation evidence, not frontier behavior.
 
 The final-candidate line is compatibility commit `dbbb034` (root shim/effort omission) plus v2.24 `6f4c259` evidence-brief closeout. The artifact set is deliberately documented as mixed successive versions: 28 tasks from v2.22-child commit `60346b9`, and wind from v2.19-child `d59041e`. No artifact payload was hand-created or hand-repaired.
 
@@ -27,7 +27,7 @@ The final-candidate line is compatibility commit `dbbb034` (root shim/effort omi
 
 The hidden set is discipline-weighted differently from dev: Mechanical 23/56 (41.1%), Electrical 18/56 (32.1%), Civil 9/56 (16.1%), Structural 6/56 (10.7%). Mechanical+Electrical therefore carry 73.2% of hidden mass. The dev set contains 29 tasks across five deliverable contracts: 12 MCP/workspace rubric tasks, 12 zip-based checks/checks-judge tasks, two MEP `solution.py` tasks, two workspace-only rubric tasks, and one IFC BIM model task.
 
-**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.svg` — all 29 tasks have measured official-path results; bars/whiskers show mean/min-max across judge samples, and deterministic rows are exact. Generation domain means: Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exact deterministic rows fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
+**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.png` — all 29 tasks have measured official-path results; bars/whiskers show mean/min-max across judge samples, and deterministic rows are exact. Generation domain means: Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exact deterministic rows fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
 
 The measured failure taxonomy is:
 
@@ -68,7 +68,7 @@ These are the strongest honest lineage comparisons, not a factorial ablation or 
 
 ## 4. Efficiency, Scaling & Pareto Discipline (Rubric: 20 pts · ~350 words)
 
-**Figure 2:** `research/data/ple-figures/fig2-score-vs-cost-pareto.svg` — score versus Neon-envelope projected cost and public hidden-reference lanes.
+**Figure 2:** `research/data/ple-figures/fig2-score-vs-cost-pareto.png` — score versus Neon-envelope projected cost and public hidden-reference lanes.
 
 Harness v2.6+ writes exact per-call `{input, output, cache_read}` usage inside the serve container. The 28-task broad export reconciled exactly at **533.34M input / 496.37M cache-read / 6.94M output tokens**, a **93.1%** cache share, and **$22.391307** cache-rate cost. Including wind, the 29-task artifact evidence cost approximately **$23.151** at cache rates, excluding direct judge calls, which were not captured by the harness watcher. Conservative uncached accounting for the broad run alone was **$168.325119**, showing why cache behavior is central to Pareto efficiency.
 
@@ -93,13 +93,17 @@ The completed validation replicate also quantifies judge noise cheaply: all logg
 
 Harness behavior is model-agnostic: the same criterion-ledger, lint, verifier, accounting, and artifact-export path ran across OpenAI, Zhipu, and DeepSeek open-weight families with only `model_api` changed. Model-dependent differences remain semantic reasoning, vision, and decode discipline.
 
+The boundary is important: these open-weight runs prove control-plane portability, not sponsored-frontier behavior. Neon selection rests on public reference lanes plus explicit compatibility validation, not a fabricated local Neon score. If Neon degrades, the deliberate fallback is Carbon, then Hydrogen—not a silent model swap.
+
 ---
 
 ## 6. Reproducibility & Submission Compliance Checklist
 
+**Internal checklist — do not paste this section into Kaggle. The submission body is the header plus sections 1–5, currently 1,957 regex-counted words.**
+
 - [x] Harness licensed under Apache-2.0 (`ple-harness/LICENSE`)
 - [x] No provider/API token patterns found in the 622-file artifact scan; the only PEM hits are encrypted Wiki.js certificate keys inside task-fixture `wiki_dump.sql` captures (four files, two unique encrypted blocks), documented as scenario-data warnings rather than credentials
-- [x] Deterministic figure generation from `research/data/ple-ledger.json` and `research/data/ple-dev-catalog.json`; media-gallery cover generated as `research/data/ple-figures/cover.png` (plus SVG source)
+- [x] Deterministic figure generation from `research/data/ple-ledger.json` and `research/data/ple-dev-catalog.json`; media-gallery cover and figure PNGs generated under `research/data/ple-figures/` (plus SVG sources)
 - [x] Artifacts exported through `eval/run.py` / the kit exporter, not hand-edited; generation model, judge, and mixed harness provenance documented
 - [x] `kit artifacts` accepts the tree: 28 ok / 1 empty / 0 refused / 0 missing; wind has a documented earlier-version warning
 - [ ] `data-center-site-model` rerun decision completed; current artifact is empty and scored zero
@@ -107,5 +111,6 @@ Harness behavior is model-agnostic: the same criterion-ledger, lint, verifier, a
 - [x] Root `harness.py` compatibility entrypoint exists alongside `serve.py` (`dbbb034`)
 - [ ] `uv run python -m kit check` ends with `ready to submit`
 - [ ] Final artifact-bearing commit SHA, artifact-producing SHA(s), tree digest(s), generation model, judge, and final target model recorded without conflation
-- [ ] Repository visibility confirmed (public or `ple-submission` GitHub App installed)
+- [ ] Repository visibility confirmed (public or `ple-submission` GitHub App installed at `https://github.com/apps/ple-submission`)
+- [x] Kaggle metadata prepared — title: `plan-verify: evidence-led engineering agents under budget`; subtitle: `Criterion-led planning, deterministic lint, adversarial verification, and cost-visible PLE artifacts`
 - [ ] Writeup <= 2,000 words, cover image + 3 figures uploaded, submitted before **2027-01-05 23:59 UTC**; freeze begins **2027-01-03**

@@ -1,0 +1,25 @@
+2026-12-18 UTC: git-backed final-check preparation, zero inference spend.
+
+The candidate branch was pushed over SSH into the runner's existing harness
+object repository, then locally cloned to:
+
+  /root/ple-harness-check-cd79f6b
+
+Observed state after checkout:
+
+  HEAD = cd79f6b914991fedff4fc680d8b5a933c9ddb889
+  git status --porcelain = empty
+  root files present = submission.yaml, serve.py, harness.py, LICENSE,
+    artifacts/manifest.json
+  checkout size = 224M (local clone uses the runner object store)
+  runner free disk = about 66 GiB
+
+This corrects the operational mismatch in the earlier archive extraction:
+`kit check` evaluates committed Git state, so the final model-connected check
+must run against this git-backed checkout (or an equivalent clone), not the
+archive-only `/root/ple-harness-candidate-cd79f6b` directory.
+
+Zero-spend validation against the git-backed checkout:
+  kit validate exit 0: ok plan-verify, google-cloud/gemini-4-neon, egress none
+  kit artifacts exit 0: accepted, 28 ok / 1 empty / 0 refused / 0 missing
+  git history = full/non-shallow, 632 packed objects, 52.28 MiB pack size

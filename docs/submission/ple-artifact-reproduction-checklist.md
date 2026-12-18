@@ -124,6 +124,67 @@ Then from `/Users/udingethe/Dev/research/ple`:
 uv run python -m kit check ../ple-harness
 ```
 
+Prepared final-check operational state (2026-12-18, zero inference spend):
+
+- The earlier archive-only extraction is **not** suitable for final `kit check`:
+  the kit evaluates committed Git state. The exact candidate branch has therefore
+  been copied into the runner object repository and cloned to
+  `/root/ple-harness-check-cd79f6b`.
+- That checkout is at `cd79f6b914991fedff4fc680d8b5a933c9ddb889`, has an empty
+  `git status --porcelain`, contains root `submission.yaml`, `serve.py`,
+  `harness.py`, `LICENSE`, and committed `artifacts/`, and passes zero-spend
+  `kit validate` plus `kit artifacts` (`28 ok / 1 empty / 0 refused / 0 missing`).
+  Evidence: `research/data/ple-final-candidate-cd79f6b/ple-candidate-cd79f6b-gitbacked-*`.
+- Runner ports 4000 and 4001 are already occupied by older proxies. Use port
+  4002 for the Neon validation proxy.
+
+After the owner places `/root/.ple-neon.env`, the intended tiny preflight and
+final-check sequence on the runner is:
+
+```bash
+cd /root/ple
+set -euo pipefail
+set -a
+. /root/.ple-nebius4001.env
+. /root/.ple-neon.env
+set +a
+export MODEL_PROXY_PORT=4002
+export MODEL_PROXY_URL=http://localhost:4002
+export PLE_PROXY_USAGE_LOG=/root/ple-neon-proxy-usage.jsonl
+
+nohup kit/model_proxy/start_neon.sh \
+  >/root/ple-neon-proxy-4002.log 2>&1 &
+echo $! >/root/ple-neon-proxy-4002.pid
+for i in $(seq 1 30); do
+  curl -fsS -H "Authorization: Bearer $MODEL_PROXY_KEY" \
+    http://localhost:4002/v1/models >/dev/null && break
+  sleep 2
+done
+curl -fsS -H "Authorization: Bearer $MODEL_PROXY_KEY" \
+  http://localhost:4002/v1/models >/dev/null
+
+python3 /root/ple/ple_endpoint_probe.py \
+  --base-url http://localhost:4002/v1 \
+  --api-key-env MODEL_PROXY_KEY \
+  --model gemini-4-neon --vision --max-output-tokens 64 \
+  | tee /root/ple-neon-tiny-probe.json
+python3 /root/ple/ple_endpoint_probe.py \
+  --base-url http://localhost:4002/v1 \
+  --api-key-env MODEL_PROXY_KEY \
+  --model gpt-oss-120b-judge --max-output-tokens 64 \
+  | tee /root/ple-neon-judge-tiny-probe.json
+
+uv run python -m kit check /root/ple-harness-check-cd79f6b \
+  --work /root/plebench-check-cd79f6b \
+  2>&1 | tee /root/ple-check-cd79f6b-kit-check.log
+```
+
+Do not proceed from the tiny probes to `kit check` if either probe returns an
+authentication, model-not-found, tool-schema, or vision incompatibility error.
+`kit check` itself is model-connected and therefore not zero-cost; keep it small
+by not adding `--cancel-test` unless the basic check passes and the owner
+approves the extra cancelled-task validation.
+
 Final acceptance criteria:
 
 - [x] Root `harness.py` compatibility entrypoint exists (the writeup instructions explicitly name it even though `serve.py` remains the executable server).
@@ -167,8 +228,8 @@ As of **2026-12-18**, a broad artifact baseline exists and is now protected for
 disaster recovery, but the entry is still **amber, not submittable-final**:
 
 - The 28-task complement completed successfully through `eval/run.py` at mean **0.350964**, exact harness-side cache-rate cost **$22.391307**, with all 28 trials status `ok`. Adding the separately completed wind artifact gives raw 29-task mean **0.344445** and hidden-weighted proxy **0.331659**. Compact evidence is preserved in `research/out/ple-v222-dev28-artifact-export/`.
-- Disaster protection is complete under the preferred `udirobert` identity: private `github.com/udirobert/ple-harness` has master at v2.23 `8ccb435` plus `artifact-backup/ple-v222-dev29` at `2504187a01708c3689403c4fd4855d641f3ec89f`. That backup branch is insurance, not necessarily the final official submission commit.
-- The artifact tree remains uncommitted in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`, about 172 MiB), but it is no longer unprotected. Do not create the final artifact-bearing commit until the data-center decision, final harness/target decision, and remaining validation are complete.
+- Disaster protection is complete under the preferred `udirobert` identity: private `github.com/udirobert/ple-harness` has master at v2.24 `6f4c2599042e2c4be970f59b1b41133efcb4d5ef` plus `artifact-backup/ple-v222-dev29` at `2504187a01708c3689403c4fd4855d641f3ec89f`. That backup branch is insurance, not necessarily the final official submission commit.
+- The original artifact extraction remains uncommitted in `/root/ple-harness-artifact-60346b9` (`?? artifacts/`, about 172 MiB), but the payload is protected immutably in Git and must not be hand-edited there. The final-check path is now the clean git-backed clone `/root/ple-harness-check-cd79f6b` at `cd79f6b914991fedff4fc680d8b5a933c9ddb889` with an empty status; use that clone (or an equivalent fresh clone) for `kit check`.
 - `kit artifacts --json` accepts the tree with **28 ok / 1 empty / 0 refused / 0 missing**. `data-center-site-model` is empty because it has no grader-readable `files/` payload; `wind-diaphragm-shear` is valid but warns that it came from an earlier harness version.
 - Staff explicitly confirmed that documented successive-version artifact provenance is acceptable and that `harness.tree=null` is a warning rather than an automatic failure. Do not pay to rerun wind merely to remove the warning.
 - The data-center zero is a decode/control failure: max-reasoning DeepSeek repeatedly consumed the 32k completion budget, emitted 311,055 output tokens against only 239,542 input tokens, never wrote the evidence/calculation ledgers or `model.ifc`, and exhausted one hour. Do not rerun unchanged. A bounded single-task rerun with an explicit decode control is the next paid artifact candidate and requires separate owner approval; proposed hard cap: **$1.00**.

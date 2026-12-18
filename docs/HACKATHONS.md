@@ -3061,15 +3061,37 @@ assets in `research/data/ple-figures/` were regenerated and visually inspected:
 - a media-gallery cover was generated at
   `research/data/ple-figures/cover.png` (1200×630, 8-bit PNG, about 71 KiB)
   with reproducible SVG source `cover.svg` and generator
-  `research/ple_cover.py`.
+  `research/ple_cover.py`; high-resolution PNG renderings of all three required
+  figures were also exported for Kaggle upload compatibility.
 
-The writeup is compressed back to exactly **1,900 words** before the metadata
-and checklist section by the project's simple regex token count (**2,118
-words** including metadata/checklist), leaving only the final submission SHA as
-the single deliberate TBD. Figure-generator defaults are now path-independent
-under both repository-root and `research/` working directories. The full local
-suite passed **352 tests / 0 failures / 4 skips**
-in the documented `openpyxl==3.1.5` + `pdfminer-six==20260107` environment.
+The writeup is compressed back to exactly **1,957 regex-counted words**
+(**1,831 whitespace-separated**) before the internal checklist section. The checklist is
+explicitly marked as not part of the Kaggle paste body, leaving only the final
+submission SHA as the single deliberate TBD. Figure-generator defaults are now
+path-independent under both repository-root and `research/` working directories.
+The full local suite passed **356 tests / 0 failures / 4 skips** in the
+documented `openpyxl==3.1.5` + `pdfminer-six==20260107` environment.
 This closes presentation readiness, not official validation: `kit check`,
 Neon credentials, the data-center rerun decision, repository visibility, and
 Kaggle upload remain open.
+
+### 2026-12-18 git-backed final-check path prepared, still no model spend
+
+A compliance-relevant operational defect in the earlier validation setup is now
+corrected: `/root/ple-harness-candidate-cd79f6b` was an archive-only extraction,
+but `kit check` evaluates committed Git state and artifact committedness. The
+candidate branch was therefore copied into the runner's existing harness object
+repository and locally cloned to **`/root/ple-harness-check-cd79f6b`**. That
+checkout is exactly `cd79f6b914991fedff4fc680d8b5a933c9ddb889`, has an empty
+`git status --porcelain`, contains root `submission.yaml`, `serve.py`,
+`harness.py`, `LICENSE`, and committed `artifacts/`, and passes zero-spend
+`kit validate` plus `kit artifacts` (**28 ok / 1 empty / 0 refused / 0
+missing**). Evidence is in `research/data/ple-final-candidate-cd79f6b/` as
+`ple-candidate-cd79f6b-gitbacked-*`; runner disk remained about **66 GiB** free.
+
+The final validation runbook is now explicit in
+`docs/submission/ple-artifact-reproduction-checklist.md`: use proxy port **4002**
+because 4000/4001 are occupied, run the two tiny endpoint probes only after
+`/root/.ple-neon.env` exists, and only then run model-connected
+`uv run python -m kit check /root/ple-harness-check-cd79f6b`. No Neon credential
+was present and no model-connected check or paid inference was started.
