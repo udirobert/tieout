@@ -15,19 +15,19 @@
 
 PLE is not won by a single prompt loop. The tasks require agents to extract evidence from heterogeneous project files, produce real Office/CAD/IFC/application-state artifacts, and verify engineering consequences rather than surface compliance. Harness v2.24 is therefore a deterministic control plane around a model, not a prompt template: pre-index the workspace at zero model cost, plan stable criteria, execute with bounded tools, validate artifact contracts before verifier spend, and require an adversarial verifier to dispose every criterion.
 
-**Figure 1:** `research/data/ple-figures/fig1-harness-v2-architecture.png` — `plan · pre-index · work · criterion-ledgered two-tier verify · anti-stall repair control · planner-artifact reuse · one-hour bounded dev allocation · durable traces`.
+**Figure 1:** `research/data/ple-figures/fig1-harness-v2-architecture.png` — deterministic control flow and evidence boundaries.
 
 Current dev evidence comes from the official local evaluation path, not a host Stage-2 run. A 28-task DeepSeek/Nebius export completed all trials at mean **0.350964**; adding the separately exported wind artifact (**0.161905**) gives generation-time raw mean **0.344445** and hidden-weighted proxy **0.331659**. Three local judge samples span **0.328109–0.344445** raw and **0.312144–0.331659** proxy. Cache-rate harness cost was approximately **$23.151** including wind, excluding unmeasured judge calls. Mean wall time was **48.4 minutes/task**. This is artifact-generation evidence, not frontier behavior.
 
-The final-candidate line is compatibility commit `dbbb034` (root shim/effort omission) plus v2.24 `6f4c259` evidence-brief closeout. The artifact set is deliberately documented as mixed successive versions: 28 tasks from v2.22-child commit `60346b9`, and wind from v2.19-child `d59041e`. No artifact payload was hand-created or hand-repaired.
+The final candidate is compatibility commit `dbbb034` plus v2.24 `6f4c259`; artifacts mix 28 tasks from v2.22-child `60346b9` with wind from v2.19-child `d59041e`. No payload was hand-created or repaired.
 
 ---
 
 ## 2. Failure Analysis Across the 29 Dev Tasks (Rubric: 25 pts · ~500 words)
 
-The hidden set is discipline-weighted differently from dev: Mechanical 23/56 (41.1%), Electrical 18/56 (32.1%), Civil 9/56 (16.1%), Structural 6/56 (10.7%). Mechanical+Electrical therefore carry 73.2% of hidden mass. The dev set contains 29 tasks across five deliverable contracts: 12 MCP/workspace rubric tasks, 12 zip-based checks/checks-judge tasks, two MEP `solution.py` tasks, two workspace-only rubric tasks, and one IFC BIM model task.
+The hidden set is discipline-weighted differently from dev: Mechanical 23/56 (41.1%), Electrical 18/56 (32.1%), Civil 9/56 (16.1%), Structural 6/56 (10.7%). Mechanical+Electrical therefore carry 73.2% of hidden mass. The 29 dev tasks span five contracts: 12 MCP/workspace rubric, 12 zip checks/checks-judge, two MEP `solution.py`, two workspace-only rubric, and one IFC BIM.
 
-**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.png` — all 29 tasks have measured official-path results; bars/whiskers show mean/min-max across judge samples, and deterministic rows are exact. Generation domain means: Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exact deterministic rows fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
+**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.png` — official-path means/min-max across judge samples; deterministic rows exact. Generation domain means: Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Three local judge samples (generation-time plus two offline replays) produce full-dev raw estimates from **0.328109** to **0.344445**; averaging the three judged-task samples while holding exact deterministic rows fixed gives raw mean **0.338210** and hidden-weighted proxy **0.323145**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stronger but still judge-sensitive results include `landscape-sheet-revision` **0.844–0.883**, `emergency-spillway-check` **0.730–1.000**, `fire-test-validation-memo` **0.663–0.760**, `pre-application-capacity-response` **0.590–0.744**, and `permission-to-operate-memo` **0.523** exactly.
 
 The measured failure taxonomy is:
 
@@ -37,10 +37,7 @@ The measured failure taxonomy is:
 4. **Perception.** `data-hall-device-takeoff` scored **0.157** and `engineers-estimate-check` **0.087** in the text-heavy artifact run. Gated `view_image` and rendered PDF/DXF crops attack this floor.
 5. **Deep engineering synthesis.** Both MEP routing tasks scored zero despite grader-readable `solution.py`; the bottleneck is constraint solving and geometric/mechanical reasoning.
 6. **Decode/control starvation.** On `data-center-site-model`, a 37-criterion IFC plan never became a model: DeepSeek consumed the 32k completion budget, emitted **311,055 output tokens** against **239,542 input**, wrote no `model.ifc`, and exhausted one hour. Output budgeting is a control-plane concern.
-7. **Infrastructure friction.** The first broad export died during Hugging Face 429 throttling with zero model spend; the retry reused the task cache. Infrastructure events are not model evidence.
-8. **Judge/evidence salience.** Replays used unchanged artifacts and effectively identical judge inputs. Every usable deterministic checks task reproduced exactly, but rubric outcomes varied: across 323 portable-rubric criteria sampled three times, **195** always passed, **89** always failed, and **39** were mixed (**12.1%** of criteria, **16.2%** of weight). Direct statements were sometimes missed; inferential evidence was unreliable. Explicit engineering communication is a correctness requirement.
-
-The full-dev local-judge range is **0.328109–0.344445** raw and **0.312144–0.331659** hidden-weighted; the three-sample mean is **0.338210 / 0.323145**. These are local variance ranges, not hidden-judge evidence; deterministic reproduction was exact.
+7. **Judge/evidence salience.** Replays used unchanged artifacts and effectively identical judge inputs. Every usable deterministic checks task reproduced exactly, but rubric outcomes varied: across 323 portable-rubric criteria sampled three times, **195** always passed, **89** always failed, and **39** were mixed (**12.1%** of criteria, **16.2%** of weight). Direct statements were sometimes missed; inferential evidence was unreliable. Explicit engineering communication is a correctness requirement.
 
 ---
 
@@ -99,7 +96,7 @@ The boundary is important: these open-weight runs prove control-plane portabilit
 
 ## 6. Reproducibility & Submission Compliance Checklist
 
-**Internal checklist — do not paste this section into Kaggle. The submission body is the header plus sections 1–5, currently 1,957 regex-counted words.**
+**Internal checklist — do not paste this section into Kaggle. The submission body is the header plus sections 1–5, currently 1,845 regex-counted words.**
 
 - [x] Harness licensed under Apache-2.0 (`ple-harness/LICENSE`)
 - [x] No provider/API token patterns found in the 622-file artifact scan; the only PEM hits are encrypted Wiki.js certificate keys inside task-fixture `wiki_dump.sql` captures (four files, two unique encrypted blocks), documented as scenario-data warnings rather than credentials

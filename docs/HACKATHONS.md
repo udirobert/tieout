@@ -3064,8 +3064,8 @@ assets in `research/data/ple-figures/` were regenerated and visually inspected:
   `research/ple_cover.py`; high-resolution PNG renderings of all three required
   figures were also exported for Kaggle upload compatibility.
 
-The writeup is compressed back to exactly **1,957 regex-counted words**
-(**1,831 whitespace-separated**) before the internal checklist section. The checklist is
+The writeup is compressed to **1,845 regex-counted words**
+(**1,721 whitespace-separated**) before the internal checklist section. The checklist is
 explicitly marked as not part of the Kaggle paste body, leaving only the final
 submission SHA as the single deliberate TBD. Figure-generator defaults are now
 path-independent under both repository-root and `research/` working directories.
