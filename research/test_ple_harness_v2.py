@@ -3213,6 +3213,52 @@ class LoggingAgentSession(AgentSession):
     self.logs.append(text)
 
 
+class TestReasoningEffortAndEntrypoints(unittest.TestCase):
+
+  def _run_agent_capture(self, effort):
+    captured = []
+
+    async def fake_create(**kwargs):
+      captured.append(kwargs)
+      return _fake_reply(_FakeAgentMsg(content="done"), prompt_tokens=10)
+
+    saved_client = serve.client
+    saved_effort = serve.EFFORT
+    serve.EFFORT = effort
+    serve.client = types.SimpleNamespace(
+        chat=types.SimpleNamespace(
+            completions=types.SimpleNamespace(create=fake_create)
+        )
+    )
+    try:
+      out = asyncio.run(
+          serve.agent(
+              AgentSession(), [{"role": "user", "content": "go"}], [], 0
+          )
+      )
+    finally:
+      serve.client = saved_client
+      serve.EFFORT = saved_effort
+    self.assertEqual(out, "done")
+    self.assertEqual(len(captured), 1)
+    return captured[0]
+
+  def test_reasoning_effort_is_omitted_by_default(self):
+    kwargs = self._run_agent_capture(None)
+    self.assertNotIn("reasoning_effort", kwargs)
+
+  def test_reasoning_effort_explicit_override_is_forwarded(self):
+    kwargs = self._run_agent_capture("xhigh")
+    self.assertEqual(kwargs["reasoning_effort"], "xhigh")
+
+  def test_root_harness_compatibility_entrypoint_exists(self):
+    harness = SERVE_PATH.with_name("harness.py")
+    self.assertTrue(harness.exists())
+    source = harness.read_text()
+    self.assertIn("serve.py", source)
+    self.assertIn("runpy.run_path", source)
+
+
 class TestExactUsageLogging(unittest.TestCase):
 
   def test_agent_mirrors_usage_frame_to_harness_log(self):
