@@ -1,0 +1,2 @@
+ok: plan-verify, openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017; egress api.tokenfactory.nebius.com:443
+note: model_api openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017 is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md); a local run reads MODEL_API_KEY from the environment or --env-file

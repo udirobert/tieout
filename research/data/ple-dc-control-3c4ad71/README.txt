@@ -1,0 +1,1 @@
+Prepared bounded data-center decode-control rerun evidence. Branch artifact-nebius-deepseek-v224-dc-control commit 3c4ad71 is a child of harness v2.24 6f4c2599042e2c4be970f59b1b41133efcb4d5ef. It changes only submission.yaml: direct-Nebius DeepSeek V4.1 Flash artifact generation plus REASONING_EFFORT="high". Prepared zero-cost; no paid inference started.

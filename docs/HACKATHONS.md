@@ -8,7 +8,7 @@ Sources: lablab.ai, Devpost, GenAI.Works and HackerEarth listings, read on 20 Oc
 quotations below are copied from the event's own pages; everything else is a paraphrase and
 should be re-checked against the live rules before an entry goes in.
 
-## Campaign status — 2026-12-16
+## Campaign status — 2026-12-18
 
 One-screen view of what is live. Detail and dated evidence remain in the sections below; when
 this table and a later section disagree, the later section and
@@ -17,7 +17,7 @@ made for this table.
 
 | Opportunity | State | Key evidence | Next action |
 |---|---|---|---|
-| **PLE** (Kaggle, solo `papajams`) | **Active — primary; artifact baseline ahead of schedule, finalization amber** | Harness v2.23 exists; the broad 28-task DeepSeek/Nebius artifact export completed 2026-12-15 at mean **0.350964** and exact harness cost **$22.391307**. With the separate official wind artifact (`0.161905`), current 29-task artifact evidence is raw mean **0.3444**, hidden-weighted proxy **0.3317**. `kit artifacts` accepts the tree but `data-center-site-model` has no grader-readable file and wind carries a documented mixed-version warning. Frontier target validation remains blocked: both visible GCP billing accounts were still closed on 2026-12-16. | Next 24–48h: preserve/validate artifacts (done), decide whether to approve a bounded `data-center-site-model` decode-control rerun, complete offline regrade/secret/size validation, update writeup, and choose the final sponsored `model_api` — provisional Pareto target `google-cloud/gemini-4-hydrogen` unless frontier evidence justifies Neon. **48-h freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
+| **PLE** (Kaggle, solo `papajams`) | **Active — primary; final candidate nearly frozen, Neon credential blocker** | Harness v2.24 and artifact-bearing Neon candidate `cd79f6b` are protected. Exact-tree zero-spend checks pass: `kit validate`, `kit artifacts` (28 ok / 1 known empty), `kit build`, container compile/start. Three local judge samples give a defensible dev range **0.328–0.344 raw / 0.312–0.332 hidden-weighted** (mean-of-three **0.338 / 0.323**). Writeup narrative sections are at the **1,900-word** target with only final SHA unresolved. | Owner path: place Neon AI Gateway credentials on `ple-runner` per §21.4; decide the separate <=**$1** `data-center-site-model` decode-control rerun (prepared, not started); then run final `kit check`, resolve repo visibility, freeze SHA, and submit by 2027-01-02. **Freeze 3 Jan. Deadline 2027-01-05 23:59 UTC.** |
 | **Contextmaxxing** (SubQ Savant) | **Submitted — entry received (2026-12-12)** | `contextmax/`: seeded 1.2M-token close (15,416 docs, 54 lines, sha `a57c309f…`). Whole-package + verifier: 54/54 exact, 21/21 cross-doc, 3/3 subset, 3/3 exceptions, 24/24 controls, 0 rejections. Best baseline (retrieval top-10): 37/54, 10/21 cross. 11 novel cross-document catches. One bounded repair after a 52/54 first pass. `report.json` = GO; evidence and SHA256SUMS in `contextmax/evidence/`; dashboard in `contextmax/dashboard/`. | Entry form submitted 2026-12-12 and confirmed; repo public; X post live. Winners announced the week of 21 Dec — record the outcome. |
 | **Open Agent 2026** (wildcard) | **Entered; outcome unrecorded** | Registration 22 Oct; submission window closed 27 Oct 23:45 UTC. Branch `open-agent-2026` and entry materials in `docs/submission/`. | Confirm the judging outcome and record it here. |
 | **PayPal AI** | **Lapsed** | Deadline 12 Nov 2026; no PayPal integration exists in the repo. | Archive; no action. |
@@ -2948,6 +2948,52 @@ the zero-cost candidate validation layer only. It is **not** `kit check`: the
 official model-probe/listen/smoke/MCP sequence still requires the Neon credential
 or an explicit fallback decision. The writeup's concise lineage-comparison table
 was also filled from ledger records rather than left as a fabricated ablation.
+
+### 2026-12-18 data-center decode-control rerun prepared, not started
+
+No paid inference was run. A dedicated artifact-generation branch is ready for
+the separate owner decision: **`3c4ad71`** on
+`artifact-nebius-deepseek-v224-dc-control`, a child of v2.24 that changes only
+`submission.yaml` to direct-Nebius DeepSeek plus `REASONING_EFFORT: "high"`.
+It is protected on private `udirobert/ple-harness` and extracted at
+`ple-runner:/root/ple-harness-dc-control-3c4ad71` (240 KiB, no artifact
+payload). `kit validate` returns ok with the expected local-only notice for an
+`openai-compatible` artifact-generation model; small evidence files are in
+`research/data/ple-dc-control-3c4ad71/`.
+
+The decision value is unusually clear: `data-center-site-model` is deterministic
+Civil evidence and currently empty/zero. A perfect replacement would add at most
+**+0.034483** raw mean and **+0.017857** hidden-weighted proxy (one of nine dev
+Civil tasks; Civil carries 9/56 hidden mass), while the hard cost cap is
+**$1.00** and the prior failed attempt cost **$0.387777**. Partial credit is
+unknown; the decode starvation may recur. The existing artifact tree is immutable
+in Git, so the experiment cannot overwrite evidence unless the official exporter
+output is deliberately merged afterward.
+
+Prepared command template — **do not run until the owner explicitly approves the
+paid rerun**:
+
+```bash
+cd /root/ple
+out=/root/ple/runs/nebius-deepseek-v224-dc-control-3c4ad71
+setsid uv run python eval/run.py /root/ple-harness-dc-control-3c4ad71 \
+  --tasks data-center-site-model --trials 1 --attempts 1 \
+  --env-file /root/.ple-nebius-direct.env --out "$out" \
+  >/root/ple-dc-control-3c4ad71-eval.log 2>&1 &
+pid=$!
+# Must print the same pid before the watcher starts; otherwise stop and do not watch.
+ps -o pgid= -p "$pid"
+python3 /root/ple/ple_budget_watch.py --pid "$pid" --run-dir "$out" \
+  --cap-usd 1.00 --input-price-per-million 0.30 \
+  --cached-input-price-per-million 0.006 --output-price-per-million 1.20 \
+  --log /root/ple-dc-control-3c4ad71-budget.log --poll-sec 30 \
+  >/root/ple-dc-control-3c4ad71-watch.out 2>&1 &
+wait "$pid"
+```
+
+`setsid` is intentional: `ple_budget_watch.py` treats the watched pid as the
+process-group id. The task is deterministic `checks`, so no judge spend is
+expected inside the cap.
 
 ### 2026-12-18 judged-variance replicate closure
 
