@@ -1,0 +1,254 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.37662337662337664,
+  "passed_score": 0.37662337662337664,
+  "combined_score": 0.37662337662337664,
+  "weighted_points": 29.0,
+  "possible_weighted_points": 77.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "Page 10, Disposition section: \"RECOMMENDED DISPOSITION:  ADVANCE WITHOUT STUDY AGREEMENT.\" This calls for advancement without a study agreement, not to a study agreement as required.",
+      "reason": "The memo states the opposite disposition required by the criterion.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 3, paragraph 3.2: \"Where the record before the engineer is genuinely inconclusive, SRP-3 §2 requires the application to be advanced to a study agreement; no screen below is left in that state.\"",
+      "reason": "The memo explicitly cites SRP‑3 §2 and states the rule about advancing inconclusive screens to a study agreement.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "No sentence in the Screen A section (pages 5‑6) states that DIS‑01 sets no aggregate DER penetration threshold for the feeder.",
+      "reason": "The required statement is absent.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen A determination (page 4 table) reads \"PASS\" and the narrative does not describe the screen as inconclusive.",
+      "reason": "The memo does not claim Screen A is inconclusive.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen B section (page 6) refers to a planning study dated 12/2023 and states it is within the 24‑month limit.",
+      "reason": "The memo acknowledges an existing feeder planning study, contrary to the required statement that none is on file.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen B determination (page 6) is \"PASS\" with a written basis citing the planning record; no claim of inconclusiveness is made.",
+      "reason": "The memo does not declare Screen B inconclusive.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen C section (pages 6‑7) states \"No ALN‑214 feeder‑protective device is recorded as exceeding 87.5% of its interrupting rating\" and \"No DPS‑07 coordination‑margin deficiency is recorded\" but does not say that no interrupting‑rating or short‑circuit data are on file.",
+      "reason": "The required absolute statement that no such data exist is missing.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen C determination (page 7) is \"PASS\"; the memo does not label the screen inconclusive.",
+      "reason": "The memo does not claim Screen C is inconclusive.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen E section (page 9) says \"No reverse‑power limitation is recorded for ALN‑214\" but does not state that no certified reverse‑power capability is on file.",
+      "reason": "The specific statement about certified reverse‑power capability being absent is not present.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 9,
+      "score": 0,
+      "passed": false,
+      "evidence": "Screen E determination (page 9) is \"PASS\"; the memo never calls the screen inconclusive.",
+      "reason": "The memo does not declare Screen E inconclusive.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 10,
+      "score": 0,
+      "passed": false,
+      "evidence": "The 4.9 MW figure from the hosting‑capacity map is used explicitly in the written basis for Screen A (page 4 table) and referenced throughout the memo.",
+      "reason": "The memo uses the 4.9 MW figure in screens, contrary to the requirement that it be noted as unused.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen D data table (page 8) lists \"Raw daytime‑window minimum: 2,400 kW at 2025‑02‑12 11:30\" and the narrative repeats this value as the applicable minimum.",
+      "reason": "The required daytime‑window minimum load of 2,400 kW is explicitly stated.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen D table (page 8) states \"Daytime window … 8,760 intervals evaluated\".",
+      "reason": "The memo provides the exact count of fifteen‑minute intervals in the 10:00‑16:00 window.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen D data‑source table (page 8) lists \"Data window 07/01/2024 00:00 through 06/30/2025 23:45\".",
+      "reason": "The memo specifies the required twelve‑month data window.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen D discussion (page 9) says \"Absolute overnight minimum: 1,100 kW … expressly NOT used under SRP‑3 §4\" and links this to the earlier v1 memo’s use of the figure.",
+      "reason": "The memo explicitly identifies the 1,100 kW figure as the prohibited overnight minimum and explains why it is not a valid basis.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen D data‑source table (page 8) contains \"Interval exclusions: None. No feeder outage, load transfer or planned switching is recorded in the file for the data window; accordingly no interval was excluded under SRP‑3 §4.\"",
+      "reason": "The memo lists the interval exclusions (none) and provides the reason.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header (page 1) includes \"Supersedes IS‑BRAM‑2025‑06‑25 (v1) dated 06/25/2025\" and Section 13 (page 13) repeats \"Superseded memorandum: IS‑BRAM‑2025‑06‑25, Rev v1, dated 06/25/2025\".",
+      "reason": "The memo states that it supersedes the earlier memo as required by SRP‑3 §6(f).",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 13 (page 13) notes \"v1 addressed only the Screen D … did not document Screens A, B, C or E\" and earlier text (page 3) indicates v1 lacked an interval count. This satisfies the requirement to note the missing per‑screen determinations and interval count.",
+      "reason": "The closing discussion identifies the deficiencies of the earlier memo.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header (page 2) contains \"Subject Bramwick Commons Solar (1.8 MW, Feeder ALN‑214)\" and the Project identification table (page 2) lists Applicant, Project, Requested capacity (1.8 MW) and Point of interconnection (Feeder ALN‑214).",
+      "reason": "All four required header items are present.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 19,
+      "score": 0,
+      "passed": false,
+      "evidence": "The closing supersession paragraph (page 13) refers to the earlier memo by its document number \"IS‑BRAM‑2025‑06‑25\" but does not explicitly name the file \"Bramwick_Commons_Screening_Memo_v1.docx\".",
+      "reason": "The exact filename is not stated in the closing section.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Screen determinations table (page 4) lists a determination (PASS) for each of Screens A, B, C, D, and E.",
+      "reason": "All five screens have explicit pass/fail/inconclusive entries.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "System output log confirms the file \"/exports/Bramwick_Commons_Screen_Memo.docx\" exists (49,538 bytes, valid OOXML).",
+      "reason": "The required deliverable file is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Bramwick_Commons_Screen_Memo.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Bramwick_Commons_Screen_Memo.pdf.txt"
+      ],
+      "chars": 34554
+    }
+  ],
+  "candidate_chars": 34554,
+  "primary_score": 0.37662337662337664,
+  "reward": 0.37662337662337664,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

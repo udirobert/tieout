@@ -1,0 +1,134 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.08695652173913043,
+  "passed_score": 0.08695652173913043,
+  "combined_score": 0.08695652173913043,
+  "weighted_points": 4.0,
+  "possible_weighted_points": 46.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum states the revised bond figure as \"REVISED PHASE 3 PERFORMANCE BOND FIGURE $5,305,000\" (see section near the end of the document). This does not match the required $5,384,000.",
+      "reason": "The bond figure in the memorandum is $5,305,000, not $5,384,000.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The corrected Section 2 subtotal is shown as \"CORRECTED SECTION 2 SUBTOTAL $1,225,008.00\" (see the subtotal summary). The required $1,303,717.70 is not present.",
+      "reason": "The memorandum reports a different Section 2 subtotal.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.36 in the table lists a revised quantity of \"9 EA\" (see the row for 2.36). The criterion expects 10 EA.",
+      "reason": "The quantity for schedule item 2.36 is 9 EA, not the required 10 EA.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.38 shows a revised amount of \"$14,001.00\" (see the row for 2.38). The required amount is $15,083.70.",
+      "reason": "The amount for schedule item 2.38 does not match the required value.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum contains no statement that schedule item 2.03 amounts to $13,800. The item is only mentioned in the flagged‑items discussion without a dollar figure.",
+      "reason": "The required amount for item 2.03 is not stated in the memorandum.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "Item 2.30’s revised amount is \"$43,650.00\" (see the row for 2.30). The memorandum does not retain the $58,200 amount in the subtotal.",
+      "reason": "The $58,200 amount does not remain for schedule item 2.30.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Header reads \"To: Callaway Land Partners\" (first lines of the memo).",
+      "reason": "The memorandum explicitly names Callaway as the recipient.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "The reconciliation table includes a \"Basis / Sheet\" column that cites plan sheets (e.g., \"C-8 Struct. Sched. S‑1→S‑5; HGL R1‑R4\" for item 2.04), providing a line‑by‑line list of changes with source sheets.",
+      "reason": "The memo contains a line‑by‑line table listing each changed Section 2 item together with the plan sheet source.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "The date appears as \"Date: 10/31/2026\" near the top of the memorandum and again in the signature block.",
+      "reason": "The required date is present in the document body.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "In the \"Flagged items\" section the memo states: \"Access ramp surface — schedule 2.47 vs C-6/C-9 ... Schedule 2.47 not used. Ramp is priced under 3.05...\" indicating the basin maintenance access ramp has no matching schedule item.",
+      "reason": "The memorandum notes that the access ramp shown on Sheets C‑6 and C‑9 lacks a matching schedule item.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Memo_to_Callaway_2026-10-31.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Memo_to_Callaway_2026-10-31.pdf.txt"
+      ],
+      "chars": 28191
+    }
+  ],
+  "candidate_chars": 28191,
+  "primary_score": 0.08695652173913043,
+  "reward": 0.08695652173913043,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

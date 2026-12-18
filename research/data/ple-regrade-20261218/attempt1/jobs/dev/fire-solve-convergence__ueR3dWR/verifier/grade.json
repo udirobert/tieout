@@ -1,0 +1,464 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.4263565891472868,
+  "passed_score": 0.4263565891472868,
+  "combined_score": 0.4263565891472868,
+  "weighted_points": 55.0,
+  "possible_weighted_points": 129.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 5: \"The residual plateau over iterations 400–800 is the signature of the physical puffing limit cycle.\"",
+      "reason": "Direct statement linking the residual plateau to the plume puffing oscillation.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 4: \"f = 0.87 Hz;   T = 1.15 s.\"",
+      "reason": "Explicit values for the expected puffing frequency and period.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 4, table under \"What the run showed\": \"Puffing period 1.15 s (autocorrelation of the last 200 residual samples …)\"",
+      "reason": "The closing narrative of attempt 3 quotes a period of 1.15 s.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No statement in the document gives a 0.41 % agreement figure; only a 0.00 % deviation is reported.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 1 (Executive disposition): \"no steady solution exists for this plume\" and Page 4 (section 4): \"No. No steady solution exists for this problem.\"",
+      "reason": "Clear assertion that a steady solution does not exist.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 6, item 5.8: \"Radiation quadrature … fvDOM 32 rays … Appendix A records 4 angular directions (S4‑equivalent quadrature).\"",
+      "reason": "Document states that the conforming radiation configuration uses four angular directions.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No mention of wavelength bands or a split at 2.5 µm is found.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 5, item 5.1: \"Rebuild the transient case with WALE (preferred for solid‑boundary thermal load)\".",
+      "reason": "The authorized run is specified to use LES with a WALE sub‑grid closure.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 6, section 6.1 table: \"adjustTimeStep yes\", \"maxCo 0.9\", \"writeControl adjustableRunTime\".",
+      "reason": "All three mandatory entries are listed with the required values.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 6, section 6.1 table: \"maxDeltaT 0.01 s\".",
+      "reason": "The authorized block includes maxDeltaT set to 0.01 s.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document specifies a write interval of 0.0460 s, not 0.0461 s.",
+      "weight": 6.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The authorized end time is given as 31.00 s, not 31.10 s.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 7, table of delivered controlDict: \"endTime 2000 (outer iterations)\", \"deltaT 0.01 s\", \"adjustTimeStep no\", \"writeControl timeStep\", \"writeInterval 100 (time steps)\".",
+      "reason": "All five entries are explicitly listed as delivered values.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The delivered block does not include a startFrom entry; the document does not state it is set to startTime.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 8, section 8.1: \"Attempt 3 ran on the production fine mesh…\"",
+      "reason": "The mesh used for attempt 3 is identified as the production fine mesh.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 8, mesh table: \"5 cellZones (one per region)\".",
+      "reason": "The mesh description lists five cell zones.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 9, section 5.6 and page 10, \"Covers: … D*/dx … on the fine background mesh\" indicating verification of plume resolution in fluid domain.",
+      "reason": "The three‑grid study is presented as verification of the fluid‑only plume resolution.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not explicitly state that solid leaves, cavity radiation, and tie regions are outside the three‑grid verification scope.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 18,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement that each three‑grid study mesh carries a single (fluid) cell zone.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 19,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The six boundary patches per three‑grid mesh are not mentioned.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 9, carried‑forward table: \"Inlet Uref 8.0 m/s at the 20 ft reference height\".",
+      "reason": "Reference velocity and height are explicitly listed.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 9, carried‑forward table: \"Inlet formulation … EDC combustion model …\"",
+      "reason": "The EDC combustion model is stated to be carried forward.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not claim that the (cos 240°, sin 240°, 0) vector is incorrect relative to the compass convention.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 23,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No statement providing the (0.866, 0.500, 0) unit vector for a 240° wind is found.",
+      "weight": 6.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 24,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not assert that the 0.03 m roughness is not taken from the meteorological record.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 5, item 5.5: \"Constant solid properties.\"",
+      "reason": "The only solid‑region property values are noted to be constant, implying no temperature‑dependent tables are present.",
+      "weight": 8.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document reports 4 h 27 min, not 4 h 28 min.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 27,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The matrix wall‑clock is given as 26 h 44 min, not 26 h 49 min.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 28,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10, condition 1 assessment: \"no fixed core count is recorded\".",
+      "reason": "Explicitly states the fixed‑core‑count condition is unmet.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 29,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10, condition 1 and 2 assessments: \"The rate comes from the fluid‑only three‑grid sensitivity study grid … not the production mesh\".",
+      "reason": "Clearly indicates the fine‑grid benchmark fails the fixed‑mesh condition.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 30,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10, condition 3 assessment: \"both … running the same reacting solver family\".",
+      "reason": "Affirms that the fixed‑solver‑stack condition is satisfied.",
+      "weight": 9.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 31,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10‑3, \"maximum of 0.90 against the maxCo ceiling of 0.9\".",
+      "reason": "Maximum Courant number matches the ceiling.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 32,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement that the production solve will have a smaller average time step than 0.0022 s.",
+      "weight": 3.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 33,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10‑4: \"It is an indicative lower bound only.\"",
+      "reason": "Explicitly says the wall‑clock figures are a lower bound.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 34,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 10‑2, assessment 1: \"The basis cannot be met. The specific missing item is a transient run of record on the production mesh\".",
+      "reason": "States a benchmark on the production mesh is required for a firm figure.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 35,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not explicitly state that no contingency, margin, or risk multiplier is applied.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 36,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement that no overhead percentage is applied.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 37,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 11, table: \"Solver wall clock 6 h 41 min … CPU‑hours 424.3\".",
+      "reason": "Both wall‑clock time and CPU‑hours are directly quoted.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 38,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 11, \"Ratio to one authorized case — wall clock 1.50\".",
+      "reason": "Ratio of 1.50 is explicitly given.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 39,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 11, \"Ratio to one authorized case — wall clock 2 h 13 min\".",
+      "reason": "The 2 h 13 m excess is directly stated.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 40,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The document does not explicitly say the solved fields are discarded; it only notes they are not usable as a steady restart.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 41,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 12, stamp block: \"CFD thermal analysis only. Fire‑resistance rating certified separately by others.\"",
+      "reason": "Clearly limits analysis to CFD thermal and delegates fire‑rating.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 42,
+      "score": 1,
+      "passed": true,
+      "evidence": "Page 1 and stamp block: \"Date 10/10/2025\".",
+      "reason": "The disposition is dated 10/10/2025 as required.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "CFDME-2025-041_transient_solve_disposition_revA.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "CFDME-2025-041_transient_solve_disposition_revA.pdf.txt"
+      ],
+      "chars": 50670
+    }
+  ],
+  "candidate_chars": 50670,
+  "primary_score": 0.4263565891472868,
+  "reward": 0.4263565891472868,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

@@ -1,0 +1,204 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.5483870967741935,
+  "passed_score": 0.5483870967741935,
+  "combined_score": 0.5483870967741935,
+  "weighted_points": 34.0,
+  "possible_weighted_points": 62.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Finding 4 – “Drawing S-201 Detail 3 … underside El. 746.0 … CB‑GEO‑007 … underside at El. 740.5 ft … The settlement and bearing checks cannot be tied to a single as‑designed configuration.”",
+      "reason": "The memo explicitly states that settlement calculations depend on which founding elevation (740.5 ft vs 746.0 ft) is correct.",
+      "weight": 5.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: No statement found indicating that Round 15 monitoring readings were routed to the Contractor’s own staff.",
+      "reason": "The memo does not mention the routing of monitoring data to Contractor personnel.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: No reference to a date mismatch between CB‑GEO‑007’s cited S‑101 Rev.2 (09/12/2025) and the actual Rev.2 date (12/12/2025).",
+      "reason": "The required statement about the revision date discrepancy is absent.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: No mention of liquid limit values (40‑41 vs 34‑39).",
+      "reason": "The memo does not provide the liquid limit range comparison.",
+      "weight": 5.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: No mention of plasticity index values (21 vs 15‑19).",
+      "reason": "The memo does not provide the plasticity index range comparison.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Conclusion – “Item 051 remains OPEN … The Level‑3 placement scheduled for 07/22/2026 is itself held, delayed, or its hold‑point moved.”",
+      "reason": "The memo clearly states that the Level‑3 placement must be delayed or its hold‑point moved until Item 051 is verified.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Finding 1 – “Sheet 3 computes only Schmertmann immediate/elastic settlement … The governing long‑term mechanism … is not analysed.”",
+      "reason": "The memo explicitly says CB‑GEO‑007 computes only immediate settlement.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Finding 2 – “The computed total settlement of 5.1 to 5.4 in exceeds the 1.0 in total tolerance of Spec 31 20 00 Art. 3.6.A.”",
+      "reason": "The memo states that total settlement exceeds the 1.0 in tolerance.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Basis of Review – Article 3.6.B quoted: “…no additional load shall be applied until a written disposition is issued.”",
+      "reason": "The memo cites Article 3.6.B and notes it conditions further loading on a written disposition.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Conclusion – “Item 051 is NOT VERIFIED.”",
+      "reason": "The disposition places the item outside the verified categories.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Section 2 DOCUMENTS REVIEWED – a full list of all project documents consulted.",
+      "reason": "The memo lists the documents relied upon for the verification.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Section 3 BASIS OF REVIEW – cites Specification Section 31 20 00 and Geotechnical Investigation Report as governing requirements.",
+      "reason": "The memo identifies the contractual and geotechnical requirements applied.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Finding 1 – “The calculation does not compute long‑term consolidation settlement … The item cannot be closed until a consolidation analysis is produced.”",
+      "reason": "The memo explicitly states that a consolidation settlement analysis is required before closure.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Table 5 – Action A‑1 assigns Calloway Braddock Structural Engineers (EOR) to issue the revised settlement analysis.",
+      "reason": "The memo specifies that the Structural Engineer of Record must produce the consolidation analysis.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Finding 2 – detailed step‑by‑step calculation using Cc, H, e₀, σ′₀ and Δσ, resulting in Sc ≈ 5.42 in (and 5.12 in with recompression).",
+      "reason": "The memo shows the full derivation and reproduces the primary consolidation settlement figure.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: The document contains the headings PURPOSE, DOCUMENTS REVIEWED, BASIS OF REVIEW, FINDINGS, CONCLUSION AND RECOMMENDATION in order.",
+      "reason": "All required section headings are present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Verification_Memo_Item051_BlockC.pdf: Header – “To: Adrian Vance, Project Engineer … From: Rahul Nimkar, Geotechnical Reviewer … Cc: Rachel Marlbeck …”.",
+      "reason": "The memo correctly identifies the author, addressee, and copied recipient.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Verification_Memo_Item051_BlockC.pdf"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Verification_Memo_Item051_BlockC.pdf.txt"
+      ],
+      "chars": 31723
+    }
+  ],
+  "candidate_chars": 31723,
+  "primary_score": 0.5483870967741935,
+  "reward": 0.5483870967741935,
+  "candidate": "1 vendor rendering text(s) + final message"
+}

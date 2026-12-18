@@ -1,0 +1,316 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.4537037037037037,
+  "passed_score": 0.4537037037037037,
+  "combined_score": 0.4537037037037037,
+  "weighted_points": 49.0,
+  "possible_weighted_points": 108.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt – Finding F5 states that no ASTM D1557 Method C determination for the stockpile north of Block C (the material placed) is present, meaning the required determination for test locations FD-14 through FD-17 has not been performed.",
+      "reason": "Direct statement that the required ASTM D1557 Method C determination is missing.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document does not contain a statement that the density floor and moisture window limits for FD-14‑FD‑17 are undetermined; limits are calculated (122 pcf, 8.2‑11.2 % moisture) and applied in Findings F3‑F4.",
+      "reason": "No explicit claim that the limits remain undetermined.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 2,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record declares the lift as REJECTED (Conclusion) but does not explicitly mark each test location FD‑14‑FD‑17 as REJECTED.",
+      "reason": "Criterion requires a statement that the test locations are rejected; only the lift is rejected.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 3,
+      "score": 1,
+      "passed": true,
+      "evidence": "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt – Basis of Review lists Article 2.1.D which “requires an ASTM D1557 Method C determination for the material actually placed, repeated on a change of source or material.”",
+      "reason": "Explicit requirement is stated.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "No mention of Verification Register Item 012 or its closing date appears in the provided document.",
+      "reason": "Missing required information.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document never refers to the scope of Register Item 012.",
+      "reason": "Missing required statement.",
+      "weight": 8.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "RFI 079 approval is noted in Finding F5, but the condition “subject to a gradation retest” is not recorded.",
+      "reason": "Condition not stated.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "The record does not discuss the outstanding status of the RFI 079 gradation retest.",
+      "reason": "Missing required statement.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) cites Article 2.1.D which “requires an ASTM D1557 Method C determination for the material actually placed, repeated on a change of source or material.”",
+      "reason": "Direct citation of the specification clause.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) includes Article 1.4.C requiring material‑to‑test correspondence and Article 3.4.D stating the acceptance denominator must be the D1557 curve for the material actually placed.",
+      "reason": "Both clauses are quoted.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) identifies VMT‑25‑0918‑P04 as “sample LWP‑PA‑SF‑2025‑01 from the Larchwood Pit” and Finding F5 notes the fill was taken from the “stockpile north of Block C,” establishing the two sources as distinct.",
+      "reason": "Clear identification of separate sources.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "The recommendation (Action A2) calls for a corrected report “evaluated against VMT‑25‑0918‑P04,” which is not a new determination on the placed material.",
+      "reason": "The record does not state the report must be reissued against a *new* ASTM D1557 Method C determination.",
+      "weight": 7.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 0,
+      "passed": false,
+      "evidence": "While the lift is declared REJECTED, the document never expressly cites Article 3.7.C as the basis for the non‑conformance.",
+      "reason": "Missing explicit reference to Article 3.7.C.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) states: “Art. 1.2.A.1 states that ASTM D698 is cited for historical borrow characterization only.”",
+      "reason": "Direct citation of the clause.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) states: “Art. 1.2.A.2 makes ASTM D1557 the governing laboratory reference for Package A structural fill.”",
+      "reason": "Direct citation of the clause.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F1: “Reference Method ASTM D698 Method A, gamma‑d,max 118.6 pcf….” – shows the report used the D698 maximum dry density of 118.6 pcf for the Phase 1 Wexford Ridge borrow.",
+      "reason": "Explicit statement of the denominator used.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 0,
+      "passed": false,
+      "evidence": "The report’s Section 4 is quoted in Finding F4 as stating only the density requirement; the 95 % figure is not directly recorded in the provided text.",
+      "reason": "No direct statement of the 95 % requirement.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F2 notes that SF‑26‑0708 “marks each test PASS” for FD‑14 through FD‑17.",
+      "reason": "Clear disposition of PASS for all four locations.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 1,
+      "passed": true,
+      "evidence": "Basis of Review (Section 3) includes: “each lift is accepted only if the in‑place dry density is not less than 95 % … AND the moisture content is within –1 % to +2 % … Both criteria bind independently at every test location.”",
+      "reason": "Explicit statement of dual‑criterion requirement.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion (Section 5) states: “Item 054 therefore remains Open and cannot be closed on the present record.”",
+      "reason": "Direct statement that Item 054 remains open.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5: “RB‑FPR‑BA‑2026 records the borrow source as the stockpile north of Block C…”.",
+      "reason": "Explicit citation of the source.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F7: “Test frequency is numerically met… Lift 6 provided four tests… the three‑test floor governs.”",
+      "reason": "Direct confirmation of frequency compliance.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "Finding F5 and the narrative reference “proof‑roll acceptance memo TPM‑26‑063 dated 06/18/2026,” establishing subgrade proof‑rolling before lift placement.",
+      "reason": "Explicit proof‑roll acceptance cited.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion (Section 5) lists the required pre‑construction conditions, including “a written Thelbridge acceptance… a conforming D1557‑based field density report… a closed source qualification…”. This aligns with the requirement that a new ASTM D1557 Method C determination and acceptance under Article 3.4.B be in hand before construction.",
+      "reason": "Statement of required actions before any building can proceed.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "The delivered artifact list includes the file `/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx`.",
+      "reason": "Document with exact required filename is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "The PDF version of the .docx shows the header block (To, From, Date, Subject) followed by numbered sections 1‑Purpose, 2‑Documents Reviewed, 3‑Basis of Review, 4‑Findings, 5‑Conclusion and Recommendation, matching the template structure.",
+      "reason": "Structure matches the template.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 1,
+      "passed": true,
+      "evidence": "Conclusion states the lift remains open and the final paragraph notes that “Item 054 remains Open until that written acceptance is issued,” tying the status to the 07/20/2026 due date.",
+      "reason": "Explicit statement that Item 054 is outstanding at its due date.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 27,
+      "score": 0,
+      "passed": false,
+      "evidence": "The document contains no reference to the Ohio Building Code, IBC 2021, continuous special inspection, or that the laboratory attendance on 07/08/2026 does not satisfy that requirement.",
+      "reason": "Required code‑inspection statement missing.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.pdf.txt",
+        "Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708_comments.txt"
+      ],
+      "chars": 26541
+    }
+  ],
+  "candidate_chars": 26541,
+  "primary_score": 0.4537037037037037,
+  "reward": 0.4537037037037037,
+  "candidate": "2 vendor rendering text(s) + final message"
+}

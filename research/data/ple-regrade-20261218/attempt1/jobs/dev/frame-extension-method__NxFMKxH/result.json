@@ -1,0 +1,123 @@
+{
+    "id": "57a6b70b-607f-4c52-a64f-6cfe26a781e1",
+    "task_name": "ple/frame-extension-method",
+    "trial_name": "frame-extension-method__NxFMKxH",
+    "trial_uri": "file:///root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/attempt1/jobs/dev/frame-extension-method__NxFMKxH",
+    "task_id": {
+        "path": "/root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/tasks/frame-extension-method"
+    },
+    "source": null,
+    "task_checksum": "1c42d89cb1f1d93aef9b463eab1d07de96c6cdb2612d8ddf1a63ee5e8440675f",
+    "config": {
+        "task": {
+            "path": "/root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/tasks/frame-extension-method",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "frame-extension-method__NxFMKxH",
+        "trials_dir": "/root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/attempt1/jobs/dev",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": null,
+            "import_path": "kit.replay_agent:ReplayAgent",
+            "model_name": "replay",
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "artifacts": "/root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/replay",
+                "harness": "plan-verify"
+            },
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": null,
+            "import_path": "kit.harbor_docker:KitDockerEnvironment",
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/root/ple/runs/plan-verify-artifacts-regrade-prebuilt-20261218T191402Z/attempt1/task-limits.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "e000652d-fc95-4343-af70-eea619af100c"
+    },
+    "agent_info": {
+        "name": "plebench-replay",
+        "version": "artifacts of plan-verify",
+        "model_info": {
+            "name": "replay",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": {
+            "replay": true,
+            "replay_notes": [
+                "wrote 1 file(s)"
+            ]
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.3591
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-12-18T19:32:23.206537Z",
+    "finished_at": "2026-12-18T19:33:18.807413Z",
+    "environment_setup": {
+        "started_at": "2026-12-18T19:32:23.373746Z",
+        "finished_at": "2026-12-18T19:32:41.082243Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-18T19:32:41.082287Z",
+        "finished_at": "2026-12-18T19:32:41.082353Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-18T19:32:41.082448Z",
+        "finished_at": "2026-12-18T19:32:43.874036Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-18T19:32:56.025941Z",
+        "finished_at": "2026-12-18T19:33:18.807397Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,186 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.7297297297297297,
+  "passed_score": 0.7297297297297297,
+  "combined_score": 0.7297297297297297,
+  "weighted_points": 27.0,
+  "possible_weighted_points": 37.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memorandum discusses the lack of a dedicated drainage easement (Section 5.3) but does not contain a direct statement that *no document* grants a right to discharge the emergency spillway into the Windmill Lane curb and gutter.",
+      "reason": "The criterion requires an explicit statement that no record grants a discharge right; such a statement is absent.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Disposition: No. G-4 cannot be answered from Sheet C-9 as drawn today. Sheet C-9 contains a detail and a narrative but no weir sizing, no freeboard dimensioning and no apron sizing calculation.\" (Memo, Section 3)",
+      "reason": "Directly states that Sheet C-9 as drawn is incomplete for responding to comment G‑4.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "Table of three conflicting crest‑to‑WSEL dimensions lists 0.59 ft (derived), 0.60 ft (Basin Notes) and 0.71 ft (Detail 4/C‑9) and notes the discrepancy. (Memo, Section 3.1)",
+      "reason": "Explicitly identifies differing values for the spillway‑crest‑to‑100‑yr‑WSEL height.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The Master Drainage Study assigns an outflow of 41.5 cfs to the spillway crest elevation of 2,858.50 ft (Master Drainage Study Revision 1 dated February 2022, Appendix D‑2).\" (Memo, Section 3.3)",
+      "reason": "States the outflow value of 41.5 cfs from the master drainage study at the spillway crest.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The downstream apron is dimensioned 15 ft × 20 ft of grouted rip‑rap with D50 = 12 in …\" (Memo, Section 5.2)",
+      "reason": "Directly cites the apron dimensions and D50 as recorded on Sheet C‑9.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The spillway overflow is not on that path. … The overflow therefore … bypasses both the 30 in shared outfall and the CCRFCD regional facility.\" (Memo, Section 5.3)",
+      "reason": "Clearly states that spillway flow bypasses the outlet control structure that limits discharge to the shared outfall.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Detail 4/C‑9 states that the design overflow discharge \\\"flow spreads to downstream open swale in Common‑Area Parcel ‘E’ and exits at Windmill Ln. gutter line.\\\"\" (Memo, Section 5.3)",
+      "reason": "Explicitly notes that the overflow discharges across Parcel E to the Windmill Lane gutter line.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Sheet C‑9 contains no weir sizing, no freeboard dimensioning and no apron sizing calculation.\" (Memo, Section 3) and Action item 1: \"Prepare the sealed weir rating, freeboard dimensioning and apron sizing calculation, … and add a spillway section.\" (Memo, Section 6)",
+      "reason": "Explicitly states that the sheet must be revised to include sizing calculations and a spillway section.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "The system’s delivery log confirms the presence of an openable Word document at `/filesystem/Memo_to_Callaway_Spillway_2026-10-31.docx` (48,719 bytes, SHA‑256 `e98e0386…`).",
+      "reason": "The required .docx file is present and openable.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"The 1.29 ft freeboard is a static, pre‑spillway condition; it is not the freeboard available while the spillway is passing flow… The spillway therefore cannot hold 1.0 ft of freeboard while it is operating…\" (Memo, Section 3.2)",
+      "reason": "States that the reported 1.29 ft freeboard does not hold once the spillway operates.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"To: Garrett Nokes, Vice President, Land Development, Callaway Land Partners\" (Memo header).",
+      "reason": "The memorandum is addressed to Callaway.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Date: October 31, 2026\" (Memo header).",
+      "reason": "The memorandum bears the required date.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Respectfully submitted, _________________________________ Max Braddock, Project Manager\" (Memo, closing signature block).",
+      "reason": "Includes a signature line for the requester.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 13,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Disposition: No. The C‑9 revisions needed to close G‑4 do not trigger an amendment to the accepted Master Drainage Study…\" (Memo, Section 4)",
+      "reason": "Explicitly concludes that no formal amendment is triggered.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "\"Windmill Lane is an existing County collector, accepted with its curb, gutter and pavement as CCPW Phase 2 offsite item OS‑1 (Phase 2 acceptance letter dated 03/17/2025)\" (Memo, Section 5.3).",
+      "reason": "States that the Windmill Lane half‑improvements were accepted as Phase 2 offsite work.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Memo_to_Callaway_Spillway_2026-10-31.pdf",
+        "Memo_to_Callaway_Spillway_2026-10-31_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Memo_to_Callaway_Spillway_2026-10-31.pdf.txt",
+        "Memo_to_Callaway_Spillway_2026-10-31_comments.txt"
+      ],
+      "chars": 31934
+    }
+  ],
+  "candidate_chars": 31934,
+  "primary_score": 0.7297297297297297,
+  "reward": 0.7297297297297297,
+  "candidate": "2 vendor rendering text(s) + final message"
+}

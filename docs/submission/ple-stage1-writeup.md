@@ -27,7 +27,7 @@ The current harness is v2.23 plus compatibility commit `dbbb034` (root `harness.
 
 The hidden set is discipline-weighted differently from dev: Mechanical 23/56 (41.1%), Electrical 18/56 (32.1%), Civil 9/56 (16.1%), Structural 6/56 (10.7%). Mechanical+Electrical therefore carry 73.2% of hidden mass. The dev set contains 29 tasks across five deliverable contracts: 12 MCP/workspace rubric tasks, 12 zip-based checks/checks-judge tasks, two MEP `solution.py` tasks, two workspace-only rubric tasks, and one IFC BIM model task.
 
-**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.svg` — all 29 tasks now have at least one measured official-path result. Domain means in the combined artifact evidence are Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Strong results include `emergency-spillway-check` **1.000**, `landscape-sheet-revision` **0.883**, `fire-test-validation-memo` **0.745**, and `fire-solve-convergence` **0.729**.
+**Figure 3:** `research/data/ple-figures/fig3-dev-task-coverage.svg` — all 29 tasks now have at least one measured official-path result. Generation-time domain means were Civil **0.426**, Electrical **0.332**, Mechanical **0.321**, and Structural **0.230**. A full offline artifact replay produced raw mean **0.328109** versus generation-time **0.344445**, hidden-weighted proxy **0.312144** versus **0.331659**, and replay domain means Civil **0.401**, Electrical **0.336**, Mechanical **0.280**, Structural **0.230**. Zero scores remain on both MEP routing tasks and `data-center-site-model`. Stable stronger results include `landscape-sheet-revision` **0.844–0.883**, `fire-test-validation-memo` **0.745–0.760**, `solar-witness-test-package` **0.537** exactly, `pre-application-capacity-response` **0.590** exactly, and `permission-to-operate-memo` **0.523** exactly. `emergency-spillway-check` remains strong but not point-stable at **0.730–1.000** across two judge samples.
 
 The measured failure taxonomy is:
 
@@ -38,8 +38,14 @@ The measured failure taxonomy is:
 5. **Deep engineering synthesis.** MEP routing scored zero despite producing grader-readable `solution.py` files. The remaining bottleneck is constraint solving and geometric/mechanical reasoning, not artifact parseability.
 6. **Decode/control starvation.** `data-center-site-model` is the clearest control failure: the planner produced a detailed 37-criterion IFC plan, but max-reasoning DeepSeek repeatedly consumed the 32k completion budget without usable visible actions. It emitted **311,055 output tokens** against only **239,542 input tokens**, never wrote the evidence/calculation ledgers or `model.ifc`, and exhausted one hour. Output budget allocation is therefore a first-class harness concern, not a decoding afterthought.
 7. **Infrastructure friction.** The first broad export died during Hugging Face 429 download throttling with zero model spend; the retry reused the partial task cache and completed. Such events are recorded separately from model/task evidence.
+8. **Judge/evidence-salience variance.** Replay used the same artifacts and effectively identical rendered judge inputs; every usable deterministic checks task reproduced exactly, while 8 of 14 rubric tasks changed. The largest swings were `fire-solve-convergence` **0.729→0.426**, `emergency-spillway-check` **1.000→0.730**, `footing-settlement-verification` **0.306→0.548**, and `shoring-design-verification` **0.443→0.254**. Manual audit shows the strict decisions often turn on whether the artifact makes a required conclusion as a direct statement; inferential or nearby evidence is not reliable. This makes explicit engineering communication a correctness requirement, not presentation polish.
 
-`[TBD: replace this qualitative class list with the final post-regrade failure table if offline regrading changes any score materially.]`
+| Artifact evidence | raw 29-task mean | hidden-weighted proxy | interpretation |
+|---|---:|---:|---|
+| Generation-time grading | **0.344445** | **0.331659** | first official-path local judge sample |
+| Offline artifact replay | **0.328109** | **0.312144** | second judge sample over unchanged artifacts; replay cost about **$0.12–0.13** |
+
+The two samples should be read as a judge-variance range, not as independent model-quality measurements. They validate artifact replay and expose rubric explicitness risk; they do not invalidate the deterministic checks reproduction, which was exact.
 
 ---
 
@@ -91,12 +97,12 @@ The key generalizability result is that harness behavior is model-agnostic: the 
 ## 6. Reproducibility & Submission Compliance Checklist
 
 - [x] Harness licensed under Apache-2.0 (`ple-harness/LICENSE`)
-- [x] No provider/API token patterns found in the 622-file artifact scan; four encrypted RSA blocks inside task-fixture `wiki_dump.sql` captures are under documented review as scenario-data false positives, not credentials
+- [x] No provider/API token patterns found in the 622-file artifact scan; the only PEM hits are encrypted Wiki.js certificate keys inside task-fixture `wiki_dump.sql` captures (four files, two unique encrypted blocks), documented as scenario-data warnings rather than credentials
 - [x] Deterministic figure generation from `research/data/ple-ledger.json` and `research/data/ple-dev-catalog.json`
 - [x] Artifacts exported through `eval/run.py` / the kit exporter, not hand-edited; generation model, judge, and mixed harness provenance documented
 - [x] `kit artifacts` accepts the tree: 28 ok / 1 empty / 0 refused / 0 missing; wind has a documented earlier-version warning
 - [ ] `data-center-site-model` rerun decision completed; current artifact is empty and scored zero
-- [ ] `eval/run.py --artifacts` regrade completed and discrepancies investigated
+- [x] `eval/run.py --artifacts` regrade completed and discrepancies investigated (29/29 rows; deterministic checks exact, rubric variance documented)
 - [x] Root `harness.py` compatibility entrypoint exists alongside `serve.py` (`dbbb034`)
 - [ ] `uv run python -m kit check` ends with `ready to submit`
 - [ ] Final artifact-bearing commit SHA, artifact-producing SHA(s), tree digest(s), generation model, judge, and final target model recorded without conflation

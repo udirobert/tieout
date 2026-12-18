@@ -1,0 +1,178 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "rubrics[]",
+  "family": "rendered_rubric",
+  "score_key": "passed_score",
+  "score": 0.5227272727272727,
+  "passed_score": 0.5227272727272727,
+  "combined_score": 0.5227272727272727,
+  "weighted_points": 23.0,
+  "possible_weighted_points": 44.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf.txt, page 1, Section 1: \"Permission to Operate cannot issue on 08/04/2025 on the record as it stands.\"",
+      "reason": "The memo explicitly states that PTO cannot be issued on the requested date.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf.txt, page 3‑4, Section 3.1: \"PP‑1 is fed from TX‑1, a 15 kVA single‑phase 480 V to 120/240 V transformer, which is fed from a 40 A two‑pole breaker in SWBD‑PV. ... Before PTO, ISA §6.1 requires the POI recloser to be kept open at all times other than the witness test, and the inverters cannot operate before PTO. ... the RTU station service ... is derived from the PV‑side auxiliary transformer TX‑1/panel PP‑1, which is de‑energized whenever the POI recloser is open.\"",
+      "reason": "The memo directly states that the RTU’s only station service is fed from SWBD‑PV below the POI recloser, which must remain open before PTO.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf.txt, page 1, Section 1: \"Live telemetry cannot be maintained to 08/04/2025, so the 07/08/2025 SOC confirmation does not satisfy TCS‑02 §5 at issuance.\"",
+      "reason": "The memo cites TCS‑02 §5 and explains why the earlier SOC confirmation does not carry to the PTO date.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "No text in the provided memo mentions a written amendment under section 12.1 of the interconnection agreement permitting energization before PTO.",
+      "reason": "The required statement about a §12.1 written amendment is missing.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo does not assign responsibility to the DER Program Office (Contracts) and Corwyn Realty Partners for signing such an amendment.",
+      "reason": "No explicit statement of responsibility for signing the amendment is found.",
+      "weight": 2.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 5,
+      "score": 0,
+      "passed": false,
+      "evidence": "No portion of the memo states that Distribution Operations will energize the Facility only after a written amendment permits it.",
+      "reason": "The required condition linking Distribution Operations, the amendment, and live telemetry is absent.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo does not contain a statement that per‑inverter RTU points are valid at issuance only once the inverters are powered from an energized Facility.",
+      "reason": "The specific claim about per‑inverter point validity is not present.",
+      "weight": 9.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 0,
+      "passed": false,
+      "evidence": "The memo makes no mention of inverter AC disconnects AD‑C1 to AD‑C5 needing to be closed during pre‑PTO energization.",
+      "reason": "The required statement about AD‑C1‑C5 disconnects is missing.",
+      "weight": 4.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "Final response lists the deliverable: \"**`/filesystem/Corwyn_PTO_Memo.docx`** — rebuilt Word memo to Lena Kovalchuk...\"",
+      "reason": "The required file name is explicitly listed as created.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf.txt, page 1, TO line: \"Lena Kovalchuk, SOC Shift Supervisor\".",
+      "reason": "The memo is addressed to Lena Kovalchuk.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In db_diff.txt, under \"--- Table: work_packages ---\" a new work package is added (id 47) with description containing \"**Permission to Operate (PTO) cannot issue on 08/04/2025 on the record as it stands.**\" This records the determination that PTO is withheld for 08/04/2025.",
+      "reason": "The work package exists, records the PTO‑withheld determination, and is in project_id 3 (DER Program Backlog Review).",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0.0,
+      "passed": false,
+      "evidence": "The description of the work package (see db_diff.txt, work_packages row id 47) lists actions required before PTO but does not mention Corwyn Realty Partners' signature of a written amendment permitting pre‑PTO energization.",
+      "reason": "No evidence that the work package includes the specific item of Corwyn Realty Partners' signed amendment; therefore the criterion is not satisfied.",
+      "weight": 1.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 1,
+      "passed": true,
+      "evidence": "Corwyn_PTO_Memo.pdf.txt, page 10‑11, signature block: \"Reviewed and approved by (P.E.): /s/ M. Halbrook, P.E. Reviewing Engineer, DER Program Office\".",
+      "reason": "The memo includes a signature block for the reviewing engineer (P.E.).",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "binding": [
+    {
+      "renderings": [
+        "Corwyn_PTO_Memo.pdf",
+        "Corwyn_PTO_Memo_comments.txt"
+      ],
+      "criteria": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "Corwyn_PTO_Memo.pdf.txt",
+        "Corwyn_PTO_Memo_comments.txt"
+      ],
+      "chars": 35296
+    },
+    {
+      "renderings": [
+        "db_diff.txt"
+      ],
+      "criteria": [
+        10,
+        11
+      ],
+      "files": [
+        "FINAL_MESSAGE.md",
+        "db_diff.txt"
+      ],
+      "chars": 311297
+    }
+  ],
+  "candidate_chars": 346593,
+  "primary_score": 0.5227272727272727,
+  "reward": 0.5227272727272727,
+  "candidate": "3 vendor rendering text(s) + final message"
+}

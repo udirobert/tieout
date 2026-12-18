@@ -1,0 +1,454 @@
+{
+  "task_id": "task",
+  "judge_model": "gpt-oss-120b-judge",
+  "judge_backend": "openai",
+  "grading_method": "portable_weighted_rubric_equivalent",
+  "rubric_source": "verifiers[]",
+  "family": "weighted_rubric",
+  "score_key": "passed_score",
+  "score": 0.7596153846153846,
+  "passed_score": 0.7596153846153846,
+  "combined_score": 0.7596153846153846,
+  "weighted_points": 158.0,
+  "possible_weighted_points": 208.0,
+  "grades": [
+    {
+      "index": 0,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 (Diagnostic comparisons) – \"The error is a bulk through‑wall thermal‑rate error... both criteria are late by +13 min\"",
+      "reason": "The memo explicitly attributes the common displacement of both criteria to a bias in the through‑wall physics.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 1,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 – \"The tie path is not the sole or dominant error\" and discusses the lag on the field‑mean path.",
+      "reason": "The lag on the field‑mean path rules out the steel‑tie path as the sole error source.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 2,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 – \"The rework therefore belongs in the through‑wall conjugate heat‑transfer model\".",
+      "reason": "The corrective scope is limited to the shared through‑wall physics.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 3,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement that the larger spread is due to an under‑predicted field mean.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 4,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, sections 6.1‑6.2 – \"The positive sign is the signature of a simulation that heats the assembly too slowly; it is not a conservative result for a fire‑resistance claim\"",
+      "reason": "The memo states the inherited bias is non‑conservative.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 5,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 13 – client‑facing paragraph: \"The certified rating of record is 1 hour (60 min)… The 129 min figure is not usable as D; the rating of record remains 1 hour…\"",
+      "reason": "The paragraph explicitly says the certified rating is unaffected.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 6,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not state that agreement in criterion separation leaves absolute accuracy undetermined.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 7,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.1 – \"both criteria are late by +13 min (single point 130.94‑118 = +12.94 min → +13 min; average 176.10‑163 = +13.10 min)\"",
+      "reason": "The field‑mean path lag is given as ≈13 min.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 8,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 – corrective scope list includes \"(2) cavity radiation and the furnace‑side and ambient‑side thermal boundary conditions\".",
+      "reason": "Corrective scope includes the exposed‑face boundary condition.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 9,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 – corrective scope list includes \"cavity radiation\".",
+      "reason": "Radiative exchange across the cavity is included in the corrective scope.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 10,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.3 – corrective scope list includes \"material‑property treatment — … temperature‑dependent k, ρ and cp\".",
+      "reason": "Elevated‑temperature bulk concrete properties are part of the corrective scope.",
+      "weight": 7.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 11,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not explicitly state that Phase 1 wildfire cases will predict lower unexposed‑face temperatures than the actual assembly will reach.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 12,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "No explicit statement that the restriction applies to every Phase 1 wildfire thermal result, both computed and planned.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 13,
+      "score": 0,
+      "passed": false,
+      "evidence": "",
+      "reason": "The memo does not contain the exact phrase that model fidelity remains unestablished.",
+      "weight": 10.0,
+      "credited_fraction": 0.0
+    },
+    {
+      "index": 14,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 10 – \"Only Red Butte must reissue… Ironwood… must issue a new certification… No other party may certify the rating\"",
+      "reason": "Only the certifying fire‑protection PE of record may act on a revised endurance value.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 15,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 7.1 – single‑point criterion lag is +13 min.",
+      "reason": "The single‑point path lags the certified test by 13 min.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 16,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 9.3 – \"Every future comparison … must be reported … the four quantities S, D, E and u_val…\" indicating the future validation will report a model error.",
+      "reason": "Future wildfire‑relevant validation would report a model error.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 17,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 5.1 – \"The experimental value adopted is D = 118 min\"",
+      "reason": "The adopted experimental value D is 118 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 18,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.1 – \"E = S − D = 131 min − 118 min = +13 min\"",
+      "reason": "Model error is given as E = +13 min with the sign retained.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 19,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.2 – \"acceptance criterion is |E| ≤ 10 % of D… 10 % of D = 11.8 min\"",
+      "reason": "Acceptance criterion is stated as 11.8 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 20,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 4.3 table – \"Simulation crossing … S = 131 min\"",
+      "reason": "Simulation prediction S is given as 131 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 21,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 4.3 table – \"Average crossing … 176 min (reported 176 min)\"",
+      "reason": "Average unexposed‑face criterion crossed at 176 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 22,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 2 – \"Tier 2 — simulation results E119_companion_sim_results.csv Only record of the E119 companion run; … No run identifier, case setup, solver log, or mesh accompanies it.\"",
+      "reason": "Companion simulation is present only as results output.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 23,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 12 – \"The memo supplies the validation rollup that closes checklist item 6. … Items 2, 3, 4, 5, 7, 9 and 10 remain open.\"",
+      "reason": "Checklist items 2,3,4,5,7,9,10 remain open; no other item is closed.",
+      "weight": 10.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 24,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, sections 3.2‑3.3 – detailed parameter‑by‑parameter match of leaf thickness, cavity width, overall thickness, aggregate, tie gauge, spacing and embedment (9 parameters).",
+      "reason": "Parameter‑by‑parameter comparison confirms the wall assembly matches the certification.",
+      "weight": 4.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 25,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.3 – \"validation uncertainty is u_val = ±9 min\"",
+      "reason": "Validation uncertainty is stated as ±9 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 26,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.3 – \"|E| = 13 min > u_val = 9 min\"",
+      "reason": "Absolute model error exceeds the validation uncertainty.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 27,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.2 – \"|E| = 13 min > 11.8 min\"",
+      "reason": "Absolute model error exceeds the acceptance criterion.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 28,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, opening paragraph – \"validation finding is NOT VALIDATED\"",
+      "reason": "Validation outcome is a failure.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 29,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 6.5 – \"largest prediction that would clear the criterion: 129.8 min\"",
+      "reason": "Largest passing prediction is 129.8 min.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 30,
+      "score": 1,
+      "passed": true,
+      "evidence": "CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx, section 4.4 – \"The Section 7 stub stands numerically\"",
+      "reason": "Section 7 stub prediction stands.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 31,
+      "score": 1,
+      "passed": true,
+      "evidence": "Both the .docx and .pdf files contain the stamp line: \"CFD thermal analysis only. Fire‑resistance rating certified separately by others.\"",
+      "reason": "Required stamp language is present.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 32,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 5.3 – \"The adopted value therefore remains D = 118 min. The 129 min figure is recorded as a client‑proposed value, not adopted\"",
+      "reason": "Memo retains the certified endurance D = 118 min over the client’s 129 min figure.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 33,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 10 – \"If the 129 min figure were ever substantiated … it would exceed the 120 min rung by 9 min and would make the assembly eligible for a 2‑hour rating\"",
+      "reason": "A substantiated 129 min endurance would exceed the 120 min threshold.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 34,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 9.3 – \"Every future comparison … must be reported … the four quantities S, D, E and u_val …\"",
+      "reason": "Future wildfire‑relevant validation would report a validation uncertainty alongside the error.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 35,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 9.3 – \"compare that error against the firm acceptance criterion\"",
+      "reason": "Future validation would compare the error against the acceptance criterion.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 36,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 5.1 – \"The experimental value adopted is D = 118 min. It is the value in the certified third‑party test report of record, RBFMT‑25‑0918\"",
+      "reason": "Experimental value is taken from the certified third‑party test report.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 37,
+      "score": 1,
+      "passed": true,
+      "evidence": "Appendix C – \"Run identifier Absent… Solver log Absent… Mesh Absent…\"",
+      "reason": "Required run record elements are absent from the file server.",
+      "weight": 6.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 38,
+      "score": 1,
+      "passed": true,
+      "evidence": "Appendix C – same passage notes that the CSV carries no run ID.",
+      "reason": "No run identifier is available to cite.",
+      "weight": 8.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 39,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.1 – \"separation = 163 min − 118 min = 45.0 min\" and \"separation = 176.10 min − 130.94 min = 45.16 min, reported as 45 min\"",
+      "reason": "Both test and run separations are 45 min.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 40,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.2 – test mean rise ≈ 96 °C; simulation mean rise ≈ 90 °C (89.83 °C).",
+      "reason": "Mean rises are approximately 96 °C (test) and 90 °C (simulation).",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 41,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.2 – test governing point 85 °C above mean; simulation governing point 91.2 °C above mean.",
+      "reason": "Governing point sits ≈ 85 °C above mean in test and ≈ 91 °C in simulation.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 42,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 7.4 – \"No E119 companion rework has started.\"",
+      "reason": "The memo explicitly states that rework has not started.",
+      "weight": 3.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 43,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 6.2 – acceptance criterion 11.8 min (one decimal); Section 6.5 – largest passing prediction 129.8 min (one decimal).",
+      "reason": "Both numbers are reported to one decimal place.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 44,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 4.3 table – crossing times reported as 131 min and 176 min (whole minutes).",
+      "reason": "Crossing times are given as whole minutes.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 45,
+      "score": 1,
+      "passed": true,
+      "evidence": "All tables and narrative include units (min, °C) – e.g., \"S = 131 min\", \"T_unexposed_max_C … 202.0 °C\".",
+      "reason": "Units accompany every time and temperature value.",
+      "weight": 1.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 46,
+      "score": 1,
+      "passed": true,
+      "evidence": "output/CFDME-2025-041_E119_Validation_Memo_revA_20251010.docx is present and readable.",
+      "reason": "A single readable Word memo is provided.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    },
+    {
+      "index": 47,
+      "score": 1,
+      "passed": true,
+      "evidence": "Section 13 – short paragraph addressed to Bianca, dated 10/10/2025, ready for immediate sending.",
+      "reason": "A concise client‑facing paragraph is included.",
+      "weight": 2.0,
+      "credited_fraction": 1.0
+    }
+  ],
+  "truncated": false,
+  "answer_truncated": false,
+  "candidate_chars": 119343,
+  "primary_score": 0.7596153846153846,
+  "reward": 0.7596153846153846,
+  "candidate": "output/ contract collection (3 file(s), world diffed in the container)"
+}

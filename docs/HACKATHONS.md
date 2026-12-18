@@ -2800,3 +2800,93 @@ A zero-spend rules/leaderboard/prior-art review changed the campaign priority:
 10. Small paid artifact/compliance actions still need explicit approval:
     data-center decode-control rerun <= **$1**, plus offline `--artifacts`
     regrade and final `kit check` inside a combined **$10-15** microbudget.
+
+### 2026-12-18 compatibility, artifact-candidate, and offline-regrade checkpoint
+
+Owner decisions after the strategy reset: use neon.com AI Gateway as the first
+frontier funding path; approve artifact/compliance validation inside a combined
+**$10-15** hard cap; do not treat the separate <=**$1** data-center decode-control
+rerun as approved; if no frontier measurement becomes possible, use current
+**plan-verify + Neon** rather than switching wholesale to stock agy/Hermes.
+
+Zero-cost compatibility work is complete in `ple-harness` commit **`dbbb034`**
+(`harness.py` root shim plus deliberate reasoning-effort omission). Tieout's
+positive-control suite passed 149/149 when that change was made. The immutable
+artifact-bearing merge candidate is now protected on private
+`udirobert/ple-harness`:
+
+- `artifact-candidate/ple-v223-dbbb034-dev29` =
+  **`03f76ba35823258dcc5c302664672b767433f535`**, merging compatibility-fixed
+  harness `dbbb034` with artifact backup `2504187`;
+- `artifact-candidate/ple-v223-neon-dev29` =
+  **`c365a1268188afbdbff606b1fed7d2751f5931c3`**, a metadata-only descendant
+  declaring `model_api: google-cloud/gemini-4-neon`;
+- both preserve artifact tree digest
+  **`939e0fbf102ee582ca9f841b15618e8704cc5508`**, exactly matching the backup.
+  These are pre-final candidates, not the final submission SHA, because Neon
+  compatibility and the data-center decision remain open.
+
+The first offline `--artifacts` regrade attempt exposed an infrastructure hazard:
+Harbor rebuilt large task images because staged task copies receive fresh build
+contexts, dropping runner free disk from about 62 GiB to 25 GiB before the run
+was deliberately stopped. The fix is `research/ple_regrade_prebuilt.py`, copied
+to the runner as `eval/ple_regrade_prebuilt.py`: it reuses exact
+content-addressed cached `plebench-task-*` images where present and fails closed
+if the staged `task.toml` cannot be updated. Its unit tests pass, and a one-task
+`engineers-estimate-check` smoke exactly reproduced **0.086957** in 75 seconds
+with flat disk.
+
+The full prebuilt-image regrade then completed on 2026-12-18 at 20:02 UTC:
+**29/29 rows measured**, raw mean **0.328109** versus generation-time claimed
+**0.344445**, hidden-weighted full-dev proxy **0.312144** versus **0.331659**.
+The run took about 48 minutes serially, cost an estimated **$0.12-0.13** in
+judge usage at list/upper-bound rates, and ended with runner disk stable at
+about **68 GiB free**. Compact evidence is committed locally under
+`research/data/ple-regrade-20261218/`; the bulky 1.4 GiB verifier working tree
+remains only on the runner for now.
+
+Interpretation is important:
+
+1. Replay infrastructure is valid. Every usable deterministic checks task
+   reproduced exactly (**11/11**; `data-center-site-model` remained the known
+   empty zero). Checks-judge was also nearly stable (**2/3 exact**, one
+   +0.0125 change).
+2. Rubric judging is the variance surface: **6/14 exact**, **8/14 changed**,
+   net -0.486243 task-points across the 14 tasks. Largest movements:
+   `fire-solve-convergence` **0.729→0.426**, `emergency-spillway-check`
+   **1.000→0.730**, `footing-settlement-verification` **0.306→0.548**, and
+   `shoring-design-verification` **0.443→0.254**.
+3. Manual comparison found the consequential rendered evidence identical; the
+   only byte differences in auxiliary comments/style metadata were random
+   temporary paths. Thus the movement is judge strictness/stochasticity, not
+   artifact mutation. In fire, several originally credited items are not in fact
+   direct statements in the memo (for example compass-vector correction,
+   six-patch coverage, no-contingency, and no-overhead statements), so the lower
+   replay is plausibly the stricter/more accurate audit. In footing, the replay
+   correctly credited explicit statements the first judge missed.
+4. Actionable lesson: deliverables need direct rubric-salient statements, not
+   merely nearby inferential evidence. This is now a central failure class in
+   the writeup and a candidate harness-verifier tightening experiment.
+
+A second judged-task-only offline replicate was launched at 20:06 UTC over the
+17 rubric/checks-judge tasks (`--trials 2 --attempts 1`) inside the same
+approved microbudget. It is intended to produce a three-sample view together
+with generation-time grading and the first replay; it is not frontier inference
+and does not mutate artifacts. Compact evidence should be copied back when it
+finishes.
+
+Secret-review closure: the only PEM strings in the artifact tree are encrypted
+Wiki.js fixture certificate keys inside captured application state — four files
+but only two unique encrypted blocks, both `Proc-Type: 4,ENCRYPTED`. They are
+scenario/application data and an expected warning class, not provider
+credentials; do not hand-edit them out of artifact payloads.
+
+Remaining owner-gated critical path is unchanged but sharper:
+
+1. Create/fund the neon.com AI Gateway credential in the browser console and
+   place it only in `/root/.ple-neon.env` on the runner; then run the tiny
+   proxy preflight before any representative Neon task.
+2. Decide the <=**$1** data-center decode-control rerun separately.
+3. After the variance replicate and Neon preflight, freeze the final artifact-
+   bearing SHA, run final `kit check`, resolve repository visibility/GitHub App,
+   and submit the writeup before the 2027-01-02 target rather than the deadline.

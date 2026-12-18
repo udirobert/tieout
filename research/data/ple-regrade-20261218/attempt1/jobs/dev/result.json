@@ -1,0 +1,118 @@
+{
+    "id": "e000652d-fc95-4343-af70-eea619af100c",
+    "started_at": "2026-12-18T19:14:28.932568",
+    "updated_at": "2026-12-18T20:02:40.604346",
+    "finished_at": "2026-12-18T20:02:40.604346",
+    "n_total_trials": 28,
+    "stats": {
+        "n_completed_trials": 28,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "plebench-replay__replay__adhoc": {
+                "n_trials": 28,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.3398267473525752
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "data-hall-mep-routing__zJ2gvv4",
+                            "data-hall-mep-routing-offset__sieijtT"
+                        ],
+                        "0.7596153846153846": [
+                            "fire-test-validation-memo__FSwoAqE"
+                        ],
+                        "0.22588235294117648": [
+                            "eor-review-corrections__wgcje9p"
+                        ],
+                        "0.33437500000000003": [
+                            "foundation-strategy__LzZ7J43"
+                        ],
+                        "0.8441558441558441": [
+                            "landscape-sheet-revision__Na4NB6m"
+                        ],
+                        "0.08695652173913043": [
+                            "engineers-estimate-check__wSvKVVW"
+                        ],
+                        "0.5483870967741935": [
+                            "footing-settlement-verification__rt3NjD5"
+                        ],
+                        "0.37662337662337664": [
+                            "solar-supplemental-review__7RWHzvZ"
+                        ],
+                        "0.5373134328358209": [
+                            "solar-witness-test-package__UarDNAB"
+                        ],
+                        "0.3591": [
+                            "frame-extension-method__NxFMKxH"
+                        ],
+                        "0.4263565891472868": [
+                            "fire-solve-convergence__ueR3dWR"
+                        ],
+                        "0.1951219512195122": [
+                            "les-mesh-resolution__9nae2WU"
+                        ],
+                        "0.13721864342554": [
+                            "mv-conveyance-study__JLtDraD"
+                        ],
+                        "0.156522": [
+                            "data-hall-device-takeoff__svC4bJ5"
+                        ],
+                        "0.166192": [
+                            "division-26-specifications__XxnWt3Q"
+                        ],
+                        "0.278571": [
+                            "heat-rejection-life-cycle-cost__iFJDyCi"
+                        ],
+                        "0.3": [
+                            "cooling-water-flush-plan__aVKtx7h"
+                        ],
+                        "0.16190476190476194": [
+                            "wind-diaphragm-shear__UrzQvmf"
+                        ],
+                        "0.29747899159663865": [
+                            "seismic-diaphragm-shear__8jesYpj"
+                        ],
+                        "0.233333": [
+                            "roof-deck-design__QomJnfD"
+                        ],
+                        "0.4537037037037037": [
+                            "fill-compaction-acceptance__8F9tXcH"
+                        ],
+                        "0.2540983606557377": [
+                            "shoring-design-verification__ccP5M8W"
+                        ],
+                        "0.7297297297297297": [
+                            "emergency-spillway-check__uyQf78w"
+                        ],
+                        "0.5897435897435898": [
+                            "pre-application-capacity-respons__NWAqSNp"
+                        ],
+                        "0.5227272727272727": [
+                            "permission-to-operate-memo__8Xyabmt"
+                        ],
+                        "0.16393442622950818": [
+                            "backfeed-energization-reply__X7WsoWN"
+                        ],
+                        "0.3761038961038961": [
+                            "lv-cable-sizing__jJQ6gCZ"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}
