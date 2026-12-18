@@ -19,7 +19,7 @@ PLE is not won by a single prompt loop. The tasks require agents to extract evid
 
 Current dev evidence comes from the official local evaluation path, not a host Stage-2 run. A 28-task DeepSeek/Nebius export completed all trials at mean **0.350964**; adding the separately exported wind artifact (**0.161905**) gives raw 29-task mean **0.344445** and hidden-weighted proxy **0.331659**. Cache-rate harness cost was approximately **$23.151** including wind, excluding unmeasured judge calls. Mean wall time was **48.4 minutes/task**. This is artifact-generation evidence, not a prediction of frontier target behavior.
 
-The current harness is v2.23. The artifact set is deliberately documented as mixed successive versions: 28 tasks from v2.22-child commit `60346b9`, and wind from v2.19-child `d59041e`. No artifact payload was hand-created or hand-repaired.
+The current harness is v2.23 plus compatibility commit `dbbb034` (root `harness.py` shim and deliberate reasoning-effort omission). The artifact set is deliberately documented as mixed successive versions: 28 tasks from v2.22-child commit `60346b9`, and wind from v2.19-child `d59041e`. No artifact payload was hand-created or hand-repaired.
 
 ---
 
@@ -97,7 +97,7 @@ The key generalizability result is that harness behavior is model-agnostic: the 
 - [x] `kit artifacts` accepts the tree: 28 ok / 1 empty / 0 refused / 0 missing; wind has a documented earlier-version warning
 - [ ] `data-center-site-model` rerun decision completed; current artifact is empty and scored zero
 - [ ] `eval/run.py --artifacts` regrade completed and discrepancies investigated
-- [ ] Root `harness.py` compatibility entrypoint exists alongside `serve.py`
+- [x] Root `harness.py` compatibility entrypoint exists alongside `serve.py` (`dbbb034`)
 - [ ] `uv run python -m kit check` ends with `ready to submit`
 - [ ] Final artifact-bearing commit SHA, artifact-producing SHA(s), tree digest(s), generation model, judge, and final target model recorded without conflation
 - [ ] Repository visibility confirmed (public or `ple-submission` GitHub App installed)
