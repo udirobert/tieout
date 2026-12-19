@@ -1,0 +1,33 @@
+{
+  "submission": "plan-verify",
+  "model": "openai-compatible/zai-org/GLM-5.3-Flash",
+  "score": 0.0,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "openai/gpt-oss-120b",
+  "date": "2026-12-19T14:31:42Z",
+  "submission_dir": "/root/ple-glm-pilot-20261219/entry",
+  "model_base_url": "http://localhost:4003/v1",
+  "no_export": true,
+  "tasks_dir": "/root/.cache/plebench/tasks/cff3e546812e6528c2671ee3a513136254361d78/tasks",
+  "tasks": [
+    {
+      "id": "data-hall-mep-routing",
+      "score": 0.0,
+      "reward": 0.0,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 3051,
+      "trial": "attempt1/jobs/dev/data-hall-mep-routing__cwA3KcX",
+      "tokens": {
+        "input": 18197073,
+        "cache": 14766336,
+        "output": 286599
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}

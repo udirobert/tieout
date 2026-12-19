@@ -21,6 +21,7 @@ import unittest
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 RESEARCH_DIR = Path(__file__).resolve().parent
 REPO_ROOT = RESEARCH_DIR.parent
@@ -2276,6 +2277,209 @@ class TestEndpointProbe(unittest.TestCase):
     self.assertFalse(summary["ok"])
     self.assertEqual(summary["status"], 400)
     self.assertEqual(summary["error"]["message"], "unknown parameter")
+
+  @staticmethod
+  def _chat(message, finish="stop", usage=None):
+    return {
+        "ok": True,
+        "status": 200,
+        "body": {
+            "choices": [{"finish_reason": finish, "message": message}],
+            "usage": usage if usage is not None
+                     else {"prompt_tokens": 10, "completion_tokens": 5},
+        },
+    }
+
+  @staticmethod
+  def _tool_turn(**call_overrides):
+    call = {
+        "id": "call_1",
+        "type": "function",
+        "function": {
+            "name": "probe_echo",
+            "arguments": json.dumps({"text": "PLE_PROBE"}),
+        },
+        "extra_content": {"google": {"thought_signature": "sig-marker"}},
+    }
+    call.update(call_overrides)
+    return {
+        "role": "assistant",
+        "content": None,
+        "tool_calls": [call],
+        "provider_extension": {"trace": "x"},
+    }
+
+  def test_strict_roundtrip_replays_signed_turn_and_checks_receipt(self):
+    text = self._chat({"role": "assistant", "content": "ENDPOINT_PROBE_OK"})
+    tool = self._chat(self._tool_turn(), finish="tool_calls")
+    tool["body"]["usage"] = {
+        "prompt_tokens": "sig-marker",
+        "completion_tokens_details": {"reasoning_tokens": 4},
+    }
+    ack = self._chat({"role": "assistant", "content": "ACK_123456abcdef"})
+    red = self._chat({"role": "assistant", "content": "red"})
+    with patch.object(
+        endpoint_probe, "post_chat", side_effect=[text, tool, ack, red]
+    ) as post, patch.object(
+        endpoint_probe.secrets, "token_hex", return_value="123456abcdef"
+    ):
+      probes = endpoint_probe.run_probes(
+          "http://probe", "key", "model",
+          reasoning_effort="high", vision=True, tool_roundtrip=True,
+      )
+    self.assertEqual(post.call_count, 4)
+    tool_body = post.call_args_list[1][0][2]
+    followup = post.call_args_list[2][0][2]
+    self.assertEqual(followup["messages"][1], self._tool_turn())
+    tool_message = followup["messages"][2]
+    self.assertEqual(tool_message["tool_call_id"], "call_1")
+    self.assertEqual(
+        json.loads(tool_message["content"]),
+        {"text": "PLE_PROBE", "receipt": "ACK_123456abcdef"},
+    )
+    self.assertNotIn(
+        "ACK_123456abcdef",
+        json.dumps(followup["messages"][:2]),
+    )
+    for field in ("model", "tools", "tool_choice", "reasoning_effort",
+                  "max_completion_tokens"):
+      self.assertEqual(followup[field], tool_body[field])
+    self.assertTrue(all(p["ok"] for p in probes.values()))
+    self.assertIsNone(probes["tools"]["input_tokens"])
+    self.assertEqual(probes["tools"]["reasoning_tokens"], 4)
+    self.assertEqual(probes["tool_roundtrip"]["requested_effort"], "high")
+    blob = json.dumps(probes)
+    self.assertNotIn("sig-marker", blob)
+    self.assertNotIn("ACK_123456abcdef", blob)
+    self.assertNotIn("provider_extension", blob)
+
+  def test_default_mode_keeps_two_requests_and_legacy_shape(self):
+    text = self._chat({"role": "assistant", "content": "anything"})
+    tool = self._chat(self._tool_turn(), finish="tool_calls")
+    with patch.object(
+        endpoint_probe, "post_chat", side_effect=[text, tool]
+    ) as post:
+      probes = endpoint_probe.run_probes("http://probe", "key", "model")
+    self.assertEqual(post.call_count, 2)
+    self.assertIn("content_excerpt", probes["text"])
+    self.assertIn("content_excerpt", probes["tools"])
+
+  def test_strict_bad_tool_calls_skip_replay_and_vision(self):
+    text = self._chat({"role": "assistant", "content": "ENDPOINT_PROBE_OK"})
+    red = self._chat({"role": "assistant", "content": "red"})
+    cases = {
+        "wrong_name": self._chat(
+            self._tool_turn(
+                function={"name": "other", "arguments": '{"text": "PLE_PROBE"}'}
+            ),
+            finish="tool_calls",
+        ),
+        "malformed_args": self._chat(
+            self._tool_turn(
+                function={"name": "probe_echo", "arguments": '{"text":'}
+            ),
+            finish="tool_calls",
+        ),
+        "wrong_args": self._chat(
+            self._tool_turn(
+                function={"name": "probe_echo", "arguments": '{"text": "NOPE"}'}
+            ),
+            finish="tool_calls",
+        ),
+        "missing_id": self._chat(
+            self._tool_turn(id=None), finish="tool_calls"
+        ),
+        "multiple_calls": self._chat(
+            dict(self._tool_turn(),
+                 tool_calls=self._tool_turn()["tool_calls"] * 2),
+            finish="tool_calls",
+        ),
+        "length": self._chat(
+            {"role": "assistant", "content": None, "tool_calls": []},
+            finish="length",
+        ),
+        "missing_choices": {"ok": True, "status": 200, "body": {"choices": []}},
+    }
+    for name, bad_tool in cases.items():
+      with self.subTest(case=name), patch.object(
+          endpoint_probe, "post_chat", side_effect=[text, bad_tool, red]
+      ) as post:
+        probes = endpoint_probe.run_probes(
+            "http://probe", "key", "model", vision=True, tool_roundtrip=True
+        )
+      self.assertEqual(post.call_count, 2)
+      self.assertFalse(probes["tools"]["ok"])
+      self.assertNotIn("tool_roundtrip", probes)
+      self.assertNotIn("vision", probes)
+
+  def test_strict_bad_roundtrip_reply_skips_vision(self):
+    text = self._chat({"role": "assistant", "content": "ENDPOINT_PROBE_OK"})
+    tool = self._chat(self._tool_turn(), finish="tool_calls")
+    red = self._chat({"role": "assistant", "content": "red"})
+    cases = {
+        "wrong_ack": self._chat({"role": "assistant", "content": "ACK_wrong"}),
+        "repeat_tool_call": self._chat(self._tool_turn(), finish="tool_calls"),
+        "http_400_secret": {
+            "ok": False,
+            "status": 400,
+            "error": {"message": "bad tool result: ACK_123456abcdef"},
+        },
+    }
+    for name, bad_ack in cases.items():
+      with self.subTest(case=name), patch.object(
+          endpoint_probe, "post_chat",
+          side_effect=[text, tool, bad_ack, red],
+      ) as post, patch.object(
+          endpoint_probe.secrets, "token_hex", return_value="123456abcdef"
+      ):
+        probes = endpoint_probe.run_probes(
+            "http://probe", "key", "model", vision=True, tool_roundtrip=True
+        )
+      self.assertEqual(post.call_count, 3)
+      self.assertFalse(probes["tool_roundtrip"]["ok"])
+      self.assertNotIn("vision", probes)
+      self.assertNotIn("ACK_123456abcdef", json.dumps(probes))
+      self.assertNotIn("bad tool result", json.dumps(probes))
+
+  def test_strict_text_token_limit_stops_and_cli_exits_1(self):
+    length = self._chat(
+        {"role": "assistant", "content": "ENDPOINT"}, finish="length"
+    )
+    with patch.object(
+        endpoint_probe, "post_chat", side_effect=[length]
+    ) as post:
+      probes = endpoint_probe.run_probes(
+          "http://probe", "key", "model", vision=True, tool_roundtrip=True
+      )
+    self.assertEqual(post.call_count, 1)
+    self.assertEqual(probes["text"]["error"], "inconclusive_token_limit")
+    self.assertEqual(list(probes), ["text"])
+    with patch.dict(os.environ, {"PROBE_KEY": "v"}), patch.object(
+        endpoint_probe, "post_chat", return_value=length
+    ) as post, patch("builtins.print") as printer:
+      code = endpoint_probe.main([
+          "--base-url", "http://probe", "--api-key-env", "PROBE_KEY",
+          "--model", "m", "--vision", "--tool-roundtrip",
+      ])
+    self.assertEqual(code, 1)
+    self.assertEqual(post.call_count, 1)
+    printer.assert_called_once()
+
+  def test_strict_wrong_vision_color_fails(self):
+    text = self._chat({"role": "assistant", "content": "ENDPOINT_PROBE_OK"})
+    tool = self._chat(self._tool_turn(), finish="tool_calls")
+    ack = self._chat({"role": "assistant", "content": "ACK_123456abcdef"})
+    blue = self._chat({"role": "assistant", "content": "blue"})
+    with patch.object(
+        endpoint_probe, "post_chat", side_effect=[text, tool, ack, blue]
+    ), patch.object(
+        endpoint_probe.secrets, "token_hex", return_value="123456abcdef"
+    ):
+      probes = endpoint_probe.run_probes(
+          "http://probe", "key", "model", vision=True, tool_roundtrip=True
+      )
+    self.assertFalse(probes["vision"]["ok"])
+    self.assertEqual(probes["vision"]["error"], "unexpected_answer")
 
 
 class TestProxyUsageLogger(unittest.TestCase):

@@ -51,7 +51,7 @@ From `/Users/udingethe/Dev/research/ple`:
   kit/model_proxy/start.sh
   ```
   However, the current Kaggle Evaluation page does **not** require Google Cloud/Vertex billing for local dev artifact generation. A self-hosted open-weight model or personal API model is allowed if the actual model is documented. Prefer an accurate direct `openai-compatible/<exact-provider-model-id>` plus `model_base_url` over an alias that makes one upstream look like another model. The owner has directed remaining paid development spend to Nebius Token Factory. `kit.models.parse` accepts exact Nebius catalog IDs such as `openai-compatible/deepseek-ai/DeepSeek-V4.1-Flash-1017` and `openai-compatible/zai-org/GLM-5.3-Flash` with `model_base_url: https://api.tokenfactory.nebius.com/v1`. That records the actual artifact-generation model honestly in the manifest, even though it is not evidence of frontier target-model behavior. The existing remote LiteLLM proxies remain fallbacks, not the preferred provenance path.
-- [ ] For direct open-model generation, `MODEL_API_KEY` is in an env file outside the harness repository and is the key for the exact `model_base_url` host. If a `google-cloud/<id>` alias/proxy path is used instead, `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in that env file. Never commit either key. Before the first paid task on a new direct endpoint/model pair, run the tiny compatibility probe (`research/ple_endpoint_probe.py`, deployed as `/root/ple/ple_endpoint_probe.py`) only after explicit owner approval; it sends a few small text/tool/optional-vision requests using the harness's `reasoning_effort`, `max_completion_tokens`, tool-schema, and `image_url` shapes and prints sanitized usage/error JSON. This probe is complete for the two current Nebius candidates (`deepseek-ai/DeepSeek-V4.1-Flash-1017` and `zai-org/GLM-5.3-Flash`); rerun it only if the endpoint/model pair or harness request shape changes.
+- [ ] For direct open-model generation, `MODEL_API_KEY` is in an env file outside the harness repository and is the key for the exact `model_base_url` host. If a `google-cloud/<id>` alias/proxy path is used instead, `MODEL_PROXY_URL` and `MODEL_PROXY_KEY` are in that env file. Never commit either key. Before the first paid task on a new direct endpoint/model pair, run the tiny compatibility probe (`research/ple_endpoint_probe.py`, deployed as `/root/ple/ple_endpoint_probe.py`) only after explicit owner approval; it sends a few small text/tool/optional-vision requests using the harness's `reasoning_effort`, `max_completion_tokens`, tool-schema, and `image_url` shapes and prints sanitized usage/error JSON. The probe now also has an opt-in strict `--tool-roundtrip` mode (one extra chat request on a valid tool call) that validates exact text/receipt answers instead of excerpts. The strict probe is staged separately as /root/ple/ple_endpoint_probe_roundtrip.py (SHA-256 matched 2026-12-19); the original path remains available for legacy callers. This probe is complete for the two current Nebius candidates (`deepseek-ai/DeepSeek-V4.1-Flash-1017` and `zai-org/GLM-5.3-Flash`); rerun it only if the endpoint/model pair or harness request shape changes.
 - [ ] The judge configuration is deliberate and recorded. Paid frontier judge calls are not required for local dev artifact generation; an open/local judge such as Nebius `openai/gpt-oss-120b` is acceptable when documented. For direct Nebius generation use explicit `JUDGE_BASE_URL=https://api.tokenfactory.nebius.com/v1`, `JUDGE_API_KEY=<the Nebius key>`, and `JUDGE_MODEL=openai/gpt-oss-120b`; do not set the proxy-only alias `gpt-oss-120b` against the direct endpoint. Organizers re-score committed artifacts with the official judge. If a frontier judge is used, record that too. Judge calls are absent from Harness `result.json` token totals; if the local LiteLLM proxy is used for judging, enable the sanitized `usage_jsonl` callback (`research/ple_proxy_usage_logger.py`, deployed as `/root/ple/kit/model_proxy/usage_jsonl.py`) or otherwise reserve budget for judge spend rather than treating the harness-only watcher total as total run cost.
 - [ ] `submission.yaml` deliberately sets non-secret harness resource controls (`env:`), especially `PLE_HARNESS_BUDGET_SEC`; do not rely on the six-hour task default when validating cost. Record the chosen value in the writeup. The DeepSeek wind control omitted this and therefore measured planner/worker behavior under a six-hour share allocation, not the intended dev budget.
 - [ ] Secrets live only in the env file outside the submission repo.
@@ -163,17 +163,37 @@ done
 curl -fsS -H "Authorization: Bearer $MODEL_PROXY_KEY" \
   http://localhost:4002/v1/models >/dev/null
 
-python3 /root/ple/ple_endpoint_probe.py \
+# Verify strict mode on the staged probe before the first paid request.
+python3 /root/ple/ple_endpoint_probe_roundtrip.py --help | grep -q -- --tool-roundtrip
+
+# Neon strict probe: at most 4 chat requests (text, tools, tool_roundtrip,
+# vision), each capped at the same 64 max_completion_tokens.
+python3 /root/ple/ple_endpoint_probe_roundtrip.py \
   --base-url http://localhost:4002/v1 \
   --api-key-env MODEL_PROXY_KEY \
-  --model gemini-4-neon --vision --max-output-tokens 64 \
+  --model gemini-4-neon --vision --tool-roundtrip --max-output-tokens 64 \
   | tee /root/ple-neon-tiny-probe.json
+# Judge probe unchanged: 2 chat requests, same 64-token cap, legacy summaries.
 python3 /root/ple/ple_endpoint_probe.py \
   --base-url http://localhost:4002/v1 \
   --api-key-env MODEL_PROXY_KEY \
   --model gpt-oss-120b-judge --max-output-tokens 64 \
   | tee /root/ple-neon-judge-tiny-probe.json
+```
 
+Strict-mode notes for the Neon probe:
+
+- A `length` finish reason reports `inconclusive_token_limit`: stop there; do
+  not automatically retry at a larger `--max-output-tokens`.
+- The kit documents HIGH for unspecified Gemini effort; the benchmark lists XHIGH for Neon. Our validation proxy passes through omitted effort. Neither requested_effort nor HTTP success establishes the effective Stage 2 level.
+- Strict summaries contain only safe diagnostics (counts, finish reason,
+  error class); assistant content, provider extensions, and thought
+  signatures are replayed to the endpoint but never printed.
+
+Only after every probe reports `ok`, and only within the approved
+model-connected budget, run the final check in its own gated step:
+
+```bash
 uv run python -m kit check /root/ple-harness-check-cd79f6b \
   --work /root/plebench-check-cd79f6b \
   2>&1 | tee /root/ple-check-cd79f6b-kit-check.log
@@ -199,6 +219,8 @@ Final acceptance criteria:
 ## 7. Reproduction record template
 
 Current partial record (not final until the remaining validation and commit steps complete):
+
+Research checkpoint (2026-12-19): `udirobert/ple-harness` is private. Keep `experiment/ple-v230-validation` at `eaf029b322c8a831d380c3746ab4c7b9e145472d` separate from the v2.24 and v2.29 Neon candidates. This experiment is based on master `7846826`, contains no official exports and retains master's model metadata. It is **not** the submission SHA. Both candidate artifact trees remain `939e0fbf102ee582ca9f841b15618e8704cc5508`. Confirm the submission app can access the final repository or arrange public visibility before submitting.
 
 | Field | Value |
 |---|---|
@@ -239,6 +261,6 @@ disaster recovery, but the entry is still **amber, not submittable-final**:
 - The apparent `openpyxl`/`pdfminer-six` dependency issue belongs to the tieout measurement/test tooling, not the current harness runtime: `serve.py` imports only stdlib modules plus `openai` and `taskbridge`/`websockets`. Do not add those packages to `ple-harness/requirements.txt` unless a future harness change imports them.
 - Frontier target validation remains blocked: SandBase had a negative organization balance, OpenRouter reports zero credits/free tier, native Gemini/Anthropic keys fail authentication, and both visible GCP billing accounts are closed. The default prize target is now `google-cloud/gemini-4-neon`; Carbon is the fallback, and Hydrogen is the efficiency fallback rather than the first-choice lane.
 - Reasoning effort has been made deliberate in harness commit `dbbb034`: plan-verify now omits `reasoning_effort` unless `REASONING_EFFORT` is explicitly configured, so an evaluation/proxy default can apply. Validate the actual Neon gateway behavior with a tiny compatibility probe before any expensive run.
-- Offline `--artifacts` regrade with judge calls and final `kit check` smoke/model calls are owner-approved within a combined **$10-15** hard cap, separate from any frontier substrate screen. Any data-center/wind rerun still requires separate owner approval.
-- Paid/scored progress after the 2026-12-16 checkpoint is limited to two owner-approved bounded campaigns: (1) offline artifact validation, whose 49 logged validation judge calls cost `$0.295243` upper/list-rate (`$0.198259` cache-rate), far below its cap; and (2) the ≤$1 data-center decode-control campaign, whose controlled reruns cost `$0.840148` plus a conservative sub-$0.10 direct-probe allowance. No frontier Neon inference has been started.
+- Closed experiments are not standing spend approvals. The 49 regrade judge calls cost $0.295243 at upper/list rates ($0.198259 under the original cache assumption); the data-center controls cost $0.840148 plus the sub-$0.10 probe allowance.
+- The separate [GLM-5.3-Flash pilot](ple-v230-research.md#pilot-outcome-stop-do-not-expand) stopped after a measured routing zero ($1.150049 estimated; $2.983603 without cache discounts). No fire memo or second sweep ran. No official exports were replaced. Wait for credential confirmation and fresh approval before any Neon or judge probes, model-connected checks or additional trials.
 - Kaggle read-only CLI still shows `userHasEntered=True`, deadline **2027-01-05 23:59:59 UTC**, **325 teams**, and no ranked score. Standard submissions are empty; writeup creation/submission was not reverified because browser automation is intentionally disabled.

@@ -11,6 +11,8 @@ explicit owner approval.
 import argparse
 import base64
 import json
+import os
+import secrets
 import struct
 import sys
 import urllib.error
@@ -137,6 +139,58 @@ def summarize_response(result):
   }
 
 
+def strict_reply(result, expected=None):
+  """Return safe diagnostics and, only for a valid call, the full assistant turn."""
+  def obj(value):
+    return value if isinstance(value, dict) else {}
+
+  body = obj(result.get("body"))
+  choices = body.get("choices")
+  choice = obj(choices[0]) if isinstance(choices, list) and len(choices) == 1 else {}
+  turn = obj(choice.get("message"))
+  usage = obj(body.get("usage"))
+  reason = choice.get("finish_reason")
+  calls = turn.get("tool_calls")
+  info = {
+      "ok": False, "status": result.get("status"),
+      "finish_reason": reason if reason in ("stop", "tool_calls", "length", "content_filter") else "other",
+      "tool_calls": len(calls) if isinstance(calls, list) else 0,
+      "input_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens"),
+      "cache_read_tokens": obj(usage.get("prompt_tokens_details")).get("cached_tokens", 0),
+      "reasoning_tokens": obj(usage.get("completion_tokens_details")).get("reasoning_tokens"),
+  }
+  for field in ("input_tokens", "output_tokens", "cache_read_tokens", "reasoning_tokens"):
+    if type(info[field]) is not int or info[field] < 0:
+      info[field] = None
+  if not result.get("ok"):
+    info["error"] = "request_failed"
+  elif reason == "length":
+    info["error"] = "inconclusive_token_limit"
+  elif turn.get("role") != "assistant":
+    info["error"] = "invalid_assistant_message"
+  elif expected is not None:
+    text = turn.get("content")
+    if reason == "stop" and (calls is None or calls == []) and isinstance(text, str) and text.strip() == expected:
+      info["ok"] = True
+    else:
+      info["error"] = "unexpected_answer"
+  else:
+    call = obj(calls[0]) if isinstance(calls, list) and len(calls) == 1 else {}
+    fn = obj(call.get("function"))
+    args = fn.get("arguments")
+    try:
+      parsed = json.loads(args) if isinstance(args, str) else None
+    except (ValueError, RecursionError):
+      parsed = None
+    if (reason == "tool_calls" and call.get("type") == "function"
+        and isinstance(call.get("id"), str) and call["id"].strip()
+        and fn.get("name") == "probe_echo" and parsed == {"text": "PLE_PROBE"}):
+      info["ok"] = True
+      return info, turn
+    info["error"] = "invalid_echo_call"
+  return info, None
+
+
 def run_probes(
     base_url,
     api_key,
@@ -145,24 +199,38 @@ def run_probes(
     max_output_tokens=64,
     vision=False,
     timeout=60,
+    tool_roundtrip=False,
 ):
   """Runs the small text, tool-schema, and optional vision probe sequence."""
   probes = {}
+
+  def check(name, body, expected=None):
+    result = post_chat(base_url, api_key, body, timeout)
+    if not tool_roundtrip:
+      probes[name] = summarize_response(result)
+      return None
+    info, turn = strict_reply(result, expected)
+    info["requested_effort"] = reasoning_effort or "omitted"
+    probes[name] = info
+    return turn
+
   text_body = payload(
       model,
       [{"role": "user", "content": "Reply exactly: ENDPOINT_PROBE_OK"}],
       max_output_tokens,
       reasoning_effort,
   )
-  probes["text"] = summarize_response(
-      post_chat(base_url, api_key, text_body, timeout)
-  )
+  check("text", text_body, "ENDPOINT_PROBE_OK")
+  if tool_roundtrip and not probes["text"]["ok"]:
+    return probes
 
   tool_body = payload(
       model,
       [{
           "role": "user",
           "content": (
+              "Call probe_echo once with text=PLE_PROBE. After the tool responds, reply with exactly the receipt in its result, nothing else."
+              if tool_roundtrip else
               "Call the probe_echo tool once with text=PLE_PROBE, then stop."
           ),
       }],
@@ -171,9 +239,19 @@ def run_probes(
       tools=[echo_tool()],
       tool_choice="auto",
   )
-  probes["tools"] = summarize_response(
-      post_chat(base_url, api_key, tool_body, timeout)
-  )
+  turn = check("tools", tool_body)
+  if tool_roundtrip:
+    if turn is None:
+      return probes
+    # Preserve provider-specific thought signatures and require evidence of the return leg.
+    receipt = "ACK_" + secrets.token_hex(6)
+    followup = dict(tool_body, messages=[*tool_body["messages"], turn, {
+        "role": "tool", "tool_call_id": turn["tool_calls"][0]["id"],
+        "content": json.dumps({"text": "PLE_PROBE", "receipt": receipt}),
+    }])
+    check("tool_roundtrip", followup, receipt)
+    if not probes["tool_roundtrip"]["ok"]:
+      return probes
 
   if vision:
     vision_body = payload(
@@ -181,7 +259,11 @@ def run_probes(
         [{
             "role": "user",
             "content": [
-                {"type": "text", "text": "What color is the attached square?"},
+                {"type": "text", "text": (
+                    "What color is the square? Reply with one lowercase color word only."
+                    if tool_roundtrip else
+                    "What color is the attached square?"
+                )},
                 {
                     "type": "image_url",
                     "image_url": {"url": png_data_url()},
@@ -191,9 +273,7 @@ def run_probes(
         max_output_tokens,
         reasoning_effort,
     )
-    probes["vision"] = summarize_response(
-        post_chat(base_url, api_key, vision_body, timeout)
-    )
+    check("vision", vision_body, "red")
   return probes
 
 
@@ -210,10 +290,16 @@ def main(argv=None):
   parser.add_argument("--reasoning-effort", default=None)
   parser.add_argument("--max-output-tokens", type=int, default=64)
   parser.add_argument("--vision", action="store_true")
+  parser.add_argument(
+      "--tool-roundtrip",
+      action="store_true",
+      help=(
+          "Strict text/tool/optional vision validation; sends one additional "
+          "chat request on a valid tool call."
+      ),
+  )
   parser.add_argument("--timeout", type=int, default=60)
   args = parser.parse_args(argv)
-
-  import os
 
   key = os.environ.get(args.api_key_env, "")
   if not key:
@@ -226,6 +312,7 @@ def main(argv=None):
       max_output_tokens=args.max_output_tokens,
       vision=args.vision,
       timeout=args.timeout,
+      tool_roundtrip=args.tool_roundtrip,
   )
   print(json.dumps(result, indent=2, sort_keys=True))
   return 0 if all(v.get("ok") for v in result.values()) else 1

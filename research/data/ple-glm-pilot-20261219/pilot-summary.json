@@ -1,0 +1,37 @@
+{
+  "tasks": {
+    "data-hall-mep-routing": {
+      "status": "finished",
+      "usable": false,
+      "usage": {
+        "zai-org/GLM-5.3-Flash": {
+          "calls": 132,
+          "input": 18722021,
+          "cache": 15279616,
+          "output": 350599,
+          "tools": 135,
+          "truncated": 3
+        }
+      },
+      "measured": true,
+      "kind": "ok",
+      "reward": 0.0,
+      "seconds": 3051,
+      "proxy_minus_kit_tokens": {
+        "input": 524948,
+        "cache": 513280,
+        "output": 64000
+      },
+      "verifier_verdicts": 0,
+      "exec_status": "ERR_NO_SUBMISSION",
+      "schema_pass": null,
+      "clashes": null,
+      "connectivity_pass": null
+    }
+  },
+  "stop": "two consecutive truncated turns without tools",
+  "settled_estimate_usd": 1.15004873,
+  "settled_uncached_usd": 2.98360265,
+  "outstanding_reserve_usd": 0.0,
+  "peak_including_reserve_usd": 3.47521565
+}
